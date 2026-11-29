@@ -142,7 +142,7 @@ def test_frozen_source_location_beats_another_variant_and_rejects_swaps(tmp_path
     build.write(raw,[dict(rollout_id=1,samples=[dict(index=4,prompt='Q',label=['OTHER'],
                                                     metadata=dict(context='Other source', marking=[])),
                                                dict(index=7,prompt='Q',label=EXAM, response='Private rollout response',
-                                                    metadata=dict(context='Frozen background',marking=criteria,
+                                                    metadata=dict(context='Frozen background',marking=criteria,unit=['','N'],
                                                                   unrelated='private metadata'))])])
     build.write(inv,dict(questions=[dict(id='A', question='Q', first_source=loc)]))
     rows = [dict(id='A',question='Q')]
@@ -156,7 +156,7 @@ def test_frozen_source_location_beats_another_variant_and_rejects_swaps(tmp_path
         build.write(screen/'split.json',dict(source_plan_sha256=build.sha(screen/'plan.json'),build=rows))
     snapshot(variants)
     refs,_=build.build_references(rows,screen,inv,raw)
-    assert refs == {'A':dict(label=EXAM,context='Frozen background',marking=criteria,original_location=loc)}
+    assert refs == {'A':dict(label=EXAM,context='Frozen background',marking=criteria,unit=['','N'],original_location=loc)}
     snapshot([dict(first_source=loc,value=['OTHER'])])
     with pytest.raises(ValueError,match='frozen source index'):
         build.build_references(rows,screen,inv,raw)
@@ -169,6 +169,15 @@ def test_missing_full_reference_stops_before_sending(field,value):
     ref = dict(label=EXAM,context='Frozen background',marking=[dict(desc='Use the condition',pt=1)])
     with pytest.raises(ValueError,match=field):
         build.reference_fields(dict(ref, **{field:value}))
+
+
+def test_separate_units_keep_empty_positions_and_do_not_invent_a_part_alignment():
+    ref = dict(label=['1','2'], context='Original background', marking=[dict(desc='Use the condition',pt=1)])
+    assert build.reference_fields(dict(ref,unit=['','m']))[build.UNITS] == dict(
+        values=['','m'], alignment='One entry per answer part, in source order.')
+    supplied = build.reference_fields(dict(ref,unit=['km']))[build.UNITS]
+    assert supplied['values'] == ['km'] and 'different number' in supplied['alignment']
+    assert build.UNITS not in build.reference_fields(ref)
 
 
 def test_review_document_matches_actual_english_messages():

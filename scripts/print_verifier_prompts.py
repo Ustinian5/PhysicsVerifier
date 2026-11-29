@@ -17,7 +17,7 @@ def render():
                                  topics=[dict(id='kinematics', name='Kinematics', summary='Motion over time')])]}
     profile = dict(prompt_profile=en.PROFILE, reference_profile=build.REFERENCE_PROFILE,
                    audit_system_prompt=build.AUDIT_PROMPT_FILE.read_text().rstrip('\n'))
-    reference = dict(label=answer, context='The cart moves at constant speed.',
+    reference = dict(label=answer, unit=['m/s'], context='The cart moves at constant speed.',
                      marking=[dict(desc='Relate speed to distance divided by elapsed time.', pt=1.0)])
     original = dict(sample=dict(row, official_reference=reference), taxonomy=taxonomy, max_rules_per_sample=2)
     audit = {'status':'error_found', 'summary':'The response multiplied current and voltage to obtain resistance.'}
@@ -31,7 +31,7 @@ def render():
              'For both tasks the pure 120B reads the problem and the student response and checks them directly. '
              'RAG, flat skills and the rule tree share one English PREPARE, retrieve from their own libraries, '
              'and CHECK in that conversation. All four use the same student response and scoring criteria. '
-             'The first 120B construction review uses the official answer, source background and marking criteria '
+             'The first 120B construction review uses the official answer, source units when given, background and marking criteria '
              'from the same record. All four online checkers are blind to the test problem\'s official answer, '
              'marking criteria and benchmark labels. Only the three knowledge arms '
              'receive historical material from that review process. Scoring uses the frozen benchmark annotations. '

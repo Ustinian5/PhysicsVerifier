@@ -25,9 +25,11 @@ from scripts import full_reference_evaluation as paired
 vr, require = final.vr, final.require
 RESULTS = node.host.HOT / 'results/qwen30b_step_verifier'
 ORIGINAL = RESULTS / 'english_blind_verifier'
-WORK = ORIGINAL / 'full_reference'
+PRE_UNIT = ORIGINAL / 'full_reference'
+WORK = ORIGINAL / 'full_reference_units'
 SOURCE_AUDIT = '25d4f13c972335bead31a6bd98ff96865d7827d1b9409269d801ed5339eb957a'
 TAXONOMY = 'f434b2a88396bf24e49174eb2f83421d62643be16457fb94c4c3f606bdabee1f'
+PRE_UNIT_PLAN = '50f617ef034caee3029b0d93a6fc338aab1cb1ebe960040210eae7d4fdf9a96d'
 
 
 def configuration(policy, gpus):
@@ -92,18 +94,55 @@ def connect_stop(folder, root):
         local.symlink_to(target)
 
 
+def prior_calls():
+    """Freeze received responses after the preceding coordinator and its replicas have exited."""
+    previous = PRE_UNIT/'construction'
+    require(vr.sha(previous/'plan.json') == PRE_UNIT_PLAN and (PRE_UNIT/'STOP').is_file() and
+            vr.read(PRE_UNIT/'workflow_exit.json')['configuration_sha256'] ==
+            vr.read(PRE_UNIT/'workflow.json')['configuration_sha256'] and
+            vr.read(PRE_UNIT/'workflow_status.json')['stage'] == 'stopped', 'Earlier first review is not sealed')
+    contract = vr.read(previous/'plan.json')['configuration']
+    rows = vr.read(previous/'inputs.json')
+    require(vr.digest(rows) == contract['inputs_sha256'] and contract['reference_profile'] == extract.REFERENCE_WITHOUT_UNITS,
+            'Different pre-unit first-review population')
+    ids = {vr.digest(row['id'])[:24]: row['id'] for row in rows}
+    received = {}
+    for path in sorted((previous/'raw').glob('*/*/request_*.json')):
+        stage = path.parent.parent.name
+        require(stage in ('extract_experience','repair_experience'), 'Unexpected prior call type')
+        sid = ids[path.parent.name]
+        raw = vr.read(path)
+        if raw['status'] != 'received':
+            require(raw.get('retryable') is True, 'Unresolved prior transport attempt: '+str(path))
+            continue
+        require(raw['request']['model'] == raw['response']['model'] == contract['model']
+                and stage not in received.setdefault(sid, {}), 'Duplicate or different prior model response')
+        received[sid][stage] = dict(path=str(path),sha256=vr.sha(path))
+    path = WORK/'prior_calls.json'
+    final.immutable(path, dict(previous_plan_sha256=PRE_UNIT_PLAN,received=received))
+    return path
+
+
 def prepare_build():
     build = WORK/'construction'
     connect_stop(build, WORK)
     audit_file = ORIGINAL/'build_scope_audit.json'
     taxonomy = ORIGINAL/'construction/taxonomy.json'
     require(vr.sha(audit_file) == SOURCE_AUDIT and vr.sha(taxonomy) == TAXONOMY, 'Different source audit or taxonomy')
+    registry = prior_calls()
     if not (build/'plan.json').exists():
-        extract.prepare(build, RESULTS/'corrected/collection', results_root=RESULTS, taxonomy_source=taxonomy)
+        extract.prepare(build, RESULTS/'corrected/collection', results_root=RESULTS, taxonomy_source=taxonomy,
+                        replay_registry=registry)
     plan = extract.verify(build)
     cfg = plan['configuration']
     audit = vr.read(audit_file)
     rows = vr.read(build/'inputs.json')
+    no_units = [dict(row, official_reference={k:v for k,v in row['official_reference'].items() if k!='unit'}) for row in rows]
+    before = vr.read(PRE_UNIT/'construction/plan.json')['configuration']
+    require(vr.digest(no_units) == before['inputs_sha256'] and cfg['prior_review_calls']['sha256'] == vr.sha(registry)
+            and all(cfg[k] == before[k] for k in ('model','model_files','max_tokens','reasoning_effort','fixed_date',
+                    'rule_schema','audit_system_prompt','pilot_size','structural_repair_rounds','taxonomy_source')),
+            'Earlier prompts, population, sampler or input fields changed outside the source unit amendment')
     original_inputs = [dict(row, official_reference={k:row['official_reference'][k] for k in ('label','original_location')})
                        for row in rows]
     require(cfg.get('reference_profile') == extract.REFERENCE_PROFILE and 'archived_review_plan' not in cfg and
@@ -119,15 +158,24 @@ def prepare_build():
     for row in rows:
         fields = extract.reference_fields(row['official_reference'])
         marking_count += len(fields[extract.MARKING])
-        text = '\n'.join([fields[extract.BACKGROUND], *(p['desc'] for p in fields[extract.MARKING])])
+        text = '\n'.join([fields[extract.BACKGROUND], *(p['desc'] for p in fields[extract.MARKING]),
+                          *row['official_reference'].get('unit', [])])
         additions.append(dict(id=row['id'], question=text))
     screen = materials.isolation.Audit(heldout)
     candidates = scope.lexical_candidates(additions, heldout)
     near = {r['id']: hits for r in additions if (hits := screen.matches(dict(id=r['id'], prediction=r['question'])))}
     require(not candidates and not near, 'New background or marking overlaps held-out material: '+str((candidates, near))[:1500])
+    with_units = {r['id'] for r in rows if 'unit' in r['official_reference']}
+    received = vr.read(registry)['received']
     final.immutable(WORK/'reference_inputs.json', dict(configuration_sha256=plan['configuration_sha256'],
                     original_source_audit_sha256=SOURCE_AUDIT, registered=audit['registered'], reviewable=len(rows),
                     full_references=len(additions), marking_points=marking_count, reference_profile=extract.REFERENCE_PROFILE,
+                    questions_with_source_units=len(with_units), unchanged_inputs=len(rows)-len(with_units),
+                    unaligned_unit_arrays=sum(len(r['official_reference']['unit'])!=len(r['official_reference']['label'])
+                                              for r in rows if r['id'] in with_units),
+                    previous_reviewed_questions=len(received), unchanged_prior_questions=len(set(received)-with_units),
+                    unchanged_prior_calls=sum(len(stages) for sid,stages in received.items() if sid not in with_units),
+                    changed_prior_questions=len(set(received)&with_units),
                     old_visible_inputs_sha256=vr.digest(original_inputs), full_inputs_sha256=cfg['inputs_sha256'],
                     heldout=len(heldout), new_text_overlap_candidates=0, taxonomy_sha256=TAXONOMY))
     return plan

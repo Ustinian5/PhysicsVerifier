@@ -2,7 +2,7 @@
 
 These are the messages built by the current request functions for an illustrative physics problem. Repeated conversation prefixes appear once. This document can be regenerated offline with `python -m scripts.print_verifier_prompts` in the physicsverifier conda environment.
 
-For both tasks the pure 120B reads the problem and the student response and checks them directly. RAG, flat skills and the rule tree share one English PREPARE, retrieve from their own libraries, and CHECK in that conversation. All four use the same student response and scoring criteria. The first 120B construction review uses the official answer, source background and marking criteria from the same record. All four online checkers are blind to the test problem's official answer, marking criteria and benchmark labels. Only the three knowledge arms receive historical material from that review process. Scoring uses the frozen benchmark annotations. The annotation examples below are for development; this evaluation reuses the published benchmark.
+For both tasks the pure 120B reads the problem and the student response and checks them directly. RAG, flat skills and the rule tree share one English PREPARE, retrieve from their own libraries, and CHECK in that conversation. All four use the same student response and scoring criteria. The first 120B construction review uses the official answer, source units when given, background and marking criteria from the same record. All four online checkers are blind to the test problem's official answer, marking criteria and benchmark labels. Only the three knowledge arms receive historical material from that review process. Scoring uses the frozen benchmark annotations. The annotation examples below are for development; this evaluation reuses the published benchmark.
 
 ## Source eligibility
 
@@ -102,7 +102,7 @@ Produce at most max_rules_per_sample rules. For each error, set its rule_status 
 User
 
 ````text
-{"Background from the construction problem source": "The cart moves at constant speed.", "Marking criteria from the construction problem source": [{"desc": "Relate speed to distance divided by elapsed time.", "pt": 1.0}], "Official exam reference answer for the current problem": ["4 m/s"], "max_rules_per_sample": 2, "prediction_lines": [{"line": 1, "text": "The speed is 3 m/s."}], "question": "A cart travels 12 m in 3 s at constant speed. Find its speed.", "sample_id": "example", "topics": [{"domain": "Mechanics", "key": "T1", "summary": "Motion over time", "topic": "Kinematics"}]}
+{"Background from the construction problem source": "The cart moves at constant speed.", "Marking criteria from the construction problem source": [{"desc": "Relate speed to distance divided by elapsed time.", "pt": 1.0}], "Official exam reference answer for the current problem": ["4 m/s"], "Source units for the official answer parts": {"alignment": "One entry per answer part, in source order.", "values": ["m/s"]}, "max_rules_per_sample": 2, "prediction_lines": [{"line": 1, "text": "The speed is 3 m/s."}], "question": "A cart travels 12 m in 3 s at constant speed. Find its speed.", "sample_id": "example", "topics": [{"domain": "Mechanics", "key": "T1", "summary": "Motion over time", "topic": "Kinematics"}]}
 ````
 
 ## Structural repair after the same first review

@@ -66,6 +66,27 @@ class ExtractionTests(unittest.TestCase):
         with patch.object(e.c,'verify',return_value={'configuration':config}),patch.object(e,'read',side_effect=read):
             with self.assertRaisesRegex(ValueError,'Generation drift'):e.build_rows(Path('/source'))
 
+    def test_prior_raw_is_reused_only_for_an_identical_request_without_new_units(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            req = {'model':'frozen', 'messages':[{'role':'user','content':'exact private input'}]}
+            raw = dict(model='frozen', prompt_token_ids=[1,2,3])
+            old = root/'prior.json'
+            e.write(old, dict(status='received', request=req, response=raw))
+            ref = {'path':str(old), 'sha256':e.sha(old)}
+            registry = root/'registry.json'
+            e.write(registry,dict(received={'q':{'extract_experience':ref,'repair_experience':ref}}))
+            cfg = dict(model='frozen',prior_review_calls=dict(path=str(registry),sha256=e.sha(registry)))
+            payload = dict(sample=dict(official_reference=REFERENCE))
+            for stage, form in [('extract_experience',payload), ('repair_experience',dict(original=payload))]:
+                saved, ev = e.previous_response(root/'new',cfg,stage,'q',form,req)
+                self.assertEqual(saved,raw)
+                self.assertEqual((root/'new'/ev['file']).resolve(),old.resolve())
+                with self.assertRaisesRegex(ValueError,'different actual request'):
+                    e.previous_response(root/'new',cfg,stage,'q',form,dict(req,temperature=1))
+            changed = dict(sample=dict(official_reference=dict(REFERENCE,unit=['m'])))
+            self.assertIsNone(e.previous_response(root/'new',cfg,'extract_experience','q',changed,req))
+
     def test_prepared_input_tamper_stops(self):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'construction';source=Path(temp)/'source'

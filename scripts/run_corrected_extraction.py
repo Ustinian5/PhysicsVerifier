@@ -6,6 +6,7 @@ This stage exports raw experiences and deduplicated candidates, not a tree.
 """
 import argparse
 from collections import Counter, defaultdict
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -24,20 +25,32 @@ from scripts.run_qwen30b_step_checks import validate_effective_input
 
 read, write, sha, digest, require = c.read, c.write, c.sha, c.digest, c.require
 AUDIT_PROMPT_FILE = c.ROOT / 'rule_framework/build_review_prompt.txt'
-REFERENCE_PROFILE = 'combined_language_label_context_marking'
+REFERENCE_WITHOUT_UNITS = 'combined_language_label_context_marking'
+REFERENCE_PROFILE = 'combined_language_label_context_marking_unit'
 BACKGROUND = 'Background from the construction problem source'
 MARKING = 'Marking criteria from the construction problem source'
+UNITS = 'Source units for the official answer parts'
 
 
 def reference_fields(reference):
-    """Only these three fields from the exact frozen sample may enter its first review."""
+    """Render only reference material from this exact construction sample."""
     background, marking = reference.get('context'), reference.get('marking')
     require(isinstance(background, str) and background.strip(), 'Missing source metadata.context')
     require(isinstance(marking, list) and marking and all(
         isinstance(point, dict) and set(point) == {'desc', 'pt'} and
         isinstance(point['desc'], str) and point['desc'].strip() and type(point['pt']) in (int, float)
         for point in marking), 'Missing or unexpected source metadata.marking')
-    return {en.EXAM_REFERENCE: en.exam_answer(reference['label']), BACKGROUND: background, MARKING: marking}
+    labels = en.exam_answer(reference['label'])
+    fields = {en.EXAM_REFERENCE: labels, BACKGROUND: background, MARKING: marking}
+    if 'unit' in reference:
+        units = reference['unit']
+        require(isinstance(units, list) and all(isinstance(u, str) for u in units)
+                and any(u.strip() for u in units), 'Invalid source metadata.unit')
+        alignment = ('One entry per answer part, in source order.' if len(units) == len(labels) else
+                     'The source lists a different number of units and answer parts. '
+                     'Use a unit only where its part is clear from the problem and marking criteria.')
+        fields[UNITS] = dict(values=units, alignment=alignment)
+    return fields
 
 
 def build_rows(source):
@@ -100,6 +113,11 @@ def build_references(rows, screen, inventory_path, dataset):
             require(isinstance(metadata, dict), f'Missing source metadata for {sid}')
             reference = dict(label=label, context=metadata.get('context'), marking=metadata.get('marking'),
                              original_location=loc)
+            units = metadata.get('unit')
+            if units is not None:
+                require(isinstance(units, list) and all(isinstance(u, str) for u in units), f'Invalid source units for {sid}')
+                if any(u.strip() for u in units):
+                    reference['unit'] = units
             reference_fields(reference)
             found[sid] = reference
         if not pending:
@@ -110,7 +128,7 @@ def build_references(rows, screen, inventory_path, dataset):
                    str(screen/'plan.json'): split['source_plan_sha256'], str(screen/'split.json'): sha(screen/'split.json')}
 
 
-def prepare(out, source, dataset=None, *, results_root=None, taxonomy_source=None):
+def prepare(out, source, dataset=None, *, results_root=None, taxonomy_source=None, replay_registry=None):
     require(not (out/'plan.json').exists(), 'Already prepared')
     audit_prompt = AUDIT_PROMPT_FILE.read_text(encoding='utf-8').rstrip('\n')
     require(bool(audit_prompt.strip()), 'Empty first-review prompt')
@@ -143,6 +161,8 @@ def prepare(out, source, dataset=None, *, results_root=None, taxonomy_source=Non
         taxonomy = read(taxonomy_source)
         require(old.flow.experience_topic_skeleton(taxonomy) == skeleton, 'Different frozen taxonomy')
         cfg['taxonomy_source'] = dict(path=str(taxonomy_source), sha256=sha(taxonomy_source))
+    if replay_registry is not None:
+        cfg['prior_review_calls'] = dict(path=str(replay_registry), sha256=sha(replay_registry))
     for name, value in [('inputs',rows),('generation_failures',rejected),('topic_skeleton',skeleton),
                         ('build_scope',approved),('source_evidence',evidence)]:
         write(out/(name+'.json'), value)
@@ -193,7 +213,8 @@ def request_messages(stage, payload, config):
             fields = json.loads(messages[1]['content'])
             reference = source['sample']['official_reference']
             if 'reference_profile' in config:
-                require(config['reference_profile'] == REFERENCE_PROFILE, 'Unknown construction reference profile')
+                require(config['reference_profile'] in (REFERENCE_PROFILE, REFERENCE_WITHOUT_UNITS), 'Unknown construction reference profile')
+                require(config['reference_profile'] == REFERENCE_PROFILE or 'unit' not in reference, 'Different source unit protocol')
                 fields.update(reference_fields(reference))
             else:
                 fields[en.EXAM_REFERENCE] = en.exam_answer(reference['label'])
@@ -206,13 +227,43 @@ def request_messages(stage, payload, config):
     return messages
 
 
+@lru_cache(maxsize=2)
+def read_prior_calls(path, expected):
+    require(sha(Path(path)) == expected, 'Prior review register changed')
+    return read(Path(path))['received']
+
+
+def previous_response(out, cfg, stage, key, payload, body):
+    register = cfg.get('prior_review_calls')
+    if register is None or stage not in ('extract_experience','repair_experience'):
+        return None
+    source = payload['original'] if stage == 'repair_experience' else payload
+    if 'unit' in source['sample']['official_reference']:
+        return None
+    info = read_prior_calls(register['path'], register['sha256']).get(key, {}).get(stage)
+    if info is None:
+        return None
+    original = Path(info['path'])
+    require(sha(original) == info['sha256'], 'Frozen previous response changed')
+    item = read(original)
+    require(item['status'] == 'received' and item['request'] == body and
+            item['response']['model'] == cfg['model'], 'Unchanged source has a different actual request')
+    path = out/'raw'/stage/digest(key)[:24]/'reused.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.is_symlink():
+        path.symlink_to(original)
+    require(path.resolve(strict=True) == original.resolve(strict=True), 'Wrong replay evidence link')
+    return item['response'], dict(file=str(path.relative_to(out)), sha256=info['sha256'])
+
+
 def call(out, journal, tokenizer, stage, key, payload):
     cfg=journal.config
     messages=request_messages(stage, payload, cfg)
     body=c.corpus.r.request_body(cfg['model'],messages,cfg['max_tokens'],backend='vllm')
     body.update(stream=False,return_token_ids=True,reasoning_effort='medium');body.pop('stream_options',None)
     require(len(json.dumps(body,ensure_ascii=False).encode())<=cfg['max_request_input_bytes'],'Request byte budget exceeded')
-    raw,evidence=journal.call(stage,key,body)
+    saved = previous_response(out, cfg, stage, key, payload, body)
+    raw,evidence = saved if saved is not None else journal.call(stage,key,body)
     effective=validate_effective_input(raw,tokenizer,cfg['fixed_date'])
     if en.active(cfg) and stage in {'extract_experience', 'repair_experience'}:
         rendered = tokenizer.decode(raw['prompt_token_ids'], skip_special_tokens=False)
