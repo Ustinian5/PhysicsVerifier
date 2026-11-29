@@ -66,8 +66,9 @@ def revise_empty_root(row, saved, folder):
     return value
 
 
-def replay_step():
-    folder = ROOT / 'step_formal'
+def replay_step(folder=None, *, include_details=False):
+    """Replay the same line decisions and empty-root rule on any frozen 99-question release."""
+    folder = ROOT / 'step_formal' if folder is None else folder
     frozen = folder / 'step_judge_first_pass'
     plan = vr.read(folder / 'plan.json')
     rows, checks, coverage, source = step.publication(ROOT / 'step_pure', folder, plan)
@@ -126,10 +127,13 @@ def replay_step():
     for arm, items in earlier_details.items():
         require(step.counts(originals[arm]) == first['first_pass'][arm] and
                 step.judge.match.summarize(items) == first['provisional_scores'][arm], 'Original scores changed')
-    return dict(coverage=coverage, original_first_pass=first['first_pass'], revised=counts, scores=scores,
-                accepted={a: v['technical_failure_rate'] <= .05 for a,v in counts.items()},
+    report = dict(coverage=coverage, original_first_pass=first['first_pass'], revised=counts, scores=scores,
+                accepted={a: bool(v['total']) and v['technical_failure_rate'] <= .05 for a,v in counts.items()},
                 changes=changes, original_first_pass_sha256=vr.sha(frozen / 'first_pass.json'),
                 publication_sha256=first['publication_sha256'], details_sha256=vr.digest(details))
+    if include_details:
+        report['details'] = details
+    return report
 
 
 def replay_final():
