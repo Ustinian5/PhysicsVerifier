@@ -111,6 +111,30 @@ def retain_query_failure(row, plan):
     return value
 
 
+def retained_invalid_diagnosis(path, plan):
+    """Keep an already failed CHECK when its recorded final fails the original schema identically."""
+    value = vr.read(path)
+    require(value['configuration_sha256'] == plan['configuration_sha256'] and value['status'] == 'failed'
+            and value['diagnostics'] == [] and not (path.parent/'turn_03').exists(), 'Not a failed initial CHECK')
+    base.runtime.audit_result(value)
+    folder = path.parent/'turn_02'
+    raw = folder/'response.sse'
+    response = vr.read(folder/'response.json')
+    last = value['trace']['response_evidence'][-1]
+    require(last['raw_sse_path'] == str(raw) and last['raw_sse_sha256'] == response['raw_sse_sha256'] == vr.sha(raw)
+            and response['http_status'] == 200 and not response.get('error') and response['finish_reasons'] == ['stop']
+            and response['model_ids'] == [base.r.EXPECTED_MODEL], 'CHECK response is incomplete or unbound')
+    decoded = base.r.parse_json(response['content'])
+    try:
+        base.r.validate_diagnostics(decoded)
+    except ValueError as exc:
+        require(value['failure_reason'] == 'ValueError: '+str(exc), 'Original schema failure did not replay')
+        write(path.with_name('schema_failure.json'), dict(reason=value['failure_reason'], result_sha256=vr.sha(path),
+              raw_sha256=vr.sha(raw), published_diagnoses=0, additional_calls=0))
+        return value
+    raise ValueError('A valid diagnosis cannot be recorded as a schema failure')
+
+
 def checks(plan, rows, memory, tokenizer, client, expected):
     trace = {}
     with step.a.configured(OUT, tokenizer), replay.recorded_transport(OUT, SOURCE, strict=False), \
@@ -123,7 +147,12 @@ def checks(plan, rows, memory, tokenizer, client, expected):
             if item['query_failed']:
                 value = retain_query_failure(row, plan)
             else:
-                value = step.check_published(OUT, row, 'formal', ARM, memory, plan, tokenizer, client)
+                try:
+                    value = step.check_published(OUT, row, 'formal', ARM, memory, plan, tokenizer, client)
+                except ValueError:
+                    if not path.is_file():
+                        raise
+                    value = retained_invalid_diagnosis(path, plan)
                 here = path.parent/'turn_02'
                 sent = vr.read(here/'request.json')['request']
                 old = vr.read(base.path_for(SOURCE, 'formal', ARM, row).parent/'turn_02/request.json')['request']
