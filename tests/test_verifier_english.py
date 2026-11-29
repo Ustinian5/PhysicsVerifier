@@ -138,8 +138,12 @@ def test_frozen_source_location_beats_another_variant_and_rejects_swaps(tmp_path
     screen = tmp_path/'screen'
     loc = dict(rollout_id=1,sample_index=7,sample_position=1)
     other = dict(rollout_id=1,sample_index=4,sample_position=0)
-    build.write(raw,[dict(rollout_id=1,samples=[dict(index=4,prompt='Q',label=['OTHER']),
-                                               dict(index=7,prompt='Q',label=EXAM)])])
+    criteria = [dict(desc='First criterion', pt=0.0), dict(desc='Second criterion', pt=1.0)]
+    build.write(raw,[dict(rollout_id=1,samples=[dict(index=4,prompt='Q',label=['OTHER'],
+                                                    metadata=dict(context='Other source', marking=[])),
+                                               dict(index=7,prompt='Q',label=EXAM, response='Private rollout response',
+                                                    metadata=dict(context='Frozen background',marking=criteria,
+                                                                  unrelated='private metadata'))])])
     build.write(inv,dict(questions=[dict(id='A', question='Q', first_source=loc)]))
     rows = [dict(id='A',question='Q')]
     variants = [dict(first_source=other,value=['OTHER']),dict(first_source=loc,value=EXAM)]
@@ -152,12 +156,19 @@ def test_frozen_source_location_beats_another_variant_and_rejects_swaps(tmp_path
         build.write(screen/'split.json',dict(source_plan_sha256=build.sha(screen/'plan.json'),build=rows))
     snapshot(variants)
     refs,_=build.build_references(rows,screen,inv,raw)
-    assert refs == {'A':dict(label=EXAM,original_location=loc)}
+    assert refs == {'A':dict(label=EXAM,context='Frozen background',marking=criteria,original_location=loc)}
     snapshot([dict(first_source=loc,value=['OTHER'])])
     with pytest.raises(ValueError,match='frozen source index'):
         build.build_references(rows,screen,inv,raw)
     with pytest.raises(ValueError,match='outside build split'):
         build.build_references([dict(id='B',question='Q')],screen,inv,raw)
+
+
+@pytest.mark.parametrize('field,value',[('context',''),('marking',[]),('marking',[{'pt':1}])])
+def test_missing_full_reference_stops_before_sending(field,value):
+    ref = dict(label=EXAM,context='Frozen background',marking=[dict(desc='Use the condition',pt=1)])
+    with pytest.raises(ValueError,match=field):
+        build.reference_fields(dict(ref, **{field:value}))
 
 
 def test_review_document_matches_actual_english_messages():
@@ -166,6 +177,15 @@ def test_review_document_matches_actual_english_messages():
     assert all(ord(char)<128 for char in rendered) and 'bilingual' not in rendered.lower()
     assert all(prompt in rendered for prompt in (en.STEP_DIRECT, en.FINAL_DIRECT, en.STEP_CHECK, en.FINAL_CHECK, en.FINAL_QUERY))
     assert en.REWRITE in rendered and en.EXAM_REFERENCE in rendered and en.TREE_REPAIR.split('{missing}')[0] in rendered
+
+
+@pytest.mark.parametrize('module', [step, final])
+def test_construction_marking_and_background_are_private_to_the_first_review(module):
+    private_row = dict(ROW, official_reference=dict(label=EXAM, context='PRIVATE SOURCE BACKGROUND',
+        marking=[dict(desc='PRIVATE SOURCE MARKING',pt=1)]))
+    for build_messages in (module.direct_messages, lambda row:module.query_messages(row,english=True),
+                           lambda row:module.continuation_messages(row,QUERIES,[],arm='flat_skills',english=True)):
+        assert build_messages(private_row) == build_messages(ROW)
 
 
 def test_annotation_profile_follows_saved_manifest(tmp_path):

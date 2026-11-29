@@ -79,6 +79,15 @@ def prepare(out, root):
         bind(source/n)
     if 'archived_review_plan' in extract_config:
         bind(source/'field_release.json')
+    if 'reference_profile' in extract_config:
+        delivery = bind(source/'reference_delivery.json')
+        state = bind(source/'execution_status.json')
+        require(delivery['profile'] == extract_config['reference_profile'] == extraction.REFERENCE_PROFILE and
+                delivery['configuration_sha256'] == vr.digest(extract_config) and
+                delivery['inputs_sha256'] == extract_config['inputs_sha256'] and
+                delivery['reviewed'] == state['processed'] == len(vr.read(source/'inputs.json')) and
+                delivery['verified_calls'] >= delivery['reviewed'] and delivery['counts'] == state['counts'],
+                'Missing model-visible full references for this first-review population')
     files.update(vr.read(source/'source_evidence.json'))
     valid=[]
     for row in vr.read(source/'inputs.json'):
@@ -111,6 +120,8 @@ def prepare(out, root):
                 human_gold=False,source_counts=vr.read(source/'execution_status.json')['counts'])
     if current_fields:
         bundle['rule_schema'] = extract_config['rule_schema']
+    if 'reference_profile' in extract_config:
+        bundle['reference_profile'] = extract_config['reference_profile']
     if english:
         approved = bind(source/'build_scope.json')
         require(vr.digest(approved) == extract_config.get('build_scope_sha256'), 'Build source scope drift')
@@ -201,6 +212,8 @@ def freeze_plan(out, root, outputs, files, *, english):
         cfg.update(prompt_profile=en.PROFILE, scope='materials_only')
         if current_fields:
             cfg['rule_schema'] = outputs['tree_bundle']['rule_schema']
+        if 'reference_profile' in outputs['tree_bundle']:
+            cfg['reference_profile'] = outputs['tree_bundle']['reference_profile']
     else:
         cfg.update(auto_advance='User 2026-11-10: continue through both experiments; automatic engineering-only pilot gate',
                    planned_step_checks=400, planned_final_checks=2400, pilot_checks_per_task=24)

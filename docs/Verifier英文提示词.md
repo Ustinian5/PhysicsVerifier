@@ -2,7 +2,7 @@
 
 These are the messages built by the current request functions for an illustrative physics problem. Repeated conversation prefixes appear once. This document can be regenerated offline with `python -m scripts.print_verifier_prompts` in the physicsverifier conda environment.
 
-For both tasks the pure 120B reads the problem and the student response and checks them directly. RAG, flat skills and the rule tree share one English PREPARE, retrieve from their own libraries, and CHECK in that conversation. All four use the same student response and scoring criteria. The official answer guides the first 120B review of each construction problem. All four online checkers are blind to the test problem's official answer and benchmark labels. Only the three knowledge arms receive historical material from that review process. Scoring uses the frozen benchmark annotations. The annotation examples below are for development; this evaluation reuses the published benchmark.
+For both tasks the pure 120B reads the problem and the student response and checks them directly. RAG, flat skills and the rule tree share one English PREPARE, retrieve from their own libraries, and CHECK in that conversation. All four use the same student response and scoring criteria. The first 120B construction review uses the official answer, source background and marking criteria from the same record. All four online checkers are blind to the test problem's official answer, marking criteria and benchmark labels. Only the three knowledge arms receive historical material from that review process. Scoring uses the frozen benchmark annotations. The annotation examples below are for development; this evaluation reuses the published benchmark.
 
 ## Source eligibility
 
@@ -67,9 +67,9 @@ System
 
 ````text
 Task
-Compare each requested result with the corresponding part of the official reference, accepting equivalent answers. Check the reasoning in the student's numbered solution independently against the problem statement. For any part the reference leaves blank, use the evidence in the problem and the student's work. If a reference conflicts with the problem or a judgment needs missing information, explain the unresolved point.
+Review the student's numbered solution using the problem statement, the source background, the official answer for each part, and the source marking criteria. Use the background to interpret quantities and conditions. Use the marking criteria to check the reasoning as well as the final results, including when the final result agrees. Accept a physically equivalent derivation even if it takes a different route.
 
-For each independent error you can locate, identify the incorrect step, explain why it is wrong, and give the correct relation and its conditions. Accept valid alternative approaches. Read later corrections before judging a tentative step. Count a root error and its consequences once.
+For each independent error, locate the step in the student's work and explain the correct relation and its conditions. Read later corrections before judging a tentative step. Count a root error and its consequences once. Use physics to assess reference gaps or conflicts. If the student's error cannot be established from the problem they received, record the issue as unresolved.
 
 Derive reusable checks from confirmed errors. For each rule, state when it applies, what relation should hold, and how to detect a violation. Keep a confirmed error in the review even if it yields no transferable rule. Choose the problem's topic from the supplied catalog. Write your explanations and rules in English.
 
@@ -102,7 +102,7 @@ Produce at most max_rules_per_sample rules. For each error, set its rule_status 
 User
 
 ````text
-{"Official exam reference answer for the current problem": ["4 m/s"], "max_rules_per_sample": 2, "prediction_lines": [{"line": 1, "text": "The speed is 3 m/s."}], "question": "A cart travels 12 m in 3 s at constant speed. Find its speed.", "sample_id": "example", "topics": [{"domain": "Mechanics", "key": "T1", "summary": "Motion over time", "topic": "Kinematics"}]}
+{"Background from the construction problem source": "The cart moves at constant speed.", "Marking criteria from the construction problem source": [{"desc": "Relate speed to distance divided by elapsed time.", "pt": 1.0}], "Official exam reference answer for the current problem": ["4 m/s"], "max_rules_per_sample": 2, "prediction_lines": [{"line": 1, "text": "The speed is 3 m/s."}], "question": "A cart travels 12 m in 3 s at constant speed. Find its speed.", "sample_id": "example", "topics": [{"domain": "Mechanics", "key": "T1", "summary": "Motion over time", "topic": "Kinematics"}]}
 ````
 
 ## Structural repair after the same first review

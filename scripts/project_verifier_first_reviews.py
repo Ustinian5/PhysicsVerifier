@@ -1,7 +1,8 @@
-"""Publish the current rule fields from the audited November 26 first-review responses."""
+"""Replay the historical label-only field projection from the audited November 26 responses."""
 from collections import Counter
 from pathlib import Path
 import tempfile
+import subprocess
 
 from rule_framework import review_fields
 from scripts import run_corrected_extraction as extract
@@ -12,6 +13,7 @@ RAW_REPLAY = 'construction_symbolic_hint_raw_replay.json'
 AUDIT_SHA = '60f8beb98412f91c640884a265322e11555b9a1408d0f6a1b446d938f476b685'
 REPLAY_SHA = '4d8118e4ad4c9d02d18319dd3a8920fdb8934826be291751eb3a449cd33340c4'
 SOURCE_PLAN = '736ddd98948a0fe20ee4ab97d0c9678a225eaf8850d2e1c4c27877839884a458'
+PROJECTION_PROMPT = '08973ec790fc652cdaf53cd931b9c9d6840ae4e5:rule_framework/build_review_prompt.txt'
 SHARED = ('inputs.json', 'taxonomy.json', 'build_scope.json', 'topic_skeleton.json',
           'source_evidence.json', 'generation_failures.json')
 PRODUCTS = (*SHARED, 'semantic_experience.json', 'distilled.json', 'invalid_outputs.json', 'execution_status.json')
@@ -90,7 +92,8 @@ def prepare(source, out):
             'Original construction release changed')
     cfg = dict(old, rule_schema=review_fields.SCHEMA, archived_review_plan=str(source/'plan.json'),
                archived_configuration_sha256=SOURCE_PLAN, archived_prompt_digest=digest(old['audit_system_prompt']),
-               audit_system_prompt=extract.AUDIT_PROMPT_FILE.read_text().rstrip('\n'),
+               audit_system_prompt=subprocess.check_output(['git','show',PROJECTION_PROMPT],
+                                                            cwd=extract.c.ROOT, text=True).rstrip('\n'),
                policy='First valid archived draft under the current rule fields, then its recorded repair if needed.')
     names = set(old['sources']) | {'rule_framework/review_fields.py', 'scripts/project_verifier_first_reviews.py'}
     cfg['sources'] = {n:sha(extract.c.ROOT/n) for n in sorted(names)}

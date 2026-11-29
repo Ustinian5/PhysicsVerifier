@@ -1,15 +1,16 @@
 """Run the frozen reference-guided construction and blind evaluations on node14."""
 import argparse
 from contextlib import contextmanager
+from functools import partial
 import os
 from pathlib import Path
 import time
+from unittest.mock import patch
 
 import httpx
-import tempfile
 
 from scripts import reuse_step_baseline as baseline
-from scripts import project_verifier_first_reviews as projection
+from scripts import reference_review_pool as reviews
 from scripts import run_aligned_step_evaluation as step
 from scripts import run_corrected_extraction as extract
 from scripts import run_corrected_pipeline as materials
@@ -18,27 +19,35 @@ from scripts import serve_frozen_bm25 as node
 from scripts import step_judge_release as release
 from scripts import reference_material_pool as material_pool
 from scripts import verifier_build_scope as scope
+from scripts import step_check_format, run_structured_final as structured
+from scripts import full_reference_evaluation as paired
 
 vr, require = final.vr, final.require
 RESULTS = node.host.HOT / 'results/qwen30b_step_verifier'
 ORIGINAL = RESULTS / 'english_blind_verifier'
-WORK = ORIGINAL / 'formal'
+WORK = ORIGINAL / 'full_reference'
+SOURCE_AUDIT = '25d4f13c972335bead31a6bd98ff96865d7827d1b9409269d801ed5339eb957a'
+TAXONOMY = 'f434b2a88396bf24e49174eb2f83421d62643be16457fb94c4c3f606bdabee1f'
 
 
 def configuration(policy, gpus):
     require(gpus and len(gpus) == len(set(gpus)) and set(gpus) <= {4, 5, 6, 7}, 'Invalid review GPU list')
-    names = ('scripts/run_reference_guided_verifier.py', 'scripts/verifier_build_scope.py', 'scripts/project_verifier_first_reviews.py',
+    names = ('scripts/run_reference_guided_verifier.py', 'scripts/verifier_build_scope.py',
              'scripts/run_corrected_extraction.py', 'scripts/run_corrected_pipeline.py',
              'scripts/reference_material_pool.py', 'scripts/reference_review_pool.py',
              'scripts/reuse_step_baseline.py', 'scripts/repair_step_judge_locations.py',
              'scripts/run_aligned_step_evaluation.py', 'scripts/run_step_match_judge.py',
              'scripts/serve_frozen_bm25.py', 'scripts/run_final_answer_revision.py',
              'rule_framework/build_review_prompt.txt', 'rule_framework/review_fields.py', 'rule_framework/bounded_tree.py',
-             'scripts/generate_experience_rules.py', 'scripts/build_unified_catalog.py', 'scripts/run_retrieval_comparison.py')
+             'scripts/generate_experience_rules.py', 'scripts/build_unified_catalog.py', 'scripts/run_retrieval_comparison.py',
+             'scripts/step_check_format.py', 'scripts/run_structured_final.py', 'scripts/full_reference_evaluation.py', 'rule_framework/final_output_format.py',
+             'rule_framework/vllm_final_reasoning.py')
     if policy == 'lines_once':
         names += ('rule_framework/step_match_lines.py', 'scripts/run_step_line_judge.py', 'scripts/step_judge_release.py')
     return dict(source_scope_sha256=vr.sha(scope.SCOPE_FILE), source_audit_sha256=vr.sha(ORIGINAL/'build_scope_audit.json'),
-                rule_schema=projection.review_fields.SCHEMA, first_review_audit_sha256=projection.AUDIT_SHA,
+                rule_schema=extract.review_fields.SCHEMA, reference_profile=extract.REFERENCE_PROFILE,
+                construction_plan_sha256=vr.sha(WORK/'construction/plan.json'),
+                input_acceptance_sha256=vr.sha(WORK/'reference_inputs.json'),
                 judge_location_policy=policy, judge_release_policy=release.POLICY, pure_first_pass_sha256=release.PURE_FIRST_PASS,
                 review_gpus=list(gpus),
                 pure_metrics_sha256=baseline.PURE_METRICS, model=final.base.r.EXPECTED_MODEL,
@@ -83,14 +92,44 @@ def connect_stop(folder, root):
         local.symlink_to(target)
 
 
-def prepare_materials():
+def prepare_build():
     build = WORK/'construction'
-    projection.prepare(ORIGINAL/'construction', build)
-    library = WORK/'libraries'
-    if not (library/'plan.json').exists():
-        materials.prepare(library, WORK)
-    plan = materials.verify(library)
-    require(projection.review_fields.compact(plan['configuration']), 'Different rule field release')
+    connect_stop(build, WORK)
+    audit_file = ORIGINAL/'build_scope_audit.json'
+    taxonomy = ORIGINAL/'construction/taxonomy.json'
+    require(vr.sha(audit_file) == SOURCE_AUDIT and vr.sha(taxonomy) == TAXONOMY, 'Different source audit or taxonomy')
+    if not (build/'plan.json').exists():
+        extract.prepare(build, RESULTS/'corrected/collection', results_root=RESULTS, taxonomy_source=taxonomy)
+    plan = extract.verify(build)
+    cfg = plan['configuration']
+    audit = vr.read(audit_file)
+    rows = vr.read(build/'inputs.json')
+    original_inputs = [dict(row, official_reference={k:row['official_reference'][k] for k in ('label','original_location')})
+                       for row in rows]
+    require(cfg.get('reference_profile') == extract.REFERENCE_PROFILE and 'archived_review_plan' not in cfg and
+            cfg['taxonomy_source'] == dict(path=str(taxonomy),sha256=TAXONOMY) and
+            cfg['source_plan_sha256'] == 'bf8d9d5d024c201e12cebff2ac209200488db1e494b6fef53b466d3586c392c6' and
+            len(rows) == audit['reviewable'] == 1952 and vr.digest(original_inputs) == audit['inputs_digest'] and
+            cfg['evidence_sha256'] == audit['source_evidence_digest'], 'Different original build inputs or frozen 30B evidence')
+    approved = vr.read(build/'build_scope.json')
+    external = vr.read(Path(approved['hipho_audit']))['question_references']
+    heldout = approved['heldout'] + [dict(r, id='hipho:'+r['id']) for r in external]
+    additions = []
+    marking_count = 0
+    for row in rows:
+        fields = extract.reference_fields(row['official_reference'])
+        marking_count += len(fields[extract.MARKING])
+        text = '\n'.join([fields[extract.BACKGROUND], *(p['desc'] for p in fields[extract.MARKING])])
+        additions.append(dict(id=row['id'], question=text))
+    screen = materials.isolation.Audit(heldout)
+    candidates = scope.lexical_candidates(additions, heldout)
+    near = {r['id']: hits for r in additions if (hits := screen.matches(dict(id=r['id'], prediction=r['question'])))}
+    require(not candidates and not near, 'New background or marking overlaps held-out material: '+str((candidates, near))[:1500])
+    final.immutable(WORK/'reference_inputs.json', dict(configuration_sha256=plan['configuration_sha256'],
+                    original_source_audit_sha256=SOURCE_AUDIT, registered=audit['registered'], reviewable=len(rows),
+                    full_references=len(additions), marking_points=marking_count, reference_profile=extract.REFERENCE_PROFILE,
+                    old_visible_inputs_sha256=vr.digest(original_inputs), full_inputs_sha256=cfg['inputs_sha256'],
+                    heldout=len(heldout), new_text_overlap_candidates=0, taxonomy_sha256=TAXONOMY))
     return plan
 
 
@@ -126,27 +165,27 @@ def run(*, adopted=False):
             baseline.baseline(pure)
             build = WORK/'construction'
             stage('binding_frozen_build_inputs')
-            lp = prepare_materials()
             build_plan = extract.verify(build)
-            approved = vr.read(build/'build_scope.json')
-            audit = vr.read(ORIGINAL/'build_scope_audit.json')
             bc = build_plan['configuration']
-            require(approved == scope.source_scope(RESULTS) and bc['fixed_date'] == cfg['build_date']
-                    and audit['source_manifest_sha256'] == cfg['source_scope_sha256']
-                    and audit['generator'] == extract.c.corpus.MODEL and audit['registered'] == 2000
-                    and bc['source_plan_sha256'] == 'bf8d9d5d024c201e12cebff2ac209200488db1e494b6fef53b466d3586c392c6'
-                    and audit['inputs_digest'] == bc['inputs_sha256']
-                    and audit['source_evidence_digest'] == bc['evidence_sha256'],
-                    'First-review inputs differ from the verified frozen 30B source audit')
-            build_status = vr.read(build/'execution_status.json')
-            require(build_status['state'] == 'extraction_complete' and bc['rule_schema'] == cfg['rule_schema'],
-                    'Missing current offline first-review release')
+            require(bc['reference_profile'] == cfg['reference_profile'] and bc['rule_schema'] == cfg['rule_schema']
+                    and bc['fixed_date'] == cfg['build_date'] and
+                    vr.read(WORK/'reference_inputs.json')['configuration_sha256'] == build_plan['configuration_sha256'],
+                    'Different full-reference construction')
+            if vr.read(build/'execution_status.json')['state'] != 'extraction_complete':
+                stage('reviewing_full_references')
+                with inference(build, cfg['build_date'], build_plan['configuration_sha256']):
+                    extract.run(build, wait_detached=attached_to_supervisor,
+                                reviews=partial(reviews.ordered_reviews, gpus=cfg['review_gpus']))
 
             library = WORK/'libraries'
             connect_stop(library, WORK)
             stage('preparing_libraries')
+            if not (library/'plan.json').is_file():
+                materials.prepare(library, WORK)
+            lp = materials.verify(library)
             lc = lp['configuration']
-            require(lc.get('scope') == 'materials_only' and lc['transport']['fixed_date'] == cfg['build_date'],
+            require(lc.get('scope') == 'materials_only' and lc.get('reference_profile') == cfg['reference_profile']
+                    and lc['transport']['fixed_date'] == cfg['build_date'],
                     'Different material protocol')
             with final.base.r.run_lock(library/'active.lock'):
                 if not (library/'construction_acceptance.json').is_file():
@@ -159,7 +198,7 @@ def run(*, adopted=False):
             step.released_libraries(library,{})
 
             # Keep the existing 63 pure judgments in their canonical, shared evidence directory.
-            evaluated = ORIGINAL/'step_formal'
+            evaluated = ORIGINAL/'step_full_reference'
             connect_stop(evaluated, WORK)
             stage('step_knowledge_arms')
             if not (evaluated/'plan.json').is_file():
@@ -172,7 +211,10 @@ def run(*, adopted=False):
             first_pass = evaluated/'step_judge_first_pass/first_pass.json'
             require(cp['configuration']['judge_release_policy'] == release.POLICY, 'Missing approved step criterion')
             if not first_pass.is_file():
-                step.run(evaluated, gpu=gpu, wait_detached=attached_to_supervisor)
+                paired.step_prefixes(evaluated, ORIGINAL/'step_formal', cp)
+                # The decoder accepts CHECK/check after the normal diagnosis validator; no old CHECK is substituted.
+                with step_check_format.checks(evaluated, dict(phase=None, group=None, id=None), None):
+                    step.run(evaluated, gpu=gpu, wait_detached=attached_to_supervisor)
             report = step.score(evaluated)
             require(len(report['first_pass']) == 4 and all(n == 99 for n in report['recorded_tasks'].values()),
                     'Incomplete step comparison')
@@ -184,23 +226,24 @@ def run(*, adopted=False):
             connect_stop(dest, WORK)
             stage('final_answer_comparison', step_groups_for_review=pending)
             with final.base.r.run_lock(dest/'active.lock'):
-                if not (dest/'plan.json').is_file():
-                    final.prepare(dest,RESULTS,material_parent=library)
-                fp = final.verify(dest)
+                previous = ORIGINAL/'formal/final_structured'
+                fp, archive = paired.final_comparison(dest, previous, WORK/'final_inputs', RESULTS, library)
                 fc = fp['configuration']
                 require(fc['registered_questions'] == 474 and len(fc['eligible_ids']) == 467
                         and fc['online_reference_visible'] is False and fc['fixed_harmony_date'] == cfg['check_date']
                         and fc['released_files']['catalog'] == vr.sha(library/'materials/catalog.json')
                         and fc['released_files']['skills'] == vr.sha(library/'materials/skills.json')
                         and fc['released_files']['cases'] == vr.sha(library/'materials/cases.json'), 'Different final comparison')
-                if not (dest/'metrics.json').is_file():
-                    from transformers import AutoTokenizer
-                    tok = AutoTokenizer.from_pretrained(node.host.HOT/'models/gpt-oss-120b',local_files_only=True)
-                    with inference(dest, cfg['check_date'], fp['configuration_sha256']), httpx.Client(trust_env=False) as client:
-                        if not (dest/'pilot_acceptance.json').is_file():
-                            final.run_checks(dest,fp,tok,client,pilot=True)
-                        final.run_checks(dest,fp,tok,client,pilot=False)
-                final.score(dest)
+                with paired.paired_final_requests(dest, previous, fp, archive):
+                    if not (dest/'metrics.json').is_file():
+                        from transformers import AutoTokenizer
+                        tok = AutoTokenizer.from_pretrained(node.host.HOT/'models/gpt-oss-120b',local_files_only=True)
+                        attached_to_supervisor(dest, fp['configuration_sha256'])
+                        with patch.object(structured, 'OUT', dest), structured.service(fp, gpu), httpx.Client(trust_env=False) as client:
+                            if not (dest/'pilot_acceptance.json').is_file():
+                                final.run_checks(dest,fp,tok,client,pilot=True)
+                            final.run_checks(dest,fp,tok,client,pilot=False)
+                    final.score(dest)
             if pending:
                 stage('final_complete_step_judge_groups_for_review', groups=pending,
                       step_acceptance_sha256=vr.sha(evaluated/'judge_acceptance.json'),
@@ -226,17 +269,14 @@ def main():
     args=parser.parse_args()
     if args.command=='audit':
         node.node()
-        tempfile.tempdir = str(node.host.HOT / 'tmp')
-        with final.base.r.run_lock(WORK/'source_audit.lock'):
-            report = scope.audit(RESULTS)
-            require(report == vr.read(ORIGINAL/'build_scope_audit.json'), 'Frozen source audit changed')
-            print(report['registered'], report['reviewable'], report['dispositions'])
+        with final.base.r.run_lock(WORK/'workflow.lock'):
+            prepare_build()
+            print(vr.read(WORK/'reference_inputs.json'))
     elif args.command=='prepare':
         with final.base.r.run_lock(WORK/'workflow.lock'):
             node.node()
             require(args.approved_scope_sha256 == scope.SCOPE_SHA, 'Different approved construction scope')
-            connect_stop(WORK, ORIGINAL)
-            prepare_materials()
+            prepare_build()
             release.frozen_pure(ORIGINAL/'step_judge_lines', WORK/'pure_judge_acceptance.json')
             bind(args.judge_location_policy,args.approved_scope_sha256,args.gpus)
     elif args.command=='confirm':

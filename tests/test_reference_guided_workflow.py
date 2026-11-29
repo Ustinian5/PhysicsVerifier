@@ -4,7 +4,7 @@ import json
 import os
 import sys
 import threading
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from types import SimpleNamespace
 
 import pytest
@@ -15,7 +15,33 @@ from scripts import reference_material_pool as materials_pool
 from scripts import run_reference_guided_verifier as workflow
 from scripts import run_step_match_judge as judge
 from scripts import verifier_build_scope as scope
+from scripts import full_reference_evaluation as paired
 from tests.test_step_match_judge import decision, fixture, response
+
+
+def test_new_bank_can_replay_only_a_direct_verdict_or_a_shared_query(tmp_path, monkeypatch):
+    new, old = tmp_path/'new', tmp_path/'old'
+    archive = dict(configuration_sha256='label-only')
+    plan = dict(configuration_sha256='full-reference', configuration=dict(
+        eligible_ids=['item'], registered_questions=1, held_ids=[]))
+    key = paired.vr.digest('item')[:24]
+    for name, phase in [('pilot_inputs','pilot'), ('inputs','formal')]:
+        paired.vr.atomic(new/(name+'.json'), [dict(id='item')])
+        for role in ('pure','case_rag','flat_skills','rule_tree','queries'):
+            folder = old/phase/role/key
+            if role != 'queries':
+                folder /= 'check'
+            paired.vr.atomic(folder/'result.json', {})
+    monkeypatch.setattr(paired.structured, 'constrained_transport', nullcontext)
+    monkeypatch.setattr(paired.final, 'saved_request', lambda folder,msg,n,validator,config,**kw:config)
+    with paired.paired_final_requests(new,old,plan,archive):
+        for role in ('pure','case_rag','flat_skills','rule_tree','queries'):
+            folder = new/'formal'/role/key
+            if role != 'queries':
+                folder /= 'check'
+            reused = role in ('pure','queries')
+            assert folder.is_symlink() == reused
+            assert paired.final.saved_request(folder,[],10,None,plan) == (archive if reused else plan)
 
 
 def test_skill_pool_partitions_sources_and_resumes_saved_outcomes(tmp_path, monkeypatch):

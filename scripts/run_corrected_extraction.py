@@ -24,6 +24,20 @@ from scripts.run_qwen30b_step_checks import validate_effective_input
 
 read, write, sha, digest, require = c.read, c.write, c.sha, c.digest, c.require
 AUDIT_PROMPT_FILE = c.ROOT / 'rule_framework/build_review_prompt.txt'
+REFERENCE_PROFILE = 'combined_language_label_context_marking'
+BACKGROUND = 'Background from the construction problem source'
+MARKING = 'Marking criteria from the construction problem source'
+
+
+def reference_fields(reference):
+    """Only these three fields from the exact frozen sample may enter its first review."""
+    background, marking = reference.get('context'), reference.get('marking')
+    require(isinstance(background, str) and background.strip(), 'Missing source metadata.context')
+    require(isinstance(marking, list) and marking and all(
+        isinstance(point, dict) and set(point) == {'desc', 'pt'} and
+        isinstance(point['desc'], str) and point['desc'].strip() and type(point['pt']) in (int, float)
+        for point in marking), 'Missing or unexpected source metadata.marking')
+    return {en.EXAM_REFERENCE: en.exam_answer(reference['label']), BACKGROUND: background, MARKING: marking}
 
 
 def build_rows(source):
@@ -82,7 +96,12 @@ def build_references(rows, screen, inventory_path, dataset):
             label = en.exam_answer(sample['label'])
             require(any(v['first_source'] == loc and v['value'] == label for v in variants[sid]),
                     'Raw exam answer differs from the frozen source index')
-            found[sid] = dict(label=label, original_location=loc)
+            metadata = sample.get('metadata')
+            require(isinstance(metadata, dict), f'Missing source metadata for {sid}')
+            reference = dict(label=label, context=metadata.get('context'), marking=metadata.get('marking'),
+                             original_location=loc)
+            reference_fields(reference)
+            found[sid] = reference
         if not pending:
             break
     require(not pending and len(found) == len(rows), 'Incomplete build reference binding')
@@ -91,7 +110,7 @@ def build_references(rows, screen, inventory_path, dataset):
                    str(screen/'plan.json'): split['source_plan_sha256'], str(screen/'split.json'): sha(screen/'split.json')}
 
 
-def prepare(out, source, dataset=None, *, results_root=None):
+def prepare(out, source, dataset=None, *, results_root=None, taxonomy_source=None):
     require(not (out/'plan.json').exists(), 'Already prepared')
     audit_prompt = AUDIT_PROMPT_FILE.read_text(encoding='utf-8').rstrip('\n')
     require(bool(audit_prompt.strip()), 'Empty first-review prompt')
@@ -109,7 +128,8 @@ def prepare(out, source, dataset=None, *, results_root=None):
         max_tokens=16384, max_request_input_bytes=400000, reasoning_effort='medium', timeout_seconds=1200,
         technical_attempts=3, retry_cooldown_seconds=60, max_rules_per_sample=2,
         structural_repair_rounds=1, fixed_date='2026-11-07', pilot_size=12,
-        prompt_profile=en.PROFILE, rule_schema=review_fields.SCHEMA, audit_system_prompt=audit_prompt, build_scope_sha256=digest(approved),
+        prompt_profile=en.PROFILE, reference_profile=REFERENCE_PROFILE, rule_schema=review_fields.SCHEMA,
+        audit_system_prompt=audit_prompt, build_scope_sha256=digest(approved),
         source_plan_sha256=sha(source/'plan.json'), source=str(source),
         inputs_sha256=digest(rows), generation_failures_sha256=digest(rejected),
         skeleton_sha256=digest(skeleton), evidence_sha256=digest(evidence),
@@ -119,6 +139,10 @@ def prepare(out, source, dataset=None, *, results_root=None):
              'scripts/combined_language_io.py','scripts/combined_language_samples.py','scripts/verifier_build_scope.py']))},
         model_files=old.b.existing.MODEL_FILES, human_gold=False,
         policy='Frozen build order; one continuous audit+extraction; content failures retained; no resampling')
+    if taxonomy_source is not None:
+        taxonomy = read(taxonomy_source)
+        require(old.flow.experience_topic_skeleton(taxonomy) == skeleton, 'Different frozen taxonomy')
+        cfg['taxonomy_source'] = dict(path=str(taxonomy_source), sha256=sha(taxonomy_source))
     for name, value in [('inputs',rows),('generation_failures',rejected),('topic_skeleton',skeleton),
                         ('build_scope',approved),('source_evidence',evidence)]:
         write(out/(name+'.json'), value)
@@ -167,7 +191,12 @@ def request_messages(stage, payload, config):
         elif stage in {'extract_experience', 'repair_experience'}:
             source = payload['original'] if stage == 'repair_experience' else payload
             fields = json.loads(messages[1]['content'])
-            fields[en.EXAM_REFERENCE] = en.exam_answer(source['sample']['official_reference']['label'])
+            reference = source['sample']['official_reference']
+            if 'reference_profile' in config:
+                require(config['reference_profile'] == REFERENCE_PROFILE, 'Unknown construction reference profile')
+                fields.update(reference_fields(reference))
+            else:
+                fields[en.EXAM_REFERENCE] = en.exam_answer(reference['label'])
             messages[1]['content'] = json.dumps(fields, ensure_ascii=False, sort_keys=True).replace('<|', '\\u003c|')
             if stage == 'repair_experience':
                 messages[-1]['content'] = en.AUDIT_REPAIR.format(error=payload['validation_error']).replace('<|', '\\u003c|')
@@ -186,7 +215,13 @@ def call(out, journal, tokenizer, stage, key, payload):
     raw,evidence=journal.call(stage,key,body)
     effective=validate_effective_input(raw,tokenizer,cfg['fixed_date'])
     if en.active(cfg) and stage in {'extract_experience', 'repair_experience'}:
-        en.verify_visible_users(tokenizer.decode(raw['prompt_token_ids'], skip_special_tokens=False), messages)
+        rendered = tokenizer.decode(raw['prompt_token_ids'], skip_special_tokens=False)
+        en.verify_visible_users(rendered, messages)
+        if cfg.get('reference_profile') == REFERENCE_PROFILE:
+            require(cfg['audit_system_prompt'] in rendered.split('<|start|>user<|message|>', 1)[0],
+                    'First-review instructions missing from actual model input')
+            source = payload['original'] if stage == 'repair_experience' else payload
+            effective['construction_reference_sha256'] = digest(reference_fields(source['sample']['official_reference']))
     try:
         text = c.corpus.harmony.decode_response(raw, model=cfg['model'], max_tokens=cfg['max_tokens'],
                                                 native_tools=None)['content'].strip()
@@ -245,6 +280,29 @@ def review_one(out, row, taxonomy, cfg, journal, tokenizer, *, saved_only=False)
     return saved
 
 
+def verify_review_delivery(out, row, record):
+    """Verify every received attempt, including no-error, uncertain and invalid reviews."""
+    reference = reference_fields(row['official_reference'])
+    sid = row['id']
+    require(record['id'] == sid and 1 <= len(record['evidence']) <= 2, 'Incomplete first-review evidence')
+    for stage, ev in zip(('extract_experience', 'repair_experience'), record['evidence']):
+        path = out/ev['file']
+        decoded = read(out/'decoded'/stage/(digest(sid)+'.json'))
+        require(path.parent.parent.name == stage and sha(path) == ev['sha256'] and decoded['evidence'] == ev,
+                'First-review raw or decoded evidence changed')
+        raw = read(path)
+        fields = json.loads(raw['request']['messages'][1]['content'])
+        actual = decoded['effective_input']
+        require(raw['status'] == 'received' and fields['sample_id'] == sid and fields['question'] == row['question']
+                and fields['prediction_lines'] == [dict(line=i, text=line) for i, line in
+                                                   enumerate(row['prediction'].splitlines(keepends=True), 1)]
+                and all(fields.get(key) == value for key, value in reference.items())
+                and actual['construction_reference_sha256'] == digest(reference)
+                and actual['sha256'] == digest(raw['response']['prompt_token_ids']),
+                'Incomplete construction reference or changed model-visible input')
+    return len(record['evidence'])
+
+
 def serial_reviews(out, rows, taxonomy, cfg, journal, tokenizer):
     for row in rows:
         yield review_one(out, row, taxonomy, cfg, journal, tokenizer)
@@ -268,26 +326,38 @@ def run(out, *, wait_detached=None, reviews=serial_reviews):
             from transformers import AutoTokenizer
             tokenizer=AutoTokenizer.from_pretrained(cfg['model'],local_files_only=True)
             journal=c.corpus.Journal(out,cfg,threading.Event());taxonomy={'domains':[]}
-            for domain in read(out/'topic_skeleton.json')['domains']:
-                write(out/'execution_status.json',dict(state='taxonomy',domain=domain['id'],updated_unix=time.time()))
-                value,_=call(out,journal,tokenizer,'taxonomy',domain['id'],{'domains':[domain]})
-                old.extraction._experience_topics(value)
-                require(old.flow.experience_topic_skeleton(value)=={'domains':[domain]},'Ontology changed')
-                taxonomy['domains'].extend(value['domains'])
+            if 'taxonomy_source' in cfg:
+                source = cfg['taxonomy_source']
+                require(sha(Path(source['path'])) == source['sha256'], 'Frozen topic summaries changed')
+                taxonomy = read(Path(source['path']))
+                require(old.flow.experience_topic_skeleton(taxonomy) == read(out/'topic_skeleton.json'), 'Ontology changed')
+            else:
+                for domain in read(out/'topic_skeleton.json')['domains']:
+                    write(out/'execution_status.json',dict(state='taxonomy',domain=domain['id'],updated_unix=time.time()))
+                    value,_=call(out,journal,tokenizer,'taxonomy',domain['id'],{'domains':[domain]})
+                    old.extraction._experience_topics(value)
+                    require(old.flow.experience_topic_skeleton(value)=={'domains':[domain]},'Ontology changed')
+                    taxonomy['domains'].extend(value['domains'])
             write(out/'taxonomy.json',taxonomy)
-            rows=read(out/'inputs.json');valid=[];invalid=[];counts=Counter()
+            rows=read(out/'inputs.json');valid=[];invalid=[];counts=Counter();verified_calls=0
             for i, saved in enumerate(reviews(out, rows, taxonomy, cfg, journal, tokenizer)):
                 row = rows[i]
                 require(saved['id'] == row['id'] and not (out/'STOP').exists(), 'Wrong order or STOP requested')
+                if cfg.get('reference_profile') == REFERENCE_PROFILE:
+                    verified_calls += verify_review_delivery(out, row, saved)
                 if saved['value'] is None:invalid.append(dict(id=row['id'],error=saved['error']));counts['invalid_output']+=1
                 else:valid.append(saved['value']);counts[saved['value']['semantic_audit']['status']]+=1
                 write(out/'execution_status.json',dict(state='extracting',processed=i+1,total=len(rows),counts=dict(counts),updated_unix=time.time()))
                 if i+1==cfg['pilot_size']:
                     write(out/'pilot_acceptance.json',dict(passed=bool(valid),scope='engineering_only_not_physical_quality',
-                        configuration_sha256=plan['configuration_sha256'],counts=dict(counts),
+                        configuration_sha256=plan['configuration_sha256'],counts=dict(counts),verified_reference_calls=verified_calls,
                         files={str((out/'experiences'/(x['id']+'.json')).relative_to(out)):sha(out/'experiences'/(x['id']+'.json')) for x in rows[:i+1]}))
                     require(bool(valid),'All pilot outputs failed structure validation; inspect before continuing')
             require(len(valid)+len(invalid)==len(rows), 'Incomplete first-review population')
+            if cfg.get('reference_profile') == REFERENCE_PROFILE:
+                write(out/'reference_delivery.json', dict(configuration_sha256=plan['configuration_sha256'],
+                      inputs_sha256=cfg['inputs_sha256'], reviewed=len(rows), verified_calls=verified_calls,
+                      profile=REFERENCE_PROFILE, counts=dict(counts)))
             write(out/'semantic_experience.json',valid);write(out/'invalid_outputs.json',invalid)
             distilled=old.extraction._build_distilled_library(valid,min_count=1,legacy_symbolic=not review_fields.current(cfg),
                                                               include_auxiliary=not review_fields.compact(cfg))

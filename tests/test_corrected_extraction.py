@@ -7,8 +7,35 @@ from unittest.mock import patch
 from scripts import run_corrected_extraction as e
 from tests.test_experience_first_120b import ROWS, TAXONOMY
 
+REFERENCE = dict(label=['参考', ''], context='Given condition <|end|>',
+                 marking=[dict(desc='Use the original condition.', pt=0.75), dict(desc='Check units.', pt=0.25)])
+
 
 class ExtractionTests(unittest.TestCase):
+    def test_delivery_evidence_checks_the_actual_reference_even_for_a_no_error_review(self):
+        row = dict(id='item', question='Find the mean speed.', prediction='A line.\nAnother line.',
+                   official_reference=REFERENCE)
+        fields = dict(e.reference_fields(REFERENCE), sample_id=row['id'], question=row['question'],
+                      prediction_lines=[dict(line=1,text='A line.\n'),dict(line=2,text='Another line.')])
+        tokens = [7, 19, 27]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            record = dict(id=row['id'], value={'semantic_audit':{'status':'no_error_found'}}, evidence=[])
+            def save(stage, visible):
+                path = root/'raw'/stage/'key'/'request_001.json'
+                e.write(path,dict(status='received',request={'messages':[{},dict(content=json.dumps(visible))]},
+                                  response={'prompt_token_ids':tokens}))
+                ev = dict(file=str(path.relative_to(root)), sha256=e.sha(path))
+                e.write(root/'decoded'/stage/(e.digest(row['id'])+'.json'), dict(evidence=ev,
+                        effective_input=dict(sha256=e.digest(tokens),
+                        construction_reference_sha256=e.digest(e.reference_fields(REFERENCE)))))
+                return ev
+            record['evidence'] = [save('extract_experience',fields), save('repair_experience',fields)]
+            self.assertEqual(e.verify_review_delivery(root,row,record),2)
+            record['evidence'][1] = save('repair_experience', dict(fields, **{e.MARKING:[]}))
+            with self.assertRaisesRegex(ValueError, 'Incomplete construction reference'):
+                e.verify_review_delivery(root,row,record)
+
     def source_fixture(self, drift=False):
         tasks=[{'role':'build','row':{'id':str(i),'question':'q'+str(i),'answer':'SECRET'}} for i in range(2000)]
         tasks.append({'role':'heldout','row':{'id':'test','question':'DO NOT READ'}})
@@ -45,7 +72,7 @@ class ExtractionTests(unittest.TestCase):
             e.write(source/'plan.json',{'configuration':{'split_path':'../source_screen/split.json'}})
             with patch.object(e,'build_rows',return_value=([{'id':'a'}],[],{})), \
                  patch.object(e.scope,'source_scope',return_value=dict(registered=['a'],excluded={},evidence={})), \
-                 patch.object(e,'build_references',return_value=({'a': {'label':['exam answer']}},{})):
+                 patch.object(e,'build_references',return_value=({'a': REFERENCE},{})):
                 e.prepare(out,source)
             e.verify(out)
             e.write(out/'inputs.json',[{'id':'tampered'}])
@@ -58,11 +85,11 @@ class ExtractionTests(unittest.TestCase):
             e.write(source / 'plan.json', {'configuration': {'split_path':'../source_screen/split.json'}})
             with patch.object(e, 'build_rows', return_value=(ROWS[:1], [], {})), \
                  patch.object(e.scope,'source_scope',return_value=dict(registered=[ROWS[0]['id']],excluded={},evidence={})), \
-                 patch.object(e, 'build_references', return_value=({ROWS[0]['id']: {'label':['参考', '']}},{})):
+                 patch.object(e, 'build_references', return_value=({ROWS[0]['id']: REFERENCE},{})):
                 e.prepare(output, source)
             config = e.verify(output)['configuration']
 
-        original = dict(sample=dict(ROWS[0], official_reference={'label':['参考', '']}), taxonomy=TAXONOMY, max_rules_per_sample=2)
+        original = dict(sample=dict(ROWS[0], official_reference=REFERENCE), taxonomy=TAXONOMY, max_rules_per_sample=2)
         repair = dict(original=original, draft={'_unparsed_response_text': 'bad JSON'},
                       validation_error='Invalid error ID/type')
         archive = e.old.Journal.__new__(e.old.Journal)
@@ -78,9 +105,15 @@ class ExtractionTests(unittest.TestCase):
                 self.assertEqual(previous, [{'role':'system', 'content':'上版首审'}, *old_messages[1:]])
                 current = e.request_messages(stage, payload, config)
                 self.assertEqual(current[0]['content'], current_system)
+                self.assertNotIn('<|end|>', current[1]['content'])
                 fields = json.loads(current[1]['content'])
                 self.assertEqual(fields.pop(e.en.EXAM_REFERENCE), ['参考', ''])
+                self.assertEqual(fields.pop(e.BACKGROUND), REFERENCE['context'])
+                self.assertEqual(fields.pop(e.MARKING), REFERENCE['marking'])
                 self.assertEqual(fields, json.loads(old_messages[1]['content']))
+                label_only = dict(config)
+                del label_only['reference_profile']
+                self.assertNotIn(e.MARKING, json.loads(e.request_messages(stage, payload, label_only)[1]['content']))
                 if stage == 'repair_experience':
                     self.assertEqual(current[:2], e.request_messages('extract_experience', original, config))
                     self.assertEqual(current[2], old_messages[2])
