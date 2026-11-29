@@ -27,6 +27,16 @@ def tokenizer():
     return AutoTokenizer.from_pretrained(workflow.node.host.HOT/'models/gpt-oss-120b', local_files_only=True)
 
 
+def hipho_holdout(approved):
+    audit_path = Path(approved['hipho_audit'])
+    questions = (workflow.scope.PROJECT/'data/heldout/hipho_frozen.jsonl').resolve(strict=True)
+    audit = vr.read(audit_path)
+    require(vr.sha(audit_path) == approved['evidence'][str(audit_path)] == workflow.scope.HIPHO_AUDIT_SHA and
+            vr.sha(questions) == approved['evidence'][str(questions)] == audit['benchmark_sha256'] == workflow.scope.HIPHO_SHA
+            and len(audit['question_references']) == 128, 'External holdout or its source audit changed')
+    return audit
+
+
 def release_cases(library, plan):
     cfg = plan['configuration']
     source = WORK/'construction'
@@ -58,9 +68,8 @@ def release_cases(library, plan):
     require(cases == expected and len(cases) == delivery['counts']['error_found'] > 0 and
             vr.sha(library/'cases.json') == cfg['frozen_files']['cases.json'], 'RAG differs from common first reviews')
     hipho_path = Path(approved['hipho_audit'])
-    hipho = vr.read(hipho_path)
-    require(vr.sha(Path(hipho['benchmark_path'])) == hipho['benchmark_sha256'] and
-            vr.read(library/'heldout_questions.json') == approved['heldout'], 'Holdout inputs changed')
+    hipho = hipho_holdout(approved)
+    require(vr.read(library/'heldout_questions.json') == approved['heldout'], 'Holdout inputs changed')
     isolation = workflow.materials.isolation.Audit
     internal = isolation(approved['heldout'])
     external = isolation(hipho['question_references'])
@@ -116,6 +125,7 @@ def publish(out):
 
 def regression():
     workflow.node.node()
+    hipho_holdout(vr.read(WORK/'construction/build_scope.json'))
     REGRESSION.mkdir(parents=True, exist_ok=True)
     with workflow.final.base.r.run_lock(REGRESSION/'active.lock'):
         bank = BASE/'formal/libraries'
