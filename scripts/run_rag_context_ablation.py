@@ -22,7 +22,8 @@ def bind():
     require(vr.sha(SOURCE/'plan.json') == SOURCE_PLAN and vr.sha(SOURCE/'paired_comparison.json') == SOURCE_SCORE,
             'Different full-reference RAG release')
     old = vr.read(SOURCE/'plan.json')['configuration']
-    require(old['reference_token_cap'] == 8192 and old['max_items'] == 6 and old['prepare_arms'] == [ARM]
+    require(old['model']['model'] == base.r.EXPECTED_MODEL and old['reference_token_cap'] == 8192
+            and old['max_items'] == 6 and old['prepare_arms'] == [ARM]
             and old['online_reference_visible'] is False, 'Unexpected baseline conditions')
     for name in ('cases', 'inputs'):
         path = SOURCE/(name+'.json')
@@ -182,9 +183,10 @@ def run(gpu):
                         response = client.get(endpoint+'/models')
                         response.raise_for_status()
                         models = response.json()['data']
-                        require(endpoint == cfg['api_base'] and len(models) == 1 and models[0]['id'] == cfg['model']
+                        model_id = cfg['model']['model']
+                        require(endpoint == cfg['api_base'] and len(models) == 1 and models[0]['id'] == model_id
                                 and models[0]['max_model_len'] == cfg['limits']['context_window'], 'Wrong served context')
-                        write(OUT/'served_context.json', dict(model=cfg['model'], context_window=models[0]['max_model_len'],
+                        write(OUT/'served_context.json', dict(model=model_id, context_window=models[0]['max_model_len'],
                               output_reserve=cfg['limits']['output_tokens_per_sample'], fixed_date=cfg['fixed_harmony_date']))
                         if not (OUT/'checks.json').exists():
                             checks(plan, rows, memory, tok, client, records)
