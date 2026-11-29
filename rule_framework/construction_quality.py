@@ -36,16 +36,6 @@ WITHHELD = fields(dict(decision={'enum': ['unsupported', 'unresolved']}, source_
                        check={'type': 'null'}))
 CONDITIONAL_BUILD = dict(anyOf=[ESTABLISHED, WITHHELD])
 
-RECONSTRUCT_PROMPT = """Read the public physics problem and the student's complete solution. Work out what the question asks and independently check the calculation or reasoning around the highlighted lines. Follow the student's definitions and later corrections. For an apparent omission, inspect the complete solution. Compare expressions algebraically, numerically or through the relevant physical law. If the wording permits two different physical quantities or lacks a necessary condition, explain which conclusions each interpretation supports.
-
-Return one English JSON object. In requested, state the public deliverable. In student, identify the relevant lines and what they actually do. In independent_check, show the shortest calculation or argument that tests that step and state its scope."""
-
-RECONCILE_PROMPT = """Decide whether the proposed historical accusation survives an independent physics check. You have the public task, complete student answer, construction reference, proposed accusation and a separate reconstruction by another session of the same model. Verify the reconstruction yourself. Judge only the physical issue alleged. A different genuine flaw belongs to a different record.
-
-For a claimed omission, identify the public instruction requiring it. A point in the marking guide alone does not make an intermediate method or phrase mandatory. For a discrepancy, put the two expressions under the same definitions, units, limits and boundary conditions, then test whether they disagree. Check what the cited lines actually do. Two reasonable readings that give different answers warrant unresolved unless the public task selects one. If the allegation fails, explain the counterexample using this answer.
-
-Return one English JSON object. decision is established, unsupported or unresolved. source_check gives the decisive comparison and distinguishes an error in a step from its effect on the final answer. For an established error, check may contain one transferable test with when (facts necessary to apply it), test (the calculation or observation that demonstrates a violation) and accepts (a correct alternative). The test must work using only a new problem and its submitted solution. Use null if no transferable test follows. For unsupported or unresolved, check is null."""
-
 APPLICATION_PROMPT = """Apply the supplied historical check to the current problem and quoted solution passage. Inspect its assumptions, recompute the relation under the student's definitions, and accept equivalent methods and units. Return violation for a demonstrated contradiction within the check, consistent for an applicable check that passes, not_applicable when this passage lacks the operation or physical conditions the check requires, or unresolved when information needed to distinguish these possibilities is missing. Evaluate only the quoted passage.
 
 Return one English JSON object containing decision and evidence. Give the calculation or quote that supports the decision."""
@@ -84,21 +74,13 @@ FACT_PROMPT = """Independently check a passage in a physics solution. Read the p
 
 Return one English JSON object. public_task states what the question asks. student_claim describes the student's step, including its location. physical_check gives an independent derivation or an equivalent valid reading. In arithmetic put up to three constant arithmetic expressions for decisive numerical equalities, copied from the operands of the calculation before its result. The program evaluates these. Use decimal or scientific literals, pi, sqrt, parentheses, +, -, *, / and **. Use an empty list for symbolic or qualitative arguments."""
 
-VERDICT_PROMPT = """Evaluate only the cited accusation about the historical student answer. You have the actual public question and complete solution, a separate reconstruction, the full construction reference, and numeric evaluations of expressions proposed by that reconstruction. Check that the evaluated operands and units are the ones in the solution. The reconstruction and prior accusation are fallible. Match the student's own definitions and later corrections. If two methods are claimed to disagree, reduce them to the same observable. An allegation of missing work must identify a deliverable the public question actually requests. Where the public wording allows two different observables, explicitly distinguish them.
-
-Return one English JSON object. Write evidence first: show the decisive relation or named deliverable and the student's result. State which part of the allegation follows, including the direction of any effect you report. Always supply evidence, including for rejected and uncertain claims. Then give verdict: confirmed for a demonstrated error in this claim, rejected when the cited step is valid or the alleged requirement is only a grading preference, indeterminate when the available problem does not decide the claim."""
-
-DISTILL_PROMPT = """Turn this established local physics error into one short method a verifier could apply to a different submitted solution. The verifier sees the new problem and the new student's solution. Give the necessary physical conditions, the concrete calculation or observable contradiction, and an equivalent correct method or convention it should accept. Keep universal relations and units. Use a tolerance only when implied by significant figures or an explicit approximation. Leave out historical numbers, grading preferences, and particular answer keys.
-
-Return an English JSON object with methods, an array of zero or one object with when, test and accepts. Use an empty array if the source supports no transferable check."""
-
 
 def validate_stage(data, stage):
-    schemas = {'reconstruct': RECONSTRUCTION, 'facts': FACTS, 'verdict': VERDICT, 'method': METHOD}
+    schemas = {'reconstruct': RECONSTRUCTION, 'facts': FACTS, 'verdict': VERDICT, 'grounded_verdict': GROUNDED_VERDICT, 'method': METHOD, 'abstraction': ABSTRACTION}
     if not isinstance(data, dict) or set(data) != set(schemas[stage]['required']):
         raise ValueError('Unexpected phase output fields')
     for key, value in data.items():
-        if key in ('methods', 'arithmetic'):
+        if key in ('methods', 'arithmetic') or (key == 'public_requirement' and value is None):
             continue
         if not isinstance(value, str) or not value.strip():
             raise ValueError('Missing text in ' + key)
@@ -107,7 +89,9 @@ def validate_stage(data, stage):
     if stage == 'facts' and (not isinstance(data['arithmetic'], list) or len(data['arithmetic']) > 3
                              or not all(isinstance(x, str) for x in data['arithmetic'])):
         raise ValueError('Invalid arithmetic requests')
-    if stage == 'verdict' and data['verdict'] not in VERDICT['properties']['verdict']['enum']:
+    if stage == 'grounded_verdict' and data['basis'] not in GROUNDED_VERDICT['properties']['basis']['enum']:
+        raise ValueError('Invalid basis')
+    if stage in ('verdict', 'grounded_verdict') and data['verdict'] not in VERDICT['properties']['verdict']['enum']:
         raise ValueError('Invalid source verdict')
     if stage == 'method':
         methods = data['methods']
@@ -117,3 +101,73 @@ def validate_stage(data, stage):
             validate(dict(decision='established', source_check='validated', check=methods[0]), 'build')
             if methods[0] is None:
                 raise ValueError('Empty method')
+
+
+GROUNDED_VERDICT = fields(dict(evidence=TEXT, basis={'enum':['contradiction','missing_deliverable','no_demonstration']},
+                               public_requirement={'anyOf':[TEXT, {'type':'null'}]},
+                               verdict=VERDICT['properties']['verdict']))
+
+GROUNDED_PROMPT = """Test one historical accusation against the student's submitted solution. Start with the public question and the independent reconstruction. Work out what the student actually asserted, under which definitions and for which observable. Use the complete construction reference to check that reasoning. Verify numerical operands against the student's text; a pair of evaluated sides may differ by rounding.
+
+A physical contradiction needs a derivation from the public conditions that fails on this student's step. A ratio between the student's result and a reference number cannot establish a mechanism. If the public task allows distinct physical observables and the student's interpretation is valid for one of them, give indeterminate unless the wording selects the intended one. For a missing deliverable, quote the public instruction that requests that deliverable or logically requires the missing case. A request to compute a quantity does not require naming an intermediate method or distribution. If an alternative derivation supplies the requested observable, reject the omission accusation. Evaluate the stated cause even when a different part of the answer is wrong.
+
+Return one English JSON object. evidence gives the decisive calculation or contrast in all cases. basis is contradiction, missing_deliverable, or no_demonstration. public_requirement is a verbatim excerpt of the public question for a claimed missing deliverable and null otherwise. verdict is confirmed if the alleged error follows, rejected if the allegation fails on this solution, or indeterminate if the available facts do not settle the claim."""
+
+
+ABSTRACTION = fields(dict(operation=TEXT, necessary_conditions=TEXT, invariant=TEXT, valid_alternative=TEXT))
+
+ABSTRACT_PROMPT = """A source review has already established a local mistake. Describe the smallest operation that broke in a way that can be instantiated on a second, unseen problem. Some numerical data have been replaced by role tokens. They are historical inputs and results; do not reconstruct them. Identify which parts of the apparatus, proper names, numerical answers and downstream consequences can be changed while preserving this exact mistake. Leave those incidental details out of the output. Retain a physical object or geometry only when changing it invalidates the governing relation.
+
+Write an English JSON object. operation names the action being checked, necessary_conditions states its physical or mathematical prerequisites, invariant gives a symbolic relation or observable comparison in quantities supplied by the new solution, and valid_alternative gives a different valid route or notation. Use symbols or quantity names for all measured values, a real relation for the check, and no invented tolerance."""
+
+
+def mask_case_values(evidence):
+    """Hide measured decimal / multi-digit case values on the abstraction path, retaining small symbolic factors."""
+    import re
+    number = r'(?<![A-Za-z0-9_])(?:\d+(?:[.,]\d+)?|\.\d+)(?:…|\.\.\.)?'
+    power = r'(?:\s*[×·*]\s*10\s*(?:\^\s*\{?[+−–\-]?\d+\}?|[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)|[Ee][+\-]?\d+)'
+    identities = {}
+
+    def replace(match):
+        value = match.group()
+        if value.isdigit() and len(value) == 1:
+            return value
+        if value not in identities:
+            identities[value] = '[source value ' + str(len(identities) + 1) + ']'
+        return identities[value]
+
+    return re.sub(number + '(?:' + power + ')?', replace, evidence)
+
+
+def check_from_basis(basis):
+    """Bind a 120B-authored relation to the current student's work without another rewrite."""
+    validate_stage(basis, 'abstraction')
+    return dict(when=basis['necessary_conditions'],
+                test='Use the quantities claimed in the submitted solution to test this relation. ' + basis['invariant'],
+                accepts=basis['valid_alternative'])
+
+
+REPLAY_REPAIR = """Repair a historical checking method that missed its own verified error. Examine the actual student's step, complete construction reference, established finding, failed method and failed application on that same source. Find how an answer with this mistake could pass the old test. Produce a discriminating check of the quantity the student actually reported. Require evidence that would distinguish correct execution from merely writing the right formula. For a numerical result, use a short independent estimate, bracket or inverse substitution that can expose a wrong magnitude; specify which observed value enters it. For a qualitative claim, use a physical consequence that differs under the two interpretations.
+
+Write a method usable in another problem without its answer key or the historical apparatus. Include a brief worked contrast using other quantities if it makes the distinction executable. Accommodate rounding, equivalent notation and valid alternatives. If the verified error gives no discriminating test, leave methods empty.
+
+Return an English JSON object with methods, an array of zero or one object containing when, test and accepts."""
+
+
+AGREEMENT = fields(dict(decision={'enum':['same_error','supports_student','different_or_inconclusive']},
+                        evidence_lines={'type':'array','items':{'type':'integer','minimum':1},'maxItems':4}))
+
+AGREEMENT_PROMPT = """Compare two completed reviews of a historical physics solution. The first was written using only the public problem and student answer. The second also had access to the construction reference. Decide whether the first review itself demonstrates the same invalid student operation as the second. Use what the first review actually concluded and derived. A shared formula, a matching official value, or an unrelated error is insufficient. If the first review derives or defends the student's relation while the second rejects it, classify supports_student. If the first review leaves the point open, use different_or_inconclusive.
+
+Return an English JSON object with decision (same_error, supports_student or different_or_inconclusive) and evidence_lines (up to four line numbers from public_derivation). For same_error, select the lines that establish the student's error."""
+
+
+def confirmed_by_both(output, lines):
+    if set(output) != {'decision', 'evidence_lines'} or output['decision'] not in AGREEMENT['properties']['decision']['enum']:
+        raise ValueError('Unknown agreement decision')
+    ids = output['evidence_lines']
+    if not isinstance(ids, list) or len(ids) > 4 or any(type(i) is not int or not 1 <= i <= len(lines) for i in ids):
+        raise ValueError('Invalid public derivation line')
+    if output['decision'] == 'same_error' and not ids:
+        raise ValueError('No independent supporting line')
+    return output['decision'] == 'same_error'

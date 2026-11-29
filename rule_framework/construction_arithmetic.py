@@ -2,9 +2,10 @@
 import ast
 import math
 import operator
+import re
 
 
-def calculate(expression):
+def calculate(expression, *, extended=False):
     if not isinstance(expression, str) or not 0 < len(expression) <= 180:
         raise ValueError('Invalid expression length')
     tree = ast.parse(expression.strip(), mode='eval')
@@ -28,9 +29,10 @@ def calculate(expression):
             if isinstance(node.op, ast.Pow) and abs(right) > 300:
                 raise ValueError('Power outside numeric range')
             value = operation(left, right)
-        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == 'sqrt'
+        elif (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in (('sqrt', 'exp') if extended else ('sqrt',))
               and len(node.args) == 1 and not node.keywords):
-            value = math.sqrt(evaluate(node.args[0]))
+            fn = math.sqrt if node.func.id == 'sqrt' else math.exp
+            value = fn(evaluate(node.args[0]))
         else:
             raise ValueError('Unrecognized numeric expression')
         if not math.isfinite(value):
@@ -40,11 +42,16 @@ def calculate(expression):
     return evaluate(tree.body)
 
 
-def receipts(expressions):
+def receipts(expressions, *, equations=False):
     output = []
     for expression in expressions:
         try:
-            output.append(dict(expression=expression, value=format(calculate(expression), '.15g')))
+            parts = re.split(r'\s*(?:≈|≃|~=|==|=)\s*', expression) if equations else [expression]
+            if len(parts) == 2:
+                output.append(dict(expression=expression, left_value=format(calculate(parts[0], extended=equations), '.15g'),
+                                   right_value=format(calculate(parts[1], extended=equations), '.15g')))
+            else:
+                output.append(dict(expression=expression, value=format(calculate(expression, extended=equations), '.15g')))
         except (ArithmeticError, SyntaxError, ValueError) as exc:
             output.append(dict(expression=expression, unavailable=type(exc).__name__))
     return output

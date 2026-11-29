@@ -6,6 +6,8 @@ import pytest
 
 from rule_framework import construction_quality as quality
 from scripts import run_construction_quality_pilot as pilot
+from scripts import construction_quality_replay as replay
+from scripts.construction_quality_report import freeze,read
 
 
 def source():
@@ -91,3 +93,59 @@ def test_blind_dedup_uses_actual_visible_material_and_prompt(tmp_path):
                                           cfg, Tokens())
     assert set(bodies) == {'a','c'} and duplicates == {'b':'a'}
     assert pilot.vr.read(tmp_path/'items/b/delivery.json')['over_budget']
+
+
+def test_equation_receipts_report_each_side_separately_and_decimals():
+    from rule_framework.construction_arithmetic import receipts
+    assert receipts(['2*3 = 9', '1/3 ≈ 0.333', '5*4'], equations=True) == [
+        dict(expression='2*3 = 9', left_value='6', right_value='9'),
+        dict(expression='1/3 ≈ 0.333', left_value='0.333333333333333', right_value='0.333'),
+        dict(expression='5*4', value='20')]
+
+
+def test_abstraction_hides_measured_constants_and_preserves_small_symbolic_coefficients():
+    source_text = 'At T=86158.8 s, ω = 2π/T. Use 8.99×10⁹ and 5.555e-8. The source says 50, then 50 again.'
+    text = quality.mask_case_values(source_text)
+    assert '2π/T' in text
+    assert all(value not in text for value in ['86158.8', '8.99', '5.555', '50'])
+    assert text.count('[source value 4]') == 2
+
+
+def test_projection_preserves_the_same_120b_predicate_in_both_flat_and_tree_forms():
+    basis = dict(operation='test a relation', necessary_conditions='an observable pair', invariant='x=y',
+                 valid_alternative='interchange the two sides')
+    check = quality.check_from_basis(basis)
+    assert check['test'].endswith('x=y') and 'submitted solution' in check['test']
+    assert check['when'] == basis['necessary_conditions'] and check['accepts'] == basis['valid_alternative']
+
+
+def test_same_error_requires_evidence_from_the_independent_derivation(tmp_path):
+    freeze(tmp_path/'dev/items/s/result.json',dict(state='ok',output=dict(
+        decision='established', source_check='The reference calls the answer wrong.')))
+    freeze(tmp_path/'dev/facts/items/s/result.json',dict(state='ok',output=dict(
+        physical_check='Differentiation recovers the stated density. The student is right.')))
+    record = replay.agreement_tasks(tmp_path,['dev'])[0]['input']
+    lines = record['public_derivation']
+    assert lines==[[1,'Differentiation recovers the stated density.'],[2,'The student is right.']]
+    assert not quality.confirmed_by_both(dict(decision='supports_student',evidence_lines=[2]),lines)
+    for bad in ([],[3],[True]):
+        with pytest.raises(ValueError):
+            quality.confirmed_by_both(dict(decision='same_error',evidence_lines=bad),lines)
+
+
+def test_empty_repair_cannot_pass_even_if_checker_guesses_correctly(tmp_path, monkeypatch):
+    qa = tmp_path/'quality_qa'
+    bind = {}
+    for i,(mode,gold) in enumerate([('repaired_source_replay','violation'),('repaired_scope','not_applicable'),
+                                    ('fresh_repaired','consistent'),('fresh_repaired','consistent'),
+                                    ('fresh_repaired','violation'),('fresh_repaired','violation')]):
+        key = str(i)
+        bind[key] = dict(source='s',target='t'+key,mode=mode,expected=gold)
+        freeze(tmp_path/'repair_validation/items'/key/'result.json',dict(state='ok',output=dict(decision=gold)))
+    freeze(qa/'repair_binding.json',bind)
+    freeze(tmp_path/'mini_libraries/repaired_development.json',{})
+    freeze(tmp_path/'repair/spec.json',dict(tasks=[dict(id='s')]))
+    monkeypatch.setattr(replay,'transfer_scores',lambda _: dict(items=[]))
+    replay.acceptance(tmp_path)
+    assert read(qa/'repair_results.json')['source']['s']==dict(passed=False,tested=6,exact=6)
+    assert read(tmp_path/'mini_libraries/replay_passed.json')=={}
