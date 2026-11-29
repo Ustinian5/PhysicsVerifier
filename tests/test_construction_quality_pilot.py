@@ -1,0 +1,93 @@
+import json
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from rule_framework import construction_quality as quality
+from scripts import run_construction_quality_pilot as pilot
+
+
+def source():
+    return dict(id='s', context='', question='Public question', prediction='First line\nsecond line',
+                official_reference=dict(label=['Gold only'], context='Private background',
+                    marking=[dict(desc='Private grading note', pt=1)], unit=['m']))
+
+
+def test_first_session_cannot_receive_reference_or_accusation():
+    data = pilot.construction_input(dict(source=source(), root=dict(message='Prior allegation', line_start=2, line_end=2)))
+    public = pilot.reconstruction_input(data)
+    assert public['student_answer_lines'] == [(1, 'First line'), (2, 'second line')]
+    assert public['highlighted_lines'] == dict(line_start=2, line_end=2)
+    text = json.dumps(public)
+    for value in ('Gold only', 'Private background', 'Private grading note', 'Prior allegation'):
+        assert value in json.dumps(data) and value not in text
+
+
+def test_views_share_candidate_and_never_publish_unestablished_claim():
+    result = dict(decision='established', source_check='Verified local relation.', check=dict(
+        when='Explicit condition', test='Recompute an observable', accepts='Equivalent expression'))
+    v = quality.candidate_views(source(), 'E1', 'existing domain', 'existing topic', result)
+    assert v['skill']['text'] == v['tree_leaf']['text'] and v['skill']['text'] in v['rag']
+    assert 'Private' not in v['rag'] and 'Gold only' not in v['rag']
+    for decision in ('unsupported', 'unresolved'):
+        with pytest.raises(ValueError):
+            quality.validate(dict(result, decision=decision), 'build')
+        assert quality.candidate_views(source(), 'E1', '', '', dict(result, decision=decision, check=None)) is None
+
+
+def test_blind_packet_rejects_extra_gold(tmp_path: Path):
+    path = tmp_path/'cohort.json'
+    path.write_text('{"items":[]}')
+    data = dict(problem='Problem', student_answer='Response', historical_material='', official_reference='Gold')
+    config = dict(kind='blind', cohort_sha256=pilot.vr.sha(path), tasks=[dict(id='a'*64, input=data)])
+    with patch.object(pilot, 'ROOT', tmp_path), pytest.raises((ValueError, RuntimeError), match='blind fields'):
+        pilot.bodies(config)
+
+
+def test_numeric_receipts_recompute_and_report_unsupported_operations():
+    from rule_framework.construction_arithmetic import receipts
+    out = receipts(['8.99e9 * 5.555e-8', 'sqrt(9) + 2**3', 'x + 1', '1/0', '2**(2**30)'])
+    assert float(out[0]['value']) == pytest.approx(499.3945)
+    assert out[1]['value'] == '11'
+    assert all('unavailable' in r for r in out[2:])
+
+
+@pytest.mark.parametrize('verdict,expected', [('confirmed', 'established'), ('rejected', 'unsupported')])
+def test_pipeline_connects_only_120b_evidence_to_the_method(tmp_path, monkeypatch, verdict, expected):
+    outputs = {'facts': dict(public_task='Find a number', student_claim='The answer gives four',
+                             physical_check='Check the arithmetic', arithmetic=['2*3']),
+               'verdict': dict(verdict=verdict, evidence='The product is six.'),
+               'method': dict(methods=[dict(when='two factors', test='multiply', accepts='either order')])}
+    sent = {}
+
+    def saved(folder, job, client, service, tokenizer, kind, stop):
+        key, body = job
+        sent[kind] = json.loads(body['messages'][-1]['content'])
+        pilot.quality.validate_stage(outputs[kind], kind)
+        pilot.final.immutable(folder/'items'/key/'result.json', dict(state='ok', output=outputs[kind]))
+
+    monkeypatch.setattr(pilot, 'one', saved)
+    data = pilot.construction_input(dict(source=source(), root=dict(message='Prior allegation', line_start=1, line_end=2)))
+    cfg = dict(max_tokens=100, facts_prompt='Inspect.', verdict_prompt='Compare.', method_prompt='Distill.')
+    pilot.checked_source(tmp_path, 's', data, None, '', None, cfg, tmp_path/'STOP')
+    result = pilot.vr.read(tmp_path/'items/s/result.json')
+    assert result['output']['decision'] == expected
+    assert 'construction_reference' not in sent['facts']
+    assert sent['verdict']['numeric_evaluations'] == [dict(expression='2*3', value='6')]
+    assert ('method' in sent) == (verdict == 'confirmed')
+    if verdict == 'confirmed':
+        assert 'construction_reference' not in sent['method']
+        assert sent['method']['verified_finding'] == outputs['verdict']['evidence']
+
+
+def test_blind_dedup_uses_actual_visible_material_and_prompt(tmp_path):
+    class Tokens:
+        def encode(self, text, add_special_tokens=False):
+            return list(text)
+    cfg = dict(prompt='Judge.', application_prompt='Apply.', application_ids=['c'], schema=quality.BLIND, max_tokens=10)
+    data = dict(problem='Q', student_answer='Work', historical_material='')
+    bodies, duplicates = pilot.blind_jobs(tmp_path, {'a':data, 'b':dict(data,historical_material='x'*8193), 'c':data},
+                                          cfg, Tokens())
+    assert set(bodies) == {'a','c'} and duplicates == {'b':'a'}
+    assert pilot.vr.read(tmp_path/'items/b/delivery.json')['over_budget']
