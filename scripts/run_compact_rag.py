@@ -167,6 +167,22 @@ def publish(plan, delivery):
     return report
 
 
+def completed_checks(plan, groups):
+    if not (OUT/'checks.json').is_file():
+        return False
+    controls = vr.read(OUT/'controls_acceptance.json')
+    require(controls['passed'] and controls['configuration_sha256'] == plan['configuration_sha256']
+            and controls['delivery_plan_sha256'] == vr.sha(OUT/'delivery_plan.json'), 'Control checkpoint changed')
+    for phase, rows in groups.items():
+        recorded = controls['checks'] if phase == 'controls' else vr.read(OUT/'checks.json')
+        require(set(recorded) == {row['id'] for row in rows}, 'Incomplete CHECK checkpoint')
+        for row in rows:
+            path = base.path_for(OUT, phase, ARM, row)
+            require(vr.sha(path) == recorded[row['id']]['result_sha256'], 'CHECK checkpoint changed')
+            base.runtime.audit_result(vr.read(path))
+    return True
+
+
 @contextmanager
 def available_service(gpu, signature, cfg):
     with ExitStack() as stack:
@@ -198,17 +214,23 @@ def run(gpu):
             with patch.object(base.p, 'REFERENCE_TOKEN_CAP', cfg['limits']['context_window']):
                 delivery = preview(plan, groups, memory, tok)
                 if not (OUT/'step_judge_first_pass/first_pass.json').exists():
+                    already_checked = completed_checks(plan, groups)
+                    # The original pure archive binds its port in its immutable plan.
+                    # New judgments are independently routed to the live endpoint in cfg.
+                    archive_port = node.host.PORT
+                    prior.workflow.release.frozen_pure(OUT.parent/'step_judge_lines')
                     with available_service(gpu, sig, cfg) as endpoint, \
                             httpx.Client(trust_env=False) as client:
                         models = client.get(endpoint+'/models').raise_for_status().json()['data']
                         require(endpoint == cfg['api_base'] and len(models) == 1 and models[0]['id'] == cfg['model']['model']
                                 and models[0]['max_model_len'] == cfg['limits']['context_window'], 'Different served model')
-                        full.checks(plan, groups['controls'], memory, tok, client, delivery,
-                                    out=OUT, source=full.SOURCE, phase='controls')
-                        full.checks(plan, groups['formal'], memory, tok, client, delivery, out=OUT, source=SOURCE)
+                        if not already_checked:
+                            full.checks(plan, groups['controls'], memory, tok, client, delivery,
+                                        out=OUT, source=full.SOURCE, phase='controls')
+                            full.checks(plan, groups['formal'], memory, tok, client, delivery, out=OUT, source=SOURCE)
                         vr.atomic(OUT/'progress.json', dict(stage='one_pass_judge', completed_checks=99))
-                        prior.workflow.release.frozen_pure(OUT.parent/'step_judge_lines')
-                        full.judge.comparison(OUT, plan, tokenizer=tok, client=client)
+                        with patch.object(node.host, 'PORT', archive_port):
+                            full.judge.comparison(OUT, plan, tokenizer=tok, client=client)
             result = publish(plan, delivery)
             vr.atomic(OUT/'exit.json', dict(stage='complete' if result['accepted'] else 'judge_review',
                                             result_sha256=vr.sha(OUT/'comparison.json'), unix=time.time()))
