@@ -95,13 +95,13 @@ def delivery(records, key):
                 any_material=sum(bool(r[key]) for r in valid))
 
 
-def retain_query_failure(row, plan):
+def retain_query_failure(row, plan, *, out=OUT):
     """Republish only this arm's status from its unchanged raw PREPARE."""
-    receipt = recovery.inspect_preparation(OUT, row, plan)
-    folder = OUT/'queries'/vr.digest(row['id'])[:24]
+    receipt = recovery.inspect_preparation(out, row, plan)
+    folder = out/'queries'/vr.digest(row['id'])[:24]
     write(folder/recovery.FAILURE, receipt)
-    value = recovery.failure_result(OUT, row, ARM, plan, receipt)
-    path = base.path_for(OUT, 'formal', ARM, row)
+    value = recovery.failure_result(out, row, ARM, plan, receipt)
+    path = base.path_for(out, 'formal', ARM, row)
     write(path.with_name('reference_packet.json'), dict(configuration_sha256=plan['configuration_sha256'],
           input_sha256=vr.digest(row), preparation_failure_sha256=vr.sha(folder/recovery.FAILURE),
           packet=dict(references=[], retrieval=dict(status='not_executed_prepare_failure',
@@ -135,38 +135,49 @@ def retained_invalid_diagnosis(path, plan):
     raise ValueError('A valid diagnosis cannot be recorded as a schema failure')
 
 
-def checks(plan, rows, memory, tokenizer, client, expected):
+def checks(plan, rows, memory, tokenizer, client, expected, *, out=OUT, source=SOURCE, phase='formal'):
     trace = {}
-    with step.a.configured(OUT, tokenizer), replay.recorded_transport(OUT, SOURCE, strict=False), \
-            replay.step_check_format.checks(OUT, dict(phase=None, group=None, id=None), None):
+    with step.a.configured(out, tokenizer), replay.recorded_transport(out, source, strict=False), \
+            replay.step_check_format.checks(out, dict(phase=None, group=None, id=None), None):
         for row in rows:
             sid = row['id']
-            require(not (OUT/'STOP').exists(), 'STOP requested')
-            path = base.path_for(OUT, 'formal', ARM, row)
+            require(not (out/'STOP').exists(), 'STOP requested')
+            path = base.path_for(out, phase, ARM, row)
             item = expected[sid]
             if item['query_failed']:
-                value = retain_query_failure(row, plan)
+                require(phase == 'formal', 'A fixed engineering control has no query')
+                value = retain_query_failure(row, plan, out=out)
             else:
                 try:
-                    value = step.check_published(OUT, row, 'formal', ARM, memory, plan, tokenizer, client)
+                    value = step.check_published(out, row, phase, ARM, memory, plan, tokenizer, client)
                 except ValueError:
-                    if not path.is_file():
+                    if phase != 'formal' or not path.is_file():
                         raise
                     value = retained_invalid_diagnosis(path, plan)
                 here = path.parent/'turn_02'
                 sent = vr.read(here/'request.json')['request']
-                old = vr.read(base.path_for(SOURCE, 'formal', ARM, row).parent/'turn_02/request.json')['request']
+                old = vr.read(base.path_for(source, phase, ARM, row).parent/'turn_02/request.json')['request']
                 require(dict(sent, messages=old['messages']) == old and vr.digest(sent['messages']) == item['messages_sha256'],
                         'CHECK differs from the frozen packet or sampling contract')
                 raw = vr.read(here/'response.sse')
                 require(raw['usage']['prompt_tokens'] == item['input_tokens'] == len(raw['prompt_token_ids']),
                         'Token count differs from the actual served CHECK')
-            step.verify_blind_delivery(OUT, 'formal', row, ARM, memory, tokenizer, value)
-            matches = replay.confirm_response(OUT, SOURCE, row, 'formal', value, strict=False)
+            step.verify_blind_delivery(out, phase, row, ARM, memory, tokenizer, value)
+            if phase == 'controls':
+                require(base.runtime.healthy_result(value) and value['protocol_audit']['passed'],
+                        'Fixed RAG engineering control failed: '+sid)
+            matches = replay.confirm_response(out, source, row, phase, value, strict=False)
             trace[sid] = dict(result_sha256=vr.sha(path), reused=len(matches),
                               turns=len(list(path.parent.glob('turn_*/request.json'))))
-            vr.atomic(OUT/'progress.json', dict(stage='checks', completed=len(trace), total=len(rows), id=sid))
-    write(OUT/'checks.json', trace)
+            vr.atomic(out/'progress.json', dict(stage='checks' if phase == 'formal' else phase,
+                      completed=len(trace), total=len(rows), id=sid))
+    if phase == 'controls':
+        require(len(trace) == 6, 'Incomplete control population')
+        write(out/'controls_acceptance.json', dict(passed=True, configuration_sha256=plan['configuration_sha256'],
+                                                  delivery_plan_sha256=vr.sha(out/'delivery_plan.json'), checks=trace))
+    else:
+        write(out/'checks.json', trace)
+    return trace
 
 
 def publish(records):
