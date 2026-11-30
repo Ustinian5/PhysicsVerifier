@@ -126,7 +126,9 @@ def one(folder, job, client, service, tokenizer, kind, stop):
     try:
         decoded = transport.decode_response(raw, model=MODEL, max_tokens=body['max_tokens'], native_tools=None)
         data = json.loads(decoded['content'])
-        if kind == 'agreement':
+        if callable(kind):
+            kind(data)
+        elif kind == 'agreement':
             quality.confirmed_by_both(data, json.loads(body['messages'][1]['content'])['public_derivation'])
         elif kind in ('reconstruct', 'facts', 'verdict', 'grounded_verdict', 'method', 'abstraction'):
             quality.validate_stage(data, kind)
