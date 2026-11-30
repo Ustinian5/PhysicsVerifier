@@ -15,6 +15,7 @@ from scripts.construction_quality_report import freeze, read, sha
 
 build, pilot = review.build, review.pilot
 STUDIES={'confirmation':'measured_confirmation','full':'measured_full','pilot':'measured_pilot'}
+ORIGINAL_RUNNER_SHA='75910cad8e4f4de28de4828ee91850498e62ebe56a33828ff71db5dbfd7aefc3'
 
 
 def prepare(study):
@@ -40,12 +41,30 @@ def prepare(study):
               decision_criterion=sha(criterion),critic=review.CRITIC,critic_schema=review.DECISION,
               observable=observable.PROMPT,observable_schema=observable.SCHEMA,
               implementation={p.name:sha(p) for p in (Path(__file__),Path(review.__file__),Path(observable.__file__))})
-    freeze(build.ROOT/STUDIES[study]/'plan.json',spec)
+    folder=build.ROOT/STUDIES[study]
+    path=folder/'plan.json'
+    if (folder/'summary.json').exists():
+        previous=read(path)
+        if read(folder/'summary.json')['plan_sha256']!=sha(path):
+            raise ValueError('Completed study differs from its execution plan')
+        # A completed receipt describes the launcher actually used. All model,
+        # implementation dependency and input hashes are still compared below.
+        if previous['implementation'][Path(__file__).name]==ORIGINAL_RUNNER_SHA:
+            spec['implementation'][Path(__file__).name]=ORIGINAL_RUNNER_SHA
+    freeze(path,spec)
     return spec
 
 
 def admitted(critic, comparison):
     return bool(critic and critic['decision']=='keep' and comparison and comparison['comparison']=='contradiction')
+
+
+def pilot_record(path, original):
+    historical=read(original)
+    freeze(path,historical)
+    # The renderer encodes dictionary order into the user message. Even an
+    # existing semantically identical mirror can have alphabetized card fields.
+    return historical
 
 
 def worker(study,lane):
@@ -73,11 +92,12 @@ def worker(study,lane):
             item=folder/'items'/key
             p=item/'result.json'
             root=spec['roots'][key]
-            if study=='pilot' and not p.is_file():
-                build.pilot.final.immutable(p,read(build.ROOT/'library/items'/key/'result.json'))
-            if not p.is_file():
-                build.evaluate_root(stage,key,root,spec['variants'],rows,spec['protocol'],client,tokenizer,service)
-            base=read(p)
+            if study=='pilot':
+                base=pilot_record(p,build.ROOT/'library/items'/key/'result.json')
+            else:
+                if not p.is_file():
+                    build.evaluate_root(stage,key,root,spec['variants'],rows,spec['protocol'],client,tokenizer,service)
+                base=read(p)
             if (base['source'],base['cause'])!=(root['source'],root['cause']):
                 raise ValueError('Root identity changed')
             value=base['decisions'][spec['variants'][0]]

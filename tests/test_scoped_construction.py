@@ -8,6 +8,7 @@ from scripts import check_scoped_attribution as attribution
 from scripts import resolve_scoped_disagreements as resolution
 from scripts import compare_scoped_observables as observables
 from scripts import build_measured_scoped_libraries as measured
+from scripts import compare_relation_wording as wording
 
 
 def test_corroboration_requires_a_real_independent_line():
@@ -84,3 +85,19 @@ def test_applicability_and_source_comparison_have_separate_evidence():
     assert not measured.admitted(check,dict(pair,comparison='consistent'))
     assert not measured.admitted({'decision':'revise'},pair)
     assert not measured.admitted(None,pair)
+
+
+def test_replaying_a_mirrored_candidate_preserves_model_visible_key_order(tmp_path):
+    source=tmp_path/'original.json'; mirror=tmp_path/'mirror.json'
+    card=dict(title='Kinematics',when='Uniform motion',test='v is constant',accepts='Translated coordinates')
+    source.write_text(json.dumps(card));mirror.write_text(json.dumps(card,sort_keys=True))
+    assert list(measured.pilot_record(mirror,source))==list(card)
+    assert list(measured.pilot_record(tmp_path/'fresh.json',source))==list(card)
+
+
+def test_equivalence_ablation_changes_only_one_system_sentence():
+    req=dict(messages=[dict(role='system',content=prompts.BOUNDED_RELATION_PROMPT),
+                       dict(role='user',content='{"relation":"pV=nRT"}')],max_tokens=8192)
+    changed=wording.changed_request(req)
+    assert changed['messages'][0]['content'].replace(wording.NEW,wording.OLD)==req['messages'][0]['content']
+    assert changed['messages'][1:]==req['messages'][1:] and changed['max_tokens']==req['max_tokens']
