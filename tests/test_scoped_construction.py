@@ -9,6 +9,7 @@ from scripts import resolve_scoped_disagreements as resolution
 from scripts import compare_scoped_observables as observables
 from scripts import build_measured_scoped_libraries as measured
 from scripts import compare_relation_wording as wording
+from scripts import review_construction_handoff as handoff
 
 
 def test_corroboration_requires_a_real_independent_line():
@@ -101,3 +102,29 @@ def test_equivalence_ablation_changes_only_one_system_sentence():
     changed=wording.changed_request(req)
     assert changed['messages'][0]['content'].replace(wording.NEW,wording.OLD)==req['messages'][0]['content']
     assert changed['messages'][1:]==req['messages'][1:] and changed['max_tokens']==req['max_tokens']
+
+
+def test_revised_writer_sees_the_actual_narrowed_check_and_full_historical_answer(monkeypatch):
+    history = dict(problem='Cooled body', student_answer_lines=['First claim', 'Corrected claim'],
+                   construction_reference={'answer': 'Reference solution'})
+    old_request = dict(messages=[dict(role='system', content='old'), dict(role='user', content='{}')],
+                       max_tokens=8192)
+    entry = dict(title='Heat balance', conditions='Closed system', invariant='Energy is conserved',
+                 equivalence='Other consistent conventions')
+    narrower = dict(title='Measured boundary heat', when='Closed body with a measured boundary flux')
+    witness = dict(finding='A source-specific claim', principle={'failure_operation': 'Mixed conventions'})
+    archive = {
+        'witness': (dict(messages=[{}, {'content': json.dumps(history)}]), witness),
+        'challenge': ({}, dict(decision='narrow', reason='Missing boundary', card=narrower)),
+        'distill': ({}, dict(card={'title': 'Broader obsolete draft'})),
+        'relation': (old_request, dict(entry=entry)),
+    }
+    monkeypatch.setattr(handoff, 'archived_call', archive.__getitem__)
+    candidate = dict(decision='transfer', finding=witness['finding'], card=prompts.relation_card(entry))
+    record = dict(calls={stage: stage for stage in archive}, decisions={'active': candidate})
+    revised, decision = handoff.paired_request(record, 'active')
+    submitted = json.loads(revised['messages'][1]['content'])
+    assert decision == 'narrow' and submitted['reviewed_check'] == narrower
+    assert submitted['historical_source'] == history
+    assert submitted['proposed_principle'] == witness['principle']
+    assert revised['max_tokens'] == old_request['max_tokens']
