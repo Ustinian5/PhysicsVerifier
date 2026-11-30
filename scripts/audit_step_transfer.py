@@ -87,6 +87,14 @@ def substance(arm, item):
     return item['text']
 
 
+def root_changes(details):
+    roots={arm:{(row['id'],m['root_id']) for row in rows for m in row['matches']}
+           for arm,rows in details.items()}
+    return {arm:dict(added_vs_pure=len(ids-roots['pure']),lost_vs_pure=len(roots['pure']-ids),
+                     added_vs_empty=len(ids-roots['empty']),lost_vs_empty=len(roots['empty']-ids))
+            for arm,ids in roots.items()}
+
+
 def run():
     split=cohorts()
     rows,pred=old.originals()
@@ -204,7 +212,7 @@ def audit_pilot():
         stages[stage]=dict(questions=len(publication),outline_rescue_attempts=sum('first_length_key' in v for v in outlines.values()),
             remaining_outline_failures=sum(not v['output'].get('checkpoints') for v in outlines.values()),cards=dict(states),
             distinct_online_checks=len(unique_calls),exposure=projections,results_sha256=vr.sha(folder/'results.json'),
-            scores=vr.read(folder/'results.json')['scores'])
+            root_changes=root_changes(details),scores=vr.read(folder/'results.json')['scores'])
     write(OUT/'readout.json',dict(plan_sha256=vr.sha(trial.PLAN),bank_candidate_sources=len(catalog),
         pilot_questions=len(public),matched_source_target_pairs=len(conflicts),requested_primary_sources=len(all_requested),
         historical_sources_underlying_published_cards=len(all_sources),stages=stages))
@@ -239,6 +247,7 @@ def audit_pilot():
             require(not any(rel['gauges'].values()) and not rel['port_listeners'] and not rel['owned_gpu_pids'],
                     'Compact operation service still active')
         output[stage]=dict(scores=results['scores'],histories=len(cards),categories=dict(outcomes),
+                  root_changes=root_changes(vr.read(folder/'details.json')),
                   kept=sum(bool(c['materials']) for c in cards.values()),
                   exposure={a:sum(bool(v[a]['materials']) for v in pub.values()) for a in trial.ARMS},
                   distinct_online_checks=len({r['call'] for opts in pub.values() for r in opts.values()}),
