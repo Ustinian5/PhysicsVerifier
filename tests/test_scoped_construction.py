@@ -6,6 +6,8 @@ from scripts.release_scoped_libraries import materialize
 from scripts import review_scoped_publication as publication
 from scripts import check_scoped_attribution as attribution
 from scripts import resolve_scoped_disagreements as resolution
+from scripts import compare_scoped_observables as observables
+from scripts import build_measured_scoped_libraries as measured
 
 
 def test_corroboration_requires_a_real_independent_line():
@@ -67,3 +69,18 @@ def test_only_a_completed_conflicting_review_can_be_arbitrated():
     assert resolution.disagreement(dict(admitted=False,subject={'status':'correct_or_corrected'},test=None))
     assert resolution.disagreement(dict(admitted=False,subject={'status':'error_stands'},test={'check':'fails_to_test'}))
     assert not resolution.admits(dict(source='correct_or_superseded',entry='discriminating'))
+
+
+def test_different_observables_or_a_counterexample_cannot_support_a_transfer():
+    assert observables.admits(dict(comparison='contradiction',check='sound'))
+    assert not observables.admits(dict(comparison='different_observables',check='sound'))
+    assert not observables.admits(dict(comparison='contradiction',check='counterexample'))
+    assert not observables.admits(None)
+
+
+def test_applicability_and_source_comparison_have_separate_evidence():
+    check={'decision':'keep'}; pair={'comparison':'contradiction','check':'undetermined'}
+    assert measured.admitted(check,pair)
+    assert not measured.admitted(check,dict(pair,comparison='consistent'))
+    assert not measured.admitted({'decision':'revise'},pair)
+    assert not measured.admitted(None,pair)
