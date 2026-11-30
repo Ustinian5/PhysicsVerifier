@@ -15,11 +15,22 @@ class OwnerFinished(Exception):
     pass
 
 
+def first_two(folder,ctx):
+    rows=trial.vr.read(folder/'public.json')
+    def one(sid):
+        r=rows[sid]
+        kept,trace=merge.select(folder,r['problem'],r['pure'],r['additional'],ctx)
+        return dict(diagnoses=r['pure']+kept,trace=trace)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        data=dict(zip(rows,pool.map(one,rows)))
+    trial.write(folder/'second_reader.json',data)
+
+
 def share_active_generation(job,folder):
     """Dispatch genuine missing requests to this trial's own live final reader during GPU contention."""
     from transformers import AutoTokenizer
     step=job=='step'
-    publication=(folder/'replication' if step else folder)/'publication.json'
+    publication=(folder/'replication' if step else folder)/('second_reader.json' if job=='prime' else 'publication.json')
     if publication.exists():
         return
     runs=sorted(trial.FINAL.glob('service_run_*/deployment.json'),key=lambda f:f.stat().st_mtime)
@@ -75,6 +86,8 @@ def share_active_generation(job,folder):
                 try:
                     if step:
                         trial.trial.generate('replication',ctx)
+                    elif job=='prime':
+                        first_two(folder,ctx)
                     else:
                         merge.generate(job,ctx)
                 except OwnerFinished:
@@ -83,18 +96,20 @@ def share_active_generation(job,folder):
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('job',choices=('step','calibration','replication'))
+    cli.add_argument('job',choices=('step','calibration','replication','prime'))
     cli.add_argument('--share-final',action='store_true')
     args=cli.parse_args()
     trial.node.node()
     step=args.job=='step'
-    folder=trial.STEP if step else merge.OUT/args.job
+    folder=trial.STEP if step else merge.OUT/('replication' if args.job=='prime' else args.job)
+    supervisor=folder/'first_two_worker' if args.job=='prime' else folder
+    supervisor.mkdir(parents=True,exist_ok=True)
     signature=trial.vr.sha(folder/'plan.json')
     rank=(6,5,4,7) if step else (4,7,5,6)
     runtime=trial.p.final.base.runtime
-    with trial.p.final.base.r.run_lock(folder/'resume.lock'):
-        runtime.wait_detached(folder,signature)
-        accepted=trial.vr.read(folder/'disconnect_acceptance.json')
+    with trial.p.final.base.r.run_lock(supervisor/'resume.lock'):
+        runtime.wait_detached(supervisor,signature)
+        accepted=trial.vr.read(supervisor/'disconnect_acceptance.json')
         if args.job=='replication':
             # The new blinded publication must already be immutable before a reader compares its claims.
             while not (trial.STEP/'replication/results.json').is_file():
@@ -104,8 +119,8 @@ def main():
         if args.share_final:
             share_active_generation(args.job,folder)
         def same_supervisor(path,sig):
-            trial.require(path==folder and sig==signature and accepted==trial.vr.read(path/'disconnect_acceptance.json')
-                          and all(accepted[k]==v for k,v in trial.vr.read(path/'disconnect_ready.json').items())
+            trial.require(path==folder and sig==signature and accepted==trial.vr.read(supervisor/'disconnect_acceptance.json')
+                          and all(accepted[k]==v for k,v in trial.vr.read(supervisor/'disconnect_ready.json').items())
                           and runtime.process_identity(accepted['pid'])==accepted['process_start'],
                           'Fresh detached acceptance no longer covers this supervisor')
         underlying=trial.runtime
@@ -130,6 +145,14 @@ def main():
                 return
             with patch.object(trial,'TRIAL_FILES',merge.CODE),patch.object(trial.trial,'OUT',folder), \
                     trial.runtime(folder,rank,18337) as (ctx,open_service):
+                if args.job=='prime':
+                    if not (folder/'second_reader.json').is_file():
+                        try:
+                            first_two(folder,ctx)
+                        except trial.wire.MissingResponse:
+                            open_service()
+                            first_two(folder,ctx)
+                    return
                 if not (folder/'publication.json').is_file():
                     try:
                         merge.generate(args.job,ctx)
