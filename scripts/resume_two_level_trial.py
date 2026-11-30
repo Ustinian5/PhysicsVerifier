@@ -44,10 +44,29 @@ def share_active_generation(job,folder):
                   and deployment['fixed_date']==trial.node.CHECK_DATE and deployment['model']==model
                   and port==18083,'Different service owner or model')
     url=f'http://127.0.0.1:{port}/v1'
+    spare_since={}
+    sampled=[0.0]
+    moving=[False]
+    def spare_ready():
+        now=time.monotonic()
+        if not step or moving[0] or now-sampled[0]<20:
+            return moving[0]
+        sampled[0]=now
+        snapshot=trial.node.host.resources()
+        for gpu in (6,5,4,7):
+            if gpu==int(deployment['gpu_index']):
+                continue
+            subset=dict(snapshot,gpus=[r for r in snapshot['gpus'] if int(r[0])==gpu])
+            if trial.node.host.idle_card(subset):
+                if now-spare_since.setdefault(gpu,now)>=60:
+                    moving[0]=True
+            else:
+                spare_since.pop(gpu,None)
+        return moving[0]
     def available():
         return (not (trial.FINAL/'results.json').is_file() and not (proof.parent/'release.json').is_file()
                 and trial.p.final.base.runtime.process_identity(deployment['pid'])==deployment['start']
-                and trial.node.host.owned_listener(deployment['pid']))
+                and trial.node.host.owned_listener(deployment['pid']) and not spare_ready())
     with patch.object(trial.node.host,'PORT',port),trial.p.final.base.r.run_lock(folder/'active.lock'):
         if not available():
             return
