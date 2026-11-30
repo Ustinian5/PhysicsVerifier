@@ -2,7 +2,8 @@
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager, nullcontext
+import fcntl
 from pathlib import Path
 import re
 import time
@@ -23,6 +24,8 @@ ARMS = ('empty', *p.policy.ARMS)
 REP = {'case_rag':'case','flat_skills':'skill','rule_tree':'rule'}
 BUDGET = {'outline':4096,'build':4096,'check':6144}
 CODE = (Path(method.__file__),Path(__file__),Path(__file__).with_name('score_step_transfer.py'))
+PLAN = OUT/'plan.json'
+OUTLINE_RECOVERY = 12288
 
 
 def document(key, title, text):
@@ -71,14 +74,23 @@ def freeze():
                             experience_sha256=vr.sha(path))
     require(all(isinstance(v['topic'],str) and '/' in v['topic'] for v in catalog.values()), 'Unknown taxonomy')
     write(OUT/'catalog.json',catalog)
+    calibration = vr.read(OUT/'development/outlines.json')
+    first_length = sum(v['status']=='content_failure' and vr.read(OUT/'development/outline/items'/
+                       v['key']/'raw.json')['choices'][0]['finish_reason']=='length' for v in calibration.values())
+    require(len(calibration)==12 and first_length==4,'Unexpected development calibration')
     spec = dict(cohorts=vr.sha(OUT/'cohorts.json'), public=vr.sha(OUT/'public.json'), catalog=vr.sha(OUT/'catalog.json'),
         source_cases_sha256=vr.sha(cases_file),reference_inputs=vr.sha(source/'inputs.json'),
         archived_baseline=vr.sha(OUT/'baseline.json'),judge=judge.contract(),arms=list(ARMS),budget=BUDGET,
         model=wire.MODEL, date=node.CHECK_DATE, temperature=0,top_p=1,reasoning_effort='medium',
+        calibration=dict(first_plan=vr.sha(OUT/'design.json'),first_outlines=vr.sha(OUT/'development/outlines.json'),
+            length_failures=first_length,scored_before_amendment=False),
+        outline_recovery=dict(only_on='length',max_tokens=OUTLINE_RECOVERY,maximum_extra_calls=1),
+        scheduling=dict(max_concurrent_sequences=4,development_port=PORT,confirmation_port=18083,
+                        scoring_order=['development','confirmation']),
         files={f.name:vr.sha(f) for f in CODE},
         recipe='Problem-only checkpoints. Flat case and skill search the original error operation index. Tree routes domain then topic to leaves. Up to two primary historical families and one distinct same-topic historical peer per primary. Build only requested cards, solely from construction inputs. Append grounded diagnoses to frozen pure.',
         analysis='Score 12 development then 36 prespecified confirmation questions using one unchanged recipe. Paired question-level F1 contrasts vs frozen pure and equal-budget empty. A clear effect requires at least +5 F1 points and paired 95% interval above zero. For a bank-specific claim examine the contrast vs empty; all three arms are reported. No selection by confirmation scores.')
-    write(OUT/'design.json',spec)
+    write(PLAN,spec)
 
 
 class Index:
@@ -154,12 +166,22 @@ def source_packet(sid, catalog, rows):
         previous_findings=[{k:r[k] for k in ('message','correction','line_start','line_end')} for r in findings])
 
 
-def emit(folder, stage, data, prompt, schema, ctx):
-    body = wire.make_body(prompt,data,schema,BUDGET[stage])
+@contextmanager
+def builder_lock(tag):
+    lock=OUT/'build'/'locks'/(tag+'.lock')
+    lock.parent.mkdir(parents=True,exist_ok=True)
+    with lock.open('a+') as handle:
+        fcntl.flock(handle,fcntl.LOCK_EX)
+        yield
+
+
+def emit(folder, stage, data, prompt, schema, ctx, limit=None):
+    body = wire.make_body(prompt,data,schema,limit or BUDGET[stage])
     tag = vr.digest(body)
     dest = folder/stage
     require(not p.SENSITIVE.search(wire.compact(data)), 'Ineligible material in actual model input')
-    wire.one(dest,(tag,body),ctx.client,ctx.url,ctx.tokenizer,lambda v:check_shape(v,schema),OUT/'STOP')
+    with builder_lock(tag) if stage=='build' else nullcontext():
+        wire.one(dest,(tag,body),ctx.client,ctx.url,ctx.tokenizer,lambda v:check_shape(v,schema),OUT/'STOP')
     path = dest/'items'/tag/'result.json'
     rec = vr.read(path)
     value = rec.get('output') or {}
@@ -178,18 +200,24 @@ def generate(stage, ctx):
     ids = [item['id'] for item in cohort]
     def outline(sid):
         row = public[sid]
-        return emit(folder,'outline',{k:row[k] for k in ('question','context')},
-                    method.OUTLINE,method.OUTLINE_SCHEMA,ctx)
+        packet = {k:row[k] for k in ('question','context')}
+        first = emit(folder,'outline',packet,method.OUTLINE,method.OUTLINE_SCHEMA,ctx)
+        if first['status']=='content_failure':
+            raw = vr.read(folder/'outline/items'/first['key']/'raw.json')
+            if raw['choices'][0]['finish_reason']=='length':
+                retry = emit(folder,'outline',packet,method.OUTLINE,method.OUTLINE_SCHEMA,ctx,OUTLINE_RECOVERY)
+                return dict(retry,first_length_key=first['key'])
+        return first
     with ThreadPoolExecutor(max_workers=5) as workers:
         outlines = dict(zip(ids,workers.map(outline,ids)))
-        write(folder/'outlines.json',outlines)
+        write(folder/'checkpoints.json',outlines)
         selection = {}
         for sid,rec in outlines.items():
             value = rec['output']
             phrases = [q for q in value.get('queries',[]) if re.search('[A-Za-z]',q) and not re.search('[\u3400-\u9fff]',q)]
             query = ' '.join(phrases) or public[sid]['question']
             selection[sid] = dict(flat=index.select(query),tree=index.select(query,tree=True))
-        write(folder/'selection.json',selection)
+        write(folder/'routes.json',selection)
         needed = sorted({s for options in selection.values() for sel in options.values() for s in sel['ids']})
         def build(sid):
             peer = index.peer(sid)
@@ -223,59 +251,81 @@ def generate(stage, ctx):
         ds,rejections = method.publish(rec['output'],public[sid]['prediction'])
         publication.setdefault(sid,{})[arm] = dict(link,call=rec['key'],status=rec['status'],
                                                   diagnoses=ds, rejected=rejections)
-    write(folder/'publication.json',dict(design=vr.sha(OUT/'design.json'),questions=publication))
+    write(folder/'publication.json',dict(design=vr.sha(PLAN),questions=publication))
 
 
-def execute():
+def execute(stage):
     from types import SimpleNamespace
     from transformers import AutoTokenizer
     from scripts import score_step_transfer as score
     node.node()
-    spec = vr.read(OUT/'design.json')
-    signature = vr.sha(OUT/'design.json')
+    spec = vr.read(PLAN)
+    signature = vr.sha(PLAN)
     require(spec['judge']==judge.contract() and spec['files']=={f.name:vr.sha(f) for f in CODE}
             and all(vr.sha(OUT/(k+'.json'))==spec[k] for k in ('public','catalog','cohorts')), 'Changed pilot design')
     ctx = SimpleNamespace(url='',tokenizer=AutoTokenizer.from_pretrained(node.host.HOT/'models/gpt-oss-120b',local_files_only=True))
-    with p.final.base.r.run_lock(OUT/'active.lock'), ExitStack() as stack:
-        p.final.base.runtime.wait_detached(OUT,signature)
+    folder=OUT/stage
+    runner=OUT/'workers'/stage
+    runner.mkdir(parents=True,exist_ok=True)
+    with p.final.base.r.run_lock(runner/'active.lock'), ExitStack() as stack:
+        p.final.base.runtime.wait_detached(runner,signature)
         ctx.client=stack.enter_context(httpx.Client(trust_env=False))
         stack.enter_context(patch.object(wire,'DATE',node.CHECK_DATE))
-        url = f'http://127.0.0.1:{PORT}/v1'
+        port = spec['scheduling'][stage+'_port']
+        url = f'http://127.0.0.1:{port}/v1'
+        cluster = ExitStack()
+        stack.callback(cluster.close)
         def open_service():
             if ctx.url:
                 return
+            cards = (6,5) if stage=='development' else (7,4)
             while True:
                 require(not (OUT/'STOP').exists(),'Stop requested')
                 snap=node.host.resources()
-                gpu=next((g for g in (6,7,4,5) if node.host.idle_card(dict(snap,gpus=[v for v in snap['gpus'] if int(v[0])==g]))),None)
+                gpu=next((g for g in cards if node.host.idle_card(dict(snap,gpus=[v for v in snap['gpus'] if int(v[0])==g]))),None)
                 if gpu is not None:
                     break
                 time.sleep(20)
             plan=dict(configuration_sha256=signature,configuration=dict(api_base=url,fixed_harmony_date=node.CHECK_DATE))
-            stack.enter_context(patch.object(native,'OUT',OUT))
-            stack.enter_context(patch.object(native,'PORT',PORT))
-            stack.enter_context(native.service(plan,gpu))
+            original = node.host.service_script
+            def batched(cfg):
+                script, paths = original(cfg)
+                require(script.count('--max-num-seqs 1 ')==1,'Different original batch limit')
+                return script.replace('--max-num-seqs 1 ','--max-num-seqs 4 '),paths
+            service_dir=runner/('service_run_'+str(len(list(runner.glob('service_run_*')))+1))
+            service_dir.mkdir()
+            cluster.enter_context(patch.object(node.host,'service_script',batched))
+            cluster.enter_context(patch.object(native,'OUT',service_dir))
+            cluster.enter_context(patch.object(native,'PORT',port))
+            cluster.enter_context(native.service(plan,gpu))
             ctx.url=url
-        for name in ('development','confirmation'):
-            folder=OUT/name
-            if not (folder/'publication.json').exists():
-                try:
-                    generate(name,ctx)
-                except wire.MissingResponse:
-                    open_service()
-                    generate(name,ctx)
-            if not (folder/'results.json').exists():
-                score.run(name,url,open_service)
-    write(OUT/'completed.json',dict(design=signature,results={s:vr.sha(OUT/s/'results.json') for s in ('development','confirmation')}))
+        if not (folder/'publication.json').exists():
+            try:
+                generate(stage,ctx)
+            except wire.MissingResponse:
+                open_service()
+                generate(stage,ctx)
+        if stage=='confirmation' and not (OUT/'development/results.json').is_file():
+            cluster.close()
+            ctx.url=''
+            while not (OUT/'development/results.json').is_file():
+                require(not (OUT/'STOP').exists(),'Stop requested before confirmation scoring')
+                time.sleep(10)
+        if not (folder/'results.json').exists():
+            score.run(stage,url,open_service)
+    write(runner/'completed.json',dict(design=signature,result=vr.sha(folder/'results.json')))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('freeze','run','confirm'))
-    action=parser.parse_args().action
-    if action=='freeze':
+    parser.add_argument('stage',nargs='?',choices=('development','confirmation'))
+    args=parser.parse_args()
+    if args.action=='freeze':
         freeze()
-    elif action=='confirm':
-        node.confirm(OUT,vr.sha(OUT/'design.json'))
+    elif not args.stage:
+        parser.error('run and confirm require a stage')
+    elif args.action=='confirm':
+        node.confirm(OUT/'workers'/args.stage,vr.sha(PLAN))
     else:
-        execute()
+        execute(args.stage)

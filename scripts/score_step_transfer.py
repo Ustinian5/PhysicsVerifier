@@ -39,8 +39,8 @@ def evaluate(job):
 def run(stage,url,open_service):
     folder = OUT/stage
     release = vr.read(folder/'publication.json')
-    require(release['design']==vr.sha(OUT/'design.json'),'Unbound new diagnoses')
-    cfg = vr.read(OUT/'design.json')['judge']
+    require(release['design']==vr.sha(OUT/'plan.json'),'Unbound new diagnoses')
+    cfg = vr.read(OUT/'plan.json')['judge']
     require(cfg==judge.contract(),'Different step judge')
     source = release['questions']
     order = [r['id'] for r in vr.read(OUT/'cohorts.json')['splits'][stage]]
