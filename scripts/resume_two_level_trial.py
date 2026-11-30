@@ -1,7 +1,6 @@
 """Resume a frozen node14 trial after shared GPU contention, with one detached supervisor."""
 import argparse
 from contextlib import contextmanager
-from pathlib import Path
 import time
 from unittest.mock import patch
 
@@ -22,6 +21,12 @@ def main():
     with trial.p.final.base.r.run_lock(folder/'resume.lock'):
         runtime.wait_detached(folder,signature)
         accepted=trial.vr.read(folder/'disconnect_acceptance.json')
+        if args.job=='replication':
+            # The new blinded publication must already be immutable before a reader compares its claims.
+            while not (trial.STEP/'replication/results.json').is_file():
+                trial.require(not (folder/'STOP').exists() and not (trial.STEP/'STOP').exists(),
+                              'Checkpoint extension or duplicate review stopped')
+                time.sleep(20)
         def same_supervisor(path,sig):
             trial.require(path==folder and sig==signature and accepted==trial.vr.read(path/'disconnect_acceptance.json')
                           and all(accepted[k]==v for k,v in trial.vr.read(path/'disconnect_ready.json').items())
