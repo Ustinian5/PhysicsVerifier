@@ -1,5 +1,6 @@
 """Run compact, source-anchored presentations of the frozen BM25 cases on node14."""
 import argparse
+from contextlib import contextmanager, ExitStack
 import hashlib
 import json
 from pathlib import Path
@@ -66,7 +67,8 @@ def bind():
 
 
 def population(cfg):
-    rows = [r for r in vr.read(OUT/'inputs.json') if r['id'] in set(cfg['sample_ids'])]
+    ids = set(cfg['sample_ids'])
+    rows = [r for r in vr.read(OUT/'inputs.json') if r['id'] in ids]
     controls = cfg['controls']
     require([r['id'] for r in rows] == cfg['sample_ids'] and len(rows) == 99
             and len({r['id'] for r in rows + controls}) == 105, 'Different fixed controls or test questions')
@@ -165,6 +167,23 @@ def publish(plan, delivery):
     return report
 
 
+@contextmanager
+def available_service(gpu, signature, cfg):
+    with ExitStack() as stack:
+        while True:
+            require(not (OUT/'STOP').exists(), 'STOP requested')
+            try:
+                endpoint = stack.enter_context(replica_service(
+                    OUT, gpu, full.judge.PORT, OUT/'STOP', signature, cfg['fixed_harmony_date']))
+                break
+            except RuntimeError as exc:
+                if str(exc) != 'Another runner holds the experiment lock':
+                    raise
+                vr.atomic(OUT/'service_status.json', dict(state='waiting_for_service_lock', gpu=gpu, unix=time.time()))
+                time.sleep(20)
+        yield endpoint
+
+
 def run(gpu):
     node.node()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -179,7 +198,7 @@ def run(gpu):
             with patch.object(base.p, 'REFERENCE_TOKEN_CAP', cfg['limits']['context_window']):
                 delivery = preview(plan, groups, memory, tok)
                 if not (OUT/'step_judge_first_pass/first_pass.json').exists():
-                    with replica_service(OUT, gpu, full.judge.PORT, OUT/'STOP', sig, cfg['fixed_harmony_date']) as endpoint, \
+                    with available_service(gpu, sig, cfg) as endpoint, \
                             httpx.Client(trust_env=False) as client:
                         models = client.get(endpoint+'/models').raise_for_status().json()['data']
                         require(endpoint == cfg['api_base'] and len(models) == 1 and models[0]['id'] == cfg['model']['model']
@@ -201,7 +220,7 @@ def run(gpu):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['run', 'confirm'])
-    parser.add_argument('--gpu', type=int, choices=[4, 5, 6, 7], default=5)
+    parser.add_argument('--gpu', type=int, choices=[4, 5, 6, 7], default=4)
     args = parser.parse_args()
     if args.action == 'run':
         run(args.gpu)
