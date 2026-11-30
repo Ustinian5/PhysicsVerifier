@@ -16,6 +16,7 @@ OUT = build.ROOT/'readout32'
 MATERIALS = build.ROOT/'library/materials'
 HISTORY = judge.WORK/'step_formal'
 ARMS = ('case_rag','flat_skills','rule_tree')
+GPUS = dict(zip(ARMS,(5,6,7)))
 
 
 def prepare():
@@ -36,7 +37,8 @@ def prepare():
     cfg.update(arms=c['arms'],prepare_arms=list(ARMS),sample_ids=selected,
                cohort={'evaluated_questions':len(selected),'parent':c['cohort']},
                parent_step_plan_sha256=paired.STEP_PLAN,material_release_sha256=sha(MATERIALS/'release.json'),
-               selection_sha256=sha(OUT/'cohort.json'),human_gold=False)
+               selection_sha256=sha(OUT/'cohort.json'),human_gold=False,
+               checker_endpoints={a:f'http://127.0.0.1:{18330+g}/v1' for a,g in GPUS.items()})
     if c['online_reference_visible'] or cfg['reference_token_cap']!=8192 or cfg['max_items']!=6:
         raise ValueError('Different online protocol')
     plan=dict(configuration=cfg,configuration_sha256=step.vr.digest(cfg))
@@ -44,6 +46,9 @@ def prepare():
     # The archived exporter authenticates all query prefixes. The checker consumes only registered IDs.
     for arm in ARMS:
         root=OUT/'arms'/arm
+        arm_cfg=dict(cfg,api_base=cfg['checker_endpoints'][arm],prepare_arms=[arm],
+                     study_sha256=plan['configuration_sha256'])
+        freeze(root/'plan.json',dict(configuration=arm_cfg,configuration_sha256=step.vr.digest(arm_cfg)))
         paired.link_frozen(root/'inputs.json',HISTORY/'inputs.json')
         paired.step_prefixes(root,HISTORY,old)
         (root/'formal'/arm).mkdir(parents=True,exist_ok=True)
@@ -53,7 +58,7 @@ def prepare():
 
 def check_arm(arm,phase):
     root=OUT/'arms'/arm
-    cfg=read(OUT/'plan.json')
+    cfg=read(root/'plan.json')
     c=cfg['configuration']
     tok=prior.tokenizer()
     cls,name={'case_rag':(base.p.FlatMemory,'cases'),'flat_skills':(base.p.FlatMemory,'skills'),
@@ -86,6 +91,28 @@ def check_arm(arm,phase):
     freeze(root/(phase+'_receipt.json'),records)
 
 
+def check_with_service(arm,barrier):
+    root=OUT/'arms'/arm
+    cfg=read(root/'plan.json')
+    service=root/'service_run'
+    service.mkdir(exist_ok=True)
+    gpu=GPUS[arm]
+    try:
+        if (root/'formal_receipt.json').is_file():
+            barrier.wait(timeout=2400)
+            return
+        with build.replica_service(service,gpu,18330+gpu,OUT/'STOP',cfg['configuration_sha256'],
+                                   cfg['configuration']['fixed_harmony_date']) as url:
+            if url!=cfg['configuration']['api_base']:
+                raise ValueError('Unexpected checker endpoint')
+            check_arm(arm,'controls')
+            barrier.wait(timeout=2400)
+            check_arm(arm,'formal')
+    except BaseException:
+        barrier.abort()
+        raise
+
+
 def publication(plan):
     rows, results, _, reference = judge.publication(judge.WORK/'step_pure')
     chosen=plan['configuration']['sample_ids']
@@ -93,9 +120,19 @@ def publication(plan):
     if [r['id'] for r in rows]!=chosen:
         raise ValueError('Blind and judge populations differ')
     results={key:value for key,value in results.items() if key[0] in chosen}
-    judge.reuse.add_knowledge_checks(OUT,plan,rows,results)
+    arm_plans={}
+    for arm in ARMS:
+        root=OUT/'arms'/arm
+        arm_plan=read(root/'plan.json')
+        expected=dict(plan['configuration'],api_base=plan['configuration']['checker_endpoints'][arm],
+                      prepare_arms=[arm],study_sha256=plan['configuration_sha256'])
+        if arm_plan!={'configuration':expected,'configuration_sha256':step.vr.digest(expected)}:
+            raise ValueError('The knowledge arms differ beyond their registered transport and organization')
+        judge.reuse.add_knowledge_checks(root,arm_plan,rows,results)
+        arm_plans[arm]=sha(root/'plan.json')
     coverage=dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
-    return rows,results,coverage,dict(reference,arms=plan['configuration']['arms'],checker_plan_sha256=sha(OUT/'plan.json'))
+    return rows,results,coverage,dict(reference,arms=plan['configuration']['arms'],
+            checker_plan_sha256=sha(OUT/'plan.json'),arm_plan_sha256=arm_plans)
 
 
 def judge_shard(entries):
@@ -181,13 +218,16 @@ def run():
             return
         sig=plan['configuration_sha256']
         base.runtime.wait_detached(OUT,sig)
+        context=multiprocessing.get_context('spawn')
+        if not (OUT/'formal_receipt.json').exists():
+            with context.Manager() as manager, context.Pool(len(ARMS)) as workers:
+                gate=manager.Barrier(len(ARMS))
+                workers.starmap(check_with_service,[(arm,gate) for arm in ARMS])
+            for phase in ('controls','formal'):
+                freeze(OUT/(phase+'_receipt.json'),{a:sha(OUT/'arms'/a/(phase+'_receipt.json')) for a in ARMS})
         with node.service(OUT,4,OUT/'STOP',sig,fixed_date=plan['configuration']['fixed_harmony_date']) as endpoint:
             if endpoint!=plan['configuration']['api_base']:
                 raise ValueError('Unexpected checker service')
-            with multiprocessing.get_context('spawn').Pool(len(ARMS)) as workers:
-                for phase in ('controls','formal'):
-                    workers.starmap(check_arm,[(a,phase) for a in ARMS])
-                    freeze(OUT/(phase+'_receipt.json'),{a:sha(OUT/'arms'/a/(phase+'_receipt.json')) for a in ARMS})
             score(plan,inference=True)
 
 

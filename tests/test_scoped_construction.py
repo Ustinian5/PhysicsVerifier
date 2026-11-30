@@ -3,6 +3,9 @@ import json
 import pytest
 from rule_framework import scoped_experience as prompts, verifier_english as english
 from scripts.release_scoped_libraries import materialize
+from scripts import review_scoped_publication as publication
+from scripts import check_scoped_attribution as attribution
+from scripts import resolve_scoped_disagreements as resolution
 
 
 def test_corroboration_requires_a_real_independent_line():
@@ -33,3 +36,34 @@ def test_multiple_historical_roots_share_one_case_and_bind_both_other_formats():
     assert source['context'] in case['text'] and source['prediction'] in case['text']
     assert 'PRIVATE REFERENCE' not in json.dumps(view) and 'Finding first' not in view['skills'][0]['text']
     assert not taxonomy['domains'][0]['topics'][0]['rules']
+
+
+def test_withheld_publication_cannot_be_returned_as_an_unchanged_rule(tmp_path):
+    from scripts.construction_quality_report import freeze, sha
+    folder=tmp_path/'critic/items/key'
+    for name, value in [('request',{}),('raw',{}),('result',dict(output={'decision':'withhold','reason':'Student was correct.'}))]:
+        freeze(folder/(name+'.json'),value)
+    receipt=dict(key='key',request_sha256=sha(folder/'request.json'),raw_sha256=sha(folder/'raw.json'),
+                 output_sha256=sha(folder/'result.json'))
+    freeze(tmp_path/'review.json',dict(action='keep',card={'title':'Bad transfer'},calls={'critic':receipt}))
+    with pytest.raises(ValueError,match='Final card differs'):
+        publication.verified(tmp_path,{'title':'Bad transfer'})
+
+
+def test_corrected_student_or_an_invalid_alternative_cannot_publish():
+    subject={'status':'error_stands'}
+    test={'owner':'student','same_error':True,'check':'discriminates'}
+    assert attribution.admits(subject,test)
+    assert not attribution.admits({'status':'correct_or_corrected'},test)
+    assert not attribution.admits(subject,dict(test,owner='reference_or_commentator'))
+    assert not attribution.admits(subject,dict(test,same_error=False))
+    assert not attribution.admits(subject,dict(test,check='also_rejects_correct'))
+    assert not attribution.admits(subject,None)
+
+
+def test_only_a_completed_conflicting_review_can_be_arbitrated():
+    assert not resolution.disagreement(dict(admitted=False,subject=None,test=None))
+    assert not resolution.disagreement(dict(admitted=False,subject={'status':'error_stands'},test=None))
+    assert resolution.disagreement(dict(admitted=False,subject={'status':'correct_or_corrected'},test=None))
+    assert resolution.disagreement(dict(admitted=False,subject={'status':'error_stands'},test={'check':'fails_to_test'}))
+    assert not resolution.admits(dict(source='correct_or_superseded',entry='discriminating'))

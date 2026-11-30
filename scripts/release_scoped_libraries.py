@@ -93,6 +93,32 @@ def publish(stage):
         raise ValueError('Incomplete construction')
     rows=build.corpus()
     approved=[]
+    review_choice=read(build.ROOT/'publication_choice.json')
+    reviewed=folder/'publication_review'
+    review_files={}
+    if review_choice['apply_review']:
+        review_summary=read(reviewed/'summary.json')
+        if (review_summary['plan_sha256']!=sha(reviewed/'plan.json')
+                or read(reviewed/'plan.json')['parent_plan']!=sha(folder/'plan.json')):
+            raise ValueError('Publication review is bound to different candidates')
+        review_files=review_summary['results']
+    attribution_files={}
+    if review_choice.get('apply_attribution'):
+        evidence_dir=folder/'attribution'
+        summary_file=read(evidence_dir/'summary.json')
+        if (not review_files or summary_file['plan_sha256']!=sha(evidence_dir/'plan.json')
+                or read(evidence_dir/'plan.json')['prior_sha256']!=sha(reviewed/'summary.json')):
+            raise ValueError('Independent source check belongs to another publication')
+        attribution_files=summary_file['results']
+    resolution_files={}
+    if review_choice.get('resolve_disagreements'):
+        resolution=folder/'resolution'
+        resolved=read(resolution/'summary.json')
+        if (not attribution_files or resolved['plan_sha256']!=sha(resolution/'plan.json') or
+                read(resolution/'plan.json')['parent']!=sha(folder/'attribution/summary.json')):
+            raise ValueError('Arbitration belongs to a different source review')
+        resolution_files=resolved['results']
+    candidate_count=0
     for key, root in plan['roots'].items():
         path=folder/'items'/key/'result.json'
         item=read(path)
@@ -108,6 +134,7 @@ def publish(stage):
             decoded[name]=response.get('output')
         decision=item['decisions'][variant]
         if decision and decision['decision']=='transfer':
+            candidate_count+=1
             build.scope.validate_output(decision)
             if variant in ('bounded','bounded_checked') and (decoded['challenge']['decision']=='withhold'
                     or decoded['witness']['decision']!='supported' or decision['finding']!=decoded['witness']['finding']
@@ -119,7 +146,37 @@ def publish(stage):
                         or decoded['source_application']['decision']!='violation'
                         or decoded['valid_application']['decision']!='consistent'):
                     raise ValueError('A released rule differs from its witnessed model outputs')
-            approved.append((key,dict(item,decision=decision),sha(path)))
+            evidence=sha(path)
+            if review_choice['apply_review']:
+                from scripts.review_scoped_publication import verified
+                name='items/'+key
+                verdict=verified(reviewed/name,decision['card'])
+                if sha(reviewed/name/'review.json')!=review_files[name] or verdict['candidate_sha256']!=evidence:
+                    raise ValueError('Reviewed material differs from the construction candidate')
+                if verdict['card'] is None:
+                    continue
+                evidence=review_files[name]
+                decision=dict(decision,card=verdict['card'])
+                build.scope.validate_output(decision)
+                if attribution_files:
+                    from scripts.check_scoped_attribution import verified as verified_attribution
+                    attribution=folder/'attribution'/name
+                    if sha(attribution/'assessment.json')!=attribution_files[name]:
+                        raise ValueError('Independent source assessment changed')
+                    evidence=attribution_files[name]
+                    if not verified_attribution(attribution,reviewed/name/'review.json'):
+                        if not review_choice.get('resolve_disagreements'):
+                            continue
+                        from scripts.resolve_scoped_disagreements import disagreement, verified as verified_resolution
+                        if not disagreement(read(attribution/'assessment.json')):
+                            continue
+                        arbitration=folder/'resolution'/name
+                        if sha(arbitration/'resolution.json')!=resolution_files[name]:
+                            raise ValueError('Arbitration changed')
+                        if not verified_resolution(arbitration,attribution/'assessment.json'):
+                            continue
+                        evidence=resolution_files[name]
+            approved.append((key,dict(item,decision=decision),evidence))
     views=materialize(rows,read(build.SOURCE/'taxonomy.json'),approved)
     out=folder/'materials'
     hits=isolation(views)
@@ -130,7 +187,10 @@ def publish(stage):
         freeze(out/(name+'.json'),value)
     files={name:sha(out/(name+'.json')) for name in [*views,'isolation']}
     freeze(out/'release.json',dict(stage=stage,variant=variant,plan_sha256=summary['plan_sha256'],files=files,
-           publisher_sha256=sha(Path(__file__)),
+           publisher_sha256=sha(Path(__file__)),publication_choice_sha256=sha(build.ROOT/'publication_choice.json'),
+           reviewed_before_publication=review_choice['apply_review'],construction_candidates=candidate_count,
+           independent_attribution=review_choice.get('apply_attribution',False),
+           resolved_disagreements=review_choice.get('resolve_disagreements',False),
            reviewed_sources=len({r['source'] for r in plan['roots'].values()}), reviewed_roots=summary['roots'],
            admitted_cases=len(views['cases']),admitted_roots=len(approved),human_gold=False))
 
