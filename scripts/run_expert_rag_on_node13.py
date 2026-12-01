@@ -92,12 +92,41 @@ class Exchange:
                               request=httpx.Request('POST', url))
 
 
+def bind_checkpoint_cache(folder, directory):
+    """Bind a read-only physical copy to the exact original 26-file checkpoint."""
+    manifest = read(folder/'manifest.json')
+    require(socket.gethostname().split('.')[0]=='node13' and directory.is_absolute() and
+            directory != Path(manifest['model']), 'Expected a separate node13-readable checkpoint')
+    weights = manifest['weights']
+    require(set(weights)=={p.name for p in directory.iterdir()}, 'Cached checkpoint file inventory differs')
+    stats = {}
+    for name, original in weights.items():
+        path=directory/name
+        st=path.stat()
+        require(path.is_file() and st.st_size==original['bytes'] and host.vr.sha(path)==original['sha256'] and
+                path.stat().st_mtime_ns==st.st_mtime_ns, 'Invalid cached checkpoint file: '+name)
+        stats[name]=dict(bytes=st.st_size,mtime_ns=st.st_mtime_ns)
+    worker='scripts/run_expert_rag_on_node13.py'
+    host.final.immutable(folder/'checkpoint_cache.json',dict(model=manifest['model'],directory=str(directory),
+        manifest=host.vr.sha(folder/'manifest.json'),weights=weights,auditor_weight_stat_snapshot=stats,
+        previous_worker_sha256=manifest['files'][worker],worker_sha256=host.vr.sha(REPO13/worker)))
+
+
 def validate_worker(folder, manifest):
     require(Path(sys.prefix)==ENV13 and socket.gethostname().split('.')[0]=='node13', 'Wrong node or conda prefix')
     require(manifest['port']==PORT and manifest['date']=='2026-11-03' and
             manifest['model']=='/slow_share/jinjianhan/models/gpt-oss-120b', 'Unexpected model configuration')
     require(all(importlib.metadata.version(k)==v for k,v in manifest['versions'].items()), 'Inference software drift')
-    for name, value in manifest['files'].items():
+    files = dict(manifest['files'])
+    cache_path = folder/'checkpoint_cache.json'
+    cache = read(cache_path) if cache_path.is_file() else None
+    if cache:
+        require(cache['manifest']==host.vr.sha(folder/'manifest.json') and cache['weights']==manifest['weights'] and
+                cache['model']==manifest['model'], 'Cached checkpoint belongs to a different study or model')
+        name = 'scripts/run_expert_rag_on_node13.py'
+        require(files.get(name)==cache['previous_worker_sha256'], 'Previous worker identity changed')
+        files[name]=cache['worker_sha256']
+    for name, value in files.items():
         require(host.vr.sha(REPO13/name)==value, 'Launcher or parser changed: '+name)
     from vllm.reasoning import ReasoningParserManager
     from rule_framework.vllm_final_reasoning import VerifierFinalReasoning
@@ -106,9 +135,13 @@ def validate_worker(folder, manifest):
     proof = read(folder/'weights_verified.json')
     require(proof['manifest']==host.vr.sha(folder/'manifest.json') and
             set(proof['stats'])==set(manifest['weights']), 'Missing full checkpoint hash verification')
-    for name, (size, mtime) in proof['stats'].items():
-        st = (Path(manifest['model'])/name).stat()
+    directory = Path(cache['directory'] if cache else manifest['model'])
+    stats = {n:(v['bytes'],v['mtime_ns']) for n,v in cache['auditor_weight_stat_snapshot'].items()} if cache else proof['stats']
+    require(set(stats)==set(manifest['weights']), 'Incomplete checkpoint stat inventory')
+    for name, (size, mtime) in stats.items():
+        st = (directory/name).stat()
         require((st.st_size,st.st_mtime_ns)==(size,mtime), 'Checkpoint changed since verification')
+    return cache
 
 
 def validate_body(manifest, body):
@@ -121,7 +154,7 @@ def validate_body(manifest, body):
 
 
 def worker(exchange, work):
-    validate_worker(NODE13, exchange.manifest)
+    checkpoint=validate_worker(NODE13, exchange.manifest)
     while True:
         if exchange.terminal(REQUESTS).exists():
             return
@@ -134,6 +167,17 @@ def worker(exchange, work):
             break
         time.sleep(1)
     script = (REPO13/'scripts/start_oss120b_step_service.sh').read_text()
+    if checkpoint:
+        model=exchange.manifest['model']
+        substitutions={
+            f'root=Path({model!r})':f'root=Path({checkpoint["directory"]!r})',
+            "probe=Path('/slow_share2/huhengyuan/physicsverifier_results/qwen30b_corpus/service/runtime_probe_auditor/manifest.json')":
+                f'probe=Path({str(NODE13/"checkpoint_cache.json")!r})',
+            '--model '+model+' --served-model-name':'--model '+shlex.quote(checkpoint['directory'])+' --served-model-name',
+        }
+        for before,after in substitutions.items():
+            require(script.count(before)==1, 'Unexpected physical checkpoint launcher')
+            script=script.replace(before,after)
     require(script.count('18083')==2 and script.count('--max-num-seqs 1 ')==1 and
             script.rstrip().endswith('--disable-log-requests'), 'Unknown base launcher')
     script = script.replace('18083',str(PORT)).replace('--max-num-seqs 1 ','--max-num-seqs 4 ').rstrip()
@@ -172,6 +216,8 @@ def worker(exchange, work):
         record = dict(pid=proc.pid,start=host.final.base.runtime.process_identity(proc.pid),gpu_uuid=uuid,
                       gpu_index=index,model=exchange.manifest['model'],port=PORT,configuration_sha256=exchange.design,
                       fixed_date=exchange.manifest['date'],preflight=snapshot)
+        if checkpoint:
+            record['checkpoint_cache_sha256']=host.vr.sha(NODE13/'checkpoint_cache.json')
         ready = False
         try:
             host.vr.atomic(work/'deployment.json',record)

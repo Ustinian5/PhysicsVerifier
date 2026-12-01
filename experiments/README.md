@@ -12,7 +12,7 @@
 
 历史候选取自已有 120B 案例。从 982 个合格来源中，仅用测试题面和原问题级查询，对历史题面排序，每题依次预留六个不同题族的来源。按冻结顺序取两位作者都确认有错误的首个来源，保留所有跳过原因。两组都直接收到该案例；空材料对照复用这批题上已有的同预算结果。主比较是专家对生产 120B 的配对 F1 差，按测试题族给出 95% 区间，同时报告两种案例各自对空材料的差值。
 
-服务器实验入口为 `python -m scripts.run_paired_rag_workers`。node14 的 `setup` 冻结样本及请求清单；通过各自的个人目录部署同一 manifest 与私有传输密钥，node13 的 `setup` 校验权重。两端分别托管 `run`，独立重连后执行 `confirm`。结束后在 node14 执行 `verify` 可从原响应离线重放。node14 的结果目录为 `english_blind_verifier/expert_rag_paired/`。node13 个人结果目录的 `expert_rag_paired/expert_api/<请求哈希>/request.json` 是可重新提交至 `/responses` 的完整 JSON，同目录保留响应。两端的交换目录需要让对端可读，传输密钥仅存在各自的个人目录。重放存档响应可以复算原分，重新调用模型可能有采样差异。[运行入口](../scripts/run_paired_rag_workers.py)
+服务器实验入口为 `python -m scripts.run_paired_rag_workers`。node14 的 `setup` 冻结样本及请求清单；通过各自的个人目录部署同一 manifest 与私有传输密钥，node13 的 `setup` 校验权重。两端分别托管 `run`，独立重连后执行 `confirm`。结束后在 node14 执行 `verify` 可从原响应离线重放。node14 的结果目录为 `english_blind_verifier/expert_rag_paired/`。node13 个人结果目录的 `expert_rag_paired/expert_api/<请求哈希>/request.json` 是可重新提交至 `/responses` 的完整 JSON，同目录保留响应。两端的交换目录需要让对端可读，传输密钥仅存在各自的个人目录。重放存档响应可以复算原分，重新调用模型可能有采样差异。[运行入口](../scripts/run_paired_rag_workers.py) · [逐题实收核对和根因得失](../scripts/report_paired_rag.py)
 
 ## RAG 专家案例小试
 
