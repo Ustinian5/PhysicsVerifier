@@ -5,6 +5,46 @@ import json
 from scripts import paired_rag_study as study
 
 
+def verify_transfers(root, pairs):
+    from scripts import run_paired_rag_workers as workers
+    exchange=workers.bridge.Exchange(root/'node13_handoff',1)
+    require, read, digest=study.require,study.read,study.digest
+    archive={}
+    counts={}
+    for stage,subdir in [('check','items'),('merge','items'),('blind_judge','judgments')]:
+        files=list((root/stage/subdir).glob('*/raw.json'))
+        counts[stage]=len(files)
+        for path in files:
+            saved=read(path.parent/'request.json')
+            key=digest(saved.get('request',saved))
+            require(key not in archive,'Duplicate archived verifier request')
+            archive[key]=digest(read(path))
+    transferred={}
+    for path in workers.REQUESTS.glob('request-*.bin'):
+        req=exchange.get(path)
+        require(path.name=='request-'+workers.bridge.signed(req)+'.bin','Transferred verifier request changed')
+        response=exchange.get(workers.RESPONSES/path.name.replace('request-','response-',1))
+        raw=json.loads(response['text'])
+        require(response['status']==200 and raw['model']==exchange.manifest['model'],'Unknown verifier response')
+        transferred[digest(req)]=digest(raw)
+    require(archive==transferred and len(archive)==len(list(workers.RESPONSES.glob('response-*.bin'))),
+            'Two-node verifier responses do not reconcile')
+    traced={}
+    for pair in pairs.values():
+        for candidate in pair['history']:
+            path=root/'sources'/(candidate['source']+'.json')
+            if path.is_file():
+                for item in read(path)['traces']:
+                    traced[item['request']]=item.get('response',item.get('transport_receipt'))
+    source_requests={}
+    for path in workers.REQUESTS.glob('author-*.bin'):
+        key=digest(exchange.get(path))
+        require(path.name=='author-'+key+'.bin','Transferred expert request changed')
+        source_requests[key]=digest(exchange.get(workers.RESPONSES/path.name))
+    require(traced==source_requests,'Source evidence does not match the expert API transfers')
+    return dict(verifier=counts,expert=len(traced))
+
+
 def report():
     root, read, sha, digest, require = study.OUT, study.read, study.sha, study.digest, study.require
     plan=study.verify()
@@ -14,15 +54,25 @@ def report():
     outcomes=Counter(step['status'] for pair in pairs.values() for step in pair['history'])
     ranks=Counter(len(pairs[s]['history']) for s in publication)
     receipts={}
+    historical=Counter()
+    check_states={arm:Counter() for arm in study.ARMS}
     for sid,groups in publication.items():
         pair=pairs[sid]
         path=root/'sources'/(pair['source']+'.json')
         require(sha(path)==pair['evidence'], 'Source evidence drift')
-        notes=read(path)['notes']
+        source=read(path)
+        notes=source['notes']
+        ordinary=read(study.SOURCE/'experiences'/(pair['source']+'.json'))['value']['semantic_audit']['key_errors']
+        expert=source['expert_audit']['key_errors']
+        historical['production_findings']+=len(ordinary)
+        historical['expert_findings']+=len(expert)
+        historical['pairs_with_any_overlapping_lines']+=any(
+            a['line_start']<=b['line_end'] and b['line_start']<=a['line_end'] for a in ordinary for b in expert)
         controls=[]
         receipts[sid]={}
         for arm in study.ARMS:
             item=groups[arm]
+            check_states[arm][item['state']]+=1
             folder=root/'check/items'/item['check']
             body=read(folder/'request.json')
             result=read(folder/'result.json')
@@ -65,7 +115,10 @@ def report():
     study.write(root/'delivery.json',dict(plan=sha(root/'plan.json'),paired_results=sha(root/'paired.json'),
         enrolled=len(pairs),both_received=len(publication),distinct_historical_families=len(families),
         source_outcomes=dict(outcomes),selected_rank={str(i):n for i,n in sorted(ranks.items())},
-        paired_requests_equal_outside_case=True,receipts=receipts,roots=changes,sensitivity=sensitivity))
+        check_states={arm:dict(counts) for arm,counts in check_states.items()},
+        historical_findings=dict(historical),
+        paired_requests_equal_outside_case=True,transfers=verify_transfers(root,pairs),
+        receipts=receipts,roots=changes,sensitivity=sensitivity))
 
 
 if __name__=='__main__':

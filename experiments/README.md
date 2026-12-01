@@ -10,9 +10,9 @@
 
 专家通过项目的 Responses API 独立处理生产首审。程序从冻结的 120B 原始请求重建英文提示、历史原答行号、官方分问答案、已有背景、评分点和源单位，逐字核对后送出。两边均使用 medium、原输出上限、生产结构校验以及至多一次结构修复。专家请求中没有 120B 的审查意见。每次调用保留请求、响应、模型身份和哈希，允许两位作者对是否存在错误得出不同结论。[生产提示](../rule_framework/build_review_prompt.txt) · [构造请求、校验与案例发布](../scripts/paired_rag_study.py)
 
-历史候选取自已有 120B 案例。从 982 个合格来源中，仅用测试题面和原问题级查询，对历史题面排序，每题依次预留六个不同题族的来源。按冻结顺序取两位作者都确认有错误的首个来源，保留所有跳过原因。两组都直接收到该案例；空材料对照复用这批题上已有的同预算结果。主比较是专家对生产 120B 的配对 F1 差，按测试题族给出 95% 区间，同时报告两种案例各自对空材料的差值。
+历史候选取自已有 120B 案例。从 982 个合格来源中，仅用测试题面和原问题级查询，对历史题面排序，每题依次预留六个不同题族的来源。按冻结顺序取两位作者都确认有错误的首个来源，保留所有跳过原因。两组都直接收到该案例。空材料对照复用这批题上已有的同预算结果。主比较是专家对生产 120B 的配对 F1 差，按测试题族给出 95% 区间，同时报告两种案例各自对空材料的差值。[36 对题号和历史来源指纹](expert_rag_paired.json) · [结果与适用范围](../docs/项目进展.md#rag-同源专家案例的-36-题配对结果)
 
-服务器实验入口为 `python -m scripts.run_paired_rag_workers`。node14 的 `setup` 冻结样本及请求清单；通过各自的个人目录部署同一 manifest 与私有传输密钥，node13 的 `setup` 校验权重。两端分别托管 `run`，独立重连后执行 `confirm`。结束后在 node14 执行 `verify` 可从原响应离线重放。node14 的结果目录为 `english_blind_verifier/expert_rag_paired/`。node13 个人结果目录的 `expert_rag_paired/expert_api/<请求哈希>/request.json` 是可重新提交至 `/responses` 的完整 JSON，同目录保留响应。两端的交换目录需要让对端可读，传输密钥仅存在各自的个人目录。重放存档响应可以复算原分，重新调用模型可能有采样差异。[运行入口](../scripts/run_paired_rag_workers.py) · [逐题实收核对和根因得失](../scripts/report_paired_rag.py)
+服务器实验入口为 `python -m scripts.run_paired_rag_workers`。node14 的 `setup` 冻结样本及请求清单；通过各自的个人目录部署同一 manifest 与私有传输密钥，node13 的 `setup` 校验权重。两端分别托管 `run`，独立重连后执行 `confirm`。结束后在 node14 执行 `verify` 可从原响应离线重放。node14 的结果目录为 `english_blind_verifier/expert_rag_paired/`。node13 个人结果目录的 `expert_rag_paired/expert_api/<请求哈希>/request.json` 是可重新提交至 `/responses` 的完整 JSON，同目录保留响应。复现某一题时，从 node14 的 `pairs.json` 取该题的 `source`，再从 `sources/<source>.json` 的 `traces` 取每轮请求哈希。`notes` 保存实际给检查器的两篇文本。两端的交换目录需要让对端可读，传输密钥仅存在各自的个人目录。重放存档响应可以复算原分，重新调用模型可能有采样差异。[运行入口](../scripts/run_paired_rag_workers.py) · [逐题实收核对和根因得失](../scripts/report_paired_rag.py)
 
 ## RAG 专家案例小试
 
