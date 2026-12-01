@@ -99,6 +99,10 @@ def validate_worker(folder, manifest):
     require(all(importlib.metadata.version(k)==v for k,v in manifest['versions'].items()), 'Inference software drift')
     for name, value in manifest['files'].items():
         require(host.vr.sha(REPO13/name)==value, 'Launcher or parser changed: '+name)
+    from vllm.reasoning import ReasoningParserManager
+    from rule_framework.vllm_final_reasoning import VerifierFinalReasoning
+    require(ReasoningParserManager.get_reasoning_parser('pv_final_harmony') is VerifierFinalReasoning,
+            'The frozen parser and its token definitions must load before GPU startup')
     proof = read(folder/'weights_verified.json')
     require(proof['manifest']==host.vr.sha(folder/'manifest.json') and
             set(proof['stats'])==set(manifest['weights']), 'Missing full checkpoint hash verification')
@@ -242,9 +246,72 @@ def coordinate(exchange, work):
         host.vr.atomic(p.OUT/'progress.json',dict(state='scored',inference_host='node13',unix=time.time()))
 
 
+def export_release(exchange, work):
+    release = read(work/'release.json')
+    deployment = read(work/'deployment.json')
+    receipt = dict(host='node13',gpu=deployment['gpu_index'],gpu_uuid=deployment['gpu_uuid'],port=deployment['port'],
+        fixed_harmony_date=deployment['fixed_date'],accepted=read(work/'disconnect_acceptance.json')['passed'],
+        weights=read(NODE13/'weights_verified.json')['manifest'],
+        worker_code=host.vr.sha(REPO13/'scripts/run_expert_rag_on_node13.py'),
+        parser_dependency=host.vr.sha(REPO13/'rule_framework/rank_output.py'),
+        release_sha256=host.vr.sha(work/'release.json'),gauges=release['gauges'],
+        owned_gpu_pids=release['owned_gpu_pids'],session_workers=release['session_workers'],
+        port_listeners=release['port_listeners'],released_unix=release['unix'])
+    exchange.put(RESPONSES/f'node13-release-{exchange.attempt}.bin',receipt)
+
+
+def verify(exchange):
+    """Replay solely from evidence and reconcile every remote response with a frozen request."""
+    from transformers import AutoTokenizer
+    from scripts import pilot_expert_rag as p
+    p.t.node.node()
+    require(all(exchange.get(exchange.terminal(box))['state']=='complete' for box in (REQUESTS,RESPONSES)),
+            'The coordinator and worker must finish before verification')
+    release = exchange.get(RESPONSES/f'node13-release-{exchange.attempt}.bin')
+    require(release['accepted'] and release['weights']==p.sha(p.OUT/'node13_handoff/manifest.json') and
+            release['parser_dependency']==p.sha(host.ROOT/'rule_framework/rank_output.py') and
+            release['port']==PORT and release['fixed_harmony_date']==p.t.node.CHECK_DATE and
+            release['gauges'] and not any(release['gauges'].values()) and not release['owned_gpu_pids'] and
+            not release['session_workers'] and not release['port_listeners'],'Incomplete release evidence')
+    summaries = ('publication.json','decisions.json','details.json','results.json')
+    before = {k:p.sha(p.OUT/k) for k in summaries}
+    tok = AutoTokenizer.from_pretrained(host.HOT/'models/gpt-oss-120b',local_files_only=True)
+    offline = SimpleNamespace(client=None,url='',tokenizer=tok)
+    with host.final.base.r.run_lock(p.OUT/'active.lock'), patch.object(p.t.wire,'DATE',p.t.node.CHECK_DATE), \
+         patch.object(p.t,'OUT',p.OUT):
+        p.generate(offline)
+        p.score(offline)
+    require(before=={k:p.sha(p.OUT/k) for k in summaries},'Offline replay changed the publication or scores')
+    archived, counts = {}, {}
+    for stage in ('check','build','merge','blind_judge'):
+        folder = p.OUT/stage/('judgments' if stage=='blind_judge' else 'items')
+        counts[stage] = 0
+        for raw in folder.glob('*/raw.json'):
+            request = read(raw.parent/'request.json')
+            body = request.get('request',request)
+            key = p.digest(body)
+            require(key not in archived,'Duplicate model request in original evidence')
+            archived[key] = p.digest(read(raw))
+            counts[stage] += 1
+    transferred = {}
+    for path in REQUESTS.glob('request-*.bin'):
+        body = exchange.get(path)
+        key = signed(body)
+        require(path.name=='request-'+key+'.bin', 'Transferred HTTP request bytes differ')
+        response = exchange.get(RESPONSES/('response-'+key+'.bin'))
+        require(response['status']==200,'Unsuccessful HTTP response')
+        decoded = json.loads(response['text'])
+        require(decoded['model']==exchange.manifest['model'],'Response came from another model')
+        transferred[p.digest(body)] = p.digest(decoded)
+    require(transferred==archived and len(transferred)==len(list(REQUESTS.glob('request-*.bin')))
+            ==len(list(RESPONSES.glob('response-*.bin'))),'Local and remote inference evidence differs')
+    p.write(p.OUT/'node13_handoff/verification.json',dict(design=exchange.design,archive_hashes=before,
+            offline_replay=True,new_requests=counts,unique_responses=len(transferred),release=release))
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action',choices=('run','confirm'))
+    cli.add_argument('action',choices=('run','confirm','verify'))
     cli.add_argument('--attempt',type=int,default=1)
     args = cli.parse_args()
     machine = socket.gethostname().split('.')[0]
@@ -254,6 +321,9 @@ def main():
     work = folder/f'attempt-{args.attempt}'
     work.mkdir(parents=True,exist_ok=True)
     exchange = Exchange(folder,args.attempt)
+    if args.action=='verify':
+        require(not is_worker,'Run the verified replay on the original evidence node')
+        return verify(exchange)
     if args.action=='confirm':
         ready = read(work/'disconnect_ready.json')
         require(ready['configuration_sha256']==exchange.design and time.time()-ready['unix']>=5
@@ -269,6 +339,8 @@ def main():
         except BaseException as exc:
             exchange.put(exchange.terminal(box),dict(state='failed',reason=str(exc)))
             raise
+        if is_worker and (work/'release.json').exists():
+            export_release(exchange,work)
         exchange.put(exchange.terminal(box),dict(state='complete'))
         host.vr.atomic(work/'complete.json',dict(unix=time.time(),configuration_sha256=exchange.design))
 
