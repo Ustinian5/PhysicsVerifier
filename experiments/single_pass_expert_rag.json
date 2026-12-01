@@ -1,0 +1,1435 @@
+{
+  "scope": "One blind 120B step check per arm. Only the historical audit differs between matched RAG conditions. The target official answers, root labels, author identity and material-selection rationale are excluded from verifier messages.",
+  "frozen_json": {
+    "mechanism_screen.json": {
+      "sha256": "a3f69960e1f7d1ebdc1f3d4d0bdc44a5f98545d94bab2ec9536c39e8751e595c",
+      "value": {
+        "order": "Priority for the 19 previously unpaired questions, then frozen bench order. Candidate specificity precedes original construction order for ties. Neither author record nor checker output used.",
+        "rows": [
+          {
+            "target": "cl_258_182363",
+            "candidates": [
+              {
+                "source": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807",
+                "root": "E2",
+                "operation": "Use the displacement and velocity at a transition to fix the next harmonic phase and reset elapsed time."
+              },
+              {
+                "source": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487",
+                "root": "E1",
+                "operation": "Distinguish equilibrium displacement from natural-length and separation coordinates before imposing contact."
+              }
+            ]
+          },
+          {
+            "target": "cl_123_44459",
+            "candidates": [
+              {
+                "source": "2abf373a0639adcc0685aaf5b2fb81c25fce83cefc99b7d1f1705d2b743e6ed6",
+                "root": "E2",
+                "operation": "With zero axial torque the tangential speed is L/(mr); angular velocity is L/(mr²)."
+              }
+            ]
+          },
+          {
+            "target": "cl_104_24899",
+            "candidates": []
+          },
+          {
+            "target": "cl_248_173046",
+            "candidates": [
+              {
+                "source": "43dab55b748eea327cfbfb15d6f50140ce0120155724b68621dd7306e51cb83f",
+                "root": "E1",
+                "operation": "Use the sign of the electron magnetic moment and the energy -mu dot B to identify the lower spin projection."
+              }
+            ]
+          },
+          {
+            "target": "cl_210_133157",
+            "candidates": [
+              {
+                "source": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+                "root": "E2",
+                "operation": "Static friction is a signed balancing force limited in magnitude. Its sign changes with spring force."
+              },
+              {
+                "source": "f491f31d1e633721f6ab0b10feb78cf7410b52cb47e7291abb00ae43a2798737",
+                "root": "E3",
+                "operation": "Sticking requires matching contact velocities as well as a feasible value of static friction."
+              }
+            ]
+          },
+          {
+            "target": "cl_260_184532",
+            "candidates": [
+              {
+                "source": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3",
+                "root": "E2",
+                "operation": "Obtain total charge by integrating position-dependent surface density over the actual electrode area."
+              }
+            ]
+          },
+          {
+            "target": "cl_240_164050",
+            "candidates": [
+              {
+                "source": "3bca213159ca2ab7c699292a16a10330b5383661799d67c98e7b9f59d7b32541",
+                "root": "E1",
+                "operation": "In constant acceleration a first partial flight from rest has a different time from a full repeated elastic round trip."
+              },
+              {
+                "source": "eacfd94b2537a69dfba6a71a6bf7fad08dabe94f09679983ca5b825806097532",
+                "root": "E1",
+                "operation": "Separate first flight from subsequent flights and impose the actual velocity just after each collision."
+              }
+            ]
+          },
+          {
+            "target": "cl_183_105745",
+            "candidates": []
+          },
+          {
+            "target": "cl_163_85856",
+            "candidates": [
+              {
+                "source": "51b273a0434634c0323b7e1a5f9f2d8228b18de72b3ead57e672ebc7299daa00",
+                "root": "E2",
+                "operation": "Resolve the surface force along the requested axis and integrate the projected component over the physical interface."
+              }
+            ]
+          },
+          {
+            "target": "cl_113_34159",
+            "candidates": [
+              {
+                "source": "e8bbe2febc5ef1834e7f9a40ce067147b380fca66cf763d9bb06f592528b7ebe",
+                "root": "E1",
+                "operation": "Carry base units through products of constants including temperature factors and check dimensional homogeneity before numerical substitution."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_2971",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_2284",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_11941",
+            "candidates": [
+              {
+                "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+                "root": "E4",
+                "operation": "At the same orbital radius test both speed and direction in the energy and angular-momentum relations before assigning an orbit."
+              },
+              {
+                "source": "450920860ab4cd731274992815cd0f2dd80682c36e75ed486f8215dec47b4873",
+                "root": "E3",
+                "operation": "Use the relative gas or spacecraft velocity in the correct inertial frame before combining velocities."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_3860",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_4314",
+            "candidates": [
+              {
+                "source": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+                "root": "E1",
+                "operation": "Zero axial force at a free end of an elastic rod imposes zero spatial displacement derivative, not zero displacement."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_1267",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_1549",
+            "candidates": [
+              {
+                "source": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1",
+                "root": "E1",
+                "operation": "Use the fixed-length constraint to cancel the paired endpoint powers of a taut ideal string even when individual tensions do work."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_2286",
+            "candidates": [
+              {
+                "source": "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705",
+                "root": "E1",
+                "operation": "Determine the sign and direction of the magnetic force with the signed charge and the velocity cross field, including the consequent sense of curvature."
+              },
+              {
+                "source": "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba",
+                "root": "E1",
+                "operation": "Evaluate the oriented velocity cross field before assigning the electric or magnetic force components."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_2893",
+            "candidates": [
+              {
+                "source": "98b9e6fe08e4e1b42bb799e148dcc13a1969facd9b283cd56909a6487846cf57",
+                "root": "E1",
+                "operation": "Resolve each attractive or repulsive Coulomb force on the ordered line with its own sign before summing."
+              }
+            ]
+          },
+          {
+            "target": "cl_105_26129",
+            "candidates": [
+              {
+                "source": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1",
+                "root": "E1",
+                "operation": "For motion inside a movable shell use relative circular motion and the acceleration of its centre to obtain the contact force."
+              }
+            ]
+          },
+          {
+            "target": "cl_175_98235",
+            "candidates": [
+              {
+                "source": "70d59e7b2066fe1fd6ab6d02ee27aa0669a1929dc6f0beaa2100ec7a18ddd4be",
+                "root": "E1",
+                "operation": "Track the charge belonging to the same finite set of particles when changing frame while properly transforming its simultaneous spatial density."
+              }
+            ]
+          },
+          {
+            "target": "cl_163_85244",
+            "candidates": [
+              {
+                "source": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3",
+                "root": "E2",
+                "operation": "Compute induced charge by integrating the changing charge distribution over its actual domain rather than multiplying by a full disk of arbitrary thickness."
+              }
+            ]
+          },
+          {
+            "target": "cl_230_153846",
+            "candidates": [
+              {
+                "source": "0c8b088c44aad35afdba90ec93a7b24894d38dc8f28b46067c54d182cdc30766",
+                "root": "E1",
+                "operation": "Solve rolling force and torque balance first, then compare required tangential friction with mu_s N and switch to slip if exceeded."
+              },
+              {
+                "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+                "root": "E1",
+                "operation": "Check the static-friction bound with the actual normal reaction and dynamically required tangential force."
+              },
+              {
+                "source": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+                "root": "E1",
+                "operation": "Enforce equality of contact point velocities only when friction can impose it."
+              }
+            ]
+          },
+          {
+            "target": "cl_127_48223",
+            "candidates": [
+              {
+                "source": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd",
+                "root": "E2",
+                "operation": "Use the oriented current and right-hand circulation about each conductor, then superpose the azimuthal field with its sign."
+              }
+            ]
+          },
+          {
+            "target": "cl_106_27510",
+            "candidates": [
+              {
+                "source": "e3a5e1529151066ce6e11d51271077b9ae472eead52b94b8ec5e576e513d8d2d",
+                "root": "E1",
+                "operation": "Compute latent and sensible heats separately in consistent units and check the inferred mass closes the thermal energy balance."
+              }
+            ]
+          },
+          {
+            "target": "cl_129_50393",
+            "candidates": [
+              {
+                "source": "1072df523de6cba514f412f17e4b915835a70f7fd07d352eb0d11db42ee48ff7",
+                "root": "E1",
+                "operation": "Use the cross-sectional area perpendicular to the flow, and integrate only the normal component of the incident velocity."
+              }
+            ]
+          },
+          {
+            "target": "cl_214_137777",
+            "candidates": [
+              {
+                "source": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+                "root": "E1",
+                "operation": "Map an orbit or semicircle index to the discrete number of gap crossings and hence to the kinetic energy at that particular orbit."
+              },
+              {
+                "source": "d6b97985ffbaf7c1577e68e55b537e52ee5faa394c731fa6bffb8ad75469b2cd",
+                "root": "E1",
+                "operation": "Count accelerating gap crossings at the named semicircular arc before converting energy to radius."
+              }
+            ]
+          },
+          {
+            "target": "cl_261_186252",
+            "candidates": [
+              {
+                "source": "ac6c0015bbda05f8917ed6dda17e174a2dfbc6b5f946e9e2c565247f5c338e5b",
+                "root": "E3",
+                "operation": "Check minimum absolute liquid pressure against vapor pressure before assuming a continuous liquid column."
+              },
+              {
+                "source": "31120a433914fcb7b4e7c8899eedb4986b531ba1ff68d4cb0f9c0ca65ada0346",
+                "root": "E2",
+                "operation": "Apply continuity at each local cross section and retain the kinetic head in Bernoulli pressure at that section."
+              }
+            ]
+          },
+          {
+            "target": "cl_265_190251",
+            "candidates": []
+          },
+          {
+            "target": "cl_132_54083",
+            "candidates": [
+              {
+                "source": "a15eecc944448d95d88159b8e3786dc920326f96376c432533e40c6988c0c623",
+                "root": "E2",
+                "operation": "Convert momentum to kinetic energy using relativistic dispersion and remove rest energy consistently."
+              },
+              {
+                "source": "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b",
+                "root": "E2",
+                "operation": "Use the relativistic free-particle energy-momentum relation to infer physical velocity and kinetic energy."
+              }
+            ]
+          },
+          {
+            "target": "cl_116_37467",
+            "candidates": [
+              {
+                "source": "450920860ab4cd731274992815cd0f2dd80682c36e75ed486f8215dec47b4873",
+                "root": "E3",
+                "operation": "For mass captured at a different incident velocity the force required is mass rate times the signed change in the transported velocity."
+              },
+              {
+                "source": "1072df523de6cba514f412f17e4b915835a70f7fd07d352eb0d11db42ee48ff7",
+                "root": "E3",
+                "operation": "Momentum flux is the crossed mass rate times outgoing minus incoming velocity, with the opposite force on the collecting system."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_3441",
+            "candidates": [
+              {
+                "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+                "root": "E1",
+                "operation": "Use Kepler third law with a solar orbit in Earth years and AU: semi-major axis scales as the two-thirds power of period."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_2925",
+            "candidates": [
+              {
+                "source": "ac6c0015bbda05f8917ed6dda17e174a2dfbc6b5f946e9e2c565247f5c338e5b",
+                "root": "E2",
+                "operation": "Use centrifugal hydrostatic balance dp/dr=rho*omega²r and integrate along radius rather than along a direction at constant cylindrical radius."
+              },
+              {
+                "source": "0bdb40bdb7cddd68ad5f423152feea0f06c6a32efcc60570b2600dd427b409b3",
+                "root": "E2",
+                "operation": "A cylindrical radial pressure gradient balances centripetal acceleration; distinguish radius from length along an unrelated coordinate."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_4409",
+            "candidates": [
+              {
+                "source": "ce1e35f2b29d1f4267edfea809007b280a025106677ce21f65a7b97fa8d96a2f",
+                "root": "E1",
+                "operation": "Remove the spatially uniform gravitational acceleration in an Earth-centred freely falling frame before retaining the quadrupolar tide."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_7959",
+            "candidates": [
+              {
+                "source": "009adb51a94df1e0fa9f3c12cfd04f360f74dd024ac0640ad871695bc7e55b85",
+                "root": "E1",
+                "operation": "For isothermal equilibrium, density is proportional to exp(-U/kT); use the sign of the electrostatic potential energy rather than the magnitude of the force."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_12622",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_3879",
+            "candidates": [
+              {
+                "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+                "root": "E1",
+                "operation": "Determine the torque origin and the horizontal reaction from the actual support: a sticking pivot and a moving or slipping contact require different angular-momentum balances."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_12091",
+            "candidates": [
+              {
+                "source": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06",
+                "root": "E1",
+                "operation": "Convert between one-dimensional instantaneous coordinate acceleration and proper acceleration using alpha=gamma³a, and distinguish coordinate from proper time."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_5430",
+            "candidates": [
+              {
+                "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+                "root": "E2",
+                "operation": "At each turning point reverse kinetic-friction direction, update the next extremum by the loss along that half-cycle, and check whether static friction can hold."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_11662",
+            "candidates": [
+              {
+                "source": "2449b5acd4c7920ede9d59eb9f9eded9d4824ea600a8bdf3eeaa06b428ab1815",
+                "root": "E3",
+                "operation": "Eliminate the time with horizontal displacement and keep gravity and the fixed vertical offset when optimizing flight to a point."
+              },
+              {
+                "source": "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7",
+                "root": "E3",
+                "operation": "Write separate horizontal and vertical constant-gravity displacement equations at the same arrival time."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_7865",
+            "candidates": [
+              {
+                "source": "2a90654ae95f0c7a6ecbec0a45f99d3b6d4826758fb7b32857156dd6a3339165",
+                "root": "E2",
+                "operation": "For internal tangency the moving sphere centre lies a distance R-r from the bowl centre, so its vertical change uses the centre path, not R."
+              },
+              {
+                "source": "f491f31d1e633721f6ab0b10feb78cf7410b52cb47e7291abb00ae43a2798737",
+                "root": "E7",
+                "operation": "Use equilibrium and the magnitude bound on static friction together before choosing a limiting contact."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_5578",
+            "candidates": [
+              {
+                "source": "3b55b87f5020e7965e37ee397df29b9408f0ca0507cfb76f95eff2305aebf339",
+                "root": "E1",
+                "operation": "For an isolated neutral conductor enforce its total charge and account for the induced response when computing mechanical work or interaction energy."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_3055",
+            "candidates": [
+              {
+                "source": "6f17d6a84be5a17fb0029e4ac4d56f681e84e09f011b0cfb0d4cb0dfb6e15863",
+                "root": "E1",
+                "operation": "Convert source particle production to rates at a receiver using the geometric intercept before comparing particle channels."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_11500",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_12537",
+            "candidates": [
+              {
+                "source": "4d29911344bdd6f5eaade5e88498b90538d3d96330637255b431d303a1715b59",
+                "root": "E1",
+                "operation": "Two orbit partners have opposite signed displacements about the barycentre fixed by their mass ratio."
+              },
+              {
+                "source": "1cf7f0b83a678f276e73fd3af22d4375ccbb9fa50ae54c5bf68f64c09abb3038",
+                "root": "E1",
+                "operation": "Take positions relative to the barycentre with mass weighting and opposite vector directions."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_12969",
+            "candidates": []
+          },
+          {
+            "target": "trainphysics_580",
+            "candidates": [
+              {
+                "source": "780a195ad9f0d2b7ef04ae23de4f523bf6d7fdcbe12aa3613eea755096426d25",
+                "root": "E1",
+                "operation": "The phase of a damped driven oscillator must follow the quadrant of the complex response on both sides of resonance."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_4317",
+            "candidates": [
+              {
+                "source": "c9e74d6ef31a47d5c7ff9d7ebd1e20a84dc29c49e4c343a4a1235d3a84b60c0f",
+                "root": "E1",
+                "operation": "At incipient motion use the actual external force and pressure to fix the internal pressure; use the appropriate reversible adiabatic relation only on a reversible leg."
+              },
+              {
+                "source": "1413d76b3a2faa09c1ff6a8378f1b18bc605c43c86302204603be783d9bc4228",
+                "root": "E1",
+                "operation": "Determine gas pressure at the precise piston-force threshold using force balance and the actual enclosed volume."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "mechanism_reserves.json": {
+      "sha256": "28a1de98687d2833c6e9c5e1087d6f265c8bb66e1191fe3000268ad90702ad15",
+      "value": {
+        "initial_screen_sha256": "a3f69960e1f7d1ebdc1f3d4d0bdc44a5f98545d94bab2ec9536c39e8751e595c",
+        "selection": "Additional raw-only screening of sources with existing independent authors after the API authentication failure. Sealed before opening these source-specific expert reviews. Same target order and physical admission criteria.",
+        "rows": [
+          {
+            "target": "cl_258_182363",
+            "candidates": [
+              {
+                "source": "b77ec1d9addb1bb4d18812b364306ba5cb48775624ffc63fd90a8ce67350d06b",
+                "root": "E2",
+                "operation": "Use the actual state immediately after the collision as the initial state of the next spring-motion segment."
+              }
+            ]
+          },
+          {
+            "target": "cl_210_133157",
+            "candidates": [
+              {
+                "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+                "root": "E3",
+                "operation": "Static contact can begin only once the two contact bodies have the same tangential velocity; while they are slipping, apply kinetic friction."
+              }
+            ]
+          },
+          {
+            "target": "cl_163_85856",
+            "candidates": [
+              {
+                "source": "8da6e97c6725cfa1692c42f74ef7f0acf8ba2ac6041ef3037820c7b7e09495b3",
+                "root": "E2",
+                "operation": "Integrate the axial projection of a distributed force on a spherical surface, including the area element and projecting the local normal onto the requested axis."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_2286",
+            "candidates": [
+              {
+                "source": "48df27281bd05822f6f68176ddf61f5a016f76766ddb2767327c91377dc19198",
+                "root": "E1",
+                "operation": "Resolve the signed magnetic force q v cross B and check its direction relative to the coordinate axes and the charge polarity."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_2893",
+            "candidates": [
+              {
+                "source": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06",
+                "root": "E1",
+                "operation": "For charges on an ordered line, subtract outward like-charge repulsion from inward central attraction before using the net force for the motion."
+              }
+            ]
+          },
+          {
+            "target": "cl_230_153846",
+            "candidates": [
+              {
+                "source": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462",
+                "root": "E1",
+                "operation": "Compute forces required for sticking from equilibrium and compare each contact against its Coulomb limit before relying on the sticking solution."
+              },
+              {
+                "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+                "root": "E1",
+                "operation": "Check the feasibility of the candidate contact solution with the appropriate Coulomb and normal-reaction limits."
+              }
+            ]
+          },
+          {
+            "target": "cl_261_186252",
+            "candidates": [
+              {
+                "source": "2e25ab1076714990fe3241ef68add5fa8d02c0f82f22385adae0483f9af5ea12",
+                "root": "E2",
+                "operation": "Use the flow rate and the local tube area to get velocity, and retain the corresponding kinetic term when evaluating pressure with Bernoulli."
+              }
+            ]
+          },
+          {
+            "target": "cl_116_37467",
+            "candidates": [
+              {
+                "source": "2e25ab1076714990fe3241ef68add5fa8d02c0f82f22385adae0483f9af5ea12",
+                "root": "E3",
+                "operation": "Use the signed momentum flux through a control volume to obtain the reaction on the receiving material."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_3879",
+            "candidates": [
+              {
+                "source": "845d7f9d838a6d9f9130e2787c3b5f1e3eb86d2f3e22653fd83c371af1d5ac5f",
+                "root": "E1",
+                "operation": "Before writing a torque balance, distinguish a reference point with zero angular impulse from a material point fixed in the laboratory."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_11662",
+            "candidates": [
+              {
+                "source": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f",
+                "root": "E3",
+                "operation": "Use a common flight time for the horizontal and vertical displacement equations, with the actual target height retained."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_7865",
+            "candidates": [
+              {
+                "source": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462",
+                "root": "E7",
+                "operation": "Satisfy force balance, torque balance and both Coulomb friction inequalities together before inferring which contact limits equilibrium."
+              },
+              {
+                "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+                "root": "E6",
+                "operation": "Include the torque of tangential friction and of contact reactions with their actual lever arms in static equilibrium."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_12537",
+            "candidates": [
+              {
+                "source": "530148054f627b75082a668b9530609b4eb0470ecd3ec3f3faea3d33cabbc1d9",
+                "root": "E1",
+                "operation": "For a composite system compute the signed coordinates about its mass centre using individual masses and the full relative separation."
+              }
+            ]
+          },
+          {
+            "target": "trainphysics_4317",
+            "candidates": [
+              {
+                "source": "d148a0322b1e558a3fea70c8a5db835eb74e07cd97631f2541ceb938bb0a0d66",
+                "root": "E1",
+                "operation": "Use piston force balance at the actual transition configuration to fix gas pressure and its associated volume."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "eligible_pairs.json": {
+      "sha256": "451f2429004e214b4cc99dbc213e210a44041d7b9b894e68936b459c81dc5175",
+      "value": {
+        "screen_sha256": "a3f69960e1f7d1ebdc1f3d4d0bdc44a5f98545d94bab2ec9536c39e8751e595c",
+        "reserves_sha256": "28a1de98687d2833c6e9c5e1087d6f265c8bb66e1191fe3000268ad90702ad15",
+        "counts": {
+          "screened_targets": 48,
+          "registered_historical_sources": 59,
+          "preassigned_targets": 38,
+          "sealed_review_sources": 22,
+          "targets_with_sealed_authorship": 18,
+          "eligible_pairs": 5
+        },
+        "pairs": [
+          {
+            "target": "cl_210_133157",
+            "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+            "root": "E3",
+            "expert_quote": "Momentum conservation during the subsequent sliding interval gives the next common velocity",
+            "source_lines": [
+              122,
+              122
+            ],
+            "verification": "Solving the stated flatcar velocities gives u/3 after the sliding interval. The velocities are unequal until then. Both answers distinguish relative sliding from common tangential velocity."
+          },
+          {
+            "target": "trainphysics_11941",
+            "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+            "root": "E4",
+            "expert_quote": "Using the conserved transverse component",
+            "source_lines": [
+              224,
+              231
+            ],
+            "verification": "The independent vis-viva and angular-momentum relations fix the orbit of a tangential state. At circular speed both angular momentum magnitude and orbital energy are preserved upon reversal. Numerically the comet calculation gives 43.9 km/s and a 127 degree direction."
+          },
+          {
+            "target": "cl_230_153846",
+            "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+            "root": "E1",
+            "expert_quote": "Then N = mg + ma_y, and the friction magnitude follows from the corrected horizontal acceleration.",
+            "source_lines": [
+              473,
+              497
+            ],
+            "verification": "The rod at incipient slip has a_x/g = 0.2243, N/(mg) = 0.6385 and required friction ratio 0.351. This gives the test of available friction for a hypothesized no-slip motion when the normal reaction varies."
+          },
+          {
+            "target": "trainphysics_5430",
+            "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+            "root": "E2",
+            "expert_quote": "Energy gives (1/2)kd²=(1/2)kb²+μmg(d+b) and (1/2)kb²=(1/2)kx²+μmg(b+x)",
+            "source_lines": [
+              107,
+              120
+            ],
+            "verification": "The two correctly signed half-cycle balances give b=d-2a and x=d-4a for a=μmg/k. In coordinates shifted to the incline equilibrium the same recurrence tests the claimed special final centre; the target also requires its own stopping condition."
+          },
+          {
+            "target": "trainphysics_7865",
+            "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+            "root": "E6",
+            "expert_quote": "Friction is horizontal at the base, so its moment arm is h/2 regardless of its horizontal position.",
+            "source_lines": [
+              532,
+              532
+            ],
+            "verification": "Tangential friction on a finite object has a nonzero moment about its centre; the lever arm is the perpendicular distance from the centre to its line of action. For each marble it is the radius. The block correction correctly computes the signed moment from the bottom force."
+          }
+        ],
+        "screening": {
+          "cl_258_182363": {
+            "registered": 3,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_123_44459": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_104_24899": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "cl_248_173046": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_210_133157": {
+            "registered": 3,
+            "sealed_archives_available": [
+              "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb"
+            ],
+            "selected": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb"
+          },
+          "cl_260_184532": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_240_164050": {
+            "registered": 2,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_183_105745": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "cl_163_85856": {
+            "registered": 2,
+            "sealed_archives_available": [
+              "8da6e97c6725cfa1692c42f74ef7f0acf8ba2ac6041ef3037820c7b7e09495b3"
+            ],
+            "reason": "Historical audit lacks the designated discriminating operation on inspecting the complete text."
+          },
+          "cl_113_34159": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_2971": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_2284": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_11941": {
+            "registered": 2,
+            "sealed_archives_available": [
+              "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50"
+            ],
+            "selected": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50"
+          },
+          "trainphysics_3860": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_4314": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_1267": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_1549": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_2286": {
+            "registered": 3,
+            "sealed_archives_available": [
+              "48df27281bd05822f6f68176ddf61f5a016f76766ddb2767327c91377dc19198"
+            ],
+            "reason": "Archived note corrects spin torque for a charge distribution, not the direction of the net translational force."
+          },
+          "trainphysics_2893": {
+            "registered": 2,
+            "sealed_archives_available": [
+              "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06"
+            ],
+            "reason": "Helium review endorses a source line but does not state the signed outer-electron repulsion operation in its own audit."
+          },
+          "cl_105_26129": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_175_98235": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_163_85244": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_230_153846": {
+            "registered": 5,
+            "sealed_archives_available": [
+              "0c8b088c44aad35afdba90ec93a7b24894d38dc8f28b46067c54d182cdc30766",
+              "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+              "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+              "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462",
+              "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4"
+            ],
+            "selected": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635"
+          },
+          "cl_127_48223": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_106_27510": {
+            "registered": 1,
+            "sealed_archives_available": [
+              "e3a5e1529151066ce6e11d51271077b9ae472eead52b94b8ec5e576e513d8d2d"
+            ],
+            "reason": "Archived review addresses gas-space volume and source pressure, not the latent/sensible-heat arithmetic."
+          },
+          "cl_129_50393": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_214_137777": {
+            "registered": 2,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "cl_261_186252": {
+            "registered": 3,
+            "sealed_archives_available": [
+              "2e25ab1076714990fe3241ef68add5fa8d02c0f82f22385adae0483f9af5ea12"
+            ],
+            "reason": "Archived jet review only states an area-ratio bound; no pressure calculation or vapor-pressure check appears in the review."
+          },
+          "cl_265_190251": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "cl_132_54083": {
+            "registered": 2,
+            "sealed_archives_available": [
+              "a15eecc944448d95d88159b8e3786dc920326f96376c432533e40c6988c0c623"
+            ],
+            "reason": "Historical audit lacks the designated discriminating operation on inspecting the complete text."
+          },
+          "cl_116_37467": {
+            "registered": 3,
+            "sealed_archives_available": [
+              "2e25ab1076714990fe3241ef68add5fa8d02c0f82f22385adae0483f9af5ea12"
+            ],
+            "reason": "The source review endorses an unnamed momentum-loss expression but does not give the signed incoming/outgoing momentum-flux rule."
+          },
+          "trainphysics_3441": {
+            "registered": 1,
+            "sealed_archives_available": [
+              "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50"
+            ],
+            "reason": "Archived comet audit corrects the vis-viva arithmetic, not the specified period-to-semimajor-axis calculation."
+          },
+          "trainphysics_2925": {
+            "registered": 2,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_4409": {
+            "registered": 1,
+            "sealed_archives_available": [
+              "ce1e35f2b29d1f4267edfea809007b280a025106677ce21f65a7b97fa8d96a2f"
+            ],
+            "reason": "Isomorphic tide-height calculation under a change of attracting body; the historical solution contains the target analytic answer."
+          },
+          "trainphysics_7959": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_12622": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_3879": {
+            "registered": 2,
+            "sealed_archives_available": [
+              "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+              "845d7f9d838a6d9f9130e2787c3b5f1e3eb86d2f3e22653fd83c371af1d5ac5f"
+            ],
+            "reason": "Closest new archive treats an impact point as a fixed pivot despite possible translation. Earlier rod archive resolves acceleration with a stationary foot and does not test the claimed implication about torque and fixity."
+          },
+          "trainphysics_12091": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_5430": {
+            "registered": 1,
+            "sealed_archives_available": [
+              "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1"
+            ],
+            "selected": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1"
+          },
+          "trainphysics_11662": {
+            "registered": 3,
+            "sealed_archives_available": [
+              "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7",
+              "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f"
+            ],
+            "reason": "Equal flight times or an interception interval do not establish the fixed-height ballistic endpoint equation."
+          },
+          "trainphysics_7865": {
+            "registered": 4,
+            "sealed_archives_available": [
+              "2a90654ae95f0c7a6ecbec0a45f99d3b6d4826758fb7b32857156dd6a3339165",
+              "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462",
+              "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4"
+            ],
+            "selected": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4"
+          },
+          "trainphysics_5578": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_3055": {
+            "registered": 1,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          },
+          "trainphysics_11500": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_12537": {
+            "registered": 3,
+            "sealed_archives_available": [
+              "1cf7f0b83a678f276e73fd3af22d4375ccbb9fa50ae54c5bf68f64c09abb3038",
+              "530148054f627b75082a668b9530609b4eb0470ecd3ec3f3faea3d33cabbc1d9"
+            ],
+            "reason": "Available records correct orbital/spin angular-momentum signs or impact impulse; neither states the barycentric coordinate relation."
+          },
+          "trainphysics_12969": {
+            "registered": 0,
+            "sealed_archives_available": [],
+            "reason": "No physically matched historical error-case proposed."
+          },
+          "trainphysics_580": {
+            "registered": 1,
+            "sealed_archives_available": [
+              "780a195ad9f0d2b7ef04ae23de4f523bf6d7fdcbe12aa3613eea755096426d25"
+            ],
+            "reason": "Historical audit corrects a stiffness sign and retention of the drive; it does not address the quadrant of the oscillation phase."
+          },
+          "trainphysics_4317": {
+            "registered": 3,
+            "sealed_archives_available": [],
+            "reason": "No matching sealed expert original available in this stratum."
+          }
+        },
+        "scope": "Sealed pre-existing source-only Astra records with independently verified historical physics. Remaining candidate authors absent after the project API HTTP 401; distinct from an unhelpful completed review. The registered target population was set before any downstream scores."
+      }
+    },
+    "material_coverage.json": {
+      "sha256": "923ae0d46669e7ec15ccde2064f6e9364f129c54b3fff69d25ed95ad67ce78d7",
+      "value": {
+        "banks_sha256": "162941284e5a02e5919d51b482ab2d1bf036926efa732c76ecbdb1ce289654c2",
+        "criterion": "Explicitness of the preregistered discriminating check in the production historical review, coded before viewing test outcomes. Partial denotes a real constituent step.",
+        "rows": [
+          {
+            "target": "cl_210_133157",
+            "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+            "root": "E3",
+            "coverage": "partial",
+            "production_quote": "the car and block move together",
+            "reason": "The production audit describes common motion and a subsequent friction interval. It does not state the contact-velocity test for switching friction regimes."
+          },
+          {
+            "target": "trainphysics_11941",
+            "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+            "root": "E4",
+            "coverage": "present",
+            "production_quote": "the radial component is",
+            "reason": "Both audits combine the speed from energy and transverse velocity from angular momentum to check direction. The target still requires applying the circular-orbit condition."
+          },
+          {
+            "target": "cl_230_153846",
+            "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+            "root": "E1",
+            "coverage": "present",
+            "production_quote": "leading to f_s",
+            "reason": "The production audit explicitly evaluates the required friction, contact normal and their ratio."
+          },
+          {
+            "target": "trainphysics_5430",
+            "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+            "root": "E2",
+            "coverage": "partial",
+            "production_quote": "including friction work over the total distance",
+            "reason": "Both audits show how to update the turning point each half-cycle. Neither historical solution settles the target-specific static stopping condition."
+          },
+          {
+            "target": "trainphysics_7865",
+            "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+            "root": "E6",
+            "coverage": "absent",
+            "production_quote": "Use the static",
+            "reason": "The production historical review discusses the threshold for sliding. It gives no lever-arm or friction-torque check."
+          }
+        ]
+      }
+    }
+  },
+  "observed": {
+    "node14_evidence_directory": "/data0/zengzheni/PhysicsVerifier-huhengyuan/results/qwen30b_step_verifier/english_blind_verifier/single_pass_expert_rag",
+    "verified": {
+      "gpu": "7",
+      "node": "node14",
+      "offline_replay": true,
+      "plan": "62dbf3b51d3a496cfdf2d806b117d971fc96673e2b2d99403069bff57bbba44f",
+      "publication": "495b2a515a856ce1f2940c499fa52e549039e91f6212e48d22549b356c4e2187",
+      "readout": "75fa4ea2f02bf38e7a08f196b13b7692a3724473f4298ab9d4ca13d81e08eff9",
+      "release": "783b739a75d306a5b186713a7aec0e37775379685aea8c59789fab34e925c33e",
+      "released_unix": 1796151871.4115677
+    },
+    "readout": {
+      "archived_second_turns_omitted": 4,
+      "contrasts": {
+        "expert_vs_production": {
+          "all_gained": [],
+          "all_lost": [],
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 0.0,
+          "exact_permutation": true,
+          "gained": [],
+          "informative_pairs": 0,
+          "lost": [],
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_two_sided_p": 1.0,
+          "permutation_draws": 1,
+          "seed": 20261126
+        },
+        "expert_vs_pure": {
+          "all_gained": [],
+          "all_lost": [
+            [
+              "cl_230_153846",
+              "cl_230_153846/E1"
+            ],
+            [
+              "cl_230_153846",
+              "cl_230_153846/E3"
+            ],
+            [
+              "cl_230_153846",
+              "cl_230_153846/E6"
+            ],
+            [
+              "cl_230_153846",
+              "cl_230_153846/E8"
+            ],
+            [
+              "trainphysics_5430",
+              "trainphysics_5430/E2"
+            ],
+            [
+              "trainphysics_7865",
+              "trainphysics_7865/E1"
+            ],
+            [
+              "trainphysics_7865",
+              "trainphysics_7865/E7"
+            ]
+          ],
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -34.146341463414636,
+          "exact_permutation": true,
+          "gained": [],
+          "informative_pairs": 4,
+          "lost": [
+            "cl_230_153846",
+            "trainphysics_5430"
+          ],
+          "paired_bootstrap_ci95_pp": [
+            -53.333333333333336,
+            -6.896551724137931
+          ],
+          "paired_two_sided_p": 0.25,
+          "permutation_draws": 16,
+          "seed": 20261126
+        },
+        "production_vs_pure": {
+          "all_gained": [],
+          "all_lost": [
+            [
+              "cl_230_153846",
+              "cl_230_153846/E1"
+            ],
+            [
+              "cl_230_153846",
+              "cl_230_153846/E3"
+            ],
+            [
+              "cl_230_153846",
+              "cl_230_153846/E6"
+            ],
+            [
+              "cl_230_153846",
+              "cl_230_153846/E8"
+            ],
+            [
+              "trainphysics_5430",
+              "trainphysics_5430/E2"
+            ],
+            [
+              "trainphysics_7865",
+              "trainphysics_7865/E1"
+            ],
+            [
+              "trainphysics_7865",
+              "trainphysics_7865/E7"
+            ]
+          ],
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -34.146341463414636,
+          "exact_permutation": true,
+          "gained": [],
+          "informative_pairs": 4,
+          "lost": [
+            "cl_230_153846",
+            "trainphysics_5430"
+          ],
+          "paired_bootstrap_ci95_pp": [
+            -53.333333333333336,
+            -6.896551724137931
+          ],
+          "paired_two_sided_p": 0.25,
+          "permutation_draws": 16,
+          "seed": 20261126
+        }
+      },
+      "judge_reused": 10,
+      "judge_unique": 19,
+      "metrics": {
+        "expert": {
+          "all_published": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "designated": {
+            "cl_210_133157": false,
+            "cl_230_153846": false,
+            "trainphysics_11941": false,
+            "trainphysics_5430": false,
+            "trainphysics_7865": false
+          },
+          "failed_checks": 0,
+          "score": {
+            "all_published": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "f1": 0.0,
+            "failed": 0,
+            "gt": 30,
+            "hits": 0,
+            "locatable": 0,
+            "precision": 0.0,
+            "published": 2,
+            "questions": 5,
+            "recall": 0.0,
+            "unclear": 0,
+            "unlocatable": 2,
+            "unresolved_overlap": 0
+          },
+          "technical": {
+            "content_failure": 0,
+            "invalid_range": 0,
+            "located": 0,
+            "located_rate": 0.0,
+            "missing_match_evidence": 0,
+            "no_passage": 2,
+            "one_pass_valid": 2,
+            "technical_failure_rate": 0.0,
+            "technical_failures": 0,
+            "total": 2
+          }
+        },
+        "production": {
+          "all_published": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "designated": {
+            "cl_210_133157": false,
+            "cl_230_153846": false,
+            "trainphysics_11941": false,
+            "trainphysics_5430": false,
+            "trainphysics_7865": false
+          },
+          "failed_checks": 0,
+          "score": {
+            "all_published": {
+              "f1": 0.0,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            "f1": 0.0,
+            "failed": 0,
+            "gt": 30,
+            "hits": 0,
+            "locatable": 0,
+            "precision": 0.0,
+            "published": 6,
+            "questions": 5,
+            "recall": 0.0,
+            "unclear": 0,
+            "unlocatable": 6,
+            "unresolved_overlap": 0
+          },
+          "technical": {
+            "content_failure": 0,
+            "invalid_range": 0,
+            "located": 0,
+            "located_rate": 0.0,
+            "missing_match_evidence": 0,
+            "no_passage": 6,
+            "one_pass_valid": 6,
+            "technical_failure_rate": 0.0,
+            "technical_failures": 0,
+            "total": 6
+          }
+        },
+        "pure": {
+          "all_published": {
+            "f1": 0.34146341463414637,
+            "precision": 0.6363636363636364,
+            "recall": 0.23333333333333334
+          },
+          "designated": {
+            "cl_210_133157": false,
+            "cl_230_153846": true,
+            "trainphysics_11941": false,
+            "trainphysics_5430": true,
+            "trainphysics_7865": false
+          },
+          "failed_checks": 0,
+          "score": {
+            "all_published": {
+              "f1": 0.34146341463414637,
+              "precision": 0.6363636363636364,
+              "recall": 0.23333333333333334
+            },
+            "f1": 0.34146341463414637,
+            "failed": 0,
+            "gt": 30,
+            "hits": 7,
+            "locatable": 11,
+            "precision": 0.6363636363636364,
+            "published": 11,
+            "questions": 5,
+            "recall": 0.23333333333333334,
+            "unclear": 0,
+            "unlocatable": 0,
+            "unresolved_overlap": 0
+          },
+          "technical": {
+            "content_failure": 0,
+            "invalid_range": 0,
+            "located": 11,
+            "located_rate": 1.0,
+            "missing_match_evidence": 0,
+            "no_passage": 0,
+            "one_pass_valid": 11,
+            "technical_failure_rate": 0.0,
+            "technical_failures": 0,
+            "total": 11
+          }
+        }
+      },
+      "n": 5,
+      "new_checks": 10,
+      "pure_from_first_responses": 5,
+      "roots": 30,
+      "source_coverage": {
+        "eligible_pairs": 5,
+        "preassigned_targets": 38,
+        "registered_historical_sources": 59,
+        "screened_targets": 48,
+        "sealed_review_sources": 22,
+        "targets_with_sealed_authorship": 18
+      }
+    },
+    "diagnostic_provenance": {
+      "method": "For each published RAG diagnosis, find a consecutive sequence in its quoted evidence and in one field of the delivered historical record, absent from the target question, context and response. Normalize NFKC and case, drop whitespace, dollar signs and TeX grouping braces. The longest such match with at least 20 characters is recorded. The topic and claim of each of the eight diagnoses were checked against both problems. Empty diagnostic lists cannot be attributed to either object.",
+      "observed": [
+        {
+          "target": "cl_210_133157",
+          "arm": "production",
+          "diagnosis": 1,
+          "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+          "matched_field": "historical_review",
+          "witness_normalized": "onlythefirstpost‐collisioninterval(0s–0.8s)isanalysed.theproblemasksforthetotaldisplacementoftheblockrelativetothecarandthetotaldistancethecartravelsafteritsfirstcollision,whichinvolveaninfinitesequenceofwall‐collisionsandfrictionphases.bytruncatingtheanalysistheanswer4.8m(block)and2.0m(car)aretoosmall;thecorrecttotalsare5.4mand2.7m.",
+          "characters": 335
+        },
+        {
+          "target": "cl_230_153846",
+          "arm": "production",
+          "diagnosis": 1,
+          "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+          "matched_field": "original_student_solution",
+          "witness_normalized": "a_y=\\frac\\ell2\\omega^2\\cos\\theta-\\frac\\ell2\\alpha\\sin\\theta",
+          "characters": 59
+        },
+        {
+          "target": "cl_230_153846",
+          "arm": "expert",
+          "diagnosis": 1,
+          "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+          "matched_field": "original_student_solution",
+          "witness_normalized": "sototalacceleration:a_x=a_r,x+a_t,x=-\\frac\\ell2\\omega^2\\sin\\theta-\\frac\\ell2\\alpha\\cos\\thetaa_y=a_r,y+a_t,y=\\frac\\ell2\\omega^2\\cos\\theta-\\frac\\ell2\\alpha\\sin\\theta",
+          "characters": 163
+        },
+        {
+          "target": "trainphysics_11941",
+          "arm": "production",
+          "diagnosis": 1,
+          "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+          "matched_field": "original_student_solution",
+          "witness_normalized": ":\\fracv_p^22=(1.327\\times10^20)\\times(7.287\\times10^-12)=9.671\\times10^9",
+          "characters": 72
+        },
+        {
+          "target": "trainphysics_11941",
+          "arm": "production",
+          "diagnosis": 2,
+          "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+          "matched_field": "original_student_solution",
+          "witness_normalized": ":v_r=\\sqrtv_p^2-v_\\perp^2=\\sqrt(1.391\\times10^5)^2-(3.591\\times10^4)^2",
+          "characters": 70
+        },
+        {
+          "target": "trainphysics_11941",
+          "arm": "production",
+          "diagnosis": 3,
+          "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+          "matched_field": "original_student_solution",
+          "witness_normalized": "sothevelocityvectoris**15.0°fromtheradialdirection**,",
+          "characters": 53
+        },
+        {
+          "target": "trainphysics_11941",
+          "arm": "expert",
+          "diagnosis": 1,
+          "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+          "matched_field": "original_student_solution",
+          "witness_normalized": "\\fracv_p^22=(1.327\\times10^20)\\times(7.287\\times10^-12)=9.671\\times10^9",
+          "characters": 71
+        },
+        {
+          "target": "trainphysics_5430",
+          "arm": "production",
+          "diagnosis": 1,
+          "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+          "matched_field": "original_student_solution",
+          "witness_normalized": "soanswerto**(18)**is:\\boxedx_\\textmax=d-\\frac2\\mumgk",
+          "characters": 52
+        }
+      ]
+    }
+  }
+}

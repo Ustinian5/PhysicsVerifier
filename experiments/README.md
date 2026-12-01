@@ -4,6 +4,32 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## 单次步骤检查的专家 RAG 对照
+
+对同一道有步骤错误的 30B 答卷，GPT-OSS-120B medium 分别直接盲检一次。纯组只收当前题干、上下文与原答。两个 RAG 组各增加同一历史题的完整题干、原答和一份匿名审核，分别来自生产 120B 或独立 GPT-6.2-Astra。两组的历史题族相同，且与测试题族隔离。配对者可看测试题的冻结根因以找出对口案例，审核作者只看历史题。核实专家案例确实解释了相关物理操作后锁定配对，并登记生产案例有无相同线索。两项主比较均为逐题配对的步骤级 F1 差。实验另计实际命中的预登记根因和裁判取回原文的比例。[筛选、配对与逐篇依据](single_pass_expert_rag.json)
+
+在 node14 个人工作副本及项目 conda 环境中运行以下代码可还原筛选清单。它逐项核实字节指纹。
+
+```python
+import hashlib
+import json
+from pathlib import Path
+from scripts.author_single_pass_rag import MASTER
+
+manifest = json.loads(Path("experiments/single_pass_expert_rag.json").read_text())
+MASTER.mkdir(parents=True, exist_ok=True)
+for name, entry in manifest["frozen_json"].items():
+    raw = (json.dumps(entry["value"], ensure_ascii=False, indent=2) + "\n").encode()
+    assert hashlib.sha256(raw).hexdigest() == entry["sha256"]
+    output = MASTER / name
+    if output.exists():
+        assert output.read_bytes() == raw
+    else:
+        output.write_bytes(raw)
+```
+
+同一 conda 环境中依次执行 `python -m scripts.run_single_pass_expert_rag archive`、`archive-reserves` 和 `prepare`，从服务器历史原件复原两组材料和纯组首轮请求。首次推理在服务器 tmux 内运行 `run`，退出启动连接后在新的 SSH 会话内执行 `confirm`。已有完整结果可直接执行 `verify`，该命令从原响应独立复算，核对模型服务释放回执。结果根为 `english_blind_verifier/single_pass_expert_rag/`。[单次检查、独立盲裁与复算](../scripts/run_single_pass_expert_rag.py) · [历史首审的请求和复核提示](../scripts/author_single_pass_rag.py)
+
 ## RAG 相关题小库
 
 目标是测量经物理复核、且直接送达相关题目的历史审核能否提高 120B 的步骤检查能力。固定 10 个不同题族，每份 30B 原答都有已标注的步骤错误，共 31 个根因。60 个独立历史题族组成候选池。用题干和原答中的物理操作匹配材料，先冻结对应关系，再运行检查。选材和撰写历史审核时均不使用目标题的官方答案、根因标签、既有诊断或成绩。两个材料组各收到相同历史题、相同原答、相同顺序，只替换历史审核。未找到可靠对应的目标题保留在全样本分母。主比较是专家案例对同预算空材料，另报同源生产 120B 案例与单次纯组。[题目和历史候选](expert_rag_small_library.json)
