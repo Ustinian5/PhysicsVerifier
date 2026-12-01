@@ -93,10 +93,14 @@ def verify():
     plan = read(OUT/'plan.json')
     current = {p.name:sha(p) for p in CODE}
     if current != plan['code']:
-        repair = read(OUT/'runtime_patch.json')
-        require(repair['plan']==sha(OUT/'plan.json') and repair['before']==plan['code'] and
-                repair['after']==current and {k for k in current if current[k]!=plan['code'][k]}=={Path(__file__).name},
-                'Unrecorded implementation change')
+        bound = plan['code']
+        for path in [OUT/'runtime_patch.json', *sorted((OUT/'runtime_patches').glob('*.json'))]:
+            repair = read(path)
+            require(repair['plan']==sha(OUT/'plan.json') and repair['before']==bound and
+                    {k for k in bound if repair['after'][k]!=bound[k]} <= {Path(__file__).name, WORKER.name},
+                    'Unrecorded implementation change')
+            bound = repair['after']
+        require(bound==current, 'Implementation does not match the recorded patches')
     require(plan['judge'] == t.judge.contract()
             and plan['public'] == sha(OUT/'public.json') and plan['routes'] == sha(OUT/'routes.json')
             and plan['allowlist']==sha(OUT/'author_allowlist.json')
@@ -143,6 +147,11 @@ def review_source(sid, row, cfg, taxonomy, ask):
     for attempt in range(2):
         body = api_request(messages,cfg)
         result = ask(body)
+        if result.get('transport_status')=='no_terminal_response':
+            require(result['request']==digest(body) and result['journal_sha256'],
+                    'Unbound API transport failure')
+            traces.append(dict(request=digest(body),transport_receipt=digest(result)))
+            return dict(status='transport_incomplete',traces=traces)
         require(result['model']==EXPERT and result['reasoning']['effort']=='medium' and result.get('id'),
                 'Wrong expert response identity')
         traces.append(dict(request=digest(body), response=digest(result), response_id=result['id']))

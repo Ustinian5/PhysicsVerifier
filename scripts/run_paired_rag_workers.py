@@ -76,6 +76,18 @@ def ask(exchange, body):
     return exchange.get(response)
 
 
+def record_incomplete(dest, file, key):
+    journal=read(file)
+    events=file.with_suffix('.events.jsonl')
+    require(journal.get('request_sha256')==key and not journal.get('response') and
+            not (dest/'raw.json').exists(), 'Completed response cannot be a transport failure')
+    receipt=dict(transport_status='no_terminal_response', request=key, journal_sha256=host.vr.sha(file),
+                 events_sha256=host.vr.sha(events) if events.exists() else None,
+                 last_event=journal.get('last_stream_event'),provider_id=journal.get('stream_response_id'))
+    host.final.immutable(dest/'incomplete.json',receipt)
+    return receipt
+
+
 def fetch_expert(exchange, path, client, endpoint):
     body=exchange.get(path)
     key=host.vr.digest(body)
@@ -90,6 +102,9 @@ def fetch_expert(exchange, path, client, endpoint):
     dest.mkdir(parents=True,exist_ok=True,mode=0o700)
     target=dest/'raw.json'
     host.final.immutable(dest/'request.json',body)
+    if (dest/'incomplete.json').exists():
+        exchange.put(RESPONSES/path.name, read(dest/'incomplete.json'))
+        return
     if not target.exists():
         journals=sorted(dest.glob('attempt-*.json'))
         for saved in journals:
@@ -120,7 +135,13 @@ def fetch_expert(exchange, path, client, endpoint):
                 require(rec['retryable'], f'Expert API returned {res.status_code} ({rec["error_code"]})')
                 time.sleep(60)
                 continue
-            result=read_response_stream(res,rec,file,started=start,timeout=API_LIMIT,save=host.vr.atomic)
+            try:
+                result=read_response_stream(res,rec,file,started=start,timeout=API_LIMIT,save=host.vr.atomic)
+            except (RuntimeError,httpx.TransportError) as exc:
+                if not isinstance(exc,httpx.TransportError) and str(exc)!='stream ended without terminal response; no automatic retry':
+                    raise
+                exchange.put(RESPONSES/path.name,record_incomplete(dest,file,key))
+                return
             require(result.get('model')==EXPERT and result.get('id') and
                     (result.get('reasoning') or {}).get('effort')=='medium','Unexpected provider model or effort')
             host.final.immutable(target,result)
@@ -170,6 +191,13 @@ def run(is_worker, action, attempt):
     work=area/f'attempt-{attempt}'
     work.mkdir(parents=True,exist_ok=True)
     exchange=bridge.Exchange(area,attempt)
+    worker_patch=area/'worker_patch.json'
+    if is_worker and worker_patch.exists():
+        proof=read(worker_patch)
+        key='scripts/run_paired_rag_workers.py'
+        require(proof['design']==exchange.design and exchange.manifest['files'][key]==proof['before'] and
+                host.vr.sha(bridge.REPO13/key)==proof['after'],'Worker patch drift')
+        exchange.manifest['files'][key]=proof['after']
     if action=='confirm':
         ready=read(work/'disconnect_ready.json')
         require(ready['configuration_sha256']==exchange.design and time.time()-ready['unix']>=5 and
