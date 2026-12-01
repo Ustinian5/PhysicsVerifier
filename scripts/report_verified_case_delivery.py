@@ -38,6 +38,9 @@ def main():
     details = read(out/'details.json')
     baseline = read(trial.study.READERS/'details.json')['arms']
     subgroups, hits = {}, {}
+    complete = {sid for sid, arms in publication.items()
+                if all(arms[arm]['state'] in ('ok','archived_empty') for arm in trial.ARMS)}
+    common_scores = {}
     for arm, records in {**details, 'pure':baseline['pure'], 'empty':baseline['empty']}.items():
         group = [r for r in records if r['id'] in plan['targets']]
         found = {m['root_id'] for r in group for m in r['matches']}
@@ -45,6 +48,8 @@ def main():
                       'Duplicated or unaccounted root')
         hits[arm] = found
         subgroups[arm] = {k:sum(coverage[i] == k for i in found) for k in ('direct','partial','none')}
+        if complete:
+            common_scores[arm] = trial.t.old.step.judge.match.summarize([r for r in group if r['id'] in complete])
     gained = hits['expert'] - hits['empty']
     lost = hits['empty'] - hits['expert']
     service = max(out.glob('service_run_*'), key=lambda p:int(p.name.rsplit('_',1)[1]))
@@ -56,6 +61,7 @@ def main():
         physical_coverage=trial.sha(out/'audit_overlap.json'), available=dict(Counter(coverage.values())),
         detected=subgroups, expert_gains={k:coverage[k] for k in sorted(gained)},
         expert_losses={k:coverage[k] for k in sorted(lost)}, finish_reasons={a:dict(c) for a,c in finishes.items()},
+        shared_successful_checks=dict(ids=sorted(complete), scores=common_scores),
         model_calls={s:len(list((out/s/'items').glob('*/raw.json'))) for s in ('check','merge')},
         new_judgments=len(list((out/'blind_judge/judgments').glob('*/result.json'))),
         node='node14', gpu=deploy['gpu_index'], port=deploy['port'], released_unix=release['unix'],
