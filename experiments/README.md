@@ -4,6 +4,14 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## RAG 专家案例小试
+
+在原步骤级开发集选 6 道有跨题族对应经验的题，每题事先指定 1 个历史来源。案例由 Codex 根据历史 30B 原答和该历史题的完整官方材料撰写。配对时只读开发题题面。该样本用于检验具体经验能否跨题迁移。案例正文与配对依据见[冻结清单](expert_rag_development.json)。
+
+沿用 120B 已生成的查询、982 条历史来源及原 BM25。原索引在前两名中找回指定来源 2/6，六条索引正文改用专家案例后找回 1/6。两题沿用原流程的题面回退。此处统计指定案例的召回，其他条目也可能有用。
+
+下游单独比较空材料、原 RAG、原排序替换正文、更新索引后替换正文，以及将同一指定来源的原案例或专家案例直接交给 120B。各组共用双读者、独立推导、复核、合并和盲裁。原提炼器选择跳过某条来源时，原案例组实际收到空材料；逐题记录可区分这种情况。node14 入口为 [pilot_expert_rag.py](../scripts/pilot_expert_rag.py)，服务器结果位于 `english_blind_verifier/expert_rag_development/`。
+
 以下为历史分段评测的清单格式。`scripts/run_physics_eval_pipeline.py --manifest-output experiments/manifests/<run-id>.json` 用于复现该流程，记录下列内容。
 
 - Git HEAD、分支、dirty 状态、tracked diff SHA；

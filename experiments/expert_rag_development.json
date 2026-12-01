@@ -1,0 +1,63 @@
+{
+  "scope": "Six mechanism-matched questions from the existing twelve-question step development split, chosen from problem statements and historical construction records before inspecting their queries, student solutions, diagnoses or labels for this pilot. The other six are outside this diagnostic sample.",
+  "author": "Codex assistant, direct physics review of the historical submission and full Combined Language reference",
+  "human_gold": false,
+  "cards": [
+    {
+      "source_id": "073351f616659447d599d6e4ef898e294690dd555dda8702db744455545295de",
+      "title": "Rolling contact on a moving platform",
+      "case": "The submitted turntable solution set the ball-center velocity equal to the local disk velocity. No slip equates the velocities of the two material points in contact. For an upward normal n, the point on the ball is at -r n relative to its center, hence v_C + omega_ball cross (-r n) = Omega_disk cross R. A nonzero spin parallel to n drops out, but in-plane spin generally does not. A ball rolling on a stationary plane is an immediate test: its center can move when the contacting surface is at rest. Apply the relation at the named contact and instant; sliding, impact, and a different support impose their own conditions."
+    },
+    {
+      "source_id": "50373061c18207c44991b0486b55fe51d3926a013a5b129e8f0ddca457f3cb61",
+      "title": "Distinguishing string length, center motion and spring extension",
+      "case": "A suspended disk rolled on a stationary string segment while the opposite segment moved with the spring. The submission used the displacement y of the disk center as the spring extension. In the two parallel tangents of this setup, the fixed-side contact gives R omega = v_C in magnitude; the opposite rim point then moves at 2 v_C. Thus the spring extension changes by 2y, its quadratic energy is k(2y)^2/2, and the moving disk contributes (m+I/R^2) v_C^2/2. For I=mR^2/2 this gives T=2 pi sqrt(3m/(8k)). In a different winding geometry, first write the fixed total length as the sum of the moving straight lengths and the wrapped arc, then differentiate it with the actual tangent directions. The factor two belongs to these two moving contributions."
+    },
+    {
+      "source_id": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+      "title": "Counting acceleration gaps before assigning an orbit radius",
+      "case": "A solution assigned the whole source-to-exit distance to the diameter of a final semicircle. That silently placed the start of the last arc back at the original entry point. Track the gap crossings and arc endpoints in order. From rest, after N equal accelerating drops U, K_N=N qU; a field-only semicircle changes direction without changing that K. In a uniform perpendicular B the squared radius is 2m K_N/(qB)^2. Successive diameters generally differ and their displacements carry direction. Count actual gap crossings between the two observed arcs before taking a ratio. An initial kinetic energy, unequal drops, or a nonuniform field changes this check."
+    },
+    {
+      "source_id": "187e087a3c2a3a7db100e4918995372ec159c9d4e85e0e1c280dfdf66f57bc94",
+      "title": "Applying a thermodynamic path law to the correct chamber",
+      "case": "In a slow two-chamber piston problem, the submission obtained T_d = T_B - 0.05 T_0 from the decomposition measurement, then substituted the initial temperature T_0 for the final temperature T_B without an energy or heat-transfer argument. Zero heat transfer through the insulation on side A constrains that gas: before any change of its composition, integrate dU_A = -p_A dV_A for quasistatic motion to obtain p_A V_A^gamma = constant. The conducting, dissipative side B has its own energy balance. Write the state and mechanical constraint for each compartment separately, at the instant being studied. Equal pressure at a freely equilibrated piston and equal temperature through a conducting contact are different conditions; a stop, a load, or a leaky seal can change the applicable boundary condition."
+    },
+    {
+      "source_id": "0cee5216d24df9ebdde672ee2ff0ed1341d9ef7ecf56ae7f87a1689034074cc2",
+      "title": "Relative speed and center-of-mass motion of two free bodies",
+      "case": "In a two-body escape example the bodies had masses 4m and m and v_0 was their relative speed. The submission substituted m v_0^2/2 for all internal kinetic energy and obtained v_0^2=8Gm/d. In the center-of-mass frame the speeds are v_0/5 and 4v_0/5, respectively. Their kinetic energies sum to (4m/5)v_0^2/2. Setting this equal to 4Gm^2/d gives v_0^2=10Gm/d. The same mass-weighted center-of-mass constraint applies to displacement vectors at two times. Define whether a displacement or speed belongs to a particular body or to their separation before applying an orbit formula. Holding the massive body fixed is a limiting approximation or an externally constrained setup."
+    },
+    {
+      "source_id": "1f5937b93c8e76d9e51e5abee04b351c18cc4043c31041042d66e4e8d9ddc64d",
+      "title": "Integrating a pressure gradient when density varies",
+      "case": "In a rising air-column problem the submission used the density at the bottom throughout and reported 1330 m, even though the statement prescribed a linear density decrease and the source answer is 1410 m. Static balance over a thin layer is dp/dz = -rho(z) g. For constant g and density linear in height this integrates exactly to p_bottom-p_top = g h (rho_bottom+rho_top)/2. Substituting the larger bottom density everywhere underestimates h. For another fluid or force field, write the local balance along the chosen coordinate, with the local force per mass and the actual equation of state. An endpoint average is exact only when the integrand is linear in that coordinate."
+    }
+  ],
+  "target_relevance": {
+    "cl_147_68666": {
+      "source_id": "073351f616659447d599d6e4ef898e294690dd555dda8702db744455545295de",
+      "reason": "The requested in-plane spin must be consistent with the pre-impact contact on a stationary table."
+    },
+    "trainphysics_11500": {
+      "source_id": "50373061c18207c44991b0486b55fe51d3926a013a5b129e8f0ddca457f3cb61",
+      "reason": "The pendulum has a varying free string length and a moving tangent point. Checking its length constraint transfers; the historical factor of two does not."
+    },
+    "cl_214_137777": {
+      "source_id": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+      "reason": "The question compares paths in the same half of a cyclotron; identical observation locations need not denote consecutive acceleration counts."
+    },
+    "trainphysics_4317": {
+      "source_id": "187e087a3c2a3a7db100e4918995372ec159c9d4e85e0e1c280dfdf66f57bc94",
+      "reason": "A slow piston compresses a gas while a diaphragm is supported. One must identify which compartment changes before the seal opens and what force condition applies then."
+    },
+    "trainphysics_12537": {
+      "source_id": "0cee5216d24df9ebdde672ee2ff0ed1341d9ef7ecf56ae7f87a1689034074cc2",
+      "reason": "The orbit is specified by the separation, but the observable is the displacement of one body in the center-of-mass frame."
+    },
+    "trainphysics_2925": {
+      "source_id": "1f5937b93c8e76d9e51e5abee04b351c18cc4043c31041042d66e4e8d9ddc64d",
+      "reason": "Both cases require integrating a distributed pressure balance. The gas law and the spatial dependence of acceleration must be derived for the new setting."
+    }
+  }
+}
