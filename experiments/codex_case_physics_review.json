@@ -1,0 +1,85 @@
+{
+  "5cc36fc5824e96ed6e9f7dd269380d29baacf871bd4c1ce1c4b969543568c831": {
+    "target": "cl_104_24899",
+    "grade": "explicit",
+    "physics": "For the induced potential -alpha E^2/2, energy and angular momentum give r^4-b^2 r^2+A=0 with A=alpha Q^2/((4 pi epsilon0)^2 m v0^2). The outer turning point is selected by the free-motion limit. This teaches why the far-field impact parameter differs from the encounter radius; the new force law must still be derived. The production audit retains a factor-of-two error in A.",
+    "audit_sha256": "89dc8f94768b6159558c642a6876cb4f6b5944b314b4b3fc9e4f247d3dbbb034",
+    "quote": "The perpendicular distance from the atom to the incoming asymptote is b."
+  },
+  "aa53d14e4c22a8ce5837cf3ddfd58fd1fd7bcda143bbd1f85f38bf42851968ff": {
+    "target": "cl_183_105745",
+    "grade": "explicit",
+    "physics": "At instantaneous radius R, mass is (2/3) pi rho R^3 and evaporation is proportional to R^(7/4). Integration gives a lifetime 12/5 times the initial mass divided by the initial mass-loss rate. The same need to update the active area applies to the sliding plate. The review identifies an intermediate sign error as subsequently corrected.",
+    "audit_sha256": "823e5067bc21191544e90982f5ce0e80b3d4705753c11ee6dbbfcf6e2bbe4e8d",
+    "quote": "Integrating from the initial radius R₀ to zero"
+  },
+  "8a66a6276cd9d1a4d2d9b140eb539f93f389c64c5a11913ec99a66c4065c72b9": {
+    "target": "trainphysics_2971",
+    "grade": "explicit",
+    "physics": "At contact the centre distance is 3r+2r. Projecting the incident velocity onto the line of centres gives (18/13)20 cos(theta); the quoted 4/5 requires the missing figure. Finite separation at contact is precisely the initial geometry omitted by the magnetic billiard paper. The historic case contains no magnetic orbit solution.",
+    "audit_sha256": "aef4c35cd4f1bf5b22a929ba39783cc64f849dc1a02b0f60c2276edd2f7c9d14",
+    "quote": "The radii fix the center separation at contact at 5r"
+  },
+  "dbedfc45b0d6efe5edd9ae9dd7932f5155e56997b6501a49ac7cacfa6b26d81d": {
+    "target": "trainphysics_2971",
+    "grade": "indirect",
+    "physics": "With the specified field sense the guiding centre drifts at g/omega and returns to launch height at full periods for nonzero cyclotron amplitude. This checks which interval to average, but the historic event is an equal-height passage; its audit does not test finite-ball contact.",
+    "audit_sha256": "ea130822d09d72794c70d58ca93e26540ab84f0e3c86861df1f851d1764d145b"
+  },
+  "d1bd692a127e6347904fdc045da799224146be2a517381af822df0017b24ffcd": {
+    "target": "trainphysics_2284",
+    "grade": "explicit",
+    "physics": "For the stated +z boost of a lab field with B=0, the Lorentz transformation in SI has exactly the quoted negative cross product and gamma. The historical text does not assume small v. In the separate monopole problem this field in the rest frame tests the sign and units of the force; the transformation of force must also be considered. Production incorrectly dismisses gamma for the historical problem.",
+    "audit_sha256": "de792a2736d9c0634b9b10e5c4bea3089c45862c7a53eec51ac7d9b3270a65c8",
+    "quote": "B′ = −γ(v × E)/c²"
+  },
+  "ce375001ab4b8366cf0cb7dc5a7afbf73aa117561d194eb63026e6dfc02205d2": {
+    "target": "trainphysics_3860",
+    "grade": "indirect",
+    "physics": "For a bound ellipse Kepler area conservation gives the orbit average of 1/r^2 as 2 pi/(T h). The audit correctly recovers the retrograde optimum for u<V and qualifies larger u. It distinguishes inverse-area units, but does not calculate a receiver area fraction or check a metres-to-kilometres numerical power of ten.",
+    "audit_sha256": "8dfd2ae5d1ba7a42758939a7f8070cb751c7650a766fe89ede250b0a166558c6"
+  },
+  "8aceaaab19075c7bfcf133acf423d2295367c3fb38b3cec40a81d70fa338e518": {
+    "target": "trainphysics_3860",
+    "grade": "indirect",
+    "physics": "The diffuse-box estimate partitions absorbed power by effective areas 10, 10 and 14.142 square metres, giving fractions 0.293 and 0.414. The angular view factor uses projected area and differs from a point-source inverse-square return. It provides no distant-aperture order-of-magnitude check for the numerical target error.",
+    "audit_sha256": "c00c8a2dbdd67af52c08f043b236f0cd868218026326bee6cfc6576485416499"
+  },
+  "55922ead1874c8ba854e8ab9aa757e2a617b5d51d8ee7a39a61a737491548e20": {
+    "target": "trainphysics_1267",
+    "grade": "explicit",
+    "physics": "The observed plate rise requires useful output mg times the measured rise. The absorbed energy is split into change of internal energy and work, which includes atmospheric work as well as plate lifting. The conversion step does not reset stored energy to zero. The audit gives a source-grounded way to test the handoff of energy between two stages without asserting the absent numerical data.",
+    "audit_sha256": "3461aa8148d1f61b658bcf6462ec6d717865a65ca7ed6bab0b6a379e17645dca",
+    "quote": "Thermalization is an intermediate step."
+  },
+  "e01429e4ca488f996e11dd1bc224b1395bacd9b4c70c23ee56e8a210375ad845": {
+    "target": "trainphysics_1267",
+    "grade": "unused_reserve",
+    "physics": "The first-ranked plate case already supplies a physically verified staged-energy test. Under the registered first-explicit rule this second candidate cannot change the route. Its source-only QA continues independently."
+  },
+  "4ad4181b8f27fb60b03e4acf061c09512f1ab216b5a39b6b1dca31f7be31af19": {
+    "target": "cl_265_190251",
+    "grade": "indirect",
+    "physics": "The Rutherford constant K = Z1 Z2 e^2/(8 pi epsilon0 E) gives K^2/(4 sin^4(theta/2)); integrating above a right angle returns the incident area pi K^2. The audit correctly distinguishes differential area and a finite angular bin. It does not write the angular area element of a cap directly, while the other source explicitly does. Several intermediate algebra slips are identified as later corrected.",
+    "audit_sha256": "9be7d144a7e53d95bfe3ea476ceb2b494a00de1bae4ecb9e1d77cb259aee0576"
+  },
+  "a5d12cb9551cc3fbdd6e896962c83254070d25cc94af8ef43f17846f8987acaf": {
+    "target": "cl_265_190251",
+    "grade": "explicit",
+    "physics": "For equal-speed sprinkler holes and the equal-elevation approximation, R is proportional to sin(2 theta), so equating counts n r^2 sin(theta) dtheta dphi to ground annular area yields n proportional to cos(theta)cos(2 theta). The stated spherical patch gives the exact angular measure for the finite cap subtended by the new disk. The historical audit identifies the missing-figure qualification.",
+    "audit_sha256": "2adc9d684957de87ea77f9d367ca8f7110afe68aceffff2747c0615e8f314110",
+    "quote": "The spherical patch has side lengths r dθ and r sinθ dφ, giving dS = r² sinθ dθ dφ."
+  },
+  "070411a16ce978eb228c51558f7d9190ca48d21d234982e5184f7cb13a0ffece": {
+    "target": "trainphysics_12969",
+    "grade": "indirect",
+    "physics": "During the rebound the normal impulse is m(1+e)v sin(theta); the magnitude of tangential impulse can be smaller than mu times that impulse. Optimizing over allowed angles gives the two correct range branches. The audit discusses zero friction for a vertical launch but does not explicitly apply horizontal momentum conservation to general incidence across a smooth step.",
+    "audit_sha256": "8f86eaa197042e81395d6b3d74b12eda679bafbe7de6f2969578215811a87550"
+  },
+  "f04fcbd98940beaa28af309c132d8d17555ea025b02e0598838a59040d0064b8": {
+    "target": "trainphysics_12969",
+    "grade": "indirect",
+    "physics": "For consecutive bounces separated by a vertical drop l, w^2=u^2+2gl and u=e w. The horizontal distance is l during T=(u+w)/g, which reproduces the stated speed. The audit explicitly distinguishes horizontal displacement and signed vertical impulses but does not state the general zero-tangential-impulse condition for either sign of a potential step.",
+    "audit_sha256": "4786ff5ba80463db6a89aaf67a84f80e6fa684cfd7f3de3835ecdf4472b0920b"
+  }
+}

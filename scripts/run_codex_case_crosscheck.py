@@ -69,8 +69,13 @@ def prepare():
             production_file=OUT/'production'/(source+'.json')
             first=OUT/'inputs'/(source+'.json')
             require(card['target']==sid and sha(first)==register['inputs'][source] and
-                    sha(production_file)==register['production'][source] and sha(expert_file)==card['audit_sha256'],
-                    'Material binding changed')
+                    sha(production_file)==register['production'][source], 'Historical input binding changed')
+            if card['grade']=='unused_reserve':
+                require(any(choices[s]['grade']=='explicit' for s in available),
+                        'A pending review could still change the assigned case')
+                files.extend([production_file,first])
+                continue
+            require(sha(expert_file)==card['audit_sha256'], 'Historical audit binding changed')
             ex=read(expert_file)
             require(ex['source']==source and card['grade'] in ('explicit','indirect','unsound')
                     and card['physics'].strip(), 'Missing physical assessment')
