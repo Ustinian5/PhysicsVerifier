@@ -4,6 +4,12 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## 历史物理题检索相关性
+
+从有步骤错误的冻结答卷中按固定种子选 20 个题族。历史题来自完整参考版的 989 篇 RAG 案例，按同一来源隔离口径保留 970 题。BM25 对完整题面排序。GPT-OSS-120B medium 独立阅读相同题面，分八批各选三题，再从入选题中选前三。两种检索方法只读目标和历史题面。逐题返回的前三篇由 GPT-6.2-Astra 隐去检索方法和排名后评审，分别判断物理方法是否对口，以及现存历史审核能否帮助定位目标答卷中的具体错误。
+
+在项目 conda 中执行 `python -m scripts.compare_question_retrieval register` 冻结题库、抽样、评审提示和 BM25 排名。node14 使用 `scripts.run_question_retrieval` 的 `prepare`、后台 `run`、重连 `confirm` 和离线 `verify`。将服务器返回的 `model.json` 交给同一评审程序，`gpt-bm25` 和 `gpt-model` 对共选题复用同一份评语。将评语同步到服务器后用 `score --base <该节点的 qwen30b_step_verifier 目录>` 复算。原件在 `english_blind_verifier/question_retrieval_relevance/`。[抽样与盲评](../scripts/compare_question_retrieval.py) · [120B 检索与回放](../scripts/run_question_retrieval.py)
+
 ## 历史金标判据的单轮配对检查
 
 从已有物理错因配对清单登记 46 道候选错题。Codex GPT-6.2-Astra medium 依据历史建库题的学生解答、完整官方材料与独立审核提炼英文判据。另一场 Codex 审核读取目标题原答、官方材料及预指定根因，只能从封存判据中选择一条，或判为不直接适用。选择发生在全部 120B 检查之前。历史题作者和选择者的请求、原文引据、完整输出与未入组原因保存在 `english_blind_verifier/gold_principle_trial/`。
