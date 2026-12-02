@@ -41,6 +41,10 @@ def prepare():
     bench = {r['id']:r for r in cross.benchmark()}
     public, principles = {}, {}
     choices = assignment['selections']
+    applicability = read(OUT/'applicability_review.json')
+    require(applicability['assignment_sha256']==sha(OUT/'assigned.json') and set(applicability['assessments'])==set(choices)
+            and all(v['grade'] in ('direct','conditional','disputed') and v['reason'].strip() for v in applicability['assessments'].values()),
+            'Missing pre-check assessment of transfer assumptions')
     require(choices and set(choices) | set(assignment['excluded']) == set(reg['pairs']) and
             not set(choices).intersection(assignment['excluded']), 'Assignment coverage differs')
     screen = study.t.audit.FamilyScreen([old.public_row(bench[s]) for s in choices])
@@ -73,7 +77,7 @@ def prepare():
             require(n+cfg['limits']['max_tokens_per_response']<=cfg['limits']['context_window'],'Input would be truncated')
             budgets[sid][arm]=n
     freeze(OUT/'plan.json',dict(code={f.name:sha(f) for f in CODE},public=sha(OUT/'public.json'),assignment=sha(OUT/'assigned.json'),
-           registration=sha(OUT/'registration.json'),principles=sha(OUT/'principles.json'),base=sha(old.PURE/'plan.json'),
+           registration=sha(OUT/'registration.json'),applicability=sha(OUT/'applicability_review.json'),principles=sha(OUT/'principles.json'),base=sha(old.PURE/'plan.json'),
            judge=line.contract(),arms=ARMS,prompt=PROMPT,input_tokens=budgets,max_tokens=cfg['limits']['max_tokens_per_response'],
            order=list(public),human_gold=False))
     print('Prepared',len(choices),'paired papers',flush=True)
@@ -153,8 +157,10 @@ def measure(plan,online):
     details=read(scoring/'details.json')
     choices=read(OUT/'assigned.json')['selections']
     catalog=read(study.prior.PARENT/'catalog.json')
+    grades=read(OUT/'applicability_review.json')['assessments']
     subsets={'all':plan['order'],'new_to_single_pass':[s for s in plan['order'] if not choices[s]['prior_single_pass']],
-             'previous_single_pass':[s for s in plan['order'] if choices[s]['prior_single_pass']]}
+             'previous_single_pass':[s for s in plan['order'] if choices[s]['prior_single_pass']],
+             'direct_without_extra_assumption':[s for s in plan['order'] if grades[s]['grade']=='direct']}
     output={}
     for name,ids in subsets.items():
         if not ids:
@@ -186,6 +192,7 @@ def run(online):
     plan=read(OUT/'plan.json')
     require(plan['code']=={f.name:sha(f) for f in CODE} and plan['base']==sha(old.PURE/'plan.json') and
             plan['assignment']==sha(OUT/'assigned.json') and plan['registration']==sha(OUT/'registration.json') and
+            plan['applicability']==sha(OUT/'applicability_review.json') and
             plan['public']==sha(OUT/'public.json') and plan['principles']==sha(OUT/'principles.json') and plan['judge']==line.contract(),
             'Frozen trial changed')
     with ExitStack() as stack:

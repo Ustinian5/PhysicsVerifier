@@ -561,5 +561,6 @@
   "primary_score": "Frozen server 120B blind line judgments, locatable-denominator F1. Report all-publication F1 and technical failure acceptance separately.",
   "question": "Can one correct physics rule from a different historical paper improve a single, blind GPT-OSS-120B-medium step check when delivered directly?",
   "registration_sha256": "0eeb881cb0874c2a95c2142d89fc9bb6614ffc0bcc8bebbe29135d41b4b25f42",
-  "selection_prompt_sha256": "59f800851cb8ebd5d5825425c33c388adcc3be3ae435ae2d1435e14ee0036473"
+  "selection_prompt_sha256": "59f800851cb8ebd5d5825425c33c388adcc3be3ae435ae2d1435e14ee0036473",
+  "directness_sensitivity": "Before any checker outputs, read the selected rule, target answer, and root. Direct: the rule as written applies to the relevant target system and distinguishes this error with only variable substitution or direct use of stated relations. Conditional: a further approximation, force projection, change of frame, extension or multiple-model argument is needed. Disputed: a premise or the scored target root lacks adequate physical support. Retain every selector choice in the primary table and independently report the preclassified direct subset."
 }
