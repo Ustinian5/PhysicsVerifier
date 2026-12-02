@@ -142,7 +142,28 @@ def score(base):
                           study.K if k in ('related','useful') else 1) for k in totals if k!='returned'}
     freeze(parent/'deduplicated/readout.json',dict(totals=totals,comparisons=comparisons,by_question=counts,
            baseline=sha(parent/'readout.json'),human_gold=False))
+    family_sensitivity(parent,dict(old['by_question'],model_dedup=counts))
     print(json.dumps(dict(totals=totals,vs_bm25=comparisons['bm25'])))
+
+
+def family_sensitivity(parent, arms):
+    evidence=study.PROJECT/'experiments/question_retrieval_family_review.json'
+    public, bank=read(parent/'public.json'),read(parent/'judge_inputs.json')
+    by_source={src:alias for alias,src in bank['aliases'].items()}
+    omitted=set()
+    for pair in read(evidence)['confirmed']:
+        sid=pair['target']
+        candidate=by_source[pair['historical_source']]
+        require(pair['target_quote'] in public['targets'][sid] and
+                pair['historical_quote'] in public['candidates'][candidate], 'Family-review evidence changed')
+        omitted.add(sid)
+    ids=sorted(set(public['targets'])-omitted)
+    totals={arm:{k:sum(rows[s][k] for s in ids) for k in rows[ids[0]]} for arm,rows in arms.items()}
+    comparisons={arm:{k:study.paired_delta([rows[s][k]-arms['bm25'][s][k] for s in ids],
+                     study.K if k in ('related','useful') else 1) for k in totals[arm] if k!='returned'}
+                 for arm,rows in arms.items() if arm!='bm25'}
+    freeze(parent/'family_sensitivity.json',dict(omitted=sorted(omitted),retained=len(ids),k=study.K,
+           source_review=sha(evidence),totals=totals,vs_bm25=comparisons))
 
 
 def verify_grades(parent):

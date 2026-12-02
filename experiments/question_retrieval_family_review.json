@@ -1,0 +1,16 @@
+{
+  "scope": "Post-registration source-family sensitivity for the 20-question physics retrieval evaluation.",
+  "reviewed_on": "2026-12-03",
+  "confirmed": [
+    {
+      "target": "trainphysics_7354",
+      "target_source": "55f4439da70cbe779a4b5dc61d93edd367d8884c1d254bbc7d2ecb200abcab1c",
+      "target_raw": {"rollout_id": 154, "sample_index": 76560, "sample_position": 784, "metadata_id": "c"},
+      "historical_source": "6f885c90442ac17e1d918c4b0bd04b6db51dc7d068b3fcc43ca3f9f0754d310b",
+      "historical_raw": {"rollout_id": 110, "sample_index": 31344, "sample_position": 624, "metadata_id": "d"},
+      "target_quote": "For this part of the problem, we assume",
+      "historical_quote": "For the rest of this problem we ignore the change in the radius of the stream due to changing speed of the water, as considered earlier.",
+      "basis": "The target derives the radius of a falling water stream with capillary pressure. The historical question refers back to the preceding speed-dependent change in that same stream, then asks about perturbation growth. The original Combined Language part IDs are c and d."
+    }
+  ]
+}
