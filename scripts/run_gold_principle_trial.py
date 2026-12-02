@@ -135,6 +135,20 @@ def execute(pool, func, items, stage):
         yield value
 
 
+def verify_pairs(order, principles):
+    receipts={}
+    for sid in order:
+        bodies={a:read(OUT/'checks'/a/sid/'request.json')['request'] for a in ARMS}
+        users={a:json.loads(req['messages'][1]['content']) for a,req in bodies.items()}
+        material=users['expert'].pop('reference_principle')
+        options={a:{k:v for k,v in req.items() if k!='messages'} for a,req in bodies.items()}
+        require(users['pure']==users['expert'] and set(users['pure'])=={'target_submission'} and
+                material==principles[sid] and options['pure']==options['expert'] and
+                bodies['pure']['messages'][0]==bodies['expert']['messages'][0], 'Actual arm inputs differ beyond the assigned rule')
+        receipts[sid]=dict(target=digest(users['pure']),principle=digest(material),parameters=digest(options['pure']))
+    freeze(OUT/'pairing.json',dict(pairs=receipts,system_prompt=digest(PROMPT),returned_prompt_tokens_checked=True))
+
+
 def measure(plan,online):
     rows={r['id']:r for r in cross.benchmark()}
     ordered=[rows[s] for s in plan['order']]
@@ -145,6 +159,7 @@ def measure(plan,online):
     with ProcessPoolExecutor(3, initializer=initialize, initargs=(online,), mp_context=multiprocessing.get_context('spawn')) as pool:
         for sid,arm,value in execute(pool,check,tasks,'checks'):
             pub[sid][arm]=value
+        verify_pairs(plan['order'],pri)
         freeze(OUT/'publication.json',pub)
         records={(s,a):dict(v,sha256=digest(v)) for s,arms in pub.items() for a,v in arms.items()}
         data=(ordered,records,dict(evaluated_questions=len(ordered),evaluated_active_roots=sum(len(r['gt']) for r in ordered)),
@@ -209,7 +224,7 @@ def run(online):
                 not receipt['session_workers'] and not receipt['port_listeners'],'Service release incomplete')
         freeze(OUT/'verification.json',dict(node='node14',gpu=read(path.parent/'deployment.json')['gpu_index'],
                released_unix=receipt['unix'],release=sha(path),readout=sha(OUT/'readout.json'),publication=sha(OUT/'publication.json'),
-               plan=sha(OUT/'plan.json'),offline_replay=True))
+               pairing=sha(OUT/'pairing.json'),plan=sha(OUT/'plan.json'),offline_replay=True))
 
 
 if __name__=='__main__':
