@@ -4,6 +4,12 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## 历史金标判据的单轮配对检查
+
+从已有物理错因配对清单登记 46 道候选错题。Codex GPT-6.2-Astra medium 依据历史建库题的学生解答、完整官方材料与独立审核提炼英文判据。另一场 Codex 审核读取目标题原答、官方材料及预指定根因，只能从封存判据中选择一条，或判为不直接适用。选择发生在全部 120B 检查之前。历史题作者和选择者的请求、原文引据、完整输出与未入组原因保存在 `english_blind_verifier/gold_principle_trial/`。
+
+在项目 conda 环境运行 `python -m scripts.prepare_gold_principle_trial`，依次使用 `register`、`references`、`freeze-batches`、`batch-author`、`batch-select`。逐题原件可按冻结清单复用。同一目标的两个 120B 请求使用相同系统提示、题面、上下文、30B 答卷、预算及解码参数。知识组的用户消息只额外包含 `reference_principle.conditions` 和 `reference_principle.check`。node14 个人环境的入口为 `python -m scripts.run_gold_principle_trial`，依次执行 `prepare`、后台 `run`、独立连接 `confirm` 和离线 `verify`。每条发布诊断按冻结 120B 一轮盲裁协议计分。另用 `python -m scripts.audit_gold_principle_trial` 将两组全部诊断去重、隐组，按完整源材料作独立物理核对。报告步骤级配对 F1、指定根因得失，以及此前没有做过单轮跨题对照的子集。[判据生成与分派](../scripts/prepare_gold_principle_trial.py) · [服务器检查与计分](../scripts/run_gold_principle_trial.py) · [独立物理核对](../scripts/audit_gold_principle_trial.py)
+
 ## 同题专家审核与跨题定向迁移
 
 同题组在上一轮 8 份冻结 30B 答卷上比较纯 120B 与同题专家审核。专家对照 Combined Language 的参考答案、评分点、背景和源单位逐题首审，再独立核验。跨题组从已封存的 56 份专家记录中按物理判据反查另一道错题，9 对逐一登记审核原句、目标原答引文和适用差异，比较纯组、同源 120B 案例和专家案例。两组均由 GPT-OSS-120B medium 直接检查一次，步骤裁判独立隐组。[冻结配对](expert_case_controls.json)
