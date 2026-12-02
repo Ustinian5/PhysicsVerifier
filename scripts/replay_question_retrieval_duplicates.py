@@ -144,6 +144,15 @@ def score(base):
     print(json.dumps(dict(totals=totals,vs_bm25=comparisons['bm25'])))
 
 
+def grade_union(base, jobs):
+    parent=study.location(base)
+    lexical, first, recovered=(read(parent/name) for name in ('bm25.json','model.json','model_dedup.json'))
+    require(set(lexical)==set(first)==set(recovered),'Rankings have different target sets')
+    combined={s:sorted(set(lexical[s]) | set(first[s]) | set(recovered[s])) for s in first}
+    freeze(parent/'gpt_candidate_union.json',combined)
+    study.gpt_review(parent,'gpt_candidate_union',jobs)
+
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('action',choices=['prepare','run','confirm','verify','gpt','score'])
@@ -155,7 +164,7 @@ if __name__=='__main__':
     elif args.action=='confirm':
         rank.transport.confirm(OUT,sha(OUT/'plan.json'))
     elif args.action=='gpt':
-        study.gpt_review(study.location(args.base),'model_dedup',args.jobs)
+        grade_union(args.base,args.jobs)
     elif args.action=='score':
         score(args.base)
     else:
