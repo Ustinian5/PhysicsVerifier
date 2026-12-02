@@ -4,6 +4,14 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## Codex 专家案例独立交叉验证
+
+从冻结的步骤级 bench 另取 8 道错题，预登记 13 道候选历史题。8 道题与同期 API 实验已有候选配对的 38 道题按题族隔离，历史来源也单独划分。配对者可见预指定根因。历史作者只收到本题的生产英文首审输入，包含完整官方材料和历史 30B 答卷。每题由两个全新 Codex GPT-6.2-Astra medium 会话分别首审和复核。实际运行保留各阶段的提示、会话标识、最终输出和原始事件。两种材料组共用同一个历史题和完整答卷，只替换匿名审核正文。[题单与分析约定](codex_case_crosscheck.json) · [作者入口](../scripts/author_codex_crosscheck.py)
+
+在 node14 的项目 conda 内执行 `python -m scripts.author_codex_crosscheck prepare <本批结果目录>`。将该目录的 `inputs` 与 `registration.json` 提供给已登录 ChatGPT 的 Codex CLI，在项目 conda 中执行同一模块的 `author <本批结果目录>`。物理复核逐题记录在实验清单，优先分派第一篇能明确支持预登记检查且经复算正确的审核。两篇均只间接相关时单列。两类材料组与纯组均由同一 120B 一次检查，明确指定当前答卷，使用原独立盲裁。三组全部重新生成。模型实收提示、原文定位和预指定根因得失均可复算。
+
+服务端结果目录为 `english_blind_verifier/codex_case_crosscheck/`。回传 `authors` 并同步物理复核清单后，在 node14 项目 conda 中执行 `python -m scripts.run_codex_case_crosscheck prepare`，在 tmux 内运行同模块的 `run`，另开 SSH 连接执行 `confirm`。任务结束后用 `verify` 从服务器原件离线复算并核对资源释放。[检查与计分入口](../scripts/run_codex_case_crosscheck.py)
+
 ## 单次步骤检查的专家 RAG 对照
 
 对同一道有步骤错误的 30B 答卷，GPT-OSS-120B medium 分别直接盲检一次。纯组只收当前题干、上下文与原答。两个 RAG 组各增加同一历史题的完整题干、原答和一份匿名审核，分别来自生产 120B 或独立 GPT-6.2-Astra。两组的历史题族相同，且与测试题族隔离。配对者可看测试题的冻结根因以找出对口案例，审核作者只看历史题。核实专家案例确实解释了相关物理操作后锁定配对，并登记生产案例有无相同线索。两项主比较均为逐题配对的步骤级 F1 差。实验另计实际命中的预登记根因和裁判取回原文的比例。[筛选、配对与逐篇依据](single_pass_expert_rag.json)
