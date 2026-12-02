@@ -123,6 +123,7 @@ def score(base):
     old=read(parent/'readout.json')
     proof=read(parent/'deduplicated/verification.json')
     require(proof['ranked']==sha(parent/'model_dedup.json') and proof['offline_replay'],'Recovery lacks replay')
+    verify_grades(parent)
     counts={}
     for sid,ids in rankings.items():
         require(len(ids)==len(set(ids))<=study.K, 'Invalid deduplicated final IDs')
@@ -142,6 +143,47 @@ def score(base):
     freeze(parent/'deduplicated/readout.json',dict(totals=totals,comparisons=comparisons,by_question=counts,
            baseline=sha(parent/'readout.json'),human_gold=False))
     print(json.dumps(dict(totals=totals,vs_bm25=comparisons['bm25'])))
+
+
+def verify_grades(parent):
+    """Bind each counted label to the anonymous packet and the original GPT final message."""
+    reg=read(parent/'registration.json')
+    require(sha(parent/'judge_inputs.json')==reg['judge_inputs'] and sha(parent/'public.json')==reg['public'],
+            'Frozen grading inputs changed')
+    bank,public=read(parent/'judge_inputs.json'),read(parent/'public.json')
+    folders={sha(p):p.parent for p in (parent/'gpt_reviews').glob('*/receipt.json')}
+    decoded={}
+    rankings=[read(parent/name) for name in ('bm25.json','model.json','model_dedup.json')]
+    bound={}
+    for sid in reg['target_order']:
+        aliases=set().union(*(r[sid] for r in rankings))
+        blinded={study.code_for(sid,a):a for a in public['candidates']}
+        for a in sorted(aliases):
+            label=read(parent/'labels'/sid/(a+'.json'))
+            h=label.pop('receipt')
+            if h not in decoded:
+                folder=folders[h]
+                receipt,req=read(folder/'receipt.json'),read(folder/'request.json')
+                body=req['source_request']
+                require(receipt['source_request']==digest(body) and receipt['prompt_sha256']==digest(req['prompt'])
+                        and body['model']==study.author.MODEL and body['tools']==[] and body['reasoning']=={'effort':'medium'}
+                        and body['instructions']==study.JUDGE_PROMPT and len(body['input'])==1, 'Different judge protocol')
+                packet=json.loads(body['input'][0]['content'])
+                require(set(packet)=={'target','candidates'} and packet['target']==bank['targets'][sid], 'Different judged target')
+                for item in packet['candidates']:
+                    key=blinded[item['id']]
+                    expected=dict(id=item['id'],question=public['candidates'][key],published_audit=[
+                        dict(item=i,**v) for i,v in enumerate(bank['audits'][key],1)])
+                    require(item==expected,'Candidate contains different evidence or retrieval metadata')
+                attempt=folder/'attempts'/receipt['attempt']
+                require(sha(attempt/'events.jsonl')==receipt['events_sha256'] and
+                        sha(attempt/'final.txt')==receipt['final_sha256'], 'GPT response changed')
+                final=(attempt/'final.txt').read_text().strip().removeprefix('```json').removesuffix('```').strip()
+                decoded[h]={v['id']:v for v in json.loads(final,strict=False)['ratings']}
+            require(decoded[h][study.code_for(sid,a)]==label, 'Counted grade differs from the authored response')
+            bound[sid+'/'+a]=h
+    freeze(parent/'grading_verification.json',dict(unique_pairs=len(bound),gpt_sessions=len(decoded),
+           pair_receipts=digest(bound),model=study.author.MODEL,rankings_hidden=True,original_responses_replayed=True))
 
 
 def grade_union(base, jobs):
