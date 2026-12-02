@@ -1431,5 +1431,66 @@
         }
       ]
     }
+  },
+  "supplemental_author_coverage": {
+    "registered": 59,
+    "archived": 22,
+    "supplemental": 37,
+    "usable": 54,
+    "new_outcomes": {
+      "error_found": 31,
+      "source_discrepancy": 1
+    },
+    "outcomes_including_format_recovery": {
+      "error_found": 55,
+      "source_discrepancy": 1
+    },
+    "labels_including_format_recovery": 56,
+    "label_file": "79bc4e45d9b6a941389e218f4805894e79f7a721da7bd4ab3bc23fcbbaf72e87",
+    "backup_completed_responses": 70,
+    "backup_post_attempts": 78,
+    "reconciled_streams": 6,
+    "pending": {
+      "d6b97985ffbaf7c1577e68e55b537e52ee5faa394c731fa6bffb8ad75469b2cd": {
+        "completed_first": true,
+        "first_request": "81e0ff65302af94cfc09da3225366eaa46cd192907e6bd4aa733133af0db1811",
+        "first_response": "f7b4f2ada78763700910bb2b3dfeb35e1c4b64ee410ed7a408ab310dbce88848"
+      },
+      "f491f31d1e633721f6ab0b10feb78cf7410b52cb47e7291abb00ae43a2798737": {
+        "completed_first": false,
+        "first_request": "683be2cc45f8565c87ce6d7e7939e81da315f7f53435a6977c3114c240f6d8e9"
+      },
+      "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705": {
+        "completed_first": true,
+        "first_request": "15fa52422629a0aa11531d635841a1979b627775c37ffb039cdaba2ddd182546",
+        "first_response": "95a8b018ba974db3dbd6b0a4461b91e9751177048dd096f70392a4ec7e9fae72"
+      }
+    },
+    "readable_in_original": {
+      "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5": {
+        "qa_response": "a8984db92af93a40cc2c135d58e7488432ccebba4eab7f73cc3ac5a53d5c1fc6",
+        "repairs": [
+          {
+            "type": "escape_illegal_literal_backslash"
+          }
+        ],
+        "status": "error_found"
+      },
+      "b77ec1d9addb1bb4d18812b364306ba5cb48775624ffc63fd90a8ce67350d06b": {
+        "qa_response": "3bff911b7487765b53cc239fed609dc05122bf1e4410899dbdb6e1cba3ecdf44",
+        "repairs": [
+          {
+            "type": "escape_illegal_literal_backslash"
+          }
+        ],
+        "status": "error_found"
+      }
+    },
+    "model": "gpt-6.2-astra",
+    "credential": "project backup",
+    "node": "node14",
+    "stop_code": "pre_consume_token_quota_failed",
+    "scope": "Historical source labels only. The five published target checks were already frozen.",
+    "verification_sha256": "bf8f348fa661ddebbc1a3fa046d936e5816a992dacd9fd7664b4ba30d52a7849"
   }
 }
