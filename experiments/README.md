@@ -4,6 +4,12 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## 同题专家审核与跨题定向迁移
+
+同题组在上一轮 8 份冻结 30B 答卷上比较纯 120B 与同题专家审核。专家对照 Combined Language 的参考答案、评分点、背景和源单位逐题首审，再独立核验。跨题组从已封存的 56 份专家记录中按物理判据反查另一道错题，9 对逐一登记审核原句、目标原答引文和适用差异，比较纯组、同源 120B 案例和专家案例。两组均由 GPT-OSS-120B medium 直接检查一次，步骤裁判独立隐组。[冻结配对](expert_case_controls.json)
+
+在本机项目 conda 中依次运行 `python -m scripts.prepare_expert_case_controls pack-same` 和 `python -m scripts.prepare_expert_case_controls author`。将同题 registration、inputs、authors 同步至 node14 对应结果子目录。服务器在个人 conda 中调用 `python -m scripts.run_expert_case_controls prepare same` 或 `prepare transfer` 冻结请求，分别在 tmux 执行 `run same` 或 `run transfer`。断开启动连接并在独立 SSH 中执行同阶段的 `confirm`。结束后用同阶段的 `verify` 离线复算。两套结果位于 `english_blind_verifier/expert_case_controls/{same,transfer}/`，`readout.json` 含配对差值、首轮技术失败数和全部发布诊断口径。
+
 ## Codex 专家案例独立交叉验证
 
 从冻结的步骤级 bench 另取 8 道错题，预登记 13 道候选历史题。8 道题与同期 API 实验已有候选配对的 38 道题按题族隔离，历史来源也单独划分。配对者可见预指定根因。历史作者只收到本题的生产英文首审输入，包含完整官方材料和历史 30B 答卷。每题由两个全新 Codex GPT-6.2-Astra medium 会话分别首审和复核。实际运行保留各阶段的提示、会话标识、最终输出和原始事件。两种材料组共用同一个历史题和完整答卷，只替换匿名审核正文。[题单与分析约定](codex_case_crosscheck.json) · [作者入口](../scripts/author_codex_crosscheck.py)

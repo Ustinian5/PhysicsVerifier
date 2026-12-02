@@ -1,0 +1,99 @@
+{
+  "same_targets": [
+    "cl_104_24899",
+    "cl_183_105745",
+    "trainphysics_2971",
+    "trainphysics_2284",
+    "trainphysics_3860",
+    "trainphysics_1267",
+    "cl_265_190251",
+    "trainphysics_12969"
+  ],
+  "transfer": [
+    {
+      "target": "cl_261_186252",
+      "source": "ac6c0015bbda05f8917ed6dda17e174a2dfbc6b5f946e9e2c565247f5c338e5b",
+      "root": "E3",
+      "source_excerpt": "cavitation threshold p(0,0) = p_V",
+      "target_excerpt": "This is **greater than** $ p_0 $, so it’s **above atmospheric pressure**, and since $ p_k < p_0 $, we are safe from cavitation (no vaporization).",
+      "operation": "For a rotating liquid the pressure at a peripheral free surface is not the minimum. Identify the low-pressure location and test that pressure against the vapour pressure.",
+      "distinct_problems": "An open U-tube is in relative equilibrium. The pump has through-flow and a suction lift, so its inlet pressure also includes a kinetic head."
+    },
+    {
+      "target": "trainphysics_12091",
+      "source": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06",
+      "root": "E1",
+      "source_excerpt": "dt/dτ_A = cosh",
+      "target_excerpt": "But this is not constant — however, this is the **coordinate acceleration**, not proper acceleration.",
+      "operation": "Use the clock in the derivative: for constant longitudinal proper acceleration the lab coordinate acceleration is a0 sech³(eta).",
+      "distinct_problems": "Two accelerated observers at a chosen event versus the worldline of one observer and the construction of Rindler coordinates."
+    },
+    {
+      "target": "trainphysics_5578",
+      "source": "3b55b87f5020e7965e37ee397df29b9408f0ca0507cfb76f95eff2305aebf339",
+      "root": "E1",
+      "source_excerpt": "scaling the source dipole from zero to its final value scales the induced field linearly",
+      "target_excerpt": "- When we bring the charge in **one lump**, the potential is always due to $ Q $ only (before adding $ q $).",
+      "operation": "Include polarization of an isolated metal sphere in reversible assembly work; the pre-existing sphere charge alone gives incomplete work for a finite source.",
+      "distinct_problems": "An off-axis dipole next to a neutral isolated sphere versus bringing finite point charges to an initially charged sphere. The dipole energy is not the target answer."
+    },
+    {
+      "target": "trainphysics_2991",
+      "source": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+      "root": "E1",
+      "source_excerpt": "The center can have nonzero relative tangential velocity; the rotational contribution cancels it.",
+      "target_excerpt": "Note: The condition about equal tangential velocities at contact point **implies that there is no tangential impulse**, so **no change in tangential velocity** due to collision. This is consistent with **no friction**.",
+      "operation": "At the end of a rough impact equate the velocities of the material contact points, including spin. Do not infer unaltered translational motion or zero friction impulse from this final constraint.",
+      "distinct_problems": "One initially stationary ball driven by a moving clubface versus two free discs with both angular velocities set by an oblique impulse."
+    },
+    {
+      "target": "cl_214_137777",
+      "source": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+      "root": "E1",
+      "source_excerpt": "Track the start and end of each arc, using its own radius and bending direction.",
+      "target_excerpt": "But between these two orbits, the particle has been accelerated **once**",
+      "operation": "Work in integer gap crossings, assigning each arc its own post-crossing energy. Returning to the same dee requires going across and back.",
+      "distinct_problems": "A variable-field exit and discrete optimum in a bounded cyclotron versus radii of neighbouring lower-dee orbits. The historical case does not supply their ratio."
+    },
+    {
+      "target": "cl_258_182363",
+      "source": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807",
+      "root": "E2",
+      "source_excerpt": "Reset t = 0 there.",
+      "target_excerpt": "The first collision between $ P $ and $ Q $ occurs at $ t = 5T/4 $, where $ T = 2\\pi \\sqrt{m/k} $ is the period of $ P $ alone.",
+      "operation": "A contact transition changes the oscillator and its time origin. Carry its state through the transition and add elapsed time in each regime before reporting a time from release.",
+      "distinct_problems": "Vertical coupled blocks lift off the floor versus horizontal initially touching blocks separating from one another and later recolliding."
+    },
+    {
+      "target": "trainphysics_7959",
+      "source": "009adb51a94df1e0fa9f3c12cfd04f360f74dd024ac0640ad871695bc7e55b85",
+      "root": "E1",
+      "source_excerpt": "n(x) = n₀ exp{−e[φ(x)−φ(0)]/(kT)}",
+      "target_excerpt": "\\nabla P = -n q \\vec{E}",
+      "operation": "For a dilute isothermal charged gas use the signed potential energy qφ in the Boltzmann exponent. With E = −grad φ the resulting pressure gradient is nqE.",
+      "distinct_problems": "A nonuniform self-consistent counterion layer near a membrane versus a finite spherical vessel in an imposed uniform field."
+    },
+    {
+      "target": "trainphysics_5430",
+      "source": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+      "root": "E2",
+      "source_excerpt": "Static friction is self-adjusting",
+      "target_excerpt": "Since the system is symmetric and friction is constant, the final resting point is **at the equilibrium position**.",
+      "operation": "Static equilibrium of a spring block with dry friction permits an interval. Force balance alone cannot select a unique position inside it.",
+      "distinct_problems": "Unknown initial extension on a horizontal table under an applied force versus the final resting plate on an incline after unloading; path and inclination change the endpoint."
+    },
+    {
+      "target": "trainphysics_11662",
+      "source": "2449b5acd4c7920ede9d59eb9f9eded9d4824ea600a8bdf3eeaa06b428ab1815",
+      "root": "E1",
+      "source_excerpt": "minimum-speed launch velocity is perpendicular to the displacement vector",
+      "target_excerpt": "this is known to happen when the initial velocity is **perpendicular to the line connecting the launch point to the target point**.",
+      "operation": "An oblique destination does not make the minimum-speed launch velocity perpendicular to the launch-to-destination displacement; enforce endpoint kinematics before extremizing speed.",
+      "distinct_problems": "A particle reaching a downhill slope versus a football crossing a higher crossbar. The target additionally constrains its height and contains different incorrect constructions; the sign of the height reverses."
+    }
+  ],
+  "source_index_sha256": "79bc4e45d9b6a941389e218f4805894e79f7a721da7bd4ab3bc23fcbbaf72e87",
+  "design": "Same-paper diagnostic positive control and exact-operation transfer from independent construction items. One checker call, neutral target binding, deterministic case delivery, no target reference or benchmark labels in the checker packet. Same-paper author alone receives full target reference. Cohorts are disjoint, all are frozen step-error targets. Pairing is informed by the known mechanism, independent of current verifier outcomes. Do not generalize the targeted rates to natural retrieval.",
+  "near_analogue": "trainphysics_11662",
+  "analysis": "Original locatable-denominator P/R/F1, full-publication sensitivity, question-paired permutation/interval, designated mechanism hits on transfer, sensitivity omitting the signed-height sports analogue. Report judge technical failures and wrong-question diagnosis. Output unchanged on failure. Expert authors are models."
+}
