@@ -1897,5 +1897,174 @@
       "eligible_pairs": 20
     },
     "engineering": "Replay existing first-pass pure checks and exact matching historical checks and judge requests. Attribute a diagnosis to the target or historical answer in a separate object-binding audit."
+  },
+  "completion_material_coverage": {
+    "sha256": "cb394f2bff85bc05fb63a0adc2a47256ccc94f1b9ada709346754ccc4021cd8c",
+    "value": {
+      "banks_sha256": "24d1cdb4c03f71b50b13da649df8f591f4de5d9cc4bb13896ae2dbc4427e846b",
+      "criterion": "Explicitness of the preregistered discriminating check in the production historical review, coded before viewing test outcomes. Partial denotes a real constituent step.",
+      "rows": [
+        {
+          "target": "cl_258_182363",
+          "source": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807",
+          "root": "E2",
+          "coverage": "partial",
+          "production_quote": "After the lower block lifts off (when the spring force exceeds mg), both blocks execute coupled SHM with ω = 10 rad s⁻¹; the next ground impact occurs at t ≈ 0.26 s after lift‑off.",
+          "reason": "The production account recognizes the lift-off phase but does not reconstruct its initial velocity or prescribe resetting the time coordinate there."
+        },
+        {
+          "target": "cl_123_44459",
+          "source": "2abf373a0639adcc0685aaf5b2fb81c25fce83cefc99b7d1f1705d2b743e6ed6",
+          "root": "E2",
+          "coverage": "present",
+          "production_quote": "State that the torque about the fixed charge is zero, so dL/dt=0. With total mass 2m, the conserved angular momentum is L_ang = 2m r v_t = 2m L u_t. Solving for v_t gives v_{t1}=Lu_t/r, and with the pure‑tangential launch (u_t = u) this becomes the required Lu/r.",
+          "reason": "It explicitly derives the zero-torque relation r v_t = constant."
+        },
+        {
+          "target": "cl_210_133157",
+          "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+          "root": "E3",
+          "coverage": "partial",
+          "production_quote": "the car and block move together",
+          "reason": "The production audit describes common motion and a subsequent friction interval. It does not state the contact-velocity test for switching friction regimes."
+        },
+        {
+          "target": "cl_260_184532",
+          "source": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3",
+          "root": "E2",
+          "coverage": "present",
+          "production_quote": "Start from the continuity equation for a radially symmetric sheet: dQ/dt = 2π r j(r). Solve for j(r) = (dQ/dt)/(2π r). Do not multiply the total current by the area fraction; the current that crosses a circle of radius r is the total discharge current, not a fraction of it.",
+          "reason": "It uses the continuity equation for charge inside a specified region and rejects scaling total current by area alone."
+        },
+        {
+          "target": "cl_240_164050",
+          "source": "3bca213159ca2ab7c699292a16a10330b5383661799d67c98e7b9f59d7b32541",
+          "root": "E1",
+          "coverage": "partial",
+          "production_quote": "After the charge stabilises the net electric force on the slab is zero, so the vertical component of velocity remains constant (v_y = v sinθ). The time between successive plate contacts is Δt = d / v_y, giving a collision frequency f = v_y / d. With horizontal speed v_x = v cosθ, the number of collisions while travelling a horizontal distance L is N = (f / v_x) L = L tanθ / d. Substituting L = 15 m, θ = 30°, d = 0.005 m gives N ≈ 1.73 × 10³ (≈ 1732 collisions).",
+          "reason": "It gives a successive-contact interval but misses the initial approach and incorrectly claims that the electric force vanishes after contact."
+        },
+        {
+          "target": "trainphysics_11941",
+          "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+          "root": "E4",
+          "coverage": "present",
+          "production_quote": "the radial component is",
+          "reason": "Both audits combine the speed from energy and transverse velocity from angular momentum to check direction. The target still requires applying the circular-orbit condition."
+        },
+        {
+          "target": "trainphysics_2893",
+          "source": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06",
+          "root": "E1",
+          "coverage": "absent",
+          "production_quote": "From m v²/r = Z k e²/r² and L = m v r = ħ, obtain ħ²/(m r³) = Z k e²/r² → ħ²/(m r) = Z k e² → r = ħ²/(m Z k e²). No cube‑root appears.",
+          "reason": "It discusses the one-electron ion after removal. It does not locate or give the signed repulsion term for the two-electron centripetal balance."
+        },
+        {
+          "target": "cl_105_26129",
+          "source": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1",
+          "root": "E1",
+          "coverage": "present",
+          "production_quote": "For an isolated two‑body system with no external forces the motion is about the centre of mass. The distance of the ball from the CM is \\(r_m = \\frac{M}{m+M}a\\). The internal normal force magnitude is \\(F = m\\omega^2 r_m = \\frac{mM}{m+M}\\,\\omega^2 a = \\frac{4\\pi^2 m M a}{(m+M)T^2}\\).",
+          "reason": "It includes the shell motion and explicitly derives the correct relative-orbit radius in the centre-of-mass frame."
+        },
+        {
+          "target": "cl_230_153846",
+          "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+          "root": "E1",
+          "coverage": "present",
+          "production_quote": "leading to f_s",
+          "reason": "The production audit explicitly evaluates the required friction, contact normal and their ratio."
+        },
+        {
+          "target": "cl_127_48223",
+          "source": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd",
+          "root": "E2",
+          "coverage": "absent",
+          "production_quote": "For a closed loop that lies completely on one side of a perfect conducting plane with no current crossing the loop, the net current enclosed is zero. Ampère’s law then gives ∮ B·dl = 0, so B = 0 on the opposite side. The current that spreads radially in the plane does not cross the surface bounded by the loop and must not be counted as enclosed current.",
+          "reason": "It applies Ampere's law to zero enclosed current but does not orient the azimuth of the nonzero wire field."
+        },
+        {
+          "target": "cl_214_137777",
+          "source": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+          "root": "E1",
+          "coverage": "present",
+          "production_quote": "Express the final energy as E_max = N q U where N is the integer number of accelerations that satisfies the geometric exit condition; then substitute the relation between N, B_max, D, b, etc., to obtain the official discrete formula.",
+          "reason": "It explicitly counts integer accelerating gaps in the energy. Its separate linear radius law is wrong."
+        },
+        {
+          "target": "cl_261_186252",
+          "source": "ac6c0015bbda05f8917ed6dda17e174a2dfbc6b5f946e9e2c565247f5c338e5b",
+          "root": "E3",
+          "coverage": "present",
+          "production_quote": "Use the radial pressure difference Δp = (1/2) ρ ω²R² between the outer wall (r=R) and the centre (r=0). Then p(0,0)=p₀+ρgh−(1/2) ρ ω²R² and solve p(0,0)=p_V for ω, yielding ω = (1/R)√[2(p₀−p_V)/ρ + gh].",
+          "reason": "It compares pressure at the rotating centre with vapor pressure. The source height must be evaluated at the actual meniscus."
+        },
+        {
+          "target": "trainphysics_7959",
+          "source": "009adb51a94df1e0fa9f3c12cfd04f360f74dd024ac0640ad871695bc7e55b85",
+          "root": "E1",
+          "coverage": "absent",
+          "production_quote": "Using the exact Poisson‑Boltzmann relation and the integrated identity \\(\\frac12\\varepsilon (d\\varphi/dx)^2 = (kT/e)\\,\\sigma\\) one obtains \\(U_f = \\sigma kT/e\\) and \\(U_e = 2\\sigma kT/e\\). The answer must be expressed in terms of the given parameters \\(\\sigma, k, T, e\\) only.",
+          "reason": "It warns about linearization and states energy integrals but does not give the signed density-potential exponent."
+        },
+        {
+          "target": "trainphysics_12091",
+          "source": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06",
+          "root": "E1",
+          "coverage": "partial",
+          "production_quote": "Recognise that $S_{2}$ is a non‑inertial (accelerating) frame. The acceleration of Adithya as measured in $S_{2}$ must be obtained via the chain rule $a_{S_{2}} = \\frac{dv}{d\\tau_{E}} = \\frac{dv}{d\\tau_{A}}\\,\\frac{d\\tau_{A}}{d\\tau_{E}}$, i.e. relate the proper accelerations through the ratio of proper times (or rapidities).",
+          "reason": "It flags the time variable and a chain rule, without giving the required laboratory coordinate acceleration alpha/gamma cubed."
+        },
+        {
+          "target": "trainphysics_5430",
+          "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+          "root": "E2",
+          "coverage": "partial",
+          "production_quote": "including friction work over the total distance",
+          "reason": "Both audits show how to update the turning point each half-cycle. Neither historical solution settles the target-specific static stopping condition."
+        },
+        {
+          "target": "trainphysics_11662",
+          "source": "2449b5acd4c7920ede9d59eb9f9eded9d4824ea600a8bdf3eeaa06b428ab1815",
+          "root": "E3",
+          "coverage": "present",
+          "production_quote": "Minimise the expression \\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\) correctly. Setting \\(\\frac{dv^{2}}{du}=0\\) gives the quadratic \\(Lu^{2}+2Hu-L=0\\). The physically admissible root is \\(u=\\dfrac{\\sqrt{H^{2}+L^{2}}-H}{L}\\). Substituting this back into the expression for \\(v^{2}\\) simplifies to \\(v^{2}=\\dfrac{g(L^{2}+H^{2})}{2H}\\). Hence the minimum initial speed is \\(v_{\\min}=\\sqrt{\\dfrac{g(L^{2}+H^{2})}{2H}}\\). The correct condition is that the launch direction makes the trajectory just tangent to the line joining O and A, not perpendicular.",
+          "reason": "It actually writes and minimizes the height-constrained speed. Its later simplification of the optimum is wrong."
+        },
+        {
+          "target": "trainphysics_7865",
+          "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+          "root": "E6",
+          "coverage": "absent",
+          "production_quote": "Use the static",
+          "reason": "The production historical review discusses the threshold for sliding. It gives no lever-arm or friction-torque check."
+        },
+        {
+          "target": "trainphysics_5578",
+          "source": "3b55b87f5020e7965e37ee397df29b9408f0ca0507cfb76f95eff2305aebf339",
+          "root": "E1",
+          "coverage": "partial",
+          "production_quote": "For a point dipole p at distance a (>R) from the centre of an isolated, uncharged sphere of radius R, the correct image system is a monopole q = ‑(R/a)(p·ĥr) at the centre plus a dipole at r′=R²/a² ĥr with moment p_image = (R³/a³)p – (R⁵/a⁵)(p·ĥr)ĥr. The monopole ensures zero net induced charge.",
+          "reason": "It recognizes induced charges and neutrality. Its image system and magnitude are incorrect and it does not separate the assembly half factor."
+        },
+        {
+          "target": "trainphysics_3055",
+          "source": "6f17d6a84be5a17fb0029e4ac4d56f681e84e09f011b0cfb0d4cb0dfb6e15863",
+          "root": "E1",
+          "coverage": "present",
+          "production_quote": "State the total photons emitted: N_total = n₀ t = 1000 s⁻¹ × 1800 s = 1.8 × 10⁶ photons. Then compute the solid‑angle fraction f = Ω/(4π) = (π d²)/(16 L²). The expected photons hitting the layer are N_hit = N_total · f = 1.8 × 10⁶ · (π (0.6 × 10⁻⁶)²)/(16 (2 × 10⁻⁴)²) ≈ 1.0125 photons, matching the official answer.",
+          "reason": "It explicitly multiplies total emission by the intercepted solid-angle fraction. The displayed disk approximation contains an extra pi."
+        },
+        {
+          "target": "trainphysics_4317",
+          "source": "d148a0322b1e558a3fea70c8a5db835eb74e07cd97631f2541ceb938bb0a0d66",
+          "root": "E1",
+          "coverage": "partial",
+          "production_quote": "At the reference state the spring force is zero, so the only forces on the piston are the gas pressure p₀ acting upward and the external atmospheric pressure p_atm acting downward. Equilibrium requires p₀ = p_atm, not p₀ = 0. The spring constant enters only when the piston moves away from this position.",
+          "reason": "It writes a load balance in the initial state. The excerpt does not impose the appropriate change of load at the later transition."
+        }
+      ]
+    }
   }
 }

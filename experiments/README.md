@@ -62,6 +62,10 @@ for name, entry in manifest["frozen_json"].items():
 
 历史审核缺项通过 `python -m scripts.complete_single_pass_reviews prepare` 从预登记来源与已封存专家原件的差集计算。选用备用凭据时，在 node14 的项目 conda 和 tmux 会话内执行 `python -m scripts.complete_single_pass_reviews run --credential backup --env-file <私有配置路径>`。重新建立 SSH 连接后执行 `python -m scripts.complete_single_pass_reviews confirm`。客户端向同一接口提交冻结的历史首审和物理复核，原始请求、响应及逐题审核保存在同一结果根的 `author_api/backup/` 和 `author_reviews/`，批次清单与完成统计在 `author_runs/remaining_sources/`。[补审入口](../scripts/complete_single_pass_reviews.py)
 
+12 月 3 日续跑只读上述冻结首审及缺项清单。在 node14 运行 `python -m scripts.resume_single_pass_authors prepare`，在 tmux 中运行同模块的 `run --credential primary --env-file <项目私有配置或管道>`，从新 SSH 会话执行 `confirm`，结束后执行 `verify`。59 份完整审核索引及逐条原响应校验位于 `author_runs/remaining_sources/after_recharge/`。原 5 对与新增 15 对一并登记在实验清单的 `completion_registration`，生产审核提供的物理依据见 `completion_material_coverage`。[补齐原标注](../scripts/resume_single_pass_authors.py) · [完整题单与逐对原文](single_pass_expert_rag.json)
+
+完整 20 题在 node14 用 `python -m scripts.finish_single_pass_trial prepare` 冻结三组输入。只使用 node14 时，在 tmux 中运行同模块的 `run`，在新会话执行 `confirm`，结束后执行 `verify`。两节点择卡时，在 node14 用 `scripts.serve_single_pass_cohort setup` 生成本批工作清单及私有传输密钥，经 SSH 交给 node13 个人目录后在该节点执行同一 `setup`。两边的共享收发目录须允许对方账号读取加密数据，传输密钥存放在各自的私人目录。分别在服务器 tmux 内执行该模块的 `run`，从各自的新连接执行 `confirm`。结束后在 node14 执行 `verify`。两种运行方式共用唯一的 `complete_cohort/` 结果目录和运行锁。[检查与离线复算](../scripts/finish_single_pass_trial.py) · [双节点执行](../scripts/serve_single_pass_cohort.py)
+
 ## RAG 相关题小库
 
 目标是测量经物理复核、且直接送达相关题目的历史审核能否提高 120B 的步骤检查能力。固定 10 个不同题族，每份 30B 原答都有已标注的步骤错误，共 31 个根因。60 个独立历史题族组成候选池。用题干和原答中的物理操作匹配材料，先冻结对应关系，再运行检查。选材和撰写历史审核时均不使用目标题的官方答案、根因标签、既有诊断或成绩。两个材料组各收到相同历史题、相同原答、相同顺序，只替换历史审核。未找到可靠对应的目标题保留在全样本分母。主比较是专家案例对同预算空材料，另报同源生产 120B 案例与单次纯组。[题目和历史候选](expert_rag_small_library.json)
