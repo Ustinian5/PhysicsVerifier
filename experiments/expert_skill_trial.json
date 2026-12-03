@@ -1,0 +1,19 @@
+{
+  "question": "Can a source-derived executable skill add correct step diagnoses to a single GPT-OSS-120B medium check, and does expert distillation help beyond 120B distillation?",
+  "parent": "gold_principle_trial",
+  "parent_assignment_sha256": "628df32d26c63cb036a0de93d540e2999cd6cfd2f0e514ce994aa92b1104d91c",
+  "parent_public_sha256": "9f29854dd4beaa90654f008121776ad8394cfc30a67b1ed64565c80bda480c5b",
+  "scope": "All 23 previously assigned target papers, 74 active roots. Direct delivery using the frozen cross-family assignments. This is a repeated, favorably matched pilot, not a fresh test cohort or a retrieval evaluation. One previously invalid pure response is retained.",
+  "author_input": "Both authors see the same full historical problem, official material, 30B historical solution, common sealed expert historical review, and the same verbatim source quotation behind the previous assignment. No previous abstract principle, application commentary, target paper, target root, or checker outcome. One independent request per distinct source and support quotation, with no redrafting or output selection.",
+  "authors": {
+    "expert": "gpt-6.2-astra",
+    "production": "gpt-oss-120b",
+    "effort": "medium",
+    "max_output_tokens": 8192
+  },
+  "author_prompt": "Write one transferable physics checking skill from this historical record. Use the highlighted source passage to identify the operation to teach. Check it against the physics, the full solution, and the official material. In the skill, say when the operation applies, which quantities or statements to extract from a new solution, what calculation or comparison to carry out, and what result would demonstrate an error. Allow equivalent approaches and distinguish a decisive contradiction from an inconclusive test. Use English and aim for 70–140 words. Omit historical identifiers, problem-specific values, and answers. Return only JSON with the form {\"skills\":[{\"title\":\"...\",\"text\":\"...\"}]}. Use an empty list if no defensible transferable check can be written.",
+  "inference": "Three arms use the same original single-pass checker prompt, sampling and target tokens. The neutral reference_principle slot carries at most one skill with title and text. Keep a missing or invalid author result in the assigned arm with no material. Reuse pure or other responses only when the actual checker request is identical. Pure and knowledge arms have no access to the current reference or labels.",
+  "preflight": "Two unscored controls from target_bound_case_protocol (cart distance, series circuit), through each arm. Give the first and second distinct frozen skill jobs in sorted key order in those controls. Require a correct, target-quoted distance diagnosis and an empty valid check on the correct circuit.",
+  "scoring": "One independent group-blind 120B line verdict per published diagnosis by the frozen rubric, shared exact-request cache. Per-arm first-pass technical failure rate <=5%. Retain the 23-paper primary denominator; additionally report common successful checks, designated gains and losses, all-publication metrics, paired 95% bootstrap CI and paired permutation. Primary comparison expert vs pure, secondary expert vs production. Describe independent physical correspondence of discordant checks; review results never replace official scores.",
+  "port": 18446
+}
