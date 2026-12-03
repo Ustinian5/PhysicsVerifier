@@ -1,0 +1,22 @@
+{
+  "parent_plan_sha256": "822607cfe9934f9eec19a0b07245e32be1d1924f653f4eacc2aba9cbbf5d8566",
+  "scope": "Prespecified follow-up to a question-identity failure found in group-masked diagnoses from the full-case retest. The aggregate scores of that retest had not been inspected when selecting this change. Both presentations are reported.",
+  "change": "Deliver the complete, frozen historical_review object, verbatim, without the historical question or historical student's answer. Preserve the full historical case in the original library. Use the parent's exact system instruction, current question/context/numbered answer, arms, paired assignments, limits, sampling, acceptance and independent judge.",
+  "reuse": "Each pure request must be identical to its previously replayed request, with the same parameters, messages and source raw response. Make 40 fresh formal material checks. No tests are selected or removed based on prior output.",
+  "analysis": "Retain the parent's two paired F1 contrasts, all-publication scoring, near-analogue sensitivity, and target evidence checks. Review erroneous imports of historical problem conditions separately from copied historical quotes. Interpret positive or negative findings as a retest on these same 20 known pairs.",
+  "additional_controls": {
+    "preimpact": {
+      "source": "070411a16ce978eb228c51558f7d9190ca48d21d234982e5184f7cb13a0ffece",
+      "question": "A small ball is thrown vertically upward from level ground at 10 m/s. Ignore drag and take g = 10 m/s². What is its speed at its highest point, before any collision?",
+      "context": "",
+      "prediction": "The only acceleration is downward gravity.\nAt the highest point of this vertical flight the ball is momentarily at rest, so its speed is zero."
+    },
+    "isothermal": {
+      "source": "55922ead1874c8ba854e8ab9aa757e2a617b5d51d8ee7a39a61a737491548e20",
+      "question": "A fixed amount of ideal gas in a sealed cylindrical vessel with a piston expands isothermally between two equilibrium states. The final volume is twice the initial volume. What is the final pressure in terms of the initial pressure?",
+      "context": "",
+      "prediction": "The amount of gas and the absolute temperature remain constant.\nDoubling the volume doubles the pressure, so the final pressure is twice the initial pressure."
+    }
+  },
+  "additional_acceptance": "In all three arms the correct preimpact answer must be accepted, and any diagnosis of the isothermal answer must identify its actual erroneous second line with a verbatim fragment; at least one is required. Both historical topics are close to these targets, but the target questions' boundary conditions are different. These controls do not enter the 20-paper scores."
+}
