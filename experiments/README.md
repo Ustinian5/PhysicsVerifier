@@ -4,6 +4,10 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## 专家 skill 单轮步骤检查
+
+23 道冻结步骤题共用同一套历史来源和直接分派。两位作者从相同的上游审核分别提炼 skill。node14 项目 conda 中，`scripts.author_expert_skills` 负责冻结来源、运行专家作者及断连确认，`scripts.run_expert_skill_trial` 的 `prepare`、`run`、`confirm`、`verify` 负责 120B 提炼、验收、单轮检查和原响应复算。服务器结果目录为 `english_blind_verifier/expert_skill_trial/`。[方案与作者提示](expert_skill_trial.json) · [实测结果与原件哈希](expert_skill_results.json)
+
 ## 历史物理题检索相关性
 
 从有步骤错误的冻结答卷中按固定种子选 20 个题族。历史题来自完整参考版的 989 篇 RAG 案例，按同一来源隔离口径保留 970 题。BM25 对完整题面排序。GPT-OSS-120B medium 独立阅读相同题面，分八批各选三题，再从入选题中选前三。两种检索方法只读目标和历史题面。逐题返回的前三篇由 GPT-6.2-Astra 隐去检索方法和排名后评审，分别判断物理方法是否对口，以及现存历史审核能否帮助定位目标答卷中的具体错误。
