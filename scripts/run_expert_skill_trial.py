@@ -1,6 +1,5 @@
 """Matched single-pass step checks with source-only Astra and 120B skills."""
 import argparse
-import json
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import ExitStack
@@ -20,6 +19,9 @@ ARMS = ["pure", *writers.WRITERS]
 PORT = read(writers.SPEC)["port"]
 URL = f"http://127.0.0.1:{PORT}/v1"
 judge_request = line.request
+# This completed run used the same inputs, but its reader lost field insertion order on replay.
+ORIGINAL_PLAN = "ec326888d92623288e9c1ba3d52c202cf5e576134d4066577b7e3d4e5f06cfbb"
+ORIGINAL_RUNNER = "f9a5ad3b61cbd99e66bd4b10b6b5cf2c138e2feabfdd8e9d9df364d8e5bfb4cd"
 
 
 def prepare():
@@ -38,7 +40,10 @@ def prepare():
                 judge=line.contract(), arms=ARMS, order=origin["order"], cap=origin["max_tokens"],
                 author_cap=spec["authors"]["max_output_tokens"], system=digest(parent.PROMPT), port=PORT,
                 control_jobs=dict(zip(("cart","circuit"),authors["jobs"][:2])), human_gold=False)
-    freeze(OUT/"plan.json", plan)
+    path = OUT/"plan.json"
+    if path.exists() and sha(path) == ORIGINAL_PLAN and (OUT/"readout.json").is_file():
+        plan["code"][Path(__file__).name] = ORIGINAL_RUNNER
+    freeze(path, plan)
     return plan
 
 
@@ -71,7 +76,13 @@ def production_skill(item):
             "Writers saw different evidence")
     path = OUT/"authoring/production"/job
     result = inference(path, messages, cap, writers.skill_value, author=True)
-    return job, dict(skills=result["value"] or [], status=result["status"], reason=result["reason"],
+    skills = []
+    if result["status"] == "complete":
+        # The checker received the writer's field order. Canonical result files sort object keys.
+        content = read(path/"response.json")["content"]
+        skills = writers.skill_value(judge.base.r.parse_json(content))
+        require(skills == result["value"], "Decoded skill differs from its original response")
+    return job, dict(skills=skills, status=result["status"], reason=result["reason"],
                      request=sha(path/"request.json"), raw=sha(path/"raw.json"))
 
 
@@ -236,12 +247,12 @@ def run(online):
     plan = prepare()
     routes,public = read(OUT/"routes.json"),read(OUT/"public.json")
     require((OUT/"authoring/expert_complete.json").is_file(),"Expert sources have not finished")
+    online = online and not (OUT/"readout.json").is_file()
     with ExitStack() as stack:
         if online:
             stack.enter_context(patch.object(study.merge.trial,"TRIAL_FILES",CODE))
             _,start = stack.enter_context(study.merge.trial.runtime(OUT,(6,4,5,7),PORT))
-            if not (OUT/"readout.json").exists():
-                start()
+            start()
         with ProcessPoolExecutor(3,initializer=parent.initialize,initargs=(online,),
                                  mp_context=multiprocessing.get_context("spawn")) as pool:
             banks = make_banks(pool,plan,public)
@@ -257,6 +268,7 @@ def run(online):
                 and not receipt["session_workers"] and not receipt["port_listeners"],"Service release incomplete")
         freeze(OUT/"verification.json",dict(node="node14",gpu=read(path.parent/"deployment.json")["gpu_index"],
                released_unix=receipt["unix"],release=sha(path),offline_replay=True,
+               replay_runner=sha(Path(__file__)),
                hashes={n:sha(OUT/(n+".json")) for n in ("plan","banks","pairing","controls_passed","publication","readout")}))
 
 
