@@ -1492,5 +1492,410 @@
     "stop_code": "pre_consume_token_quota_failed",
     "scope": "Historical source labels only. The five published target checks were already frozen.",
     "verification_sha256": "bf8f348fa661ddebbc1a3fa046d936e5816a992dacd9fd7664b4ba30d52a7849"
+  },
+  "completion_registration": {
+    "initial_eligible_sha256": "451f2429004e214b4cc99dbc213e210a44041d7b9b894e68936b459c81dc5175",
+    "complete_labels_sha256": "6ba0534a87a48101ca853e0485fe858e39457dd6369fe65f4f8c9a05a90113bb",
+    "scope": "Close the registered API cohort after all 59 historical authors are available. Keep the five frozen pairs. Use the original screened target order, distinct target and source families, original checker and one-pass judge. Selection uses no downstream verdicts. Some historical checks require reconstructing the target geometry.",
+    "pairs": [
+      {
+        "target": "cl_258_182363",
+        "source": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807",
+        "root": "E2",
+        "expert_quote": "Use the fixed-lower-block model only before lift-off. At lift-off the lower block has zero velocity and the upper block is moving upward at about 4.386 m/s.",
+        "source_lines": [
+          31,
+          43
+        ],
+        "verification": "Initialize each dynamical segment with the velocity and time at the actual change of constraint. In the target the release-to-transition time must be added to the later time."
+      },
+      {
+        "target": "cl_123_44459",
+        "source": "2abf373a0639adcc0685aaf5b2fb81c25fce83cefc99b7d1f1705d2b743e6ed6",
+        "root": "E2",
+        "expert_quote": "The angular-momentum argument is valid for a radially aligned dipole, and the final formulas agree with the official results if the launch is tangential and the dipole orientation gives the official negative potential.",
+        "source_lines": [
+          128,
+          142
+        ],
+        "verification": "The audit endorses the central-force angular-momentum argument. The cited historical derivation explicitly gives r times tangential velocity constant. The falling ball likewise has zero axial torque."
+      },
+      {
+        "target": "cl_210_133157",
+        "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+        "root": "E3",
+        "expert_quote": "Momentum conservation during the subsequent sliding interval gives the next common velocity",
+        "source_lines": [
+          122,
+          122
+        ],
+        "verification": "Solving the stated flatcar velocities gives u/3 after the sliding interval. The velocities are unequal until then. Both answers distinguish relative sliding from common tangential velocity."
+      },
+      {
+        "target": "cl_260_184532",
+        "source": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3",
+        "root": "E2",
+        "expert_quote": "Apply radial charge conservation, 2πr j(t,r) = -dQ_enclosed(r,t)/dt, using the actual piecewise charge distribution.",
+        "source_lines": [
+          305,
+          317
+        ],
+        "verification": "Compute the enclosed charge using the spatial distribution on the actual electrode. The target still has to identify its rectangular face and integration bounds from its own geometry."
+      },
+      {
+        "target": "cl_240_164050",
+        "source": "3bca213159ca2ab7c699292a16a10330b5383661799d67c98e7b9f59d7b32541",
+        "root": "E1",
+        "expert_quote": "Count only events at either plate. In a cycle beginning at the midpoint, the first two impacts occur at t₁ and t₁+t₂; the cycle endpoint T is not a collision. The next impact is at T+t₁.",
+        "source_lines": [
+          742,
+          781
+        ],
+        "verification": "The audit enumerates contact times and distinguishes the first partial flight from a complete contact-to-contact interval. The target incorrectly counts the initial approach as such an interval."
+      },
+      {
+        "target": "trainphysics_11941",
+        "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+        "root": "E4",
+        "expert_quote": "Using the conserved transverse component",
+        "source_lines": [
+          224,
+          231
+        ],
+        "verification": "The independent vis-viva and angular-momentum relations fix the orbit of a tangential state. At circular speed both angular momentum magnitude and orbital energy are preserved upon reversal. Numerically the comet calculation gives 43.9 km/s and a 127 degree direction."
+      },
+      {
+        "target": "trainphysics_2893",
+        "source": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06",
+        "root": "E1",
+        "expert_quote": "The neutral-helium force balance (line 55) and total energy expression (line 243) are correct.",
+        "source_lines": [
+          38,
+          56
+        ],
+        "verification": "The audit explicitly validates historical equation (2) on line 55. Its derivation subtracts electron-electron repulsion from attraction to the centre. The same signed subtraction is required for two charges on opposite sides of a centre."
+      },
+      {
+        "target": "cl_105_26129",
+        "source": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1",
+        "root": "E1",
+        "expert_quote": "The contact forces are equal and opposite, so the relative acceleration has magnitude F/m + F/M. Setting this equal to ω²a gives F = 4π²mMa/[(m+M)T²].",
+        "source_lines": [
+          21,
+          34
+        ],
+        "verification": "Use the normal contact direction and distinguish acceleration of the mass from its acceleration relative to the support. In the target the normal at the bottom is vertical, so it cannot accelerate the support horizontally."
+      },
+      {
+        "target": "cl_230_153846",
+        "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+        "root": "E1",
+        "expert_quote": "Then N = mg + ma_y, and the friction magnitude follows from the corrected horizontal acceleration.",
+        "source_lines": [
+          473,
+          497
+        ],
+        "verification": "The rod at incipient slip has a_x/g = 0.2243, N/(mg) = 0.6385 and required friction ratio 0.351. This gives the test of available friction for a hypothesized no-slip motion when the normal reaction varies."
+      },
+      {
+        "target": "cl_127_48223",
+        "source": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd",
+        "root": "E2",
+        "expert_quote": "By symmetry the field is azimuthal and constant in magnitude around each coaxial circle, so 2πr Bφ = μ₀ I_enc. With the positive axis along the wire current, Bφ = μ₀I/(2πr) on the wire side and Bφ = 0 on the other side.",
+        "source_lines": [
+          555,
+          559
+        ],
+        "verification": "The audit fixes the positive azimuth about a conductor by its current. On opposite sides of parallel wires, separately orienting the two azimuths determines the sign between their fields."
+      },
+      {
+        "target": "cl_214_137777",
+        "source": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+        "root": "E1",
+        "expert_quote": "Lines 137–142 correctly give \\(K_n=nqU\\) after \\(n\\) accelerations, satisfying the stated marking criterion.",
+        "source_lines": [
+          137,
+          142
+        ],
+        "verification": "The audit explicitly connects an integer number of gap crossings to the energy after that crossing. Two visits to the same dee span two crossings, whereas a single semicircle spans only one."
+      },
+      {
+        "target": "cl_261_186252",
+        "source": "ac6c0015bbda05f8917ed6dda17e174a2dfbc6b5f946e9e2c565247f5c338e5b",
+        "root": "E3",
+        "expert_quote": "Use an actual meniscus at (R,H), where H is its height above A and the liquid pressure is taken as p₀. Descending to z = 0 adds ρgH; moving inward to A subtracts ½ρω²R². Thus p(0,0) = p₀ + ρgH − ½ρω²R², giving ω = √[2(p₀ − p_V)/ρ + 2gH]/R.",
+        "source_lines": [
+          119,
+          139
+        ],
+        "verification": "Starting at an actual pressure boundary gives the pressure at the low-pressure point to compare with vapor pressure. The pump's peripheral pressure alone cannot exclude a lower pressure elsewhere."
+      },
+      {
+        "target": "trainphysics_7959",
+        "source": "009adb51a94df1e0fa9f3c12cfd04f360f74dd024ac0640ad871695bc7e55b85",
+        "root": "E1",
+        "expert_quote": "Normalize the Boltzmann distribution at the membrane: n(x) = n₀ exp{−e[φ(x)−φ(0)]/(kT)}.",
+        "source_lines": [
+          85,
+          91
+        ],
+        "verification": "The signed electrostatic Boltzmann exponent gives density as a function of potential difference. In the chamber phi decreases along the applied field, which fixes the pressure-gradient sign."
+      },
+      {
+        "target": "trainphysics_12091",
+        "source": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06",
+        "root": "E1",
+        "expert_quote": "With proper time τ_A, v_A = c tanh(a₀τ_A/c) and dt/dτ_A = cosh(a₀τ_A/c). Thus dv_A/dt = a₀ sech³(a₀τ_A/c), not a₀ sech²(a₀τ_A/c).",
+        "source_lines": [
+          234,
+          248
+        ],
+        "verification": "Distinguishing differentiation in proper time from lab time gives longitudinal coordinate acceleration alpha/gamma cubed. This directly tests the mislabelled second derivative."
+      },
+      {
+        "target": "trainphysics_5430",
+        "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+        "root": "E2",
+        "expert_quote": "Energy gives (1/2)kd²=(1/2)kb²+μmg(d+b) and (1/2)kb²=(1/2)kx²+μmg(b+x)",
+        "source_lines": [
+          107,
+          120
+        ],
+        "verification": "The two correctly signed half-cycle balances give b=d-2a and x=d-4a for a=μmg/k. In coordinates shifted to the incline equilibrium the same recurrence tests the claimed special final centre; the target also requires its own stopping condition."
+      },
+      {
+        "target": "trainphysics_11662",
+        "source": "2449b5acd4c7920ede9d59eb9f9eded9d4824ea600a8bdf3eeaa06b428ab1815",
+        "root": "E3",
+        "expert_quote": "Minimize v² = gL²(1+u²)/[2(Lu+H)] over u = tan θ ≥ 0. The stationary condition is Lu² + 2Hu − L = 0, giving u = (√(L²+H²)−H)/L and v_min² = g(√(L²+H²)−H).",
+        "source_lines": [
+          230,
+          230
+        ],
+        "verification": "Eliminating the flight time at a fixed horizontal and vertical displacement gives a constrained speed to minimize. The target goal is above launch, unlike the historical lower destination, so the signed height must be changed."
+      },
+      {
+        "target": "trainphysics_7865",
+        "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+        "root": "E6",
+        "expert_quote": "Friction is horizontal at the base, so its moment arm is h/2 regardless of its horizontal position.",
+        "source_lines": [
+          532,
+          532
+        ],
+        "verification": "Tangential friction on a finite object has a nonzero moment about its centre; the lever arm is the perpendicular distance from the centre to its line of action. For each marble it is the radius. The block correction correctly computes the signed moment from the bottom force."
+      },
+      {
+        "target": "trainphysics_5578",
+        "source": "3b55b87f5020e7965e37ee397df29b9408f0ca0507cfb76f95eff2305aebf339",
+        "root": "E1",
+        "expert_quote": "With d = a − b and k = 1/(4πε₀), the exact final field gives p·E_ind = k[p_r q′(1/d² − 1/a²) + (R/a)³(p² + p_r²)/d³] = 25.2 J. Its negative is the Coulomb cross energy. For assembly, scaling the source dipole from zero to its final value scales the induced field linearly, so integration gives U = −½ p·E_ind = −12.6 J.",
+        "source_lines": [
+          197,
+          203
+        ],
+        "verification": "The expert distinguishes assembly work with a responding conductor from coupling to a pre-existing field. Only the induced part has the half factor. The charged sphere also has a separate pre-existing contribution."
+      },
+      {
+        "target": "trainphysics_3055",
+        "source": "6f17d6a84be5a17fb0029e4ac4d56f681e84e09f011b0cfb0d4cb0dfb6e15863",
+        "root": "E1",
+        "expert_quote": "For a face-on disk of radius a = d/2, the exact intercepted fraction is f = (1 − L/√(L² + a²))/2, and the mean interval at unit yield is 1/(n₀f).",
+        "source_lines": [
+          127,
+          130
+        ],
+        "verification": "The source multiplies an isotropic emission rate by a detector solid-angle fraction. The missing intercepted fraction in the target cancels only after writing both observed channel rates."
+      },
+      {
+        "target": "trainphysics_4317",
+        "source": "d148a0322b1e558a3fea70c8a5db835eb74e07cd97631f2541ceb938bb0a0d66",
+        "root": "E1",
+        "expert_quote": "With no adiabatic displacement, the piston must already balance at V₁ when the applied force is zero. Thus (p₀/r)S = kV₀(r−1)/S, giving k = p₀S²/[V₀r(r−1)].",
+        "source_lines": [
+          664,
+          666
+        ],
+        "verification": "Evaluate piston force balance at the actual transition with the load appropriate at that instant. In the target the diaphragm is still on its ledge at first leakage, so its upper gas occupies its original volume."
+      }
+    ],
+    "screening": {
+      "cl_258_182363": {
+        "state": "new",
+        "source": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807"
+      },
+      "cl_123_44459": {
+        "state": "new",
+        "source": "2abf373a0639adcc0685aaf5b2fb81c25fce83cefc99b7d1f1705d2b743e6ed6"
+      },
+      "cl_104_24899": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "cl_248_173046": {
+        "reason": "The review distinguishes heat capacity from susceptibility but gives no check of the electron moment sign."
+      },
+      "cl_210_133157": {
+        "state": "original_frozen_pair",
+        "source": "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb"
+      },
+      "cl_260_184532": {
+        "state": "new",
+        "source": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3"
+      },
+      "cl_240_164050": {
+        "state": "new",
+        "source": "3bca213159ca2ab7c699292a16a10330b5383661799d67c98e7b9f59d7b32541"
+      },
+      "cl_183_105745": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "cl_163_85856": {
+        "reason": "The axial contact-line force and the shell-radius inequality do not give the required two horizontal projections of a variable traction over the spherical patch."
+      },
+      "cl_113_34159": {
+        "reason": "The source refers to a preceding question whose parent could not be isolated."
+      },
+      "trainphysics_2971": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_2284": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_11941": {
+        "state": "original_frozen_pair",
+        "source": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50"
+      },
+      "trainphysics_3860": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_4314": {
+        "reason": "The review checks modal mass and elastic energy but does not impose a zero-traction end condition."
+      },
+      "trainphysics_1267": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_1549": {
+        "reason": "The historical audit differentiates the separation constraint to obtain acceleration; it does not check the cancellation of endpoint tension powers."
+      },
+      "trainphysics_2286": {
+        "reason": "The audited balance and fragmentation correct weight and radius; the other records correct a field transformation or a spin torque. None works through the sign of the translational velocity cross product needed here."
+      },
+      "trainphysics_2893": {
+        "state": "new",
+        "source": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06"
+      },
+      "cl_105_26129": {
+        "state": "new",
+        "source": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1"
+      },
+      "cl_175_98235": {
+        "reason": "The audit handles displacement-current cancellation for a normally moving sheet, not the charge on a simultaneous finite set of particles."
+      },
+      "cl_163_85244": {
+        "reason": "The registered historical source is already assigned to an earlier target in the frozen order."
+      },
+      "cl_230_153846": {
+        "state": "original_frozen_pair",
+        "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635"
+      },
+      "cl_127_48223": {
+        "state": "new",
+        "source": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd"
+      },
+      "cl_106_27510": {
+        "reason": "The historical audit checks gas pressure and displaced liquid volume, not numerical closure of the latent and sensible heat balance."
+      },
+      "cl_129_50393": {
+        "reason": "The review uses the stream-tube area for a wing but does not discriminate which city boundary is normal to the wind."
+      },
+      "cl_214_137777": {
+        "state": "new",
+        "source": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5"
+      },
+      "cl_261_186252": {
+        "state": "new",
+        "source": "ac6c0015bbda05f8917ed6dda17e174a2dfbc6b5f946e9e2c565247f5c338e5b"
+      },
+      "cl_265_190251": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "cl_132_54083": {
+        "reason": "The audits correct radiation power or simultaneous separation. Neither gives the required kinetic-energy conversion from momentum."
+      },
+      "cl_116_37467": {
+        "reason": "The reviews give an accretion constant, force magnitudes, or a jet contraction bound. They do not state the signed reaction on the receiver that distinguishes the target error."
+      },
+      "trainphysics_3441": {
+        "reason": "The first source is committed to a frozen target, and the audit corrects energy arithmetic rather than the period scaling."
+      },
+      "trainphysics_2925": {
+        "reason": "The radial-pressure source is assigned earlier. The vertical-atmosphere alternative never gives the centrifugal gradient at fixed cylindrical radius."
+      },
+      "trainphysics_4409": {
+        "reason": "Near-duplicate physical task. The target explicitly changes the attracting body from Moon to Sun and requests a tide height in the same Earth two-body model as the historical problem."
+      },
+      "trainphysics_7959": {
+        "state": "new",
+        "source": "009adb51a94df1e0fa9f3c12cfd04f360f74dd024ac0640ad871695bc7e55b85"
+      },
+      "trainphysics_12622": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_3879": {
+        "reason": "One source is used by a frozen pair. The other addresses impulsive torque about a point and does not supply the kinematic condition for a rod foot to slide on a smooth surface."
+      },
+      "trainphysics_12091": {
+        "state": "new",
+        "source": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06"
+      },
+      "trainphysics_5430": {
+        "state": "original_frozen_pair",
+        "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1"
+      },
+      "trainphysics_11662": {
+        "state": "new",
+        "source": "2449b5acd4c7920ede9d59eb9f9eded9d4824ea600a8bdf3eeaa06b428ab1815"
+      },
+      "trainphysics_7865": {
+        "state": "original_frozen_pair",
+        "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4"
+      },
+      "trainphysics_5578": {
+        "state": "new",
+        "source": "3b55b87f5020e7965e37ee397df29b9408f0ca0507cfb76f95eff2305aebf339"
+      },
+      "trainphysics_3055": {
+        "state": "new",
+        "source": "6f17d6a84be5a17fb0029e4ac4d56f681e84e09f011b0cfb0d4cb0dfb6e15863"
+      },
+      "trainphysics_11500": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_12537": {
+        "reason": "The audits address Doppler arithmetic, spin vector signs or a rod's horizontal velocity, not the mass-weighted signed displacement of the two orbital partners."
+      },
+      "trainphysics_12969": {
+        "reason": "No historical mechanism was preassigned."
+      },
+      "trainphysics_580": {
+        "reason": "The audit fixes the force gradient and resonance shift but does not specify the phase quadrant across resonance."
+      },
+      "trainphysics_4317": {
+        "state": "new",
+        "source": "d148a0322b1e558a3fea70c8a5db835eb74e07cd97631f2541ceb938bb0a0d66"
+      }
+    },
+    "near_analogue_for_sensitivity": [
+      "trainphysics_11662"
+    ],
+    "counts": {
+      "screened_targets": 48,
+      "registered_historical_sources": 59,
+      "preassigned_targets": 38,
+      "sealed_review_sources": 59,
+      "targets_with_sealed_authorship": 38,
+      "eligible_pairs": 20
+    },
+    "engineering": "Replay existing first-pass pure checks and exact matching historical checks and judge requests. Attribute a diagnosis to the target or historical answer in a separate object-binding audit."
   }
 }
