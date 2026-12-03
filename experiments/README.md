@@ -18,6 +18,8 @@
 
 在项目 conda 环境运行 `python -m scripts.prepare_gold_principle_trial`，依次使用 `register`、`references`、`freeze-batches`、`batch-author`、`batch-select`。逐题原件可按冻结清单复用。同一目标的两个 120B 请求使用相同系统提示、题面、上下文、30B 答卷、预算及解码参数。知识组的用户消息只额外包含 `reference_principle.conditions` 和 `reference_principle.check`。node14 个人环境的入口为 `python -m scripts.run_gold_principle_trial`，依次执行 `prepare`、后台 `run`、独立连接 `confirm` 和离线 `verify`。每条发布诊断按冻结 120B 一轮盲裁协议计分。另用 `python -m scripts.audit_gold_principle_trial` 将两组全部诊断去重、隐组，按完整源材料作独立物理核对。报告步骤级配对 F1、指定根因得失，以及此前没有做过单轮跨题对照的子集。[判据生成与分派](../scripts/prepare_gold_principle_trial.py) · [服务器检查与计分](../scripts/run_gold_principle_trial.py) · [独立物理核对](../scripts/audit_gold_principle_trial.py)
 
+本批已完成 23 题、74 个根因的配对检查。重放时核对 `assigned.json` 和 `applicability_review.json`，两者的推理前指纹与实际英文判据均已登记。服务器保存每次请求、返回 token、发布诊断和一轮盲裁，物理复审另存于同一批次的 `physics_audit/`。Git 中的逐题成绩记录两套裁判在每份答卷上的根因号及证据文件的 SHA-256。[推理前分派](gold_principle_assignments.json) · [逐题成绩](gold_principle_scores.json) · [结果及实例](../docs/项目进展.md#单条历史判据直送)
+
 ## 同题专家审核与跨题定向迁移
 
 同题组在上一轮 8 份冻结 30B 答卷上比较纯 120B 与同题专家审核。专家对照 Combined Language 的参考答案、评分点、背景和源单位逐题首审，再独立核验。跨题组从已封存的 56 份专家记录中按物理判据反查另一道错题，9 对逐一登记审核原句、目标原答引文和适用差异，比较纯组、同源 120B 案例和专家案例。两组均由 GPT-OSS-120B medium 直接检查一次，步骤裁判独立隐组。[冻结配对](expert_case_controls.json)
