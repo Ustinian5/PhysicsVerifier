@@ -12,6 +12,8 @@
 
 12 月 3 日另登记重复题号的并列口径。一份完整返回中若有重复编号，按首次出现顺序各保留一次。仅在最终候选集合变化时重排，复用其余原响应和全部已有 GPT 评语。缺失的返回位置仍计入前三篇的固定分母。运行原对照 `verify` 后，`scripts.replay_question_retrieval_duplicates` 依次提供 `prepare`、`run`、`confirm`、`verify`、`gpt` 和 `score`。[去重与配对计分](../scripts/replay_question_retrieval_duplicates.py)
 
+原 180 次检索和去重版补做的 13 次末轮排名均已完成。GPT-6.2-Astra 在 50 个匿名会话中评审了三组共 125 对不同的目标题与案例，全部评语与原响应已核回。可查错案例覆盖分别为 BM25 12/20、原登记 120B 12/20、去重版 120B 13/20。[逐题成绩、配对统计与同母题复算](question_retrieval_scores.json)
+
 ## 历史金标判据的单轮配对检查
 
 从已有物理错因配对清单登记 46 道候选错题。Codex GPT-6.2-Astra medium 依据历史建库题的学生解答、完整官方材料与独立审核提炼英文判据。另一场 Codex 审核读取目标题原答、官方材料及预指定根因，只能从封存判据中选择一条，或判为不直接适用。选择发生在全部 120B 检查之前。历史题作者和选择者的请求、原文引据、完整输出与未入组原因保存在 `english_blind_verifier/gold_principle_trial/`。

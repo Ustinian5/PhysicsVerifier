@@ -482,7 +482,553 @@
     "bm25.json": "0327bafd0b06e8a1d6f554452c21e8847b4b95cc8ef69fc748f4803649ed1c94",
     "model.json": "ef19a388ec16006e53f72d95205962e81aa6e71143c173cd8f09f723f6bf1de4",
     "readout.json": "44620bd8fe46d0556a49932ce85677448878f134d8c15238e79fc6e8c4fdac9c",
-    "judge_inputs.json": "00fe6fd56cbae9ef4e97b533f478346a2325da5b9f297203c8870795e716a7f2"
+    "judge_inputs.json": "00fe6fd56cbae9ef4e97b533f478346a2325da5b9f297203c8870795e716a7f2",
+    "model_dedup.json": "370a647a79e241f1fe38c990cca99d3cc0a4a9a22f6917caa8edce1355003909",
+    "deduplicated/verification.json": "baecbba023be7bf7dbe4d34d81b17963135ccd18f9289977125a366100cd504b",
+    "deduplicated/readout.json": "7dbd79962c3a1e451046cad959cedc38fdafc762bb003a54dab0568d31903a99",
+    "family_sensitivity.json": "1a05eff7a631bbfc8a9617e0b74e8358bcc5cf45017d9dce6acdc4b1dfc1b9cc",
+    "grading_verification.json": "367ccccaba56d65c170aa4a2d15a76415193a282098af67fddfcd39e0dc07968",
+    "deduplicated/dispatch.json": "b93edc3f4b6d27e28ad70c6ff2c2a476e33dea3df640f64bf39af8fa8b914cb6"
   },
-  "confirmed_family_review": "question_retrieval_family_review.json"
+  "confirmed_family_review": "question_retrieval_family_review.json",
+  "deduplicated": {
+    "baseline": "44620bd8fe46d0556a49932ce85677448878f134d8c15238e79fc6e8c4fdac9c",
+    "by_question": {
+      "cl_104_24899": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "cl_106_27510": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "cl_116_37467": {
+        "related": 2,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 2,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "cl_127_48223": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "cl_210_133157": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 3,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "cl_88_8571": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "trainphysics_11941": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 2,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "trainphysics_12118": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 0,
+        "useful_hit": 1
+      },
+      "trainphysics_12622": {
+        "related": 2,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 0,
+        "useful_hit": 1
+      },
+      "trainphysics_2286": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 3,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "trainphysics_2893": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 0,
+        "useful_hit": 1
+      },
+      "trainphysics_2925": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "trainphysics_3879": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 0,
+        "useful_hit": 1
+      },
+      "trainphysics_4409": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "trainphysics_4746": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 0,
+        "useful_hit": 1
+      },
+      "trainphysics_5578": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "trainphysics_580": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "trainphysics_7354": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 0,
+        "useful_first": 0,
+        "useful_hit": 0
+      },
+      "trainphysics_793": {
+        "related": 2,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 1,
+        "useful_first": 1,
+        "useful_hit": 1
+      },
+      "trainphysics_7959": {
+        "related": 3,
+        "related_first": 1,
+        "related_hit": 1,
+        "returned": 3,
+        "useful": 2,
+        "useful_first": 1,
+        "useful_hit": 1
+      }
+    },
+    "comparisons": {
+      "bm25": {
+        "related": {
+          "ci95": [
+            -0.016666666666666666,
+            0.16666666666666666
+          ],
+          "delta": 0.08333333333333333,
+          "losses": 2,
+          "permutation_p": 0.1796875,
+          "ties": 11,
+          "wins": 7
+        },
+        "related_first": {
+          "ci95": [
+            0.0,
+            0.15
+          ],
+          "delta": 0.05,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 19,
+          "wins": 1
+        },
+        "related_hit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 20,
+          "wins": 0
+        },
+        "useful": {
+          "ci95": [
+            -0.05,
+            0.23333333333333334
+          ],
+          "delta": 0.08333333333333333,
+          "losses": 4,
+          "permutation_p": 0.369140625,
+          "ties": 10,
+          "wins": 6
+        },
+        "useful_first": {
+          "ci95": [
+            -0.3,
+            0.3
+          ],
+          "delta": 0.0,
+          "losses": 5,
+          "permutation_p": 1.0,
+          "ties": 10,
+          "wins": 5
+        },
+        "useful_hit": {
+          "ci95": [
+            -0.2,
+            0.3
+          ],
+          "delta": 0.05,
+          "losses": 3,
+          "permutation_p": 1.0,
+          "ties": 13,
+          "wins": 4
+        }
+      },
+      "model": {
+        "related": {
+          "ci95": [
+            -0.03333333333333333,
+            0.1
+          ],
+          "delta": 0.03333333333333333,
+          "losses": 1,
+          "permutation_p": 0.625,
+          "ties": 16,
+          "wins": 3
+        },
+        "related_first": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 20,
+          "wins": 0
+        },
+        "related_hit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 20,
+          "wins": 0
+        },
+        "useful": {
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "delta": 0.03333333333333333,
+          "losses": 0,
+          "permutation_p": 0.5,
+          "ties": 18,
+          "wins": 2
+        },
+        "useful_first": {
+          "ci95": [
+            -0.1,
+            0.2
+          ],
+          "delta": 0.05,
+          "losses": 1,
+          "permutation_p": 1.0,
+          "ties": 17,
+          "wins": 2
+        },
+        "useful_hit": {
+          "ci95": [
+            0.0,
+            0.15
+          ],
+          "delta": 0.05,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 19,
+          "wins": 1
+        }
+      }
+    },
+    "human_gold": false,
+    "totals": {
+      "related": 57,
+      "related_first": 20,
+      "related_hit": 20,
+      "returned": 60,
+      "useful": 20,
+      "useful_first": 8,
+      "useful_hit": 13
+    }
+  },
+  "family_sensitivity": {
+    "k": 3,
+    "omitted": [
+      "trainphysics_7354"
+    ],
+    "retained": 19,
+    "source_review": "051a8c256467326de2e93e890b73f613ddf7e9c2f5c99c35ce8c542f19198066",
+    "totals": {
+      "bm25": {
+        "related": 50,
+        "related_first": 18,
+        "related_hit": 19,
+        "returned": 57,
+        "useful": 15,
+        "useful_first": 8,
+        "useful_hit": 12
+      },
+      "model": {
+        "related": 52,
+        "related_first": 19,
+        "related_hit": 19,
+        "returned": 57,
+        "useful": 18,
+        "useful_first": 7,
+        "useful_hit": 12
+      },
+      "model_dedup": {
+        "related": 54,
+        "related_first": 19,
+        "related_hit": 19,
+        "returned": 57,
+        "useful": 20,
+        "useful_first": 8,
+        "useful_hit": 13
+      }
+    },
+    "vs_bm25": {
+      "model": {
+        "related": {
+          "ci95": [
+            -0.07017543859649122,
+            0.14035087719298245
+          ],
+          "delta": 0.03508771929824561,
+          "losses": 4,
+          "permutation_p": 0.75390625,
+          "ties": 9,
+          "wins": 6
+        },
+        "related_first": {
+          "ci95": [
+            0.0,
+            0.15789473684210525
+          ],
+          "delta": 0.05263157894736842,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 18,
+          "wins": 1
+        },
+        "related_hit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 19,
+          "wins": 0
+        },
+        "useful": {
+          "ci95": [
+            -0.10526315789473684,
+            0.21052631578947367
+          ],
+          "delta": 0.05263157894736842,
+          "losses": 6,
+          "permutation_p": 0.67041015625,
+          "ties": 7,
+          "wins": 6
+        },
+        "useful_first": {
+          "ci95": [
+            -0.3684210526315789,
+            0.2631578947368421
+          ],
+          "delta": -0.05263157894736842,
+          "losses": 5,
+          "permutation_p": 1.0,
+          "ties": 10,
+          "wins": 4
+        },
+        "useful_hit": {
+          "ci95": [
+            -0.2631578947368421,
+            0.3157894736842105
+          ],
+          "delta": 0.0,
+          "losses": 4,
+          "permutation_p": 1.0,
+          "ties": 11,
+          "wins": 4
+        }
+      },
+      "model_dedup": {
+        "related": {
+          "ci95": [
+            -0.017543859649122806,
+            0.15789473684210525
+          ],
+          "delta": 0.07017543859649122,
+          "losses": 2,
+          "permutation_p": 0.2890625,
+          "ties": 11,
+          "wins": 6
+        },
+        "related_first": {
+          "ci95": [
+            0.0,
+            0.15789473684210525
+          ],
+          "delta": 0.05263157894736842,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 18,
+          "wins": 1
+        },
+        "related_hit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "losses": 0,
+          "permutation_p": 1.0,
+          "ties": 19,
+          "wins": 0
+        },
+        "useful": {
+          "ci95": [
+            -0.05263157894736842,
+            0.24561403508771928
+          ],
+          "delta": 0.08771929824561403,
+          "losses": 4,
+          "permutation_p": 0.369140625,
+          "ties": 9,
+          "wins": 6
+        },
+        "useful_first": {
+          "ci95": [
+            -0.3157894736842105,
+            0.3157894736842105
+          ],
+          "delta": 0.0,
+          "losses": 5,
+          "permutation_p": 1.0,
+          "ties": 9,
+          "wins": 5
+        },
+        "useful_hit": {
+          "ci95": [
+            -0.21052631578947367,
+            0.3157894736842105
+          ],
+          "delta": 0.05263157894736842,
+          "losses": 3,
+          "permutation_p": 1.0,
+          "ties": 12,
+          "wins": 4
+        }
+      }
+    }
+  },
+  "grade_verification": {
+    "gpt_sessions": 50,
+    "model": "gpt-6.2-astra",
+    "original_responses_replayed": true,
+    "pair_receipts": "77bbea1248e382c5c6736ee0b53fc73134913ecad0e17ebcba26b35c9672d5c2",
+    "rankings_hidden": true,
+    "unique_pairs": 125
+  },
+  "retrieval_execution": {
+    "inputs": "Both retrievers see only complete target and candidate problem statements.",
+    "ranker": "Eight full-text candidate groups per target, then rank the retained problems; GPT-OSS-120B medium.",
+    "original_model_calls": 180,
+    "changed_final_calls": 13,
+    "retained_final_rankings": 7,
+    "duplicate_first_stage_responses": 21,
+    "additional_distinct_ids_in_these_responses": 34,
+    "other_incomplete_first_stage_responses": 17,
+    "node": "node14",
+    "gpu": "7",
+    "released_unix": 1796288955.0246825
+  },
+  "verified_example": {
+    "target": "trainphysics_4746",
+    "candidate": "P082",
+    "root": "E1",
+    "published_audit_item": 1,
+    "blinded_judgment": "5f91577d9f3c22f24264cc7da6769dde00f8153024f24e159829a2cee12c2498",
+    "selected_by": [
+      "model",
+      "model_dedup"
+    ]
+  }
 }
