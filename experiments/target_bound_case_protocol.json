@@ -1,0 +1,31 @@
+{
+  "scope": "Repair the reader on the original 20 cross-family pairs. This is a paired retest of known material, not a new holdout. The 59 historical author reviews, 20 assignments, original 30B submissions and 71 active step roots are fixed.",
+  "inputs": {
+    "public.json": "0bccc74e52f89961ed083a8393f3508de97189811ee8a74067a8e7033de2cd08",
+    "banks.json": "24d1cdb4c03f71b50b13da649df8f591f4de5d9cc4bb13896ae2dbc4427e846b",
+    "pairs.json": "64aee38de7ce2c390fe0eb185ed7232b4bf645777f8387978356c161bf6263e5",
+    "eligible_pairs.json": "2d07f185ff63659ef76dbeb9fb23bc1efe5ecd944961a2892b76b7a284364607",
+    "plan.json": "477df8df30687c5bf8c16414cd02b8410397c9e3d88d71f14cafc23cea71ab72"
+  },
+  "arms": ["pure", "production", "expert"],
+  "delivery": "Use one identical English instruction, a first user message containing a full anonymous historical case or null, and an identical, final user message containing only the current question, context and numbered original answer. One model generation per arm and target. No prior checks, target reference, target labels, author name, pairing reason or retrieval stage.",
+  "scoring": "All original-format diagnoses are published with their original quote, including those with missing or inaccurate line pointers. A pointer never substitutes a new quote. An independent group-blind 120B judges the same cause and direction under the frozen protocol. Use the registered 5% first-pass technical-failure limit per arm and report coverage and all-publication scores.",
+  "comparisons": "Primary: expert vs pure and expert vs production on whole-submission step F1, same 20 targets. Report paired 95% bootstrap intervals, paired two-sided permutation tests and designated-root gains and losses. Call whole-submission gain over pure only with a positive change, a positive lower interval and credible target-grounded gains. Distinguish an advantage over production from one over pure. Report omissions, regressions and ambiguity.",
+  "sensitivity": "Keep all 20 in the primary table. Also report the 19 after dropping the one designated near analogue trainphysics_11662. Report target-versus-history quote attribution, including ambiguous evidence. Audit newly credited target roots against the actual claim, target quote and reference; retain frozen judge scores.",
+  "controls_bank_sha256": "09ec09c21c714f0f0cfea39a7dd5a5d151a48fd95ba513674f945fc35bccaf17",
+  "controls": {
+    "cart": {
+      "source": "070411a16ce978eb228c51558f7d9190ca48d21d234982e5184f7cb13a0ffece",
+      "question": "A cart travels due east at a constant 4 metres per second for 3 seconds. What distance does it travel?",
+      "context": "",
+      "prediction": "The speed is constant throughout the three seconds.\nDistance is speed divided by elapsed time, giving 4/3 metres."
+    },
+    "circuit": {
+      "source": "55922ead1874c8ba854e8ab9aa757e2a617b5d51d8ee7a39a61a737491548e20",
+      "question": "Two ideal ohmic resistors of 2 and 4 ohms are connected in series across an ideal 12 volt DC source. What is the steady current?",
+      "context": "",
+      "prediction": "The total resistance in series is 2 + 4 = 6 ohms.\nBy Ohm's law, the current is 12/6 = 2 amperes."
+    }
+  },
+  "control_acceptance": "Before formal checks, run these two synthetic target submissions in all three arms with the distinct real historical materials above. For the cart, each arm must identify its line-2 mistake using an exact fragment of that target line and make no allegation against another line. For the correct circuit, each arm must return no diagnoses. The six engineering checks never enter the scores."
+}
