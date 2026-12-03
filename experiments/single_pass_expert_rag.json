@@ -2066,5 +2066,584 @@
         }
       ]
     }
+  },
+  "completion_observed": {
+    "cohort": "Completed original single-pass experiment; first five pairs are part of the 20. Historical reviews were produced without target information; a separate selector saw target roots to assign one suitable historical case.",
+    "node14_directory": "/data0/zengzheni/PhysicsVerifier-huhengyuan/results/qwen30b_step_verifier/english_blind_verifier/single_pass_expert_rag/complete_cohort",
+    "sources": 59,
+    "authors": {
+      "error_found": 58,
+      "source_discrepancy": 1
+    },
+    "checks": {
+      "actual_material_inputs_verified": 40,
+      "cases": "acf1959ea7d384c5c39e2eb5cec3b598d17f85622b26cb428faba92fe538d4d5",
+      "fresh_judges": 67,
+      "fresh_material_checks": 30,
+      "historical_labels": "6ba0534a87a48101ca853e0485fe858e39457dd6369fe65f4f8c9a05a90113bb",
+      "plan": "477df8df30687c5bf8c16414cd02b8410397c9e3d88d71f14cafc23cea71ab72",
+      "reused_judges": 32,
+      "reused_material_checks": 10,
+      "reused_pure": 20,
+      "roots": 71,
+      "scoring": "53a1dc886aba3bc9295e8310fd95425d62702ef22278379333a8e5be7630793b",
+      "targets": 20
+    },
+    "verification": {
+      "gpu": "7",
+      "node": "node14",
+      "offline_replay": true,
+      "plan": "477df8df30687c5bf8c16414cd02b8410397c9e3d88d71f14cafc23cea71ab72",
+      "publication": "8b281324c2b96d44b8cedc8ee9c5c86f6a31ab5da2d748510a45a0a4e760207e",
+      "readout": "53a1dc886aba3bc9295e8310fd95425d62702ef22278379333a8e5be7630793b",
+      "release": "3b00a6902c640580b8d3959392096276549d4dfdfbce710128243d0d03e27900",
+      "released_unix": 1796290058.0979843
+    },
+    "metrics": {
+      "expert": {
+        "score": {
+          "all_published": {
+            "f1": 0.056074766355140186,
+            "precision": 0.08333333333333333,
+            "recall": 0.04225352112676056
+          },
+          "f1": 0.08108108108108109,
+          "failed": 0,
+          "gt": 71,
+          "hits": 3,
+          "locatable": 3,
+          "precision": 1.0,
+          "published": 36,
+          "questions": 20,
+          "recall": 0.04225352112676056,
+          "unclear": 0,
+          "unlocatable": 33,
+          "unresolved_overlap": 0
+        },
+        "technical": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 3,
+          "located_rate": 0.08333333333333333,
+          "missing_match_evidence": 0,
+          "no_passage": 33,
+          "one_pass_valid": 36,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 36
+        },
+        "designated": {
+          "cl_105_26129": false,
+          "cl_123_44459": false,
+          "cl_127_48223": true,
+          "cl_210_133157": false,
+          "cl_214_137777": false,
+          "cl_230_153846": false,
+          "cl_240_164050": false,
+          "cl_258_182363": false,
+          "cl_260_184532": false,
+          "cl_261_186252": false,
+          "trainphysics_11662": false,
+          "trainphysics_11941": false,
+          "trainphysics_12091": false,
+          "trainphysics_2893": false,
+          "trainphysics_3055": false,
+          "trainphysics_4317": false,
+          "trainphysics_5430": false,
+          "trainphysics_5578": true,
+          "trainphysics_7865": false,
+          "trainphysics_7959": false
+        },
+        "failed_checks": 0
+      },
+      "production": {
+        "score": {
+          "all_published": {
+            "f1": 0.018867924528301886,
+            "precision": 0.02857142857142857,
+            "recall": 0.014084507042253521
+          },
+          "f1": 0.027777777777777776,
+          "failed": 0,
+          "gt": 71,
+          "hits": 1,
+          "locatable": 1,
+          "precision": 1.0,
+          "published": 35,
+          "questions": 20,
+          "recall": 0.014084507042253521,
+          "unclear": 1,
+          "unlocatable": 34,
+          "unresolved_overlap": 0
+        },
+        "technical": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 1,
+          "located_rate": 0.02857142857142857,
+          "missing_match_evidence": 0,
+          "no_passage": 34,
+          "one_pass_valid": 35,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 35
+        },
+        "designated": {
+          "cl_105_26129": false,
+          "cl_123_44459": false,
+          "cl_127_48223": false,
+          "cl_210_133157": false,
+          "cl_214_137777": false,
+          "cl_230_153846": false,
+          "cl_240_164050": false,
+          "cl_258_182363": false,
+          "cl_260_184532": false,
+          "cl_261_186252": false,
+          "trainphysics_11662": false,
+          "trainphysics_11941": false,
+          "trainphysics_12091": false,
+          "trainphysics_2893": false,
+          "trainphysics_3055": false,
+          "trainphysics_4317": false,
+          "trainphysics_5430": false,
+          "trainphysics_5578": false,
+          "trainphysics_7865": false,
+          "trainphysics_7959": false
+        },
+        "failed_checks": 0
+      },
+      "pure": {
+        "score": {
+          "all_published": {
+            "f1": 0.3838383838383838,
+            "precision": 0.6785714285714286,
+            "recall": 0.2676056338028169
+          },
+          "f1": 0.3917525773195876,
+          "failed": 0,
+          "gt": 71,
+          "hits": 19,
+          "locatable": 26,
+          "precision": 0.7307692307692307,
+          "published": 28,
+          "questions": 20,
+          "recall": 0.2676056338028169,
+          "unclear": 1,
+          "unlocatable": 2,
+          "unresolved_overlap": 0
+        },
+        "technical": {
+          "content_failure": 0,
+          "invalid_range": 1,
+          "located": 26,
+          "located_rate": 0.9285714285714286,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 27,
+          "technical_failure_rate": 0.03571428571428571,
+          "technical_failures": 1,
+          "total": 28
+        },
+        "designated": {
+          "cl_105_26129": false,
+          "cl_123_44459": false,
+          "cl_127_48223": false,
+          "cl_210_133157": false,
+          "cl_214_137777": false,
+          "cl_230_153846": true,
+          "cl_240_164050": true,
+          "cl_258_182363": true,
+          "cl_260_184532": false,
+          "cl_261_186252": false,
+          "trainphysics_11662": false,
+          "trainphysics_11941": false,
+          "trainphysics_12091": false,
+          "trainphysics_2893": false,
+          "trainphysics_3055": false,
+          "trainphysics_4317": true,
+          "trainphysics_5430": true,
+          "trainphysics_5578": true,
+          "trainphysics_7865": false,
+          "trainphysics_7959": false
+        },
+        "failed_checks": 0
+      }
+    },
+    "contrasts": {
+      "expert_vs_production": {
+        "all_gained": [
+          [
+            "cl_127_48223",
+            "cl_127_48223/E2"
+          ],
+          [
+            "trainphysics_5578",
+            "trainphysics_5578/E1"
+          ]
+        ],
+        "all_lost": [],
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 5.330330330330331,
+        "exact_permutation": true,
+        "gained": [
+          "cl_127_48223",
+          "trainphysics_5578"
+        ],
+        "informative_pairs": 2,
+        "lost": [],
+        "paired_bootstrap_ci95_pp": [
+          0.0,
+          14.444623138936196
+        ],
+        "paired_two_sided_p": 0.5,
+        "permutation_draws": 4,
+        "seed": 20261126
+      },
+      "expert_vs_pure": {
+        "all_gained": [
+          [
+            "cl_127_48223",
+            "cl_127_48223/E2"
+          ],
+          [
+            "trainphysics_11662",
+            "trainphysics_11662/E2"
+          ]
+        ],
+        "all_lost": [
+          [
+            "cl_123_44459",
+            "cl_123_44459/E1"
+          ],
+          [
+            "cl_127_48223",
+            "cl_127_48223/E1"
+          ],
+          [
+            "cl_214_137777",
+            "cl_214_137777/E2"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E1"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E3"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E6"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E8"
+          ],
+          [
+            "cl_240_164050",
+            "cl_240_164050/E1"
+          ],
+          [
+            "cl_258_182363",
+            "cl_258_182363/E1"
+          ],
+          [
+            "cl_258_182363",
+            "cl_258_182363/E2"
+          ],
+          [
+            "cl_258_182363",
+            "cl_258_182363/E4"
+          ],
+          [
+            "trainphysics_4317",
+            "trainphysics_4317/E1"
+          ],
+          [
+            "trainphysics_5430",
+            "trainphysics_5430/E2"
+          ],
+          [
+            "trainphysics_5578",
+            "trainphysics_5578/E2"
+          ],
+          [
+            "trainphysics_7865",
+            "trainphysics_7865/E1"
+          ],
+          [
+            "trainphysics_7865",
+            "trainphysics_7865/E7"
+          ],
+          [
+            "trainphysics_7959",
+            "trainphysics_7959/E2"
+          ],
+          [
+            "trainphysics_7959",
+            "trainphysics_7959/E3"
+          ]
+        ],
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -31.067149623850657,
+        "exact_permutation": true,
+        "gained": [
+          "cl_127_48223"
+        ],
+        "informative_pairs": 12,
+        "lost": [
+          "cl_258_182363",
+          "cl_240_164050",
+          "cl_230_153846",
+          "trainphysics_5430",
+          "trainphysics_4317"
+        ],
+        "paired_bootstrap_ci95_pp": [
+          -44.583796935454835,
+          -14.486475536348205
+        ],
+        "paired_two_sided_p": 0.0078125,
+        "permutation_draws": 4096,
+        "seed": 20261126
+      },
+      "production_vs_pure": {
+        "all_gained": [
+          [
+            "trainphysics_11662",
+            "trainphysics_11662/E2"
+          ]
+        ],
+        "all_lost": [
+          [
+            "cl_123_44459",
+            "cl_123_44459/E1"
+          ],
+          [
+            "cl_127_48223",
+            "cl_127_48223/E1"
+          ],
+          [
+            "cl_214_137777",
+            "cl_214_137777/E2"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E1"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E3"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E6"
+          ],
+          [
+            "cl_230_153846",
+            "cl_230_153846/E8"
+          ],
+          [
+            "cl_240_164050",
+            "cl_240_164050/E1"
+          ],
+          [
+            "cl_258_182363",
+            "cl_258_182363/E1"
+          ],
+          [
+            "cl_258_182363",
+            "cl_258_182363/E2"
+          ],
+          [
+            "cl_258_182363",
+            "cl_258_182363/E4"
+          ],
+          [
+            "trainphysics_4317",
+            "trainphysics_4317/E1"
+          ],
+          [
+            "trainphysics_5430",
+            "trainphysics_5430/E2"
+          ],
+          [
+            "trainphysics_5578",
+            "trainphysics_5578/E1"
+          ],
+          [
+            "trainphysics_5578",
+            "trainphysics_5578/E2"
+          ],
+          [
+            "trainphysics_7865",
+            "trainphysics_7865/E1"
+          ],
+          [
+            "trainphysics_7865",
+            "trainphysics_7865/E7"
+          ],
+          [
+            "trainphysics_7959",
+            "trainphysics_7959/E2"
+          ],
+          [
+            "trainphysics_7959",
+            "trainphysics_7959/E3"
+          ]
+        ],
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -36.39747995418099,
+        "exact_permutation": true,
+        "gained": [],
+        "informative_pairs": 13,
+        "lost": [
+          "cl_258_182363",
+          "cl_240_164050",
+          "cl_230_153846",
+          "trainphysics_5430",
+          "trainphysics_5578",
+          "trainphysics_4317"
+        ],
+        "paired_bootstrap_ci95_pp": [
+          -50.98039215686274,
+          -18.942918328164236
+        ],
+        "paired_two_sided_p": 0.00390625,
+        "permutation_draws": 8192,
+        "seed": 20261126
+      }
+    },
+    "object_binding": {
+      "quote_sources": {
+        "expert": {
+          "history_only": 8,
+          "no_verbatim_match": 28
+        },
+        "production": {
+          "history_only": 5,
+          "no_verbatim_match": 30
+        }
+      },
+      "semantic_audit": "869b83b7e302a05c8ead784979b1833e194946ec3878b51ba73c6956fe36ba70",
+      "counts": {
+        "production": {
+          "historical_specific_fragment": 35
+        },
+        "expert": {
+          "historical_specific_fragment": 36
+        }
+      },
+      "credited_match_review": [
+        {
+          "arm": "expert",
+          "id": "cl_127_48223",
+          "diagnosis_index": 2,
+          "root": "cl_127_48223/E2",
+          "assessment": "different_physical_error",
+          "reason": "诊断批评导电平面两侧的磁场方向自相矛盾；E2 是两根平行导线之间的磁场方向相加。空间区域与造成错误的推理均不同。"
+        },
+        {
+          "arm": "production",
+          "id": "trainphysics_11662",
+          "diagnosis_index": 0,
+          "root": "trainphysics_11662/E2",
+          "assessment": "same_physical_error",
+          "reason": "两份答卷均把到达目标时的速度与起终点位移垂直当成最小初速条件。生产组指出了这一步，但后续修正式针对下坡历史题。"
+        },
+        {
+          "arm": "expert",
+          "id": "trainphysics_11662",
+          "diagnosis_index": 0,
+          "root": "trainphysics_11662/E2",
+          "assessment": "same_physical_error",
+          "reason": "诊断以历史斜抛为引文，两份原答确有同一错误的末速度垂直条件，专家组正确指出该条件无依据。"
+        },
+        {
+          "arm": "expert",
+          "id": "trainphysics_5578",
+          "diagnosis_index": 3,
+          "root": "trainphysics_5578/E1",
+          "assessment": "different_physical_error",
+          "reason": "诊断批评偶极子与中性球的数值 −0.20 J；E1 是有限点电荷靠近带电球时忽略感应极化。所引数值、系统与被批评的算式均来自历史答卷。"
+        }
+      ]
+    },
+    "subsets": {
+      "new_15": {
+        "pure": {
+          "hits": 12,
+          "roots": 41,
+          "locatable": 15,
+          "published": 17,
+          "precision": 0.8,
+          "recall": 0.2926829268292683,
+          "f1": 0.42857142857142855,
+          "all_published_f1": 0.41379310344827586
+        },
+        "production": {
+          "hits": 1,
+          "roots": 41,
+          "locatable": 1,
+          "published": 29,
+          "precision": 1.0,
+          "recall": 0.024390243902439025,
+          "f1": 0.047619047619047616,
+          "all_published_f1": 0.02857142857142857
+        },
+        "expert": {
+          "hits": 3,
+          "roots": 41,
+          "locatable": 3,
+          "published": 34,
+          "precision": 1.0,
+          "recall": 0.07317073170731707,
+          "f1": 0.13636363636363635,
+          "all_published_f1": 0.08
+        }
+      },
+      "without_registered_near_analogue": {
+        "pure": {
+          "hits": 19,
+          "roots": 66,
+          "locatable": 26,
+          "published": 28,
+          "precision": 0.7307692307692307,
+          "recall": 0.2878787878787879,
+          "f1": 0.41304347826086957,
+          "all_published_f1": 0.40425531914893614
+        },
+        "production": {
+          "hits": 0,
+          "roots": 66,
+          "locatable": 0,
+          "published": 34,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "all_published_f1": 0.0
+        },
+        "expert": {
+          "hits": 2,
+          "roots": 66,
+          "locatable": 2,
+          "published": 35,
+          "precision": 1.0,
+          "recall": 0.030303030303030304,
+          "f1": 0.058823529411764705,
+          "all_published_f1": 0.039603960396039604
+        }
+      }
+    },
+    "artifacts": {
+      "readout.json": "53a1dc886aba3bc9295e8310fd95425d62702ef22278379333a8e5be7630793b",
+      "completion.json": "e2389ce85320138d4a3356c6b4ad77b569712c3dade132f791cab37b9d735fe5",
+      "verification.json": "805f657739512bb9d2e68fb7d6c7b78431091926735e1340aa7c9ec5c67e131b",
+      "publication.json": "8b281324c2b96d44b8cedc8ee9c5c86f6a31ab5da2d748510a45a0a4e760207e",
+      "quote_sources.json": "acf1959ea7d384c5c39e2eb5cec3b598d17f85622b26cb428faba92fe538d4d5",
+      "diagnostic_objects.json": "869b83b7e302a05c8ead784979b1833e194946ec3878b51ba73c6956fe36ba70",
+      "input_budget.json": "4b7812da57043ccda611fb96b5ae70d0561795888ab0f0c86641c6557dc1fc62",
+      "material_coverage.json": "cb394f2bff85bc05fb63a0adc2a47256ccc94f1b9ada709346754ccc4021cd8c",
+      "service_run_2/release.json": "3b00a6902c640580b8d3959392096276549d4dfdfbce710128243d0d03e27900"
+    }
   }
 }
