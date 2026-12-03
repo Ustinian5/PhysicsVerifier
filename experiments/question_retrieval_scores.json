@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-03",
+  "dataset": {
+    "target_questions": 20,
+    "historical_questions": 970,
+    "k": 3
+  },
+  "model": "GPT-OSS-120B medium",
+  "judge": "GPT-6.2-Astra medium",
+  "human_gold": false,
+  "metrics": {
+    "related": "Shared concrete physical mechanism, governing relation, or checking operation with compatible conditions.",
+    "useful": "A physically sound item in the published historical audit can distinguish a labeled error in the target answer.",
+    "hit": "At least one qualifying result among the first three for a target.",
+    "first": "The first result qualifies."
+  },
+  "source_root": "english_blind_verifier/question_retrieval_relevance",
+  "primary": {
+    "by_question": {
+      "bm25": {
+        "cl_104_24899": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "cl_106_27510": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "cl_116_37467": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "cl_127_48223": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "cl_210_133157": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 2,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "cl_88_8571": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_11941": {
+          "related": 2,
+          "related_first": 0,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 2,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_12118": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 2,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_12622": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_2286": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_2893": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_2925": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_3879": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_4409": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_4746": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_5578": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_580": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_7354": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_793": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_7959": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        }
+      },
+      "model": {
+        "cl_104_24899": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "cl_106_27510": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "cl_116_37467": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 2,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "cl_127_48223": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "cl_210_133157": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 3,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "cl_88_8571": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_11941": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_12118": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_12622": {
+          "related": 2,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_2286": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 3,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_2893": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_2925": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_3879": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 0,
+          "useful_hit": 1
+        },
+        "trainphysics_4409": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_4746": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_5578": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_580": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_7354": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 0,
+          "useful_first": 0,
+          "useful_hit": 0
+        },
+        "trainphysics_793": {
+          "related": 1,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 1,
+          "useful_first": 1,
+          "useful_hit": 1
+        },
+        "trainphysics_7959": {
+          "related": 3,
+          "related_first": 1,
+          "related_hit": 1,
+          "returned": 3,
+          "useful": 2,
+          "useful_first": 0,
+          "useful_hit": 1
+        }
+      }
+    },
+    "comparison": {
+      "related": {
+        "ci95": [
+          -0.06666666666666667,
+          0.15
+        ],
+        "delta": 0.049999999999999996,
+        "losses": 4,
+        "permutation_p": 0.548828125,
+        "ties": 9,
+        "wins": 7
+      },
+      "related_first": {
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "delta": 0.05,
+        "losses": 0,
+        "permutation_p": 1.0,
+        "ties": 19,
+        "wins": 1
+      },
+      "related_hit": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "losses": 0,
+        "permutation_p": 1.0,
+        "ties": 20,
+        "wins": 0
+      },
+      "useful": {
+        "ci95": [
+          -0.1,
+          0.2
+        ],
+        "delta": 0.049999999999999996,
+        "losses": 6,
+        "permutation_p": 0.67041015625,
+        "ties": 8,
+        "wins": 6
+      },
+      "useful_first": {
+        "ci95": [
+          -0.35,
+          0.25
+        ],
+        "delta": -0.05,
+        "losses": 5,
+        "permutation_p": 1.0,
+        "ties": 11,
+        "wins": 4
+      },
+      "useful_hit": {
+        "ci95": [
+          -0.3,
+          0.3
+        ],
+        "delta": 0.0,
+        "losses": 4,
+        "permutation_p": 1.0,
+        "ties": 12,
+        "wins": 4
+      }
+    },
+    "human_gold": false,
+    "k": 3,
+    "overlap": 10,
+    "questions": 20,
+    "registration": "1bbf057f6df2c1ef8fd020d3c371d1abde1a5fe8195eccbc6b26c1affeb0c011",
+    "totals": {
+      "bm25": {
+        "related": 52,
+        "related_first": 19,
+        "related_hit": 20,
+        "returned": 60,
+        "useful": 15,
+        "useful_first": 8,
+        "useful_hit": 12
+      },
+      "model": {
+        "related": 55,
+        "related_first": 20,
+        "related_hit": 20,
+        "returned": 60,
+        "useful": 18,
+        "useful_first": 7,
+        "useful_hit": 12
+      }
+    }
+  },
+  "evidence": {
+    "registration.json": "1bbf057f6df2c1ef8fd020d3c371d1abde1a5fe8195eccbc6b26c1affeb0c011",
+    "verification.json": "45189dd5e209cf61e4919e0b3c10680b7c797891ff2a2f02f9d7da5e702f8b6c",
+    "bm25.json": "0327bafd0b06e8a1d6f554452c21e8847b4b95cc8ef69fc748f4803649ed1c94",
+    "model.json": "ef19a388ec16006e53f72d95205962e81aa6e71143c173cd8f09f723f6bf1de4",
+    "readout.json": "44620bd8fe46d0556a49932ce85677448878f134d8c15238e79fc6e8c4fdac9c",
+    "judge_inputs.json": "00fe6fd56cbae9ef4e97b533f478346a2325da5b9f297203c8870795e716a7f2"
+  },
+  "confirmed_family_review": "question_retrieval_family_review.json"
+}
