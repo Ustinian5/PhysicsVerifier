@@ -4,6 +4,10 @@
 
 当前30B评测在结果目录保存冻结配置、原始请求、响应与逐题计分。入口见[脚本说明](../scripts/README.md)。
 
+## 历史 skill 的局部核验
+
+在 node14 项目 conda 下，先用 `scripts.compile_source_skill_operations` 从 22 份历史 skill 封存适用条件和检验式，再以 `scripts.run_bound_skill_trial` 的 `--source-bound` 模式执行 `development`、`direct` 与 `confirmation`。两项入口都提供 `prepare`、`run`、`confirm`、`verify`。服务按项目断连验收启动。结果保存在 `english_blind_verifier/grounded_skill_trial/source_bound/`。每道题保留纯组原诊断，比较无材料、仅主题、完整 skill 三种同预算补查。历史来源直送和实际 BM25 检索分别报告。认定增强还须整卷 F1 高于纯组，并满足事前固定的两个材料对照及根因保留条件。[样本和增益口径](grounded_skill_trial.json) · [局部核验设计](bound_skill_trial.json)
+
 ## 专家 skill 单轮步骤检查
 
 23 道冻结步骤题共用同一套历史来源和直接分派。两位作者从相同的上游审核分别提炼 skill。node14 项目 conda 中，`scripts.author_expert_skills` 负责冻结来源、运行专家作者及断连确认，`scripts.run_expert_skill_trial` 的 `prepare`、`run`、`confirm`、`verify` 负责 120B 提炼、验收、单轮检查和原响应复算。服务器结果目录为 `english_blind_verifier/expert_skill_trial/`。[方案与作者提示](expert_skill_trial.json) · [实测结果与原件哈希](expert_skill_results.json)
