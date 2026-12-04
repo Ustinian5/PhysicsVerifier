@@ -1,4 +1,5 @@
 from rule_framework import skill_application as method
+from rule_framework import paired_case_application as paired
 from scripts.replay_skill_application_formats import recover
 
 
@@ -28,3 +29,13 @@ def test_equivalent_numeric_encoding_preserves_actual_evidence():
     assert method.comparison(actual)['status'] == 'disagree'
     assert recover(dict(value, observed=6), lines) is None
     assert recover(dict(value, end_line=2), lines) is None
+
+
+def test_local_claim_uses_physical_prose_and_later_withdrawal():
+    lines = ['Assume the coil speed is 2 m/s.', 'The coil speed assumption is wrong: the coil is at rest.']
+    assert paired.plan({'check': "Compare the coil speed v′ with the frame speed."}).startswith('Compare')
+    test = paired.binding(dict(kind='numeric',start_line=1,end_line=1,comparison='The inferred speed conflicts with rest.',
+                               observed=2,expected=0,tolerance=0.1), lines)
+    assert paired.later_passages(lines,test)[0]['line'] == 2
+    verdict = paired.decision({'decision':'retracted','reason':'The second line rejects the trial speed.'})
+    assert method.publish(test, method.comparison(test), verdict) is None
