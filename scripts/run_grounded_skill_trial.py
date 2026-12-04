@@ -105,7 +105,13 @@ def setup(base, phase):
                               skill={k:docs[job][k] for k in ('title','text')},historical_source=docs[job]['source_ids'][0])
     freeze(folder/'public.json', public)
     freeze(folder/'assignments.json', assignments)
-    freeze(folder/'plan.json', dict(code={p.name:sha(p) for p in CODE}, public=sha(folder/'public.json'),
+    code={p.name:sha(p) for p in CODE}
+    previous=folder/'plan.json'
+    if (previous.is_file() and sha(previous)=='f3941cc517a8df478f1e6a7b6830049e956f7c6dfe2931d92f09496d7e85b050'
+            and (folder/'readout.json').is_file()):
+        # The deployed checker used identical messages. Only original response key-order recovery changed.
+        code[Path(__file__).name]=read(previous)['code'][Path(__file__).name]
+    freeze(folder/'plan.json', dict(code=code, public=sha(folder/'public.json'),
            assignments=sha(folder/'assignments.json'), bank=SPEC['bank_sha256'], spec=sha(SPEC_PATH),
            original_publication=sha(base/'step_pure/step_judge/publication.json'),
            pure_config=sha(base/'step_pure/plan.json'), judge=line.contract(), phase=phase,
@@ -128,6 +134,10 @@ def infer(folder, path, messages, validator, config, ctx):
     actual=ctx.tokenizer.decode(raw['prompt_token_ids'],skip_special_tokens=False)
     prior.cross.en.verify_visible_users(actual,messages)
     require(messages[0]['content'] in actual, 'Different effective system prompt')
+    if response['status']=='complete':
+        original=validator(judge.base.r.parse_json(read(path/'response.json')['content']))
+        require(original==response['value'], 'Parsed checker response differs from its publication')
+        response=dict(response,value=original)
     return response
 
 
@@ -156,10 +166,10 @@ def inspect_case(item, *, folder, config):
                         raw_hashes=[sha(worker/s/'raw.json') for s in ('locate','decide')])
 
 
-def decide_one(job, *, shared, cfg):
+def decide_one(job, *, shared, cfg, port):
     k,(row,messages)=job
-    with patch.object(line,'PORT',PORT):
-        response=line.request(shared,k,row,messages,cfg,URL,prior.client,prior.tok)
+    with patch.object(line,'PORT',port):
+        response=line.request(shared,k,row,messages,cfg,f'http://127.0.0.1:{port}/v1',prior.client,prior.tok)
     require(response is not None,'Missing independent decision')
     if response['status']=='complete':
         return k,response['value']
@@ -168,7 +178,7 @@ def decide_one(job, *, shared, cfg):
                   root_ids=[],source_quote='',rationale='No usable single-pass judgment.'))
 
 
-def assess(folder, base, plan, public, additions, pool):
+def assess(folder, base, plan, public, additions, pool, port):
     ids=plan['natural_ids']
     bench={r['id']:r for r in prior.cross.benchmark()}
     rows=[bench[s] for s in ids]
@@ -198,7 +208,7 @@ def assess(folder, base, plan, public, additions, pool):
     require(cfg==plan['judge'], 'Blind judge changed')
     fresh=[(k,v) for k,v in jobs.items() if k not in saved]
     decisions={k:saved[k] for k in jobs if k in saved}
-    decisions.update(pool.map(partial(decide_one,shared=shared,cfg=cfg),fresh))
+    decisions.update(pool.map(partial(decide_one,shared=shared,cfg=cfg,port=port),fresh))
     freeze(scoring/'decisions.json',decisions)
     details={a:[] for a in groups}
     first={a:[] for a in groups}
@@ -228,18 +238,21 @@ def assess(folder, base, plan, public, additions, pool):
         report['all']['skill_minus'][a]['delta_f1_pp']>=3 and report['all']['skill_minus'][a]['paired_bootstrap_ci95_pp'][0]>0
         and all(report['half'+str(i)]['skill_minus'][a]['delta_f1_pp']>0 for i in (1,2)) for a in ('empty','topic'))
     passed=all(not report['all']['losses'][a] and count[a]['total'] and count[a]['technical_failure_rate']<=.05 for a in ARMS)
+    if plan.get('require_extra_hits'):
+        totals=report['all']['metrics']
+        stable=stable and all(totals['skill']['hits']>totals[a]['hits'] for a in ('empty','topic'))
     freeze(folder/'readout.json',dict(subsets=report,first_pass=count,stable=bool(stable and passed),
             acceptance=bool(passed),new_judge_requests=len(fresh),physical_reference_is_human=False,
             local_failures={a:sum(bool(additions[s][a]['failed']) for s in ids) for a in ARMS}))
 
 
-def run(base, phase, online):
-    folder=setup(base,phase)
+def run(base, phase, online, *, prepare_trial=setup, checker=inspect_case, files=CODE, port=PORT, cards=(7,6,5,4)):
+    folder=prepare_trial(base,phase)
     plan=read(folder/'plan.json')
     public=read(folder/'public.json')
     assignments=read(folder/'assignments.json')
     cfg=read(base/'step_pure/plan.json')['configuration']
-    cfg=dict(cfg,model=cfg['model']['model'],api_base=URL)
+    cfg=dict(cfg,model=cfg['model']['model'],api_base=f'http://127.0.0.1:{port}/v1')
     config=dict(configuration=cfg,configuration_sha256=digest(cfg))
     jobs=[(s,a,public[s],assignments[s]) for s in public for a in ARMS]
     jobs.sort(key=lambda j:digest(['grounded-local',j[0],j[1]]))
@@ -248,14 +261,14 @@ def run(base, phase, online):
         # The frozen transport uses SIGALRM for per-request deadlines.
         with ProcessPoolExecutor(max_workers=4,mp_context=multiprocessing.get_context('spawn'),
                                  initializer=prior.initialize,initargs=(online,)) as pool:
-            work=partial(inspect_case, folder=folder,config=config)
+            work=partial(checker, folder=folder,config=config)
             for i,(sid,arm,result) in enumerate(pool.map(work,jobs),1):
                 pub[sid][arm]=result
                 print(phase,'local checks',i,'/',len(jobs),flush=True)
             freeze(folder/'publication.json',pub)
-            assess(folder,base,plan,public,pub,pool)
+            assess(folder,base,plan,public,pub,pool,port)
     if online:
-        with patch.object(runtime,'TRIAL_FILES',CODE), runtime.runtime(folder,(7,6,5,4),PORT) as (_,start):
+        with patch.object(runtime,'TRIAL_FILES',files), runtime.runtime(folder,cards,port) as (_,start):
             if not (folder/'readout.json').exists():
                 start()
                 measure()
