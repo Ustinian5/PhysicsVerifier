@@ -27,7 +27,7 @@ def setup(base):
     freeze(folder/'registration.json', dict(pairs=sorted(additions)))
     refs_path = folder/'selector_references.json'
     if not refs_path.exists():
-        with patch.object(audit.trial, 'OUT', folder):
+        with patch.multiple(audit.trial, OUT=folder, BASE=base.parent, BENCH=base.parent/'aligned_old99/evaluation', REPO=base.parents[2]):
             audit.trial.prepare_selector_references()
     refs = read(refs_path)
     rows = {r['id']:r for r in audit.trial.judge.benchmark(base.parent/'aligned_old99/evaluation')[0]}
