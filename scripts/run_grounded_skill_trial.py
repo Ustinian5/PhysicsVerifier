@@ -1,9 +1,11 @@
 """Paired application of historical skills to local claims in frozen 30B answers."""
 import argparse
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from functools import partial
+import multiprocessing
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from rule_framework import flat_skill_rag, grounded_skill_check as method, step_match_lines
@@ -129,8 +131,9 @@ def infer(folder, path, messages, validator, config, ctx):
     return response
 
 
-def inspect_case(item, *, folder, config, ctx):
+def inspect_case(item, *, folder, config):
     sid, arm, record, assigned = item
+    ctx=SimpleNamespace(tokenizer=prior.tok,client=prior.client)
     packet=method.target(record['target'],record['anchor'])
     if arm!='empty':
         packet['historical_subject']=assigned['topic']
@@ -153,7 +156,19 @@ def inspect_case(item, *, folder, config, ctx):
                         raw_hashes=[sha(worker/s/'raw.json') for s in ('locate','decide')])
 
 
-def assess(folder, base, plan, public, additions, ctx, pool):
+def decide_one(job, *, shared, cfg):
+    k,(row,messages)=job
+    with patch.object(line,'PORT',PORT):
+        response=line.request(shared,k,row,messages,cfg,URL,prior.client,prior.tok)
+    require(response is not None,'Missing independent decision')
+    if response['status']=='complete':
+        return k,response['value']
+    require(response['status']=='content_failure','Invalid judge transport')
+    return k,dict(location_status='content_failure',span=None,effective_decision=dict(disposition='unclear',
+                  root_ids=[],source_quote='',rationale='No usable single-pass judgment.'))
+
+
+def assess(folder, base, plan, public, additions, pool):
     ids=plan['natural_ids']
     bench={r['id']:r for r in prior.cross.benchmark()}
     rows=[bench[s] for s in ids]
@@ -182,18 +197,8 @@ def assess(folder, base, plan, public, additions, ctx, pool):
     cfg,release,jobs=line.bind(scoring,data,shared)
     require(cfg==plan['judge'], 'Blind judge changed')
     fresh=[(k,v) for k,v in jobs.items() if k not in saved]
-    def decide(job):
-        k,(row,messages)=job
-        response=line.request(shared,k,row,messages,cfg,URL,ctx.client,ctx.tokenizer)
-        require(response is not None,'Missing independent decision')
-        if response['status']=='complete':
-            return k,response['value']
-        require(response['status']=='content_failure','Invalid judge transport')
-        return k,dict(location_status='content_failure',span=None,effective_decision=dict(disposition='unclear',
-                      root_ids=[],source_quote='',rationale='No usable single-pass judgment.'))
-    with patch.object(line,'PORT',PORT):
-        decisions={k:saved[k] for k in jobs if k in saved}
-        decisions.update(pool.map(decide,fresh))
+    decisions={k:saved[k] for k in jobs if k in saved}
+    decisions.update(pool.map(partial(decide_one,shared=shared,cfg=cfg),fresh))
     freeze(scoring/'decisions.json',decisions)
     details={a:[] for a in groups}
     first={a:[] for a in groups}
@@ -238,23 +243,24 @@ def run(base, phase, online):
     config=dict(configuration=cfg,configuration_sha256=digest(cfg))
     jobs=[(s,a,public[s],assignments[s]) for s in public for a in ARMS]
     jobs.sort(key=lambda j:digest(['grounded-local',j[0],j[1]]))
-    def measure(ctx):
+    def measure():
         pub={s:{} for s in public}
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            work=partial(inspect_case, folder=folder,config=config,ctx=ctx)
+        # The frozen transport uses SIGALRM for per-request deadlines.
+        with ProcessPoolExecutor(max_workers=4,mp_context=multiprocessing.get_context('spawn'),
+                                 initializer=prior.initialize,initargs=(online,)) as pool:
+            work=partial(inspect_case, folder=folder,config=config)
             for i,(sid,arm,result) in enumerate(pool.map(work,jobs),1):
                 pub[sid][arm]=result
                 print(phase,'local checks',i,'/',len(jobs),flush=True)
             freeze(folder/'publication.json',pub)
-            assess(folder,base,plan,public,pub,ctx,pool)
+            assess(folder,base,plan,public,pub,pool)
     if online:
-        with patch.object(runtime,'TRIAL_FILES',CODE), runtime.runtime(folder,(7,6,5,4),PORT) as (ctx,start):
+        with patch.object(runtime,'TRIAL_FILES',CODE), runtime.runtime(folder,(7,6,5,4),PORT) as (_,start):
             if not (folder/'readout.json').exists():
                 start()
-                measure(ctx)
+                measure()
     else:
-        from types import SimpleNamespace
-        measure(SimpleNamespace(tokenizer=prior.tokenizer(),client=None))
+        measure()
         path=max(folder.glob('service_run_*/release.json'),key=lambda p:int(p.parent.name.split('_')[-1]))
         release=read(path)
         require(release['gauges'] and not any(release['gauges'].values()) and not release['owned_gpu_pids']
