@@ -8,7 +8,11 @@
 
 当前小试入口为 `scripts.run_skill_application`。120B 读取检索到的历史 skill 原文，在完整编号答卷上找出受其约束的主张。数值指控必须在相同单位下实际算出两边的值，差值须超过按原答精度给出的容差。纯组底稿逐条保留。无材料和仅主题两组用相同提示、计算器及补查预算，检验库中具体内容的作用。9 道原配对题和 16 道 BM25 实际选材题分别计分。认定增强还须整卷 F1 高于纯组，并满足事前固定的两个材料对照及根因保留条件。[样本和增益口径](grounded_skill_trial.json) · [实际检查协议](skill_application.json)
 
-在 node14 项目 conda 下，对已有 `grounded_skill_trial/source_bound/` 冻结样本执行 `prepare`、`run`、`confirm`、`verify`，各命令后跟 `development`、`direct` 或 `confirmation`。服务按项目断连约定验收。盲裁、逐项原件和离线复算存于 `english_blind_verifier/grounded_skill_trial/application/`。此前由 `scripts.compile_source_skill_operations` 生成的 22 份历史条目检索词和开发原件保留用于复现。
+在 node14 项目 conda 下，对已有 `grounded_skill_trial/source_bound/` 冻结样本执行 `prepare`、`run`、`confirm`、`verify`，各命令后跟 `development`、`direct` 或 `confirmation`。服务按项目断连约定验收。`scripts.replay_skill_application_formats` 从原响应恢复数值放在嵌套对象等等价写法，只重算输入发生变化的后续判定。盲裁、逐项原件和离线复算存于 `english_blind_verifier/grounded_skill_trial/application/` 的对应样本目录，`decoded/` 保存恢复后的统一读数。
+
+另一次事前固定的配对检验使用 `scripts.run_paired_case_application`，同样提供上述四个命令，无需样本参数。八道真实错答使用过去已经配好的十三份历史物理复算说明，每题一到两份。三个补查组共用简化的判据表达、同一数值索引和后文纠正句核对。结果根为 `english_blind_verifier/grounded_skill_trial/paired_wrong/`。[八题来源、组别及判据](paired_case_application.json)
+
+八题全部发布后，`scripts.audit_paired_case_application` 用相同四个命令在独立会话中核对全部不同诊断。各组身份隐藏，同一题的诊断一起对照官方参考与冻结错因。结果存于上述目录下的 `consistency_audit/`。原一轮裁决、补充核对的覆盖及四批逐组指标均可从结果清单追溯。[得分、原件指纹和补充复核](grounded_application_results.json)
 
 ## 专家 skill 单轮步骤检查
 

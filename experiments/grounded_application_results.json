@@ -1,0 +1,910 @@
+{
+  "date": "2026-12-04",
+  "model": "GPT-OSS-120B medium",
+  "endpoint": "whole-answer step-error matching against the frozen 30B benchmark",
+  "selection": "Development, prior assigned skills, natural BM25 retrieval, and archived direct wrong-paper pairings have separate denominators. No training effect is measured.",
+  "material_arms": {
+    "anchor": "frozen direct 120B publication",
+    "empty": "same supplemental budget without a subject",
+    "topic": "same budget with only a subject cue",
+    "skill": "archived expert skill or independently checked historical records, per cohort"
+  },
+  "cohorts": {
+    "skill_development": {
+      "questions": 4,
+      "active_roots": 16,
+      "papers_with_active_roots": 4,
+      "metrics": {
+        "anchor": {
+          "all_published": {
+            "f1": 0.2857142857142857,
+            "precision": 0.6,
+            "recall": 0.1875
+          },
+          "f1": 0.3,
+          "failed": 0,
+          "gt": 16,
+          "hits": 3,
+          "locatable": 4,
+          "precision": 0.75,
+          "published": 5,
+          "questions": 4,
+          "recall": 0.1875,
+          "unclear": 0,
+          "unlocatable": 1,
+          "unresolved_overlap": 0
+        },
+        "empty": {
+          "all_published": {
+            "f1": 0.2857142857142857,
+            "precision": 0.6,
+            "recall": 0.1875
+          },
+          "f1": 0.3,
+          "failed": 0,
+          "gt": 16,
+          "hits": 3,
+          "locatable": 4,
+          "precision": 0.75,
+          "published": 5,
+          "questions": 4,
+          "recall": 0.1875,
+          "unclear": 0,
+          "unlocatable": 1,
+          "unresolved_overlap": 0
+        },
+        "skill": {
+          "all_published": {
+            "f1": 0.43478260869565216,
+            "precision": 0.7142857142857143,
+            "recall": 0.3125
+          },
+          "f1": 0.45454545454545453,
+          "failed": 0,
+          "gt": 16,
+          "hits": 5,
+          "locatable": 6,
+          "precision": 0.8333333333333334,
+          "published": 7,
+          "questions": 4,
+          "recall": 0.3125,
+          "unclear": 0,
+          "unlocatable": 1,
+          "unresolved_overlap": 0
+        },
+        "topic": {
+          "all_published": {
+            "f1": 0.2857142857142857,
+            "precision": 0.6,
+            "recall": 0.1875
+          },
+          "f1": 0.3,
+          "failed": 0,
+          "gt": 16,
+          "hits": 3,
+          "locatable": 4,
+          "precision": 0.75,
+          "published": 5,
+          "questions": 4,
+          "recall": 0.1875,
+          "unclear": 0,
+          "unlocatable": 1,
+          "unresolved_overlap": 0
+        }
+      },
+      "baseline_roots_lost": {
+        "anchor": [],
+        "empty": [],
+        "skill": [],
+        "topic": []
+      },
+      "new_roots_vs_pure": {
+        "anchor": [],
+        "empty": [],
+        "skill": [
+          "trainphysics_3441/E1",
+          "trainphysics_4409/E1"
+        ],
+        "topic": []
+      },
+      "paired_skill_minus": {
+        "empty": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 15.454545454545453,
+          "exact_permutation": true,
+          "informative_pairs": 2,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            47.727272727272734
+          ],
+          "paired_two_sided_p": 0.5,
+          "permutation_draws": 4,
+          "seed": 20261126
+        },
+        "topic": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 15.454545454545453,
+          "exact_permutation": true,
+          "informative_pairs": 2,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            47.727272727272734
+          ],
+          "paired_two_sided_p": 0.5,
+          "permutation_draws": 4,
+          "seed": 20261126
+        }
+      },
+      "halves": {},
+      "startup_and_replay": {
+        "path": "results/qwen30b_step_verifier/english_blind_verifier/grounded_skill_trial/application/development/decoded",
+        "sha256": {
+          "plan": "c7dc094be40f5a2393390b5bb813d0a9ac4765c50be41ce72b6518f9a5a62dfe",
+          "assignments": "bc9e64cc2327b89f427dede6c911832b5d1bcf4eeac00e80a1be5d104560405b",
+          "publication": "c5f5dc4666da88dba364104bc53cd2b2f14cd09f87f2c0b9aa958aa285ffaace",
+          "readout": "33fba746c0592aac435ee39db84737079c088680beaa8fd2c4df1f61f29735ab"
+        },
+        "server_verification": "87f09f62c2b5511342cf40b03c3089dc2eeec59e7e4cabe5516418a93a8eb728",
+        "gpu": "6",
+        "released_unix": 1796371954.2409377
+      },
+      "local_check_failures": {
+        "empty": 0,
+        "skill": 0,
+        "topic": 0
+      },
+      "judge_first_pass": {
+        "anchor": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 4,
+          "located_rate": 0.8,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 5,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 5
+        },
+        "empty": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 4,
+          "located_rate": 0.8,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 5,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 5
+        },
+        "skill": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 6,
+          "located_rate": 0.8571428571428571,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 7,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 7
+        },
+        "topic": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 4,
+          "located_rate": 0.8,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 5,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 5
+        }
+      },
+      "technical_acceptance": true,
+      "passed_stability": false,
+      "normalized_bindings": 2,
+      "strict_readout_sha256": "19a9f474d63641dd5c9d1cd4fe756d2447428a1249f089d8b8e21bcb3a383b11",
+      "best_f1_retaining_only_credited_new_knowledge_candidates": 0.45454545454545453
+    },
+    "skill_direct": {
+      "questions": 9,
+      "active_roots": 33,
+      "papers_with_active_roots": 9,
+      "metrics": {
+        "anchor": {
+          "all_published": {
+            "f1": 0.3404255319148936,
+            "precision": 0.5714285714285714,
+            "recall": 0.24242424242424243
+          },
+          "f1": 0.3404255319148936,
+          "failed": 0,
+          "gt": 33,
+          "hits": 8,
+          "locatable": 14,
+          "precision": 0.5714285714285714,
+          "published": 14,
+          "questions": 9,
+          "recall": 0.24242424242424243,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "empty": {
+          "all_published": {
+            "f1": 0.3404255319148936,
+            "precision": 0.5714285714285714,
+            "recall": 0.24242424242424243
+          },
+          "f1": 0.3404255319148936,
+          "failed": 0,
+          "gt": 33,
+          "hits": 8,
+          "locatable": 14,
+          "precision": 0.5714285714285714,
+          "published": 14,
+          "questions": 9,
+          "recall": 0.24242424242424243,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "skill": {
+          "all_published": {
+            "f1": 0.375,
+            "precision": 0.6,
+            "recall": 0.2727272727272727
+          },
+          "f1": 0.375,
+          "failed": 0,
+          "gt": 33,
+          "hits": 9,
+          "locatable": 15,
+          "precision": 0.6,
+          "published": 15,
+          "questions": 9,
+          "recall": 0.2727272727272727,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "topic": {
+          "all_published": {
+            "f1": 0.375,
+            "precision": 0.6,
+            "recall": 0.2727272727272727
+          },
+          "f1": 0.375,
+          "failed": 0,
+          "gt": 33,
+          "hits": 9,
+          "locatable": 15,
+          "precision": 0.6,
+          "published": 15,
+          "questions": 9,
+          "recall": 0.2727272727272727,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        }
+      },
+      "baseline_roots_lost": {
+        "anchor": [],
+        "empty": [],
+        "skill": [],
+        "topic": []
+      },
+      "new_roots_vs_pure": {
+        "anchor": [],
+        "empty": [],
+        "skill": [
+          "trainphysics_11662/E2"
+        ],
+        "topic": [
+          "trainphysics_7865/E2"
+        ]
+      },
+      "paired_skill_minus": {
+        "empty": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 3.457446808510639,
+          "exact_permutation": true,
+          "informative_pairs": 1,
+          "paired_bootstrap_ci95_pp": [
+            0.0,
+            13.28352490421454
+          ],
+          "paired_two_sided_p": 1.0,
+          "permutation_draws": 2,
+          "seed": 20261126
+        },
+        "topic": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 0.0,
+          "exact_permutation": true,
+          "informative_pairs": 2,
+          "paired_bootstrap_ci95_pp": [
+            -8.255159474671668,
+            12.45828698553949
+          ],
+          "paired_two_sided_p": 1.0,
+          "permutation_draws": 4,
+          "seed": 20261126
+        }
+      },
+      "halves": {
+        "half1": {
+          "empty": 5.418719211822662,
+          "topic": 5.418719211822662
+        },
+        "half2": {
+          "empty": 0.0,
+          "topic": -8.94736842105263
+        }
+      },
+      "startup_and_replay": {
+        "path": "results/qwen30b_step_verifier/english_blind_verifier/grounded_skill_trial/application/direct/decoded",
+        "sha256": {
+          "plan": "cc1462456a6088ff4980634317ca2742c6ac2fbe84b2616f3ca88943d1a92b2a",
+          "assignments": "c5a8e623a16a610db4788b3db9a793508b8be1fa245dbcfafd8f8462dcab0d60",
+          "publication": "db0ff4767dbc36edc06cfb6323a499254346e5f6ec40c72a0a5705a8f0cd0e1d",
+          "readout": "083260446ed61ca76904a7c7c9b1fc2aafc6c77f576f964d63f35c6d3ab1bd68"
+        },
+        "server_verification": "ed4d9c5e86a0d9c16ea7a247768b4662b6c96c68526a349545debf21f2f47870",
+        "gpu": "6",
+        "released_unix": 1796372150.1943555
+      },
+      "local_check_failures": {
+        "empty": 3,
+        "skill": 0,
+        "topic": 4
+      },
+      "judge_first_pass": {
+        "anchor": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 13,
+          "located_rate": 0.9285714285714286,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 14,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 14
+        },
+        "empty": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 13,
+          "located_rate": 0.9285714285714286,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 14,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 14
+        },
+        "skill": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 14,
+          "located_rate": 0.9333333333333333,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 15,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 15
+        },
+        "topic": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 14,
+          "located_rate": 0.9333333333333333,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 15,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 15
+        }
+      },
+      "technical_acceptance": true,
+      "passed_stability": false,
+      "normalized_bindings": 8,
+      "strict_readout_sha256": "d260738706e9a769a15cf3431cdf249bcad9bc52134cc7b101ce03778e63e9ba",
+      "best_f1_retaining_only_credited_new_knowledge_candidates": 0.375
+    },
+    "skill_bm25": {
+      "questions": 16,
+      "active_roots": 11,
+      "papers_with_active_roots": 4,
+      "metrics": {
+        "anchor": {
+          "all_published": {
+            "f1": 0.3076923076923077,
+            "precision": 1.0,
+            "recall": 0.18181818181818182
+          },
+          "f1": 0.3076923076923077,
+          "failed": 0,
+          "gt": 11,
+          "hits": 2,
+          "locatable": 2,
+          "precision": 1.0,
+          "published": 2,
+          "questions": 16,
+          "recall": 0.18181818181818182,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "empty": {
+          "all_published": {
+            "f1": 0.2857142857142857,
+            "precision": 0.6666666666666666,
+            "recall": 0.18181818181818182
+          },
+          "f1": 0.2857142857142857,
+          "failed": 0,
+          "gt": 11,
+          "hits": 2,
+          "locatable": 3,
+          "precision": 0.6666666666666666,
+          "published": 3,
+          "questions": 16,
+          "recall": 0.18181818181818182,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "skill": {
+          "all_published": {
+            "f1": 0.2857142857142857,
+            "precision": 0.6666666666666666,
+            "recall": 0.18181818181818182
+          },
+          "f1": 0.2857142857142857,
+          "failed": 0,
+          "gt": 11,
+          "hits": 2,
+          "locatable": 3,
+          "precision": 0.6666666666666666,
+          "published": 3,
+          "questions": 16,
+          "recall": 0.18181818181818182,
+          "unclear": 1,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "topic": {
+          "all_published": {
+            "f1": 0.2857142857142857,
+            "precision": 0.6666666666666666,
+            "recall": 0.18181818181818182
+          },
+          "f1": 0.2857142857142857,
+          "failed": 0,
+          "gt": 11,
+          "hits": 2,
+          "locatable": 3,
+          "precision": 0.6666666666666666,
+          "published": 3,
+          "questions": 16,
+          "recall": 0.18181818181818182,
+          "unclear": 1,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        }
+      },
+      "baseline_roots_lost": {
+        "anchor": [],
+        "empty": [],
+        "skill": [],
+        "topic": []
+      },
+      "new_roots_vs_pure": {
+        "anchor": [],
+        "empty": [],
+        "skill": [],
+        "topic": []
+      },
+      "paired_skill_minus": {
+        "empty": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 0.0,
+          "exact_permutation": true,
+          "informative_pairs": 2,
+          "paired_bootstrap_ci95_pp": [
+            -6.666666666666664,
+            10.084033613445378
+          ],
+          "paired_two_sided_p": 1.0,
+          "permutation_draws": 4,
+          "seed": 20261126
+        },
+        "topic": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 0.0,
+          "exact_permutation": true,
+          "informative_pairs": 2,
+          "paired_bootstrap_ci95_pp": [
+            -10.0,
+            9.523809523809526
+          ],
+          "paired_two_sided_p": 1.0,
+          "permutation_draws": 4,
+          "seed": 20261126
+        }
+      },
+      "halves": {
+        "half1": {
+          "empty": 0.0,
+          "topic": 2.2222222222222214
+        },
+        "half2": {
+          "empty": 0.0,
+          "topic": -10.0
+        }
+      },
+      "startup_and_replay": {
+        "path": "results/qwen30b_step_verifier/english_blind_verifier/grounded_skill_trial/application/confirmation/decoded",
+        "sha256": {
+          "plan": "fe385c7b8577a0d24db40f7f74286e2247e0f69199914e2af2f5528b82a10c33",
+          "assignments": "00213c56cc20bf9ff70bce1dc614f2184d0a70235b60be3a0fab9bbddc7a12c9",
+          "publication": "498dd8d98792f1dbe2bd6d8792b4a00b191ee60415b04e776f283c01d6fb3ea1",
+          "readout": "7f2a01bf7f20f280d1c84a6503e67c6648b20f3f8ab994e169b771c7d924bbb0"
+        },
+        "server_verification": "1abc6c8440c24f2dacc9c450952d6b498298d7c6d449fafcdeec2f6caaf357e9",
+        "gpu": "7",
+        "released_unix": 1796372491.2593827
+      },
+      "local_check_failures": {
+        "empty": 4,
+        "skill": 0,
+        "topic": 3
+      },
+      "judge_first_pass": {
+        "anchor": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 2,
+          "located_rate": 1.0,
+          "missing_match_evidence": 0,
+          "no_passage": 0,
+          "one_pass_valid": 2,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 2
+        },
+        "empty": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 3,
+          "located_rate": 1.0,
+          "missing_match_evidence": 0,
+          "no_passage": 0,
+          "one_pass_valid": 3,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 3
+        },
+        "skill": {
+          "content_failure": 1,
+          "invalid_range": 0,
+          "located": 2,
+          "located_rate": 0.6666666666666666,
+          "missing_match_evidence": 0,
+          "no_passage": 0,
+          "one_pass_valid": 2,
+          "technical_failure_rate": 0.3333333333333333,
+          "technical_failures": 1,
+          "total": 3
+        },
+        "topic": {
+          "content_failure": 1,
+          "invalid_range": 0,
+          "located": 2,
+          "located_rate": 0.6666666666666666,
+          "missing_match_evidence": 0,
+          "no_passage": 0,
+          "one_pass_valid": 2,
+          "technical_failure_rate": 0.3333333333333333,
+          "technical_failures": 1,
+          "total": 3
+        }
+      },
+      "technical_acceptance": false,
+      "passed_stability": false,
+      "normalized_bindings": 5,
+      "strict_readout_sha256": "a072bbcd870b6d1dd30cdb40b4cf69692934a627ddb32d5bcff546f728697bf1",
+      "best_f1_retaining_only_credited_new_knowledge_candidates": 0.3076923076923077
+    },
+    "verified_cases_wrong_only": {
+      "questions": 8,
+      "active_roots": 28,
+      "papers_with_active_roots": 8,
+      "metrics": {
+        "anchor": {
+          "all_published": {
+            "f1": 0.23529411764705882,
+            "precision": 0.6666666666666666,
+            "recall": 0.14285714285714285
+          },
+          "f1": 0.23529411764705882,
+          "failed": 0,
+          "gt": 28,
+          "hits": 4,
+          "locatable": 6,
+          "precision": 0.6666666666666666,
+          "published": 6,
+          "questions": 8,
+          "recall": 0.14285714285714285,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "empty": {
+          "all_published": {
+            "f1": 0.358974358974359,
+            "precision": 0.6363636363636364,
+            "recall": 0.25
+          },
+          "f1": 0.358974358974359,
+          "failed": 0,
+          "gt": 28,
+          "hits": 7,
+          "locatable": 11,
+          "precision": 0.6363636363636364,
+          "published": 11,
+          "questions": 8,
+          "recall": 0.25,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "skill": {
+          "all_published": {
+            "f1": 0.3,
+            "precision": 0.5,
+            "recall": 0.21428571428571427
+          },
+          "f1": 0.3,
+          "failed": 0,
+          "gt": 28,
+          "hits": 6,
+          "locatable": 12,
+          "precision": 0.5,
+          "published": 12,
+          "questions": 8,
+          "recall": 0.21428571428571427,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        },
+        "topic": {
+          "all_published": {
+            "f1": 0.2631578947368421,
+            "precision": 0.5,
+            "recall": 0.17857142857142858
+          },
+          "f1": 0.2631578947368421,
+          "failed": 0,
+          "gt": 28,
+          "hits": 5,
+          "locatable": 10,
+          "precision": 0.5,
+          "published": 10,
+          "questions": 8,
+          "recall": 0.17857142857142858,
+          "unclear": 0,
+          "unlocatable": 0,
+          "unresolved_overlap": 0
+        }
+      },
+      "baseline_roots_lost": {
+        "anchor": [],
+        "empty": [],
+        "skill": [],
+        "topic": []
+      },
+      "new_roots_vs_pure": {
+        "anchor": [],
+        "empty": [
+          "cl_116_37539/E1",
+          "cl_260_185285/E3",
+          "trainphysics_793/E1"
+        ],
+        "skill": [
+          "cl_116_37539/E1",
+          "cl_88_8571/E1"
+        ],
+        "topic": [
+          "trainphysics_793/E1"
+        ]
+      },
+      "paired_skill_minus": {
+        "empty": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -5.897435897435898,
+          "exact_permutation": true,
+          "informative_pairs": 3,
+          "paired_bootstrap_ci95_pp": [
+            -22.22222222222222,
+            12.637362637362639
+          ],
+          "paired_two_sided_p": 0.5,
+          "permutation_draws": 8,
+          "seed": 20261126
+        },
+        "topic": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 3.684210526315791,
+          "exact_permutation": true,
+          "informative_pairs": 7,
+          "paired_bootstrap_ci95_pp": [
+            -16.668109846610584,
+            24.183006535947715
+          ],
+          "paired_two_sided_p": 0.953125,
+          "permutation_draws": 128,
+          "seed": 20261126
+        }
+      },
+      "halves": {
+        "half1": {
+          "empty": -1.470588235294116,
+          "topic": 0.0
+        },
+        "half2": {
+          "empty": -8.695652173913047,
+          "topic": 6.211180124223599
+        }
+      },
+      "startup_and_replay": {
+        "path": "results/qwen30b_step_verifier/english_blind_verifier/grounded_skill_trial/paired_wrong",
+        "sha256": {
+          "plan": "7700d60ac75ed21d324b9b2d67c8bc76e4e1c10e707de3b6cc55bc797e6345cb",
+          "assignments": "97e3ec4e120d7d3289755ebd8f0de10ed714b9a8c6d1fb2012c7d522094009d8",
+          "publication": "43f57872c5f789c05271d9516d293b2de24bf0a4df1b82a17a4c37d8ba9dd2a6",
+          "readout": "6c1ff785e4ab9f9423ea1d17be7ad7d36e7bca45330c39fa8e8e0850876138ef"
+        },
+        "server_verification": "f675a652dea58c9b953ca2ba2757a8952923b503b2de883ddd8fd8c08d240282",
+        "gpu": "6",
+        "released_unix": 1796373864.047458
+      },
+      "local_check_failures": {
+        "empty": 0,
+        "skill": 0,
+        "topic": 1
+      },
+      "judge_first_pass": {
+        "anchor": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 5,
+          "located_rate": 0.8333333333333334,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 6,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 6
+        },
+        "empty": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 9,
+          "located_rate": 0.8181818181818182,
+          "missing_match_evidence": 0,
+          "no_passage": 2,
+          "one_pass_valid": 11,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 11
+        },
+        "skill": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 11,
+          "located_rate": 0.9166666666666666,
+          "missing_match_evidence": 0,
+          "no_passage": 1,
+          "one_pass_valid": 12,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 12
+        },
+        "topic": {
+          "content_failure": 0,
+          "invalid_range": 0,
+          "located": 8,
+          "located_rate": 0.8,
+          "missing_match_evidence": 0,
+          "no_passage": 2,
+          "one_pass_valid": 10,
+          "technical_failure_rate": 0.0,
+          "technical_failures": 0,
+          "total": 10
+        }
+      },
+      "technical_acceptance": true,
+      "passed_stability": false,
+      "best_f1_retaining_only_credited_new_knowledge_candidates": 0.3333333333333333
+    }
+  },
+  "supplementary_physics_audit": {
+    "design": "Post-publication consistency check on all distinct published diagnoses from the eight wrong-paper arms, using the pre-existing physics audit prompt. Candidate indices are anonymous and all candidates for a paper are judged together. The auditor receives official source material and frozen benchmark roots in a separate session. This check does not revise the preregistered primary scores.",
+    "model": "GPT-OSS-120B medium",
+    "papers": 8,
+    "model_requests": 7,
+    "distinct_published_candidates": 21,
+    "classified": 16,
+    "verbatim_student_evidence": 8,
+    "category_counts_among_classified": {
+      "matched": 10,
+      "unsupported": 6
+    },
+    "failed_papers": {
+      "cl_129_50950": {
+        "candidates": 5,
+        "reason": "ValueError: Unusable physical disposition"
+      }
+    },
+    "paired_examples": {
+      "cl_88_8571": {
+        "skill": {
+          "category": "matched",
+          "roots": [
+            "E1"
+          ],
+          "verbatim": true
+        },
+        "topic": {
+          "category": "matched",
+          "roots": [
+            "E1"
+          ],
+          "verbatim": true
+        }
+      },
+      "cl_116_37539": {
+        "empty": {
+          "category": "matched",
+          "roots": [
+            "E1"
+          ],
+          "verbatim": false
+        },
+        "skill": {
+          "category": "matched",
+          "roots": [
+            "E1"
+          ],
+          "verbatim": true
+        },
+        "topic": {
+          "category": "matched",
+          "roots": [
+            "E1"
+          ],
+          "verbatim": false
+        }
+      }
+    },
+    "root_coverage_note": "The optional root_coverage file is a union of matched roots with verbatim evidence. It is not an alternative F1 score.",
+    "evidence_path": "results/qwen30b_step_verifier/english_blind_verifier/grounded_skill_trial/paired_wrong/consistency_audit",
+    "sha256": {
+      "plan.json": "f8b54fe02348acd9e33b3534b7a20530aea2e335c5a40aa6b587209d34f69361",
+      "verification.json": "a510500f6c6e755308a7167e3d6208d163407f94a13d7eaf5f4b3b74eaac115b",
+      "judgments.json": "5a28c7c9ad7a9ae013d12babd06f0b518bc9d5e51f6ff8794a151ed9330ad5be",
+      "memberships.json": "4047b30fc7ac60a4a3453acdfb855a4062689fd698ce751f66c6f4aa39815a08",
+      "root_coverage.json": "dc62151970811212840d9b8575e0e243aa1130f6f123811d6507d98d35f9c5c3",
+      "service_run_1/release.json": "5987017a214b882b103c3565c9e796ad0a49a0717e5ef8b126ef0eeaa2cd4330"
+    },
+    "release_time_shanghai": "2026-12-04T16:55:36+08:00"
+  }
+}
