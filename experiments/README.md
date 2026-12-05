@@ -2,6 +2,19 @@
 
 当前研究问题与进度见[项目进展](../docs/项目进展.md)。
 
+## 独立新题复现
+
+2026-12-05。冻结方案未复现整卷增益。9 个新题族、30 个有效错因，各卷各组 GPT-OSS-120B medium 首检一次。纯组和规则组分别命中 11、10 个，各有 18 条可定位诊断。两组首检均有效，盲裁验收通过。按未舍入分数计算，F1 差 −4.17 个百分点，题族配对 bootstrap 95% 区间为 [−12.08, +7.58]，双侧置换 p=0.531。样本不足以认定稳定负效应。
+
+| 同题首次检查 | Precision | Recall | 整卷步骤 F1 | 预配命中 | 其他命中 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 纯 120B | 61.11% | 36.67% | 45.83% | 6/11 | 5/19 |
+| 专家 skill | 55.56% | 33.33% | 41.67% | 7/11 | 3/19 |
+
+原答取自做过题级评测的保留池。15 份候选先经独立整卷标注和逐条物理复算，9 卷纳入，10 次规则投递，9 次附历史计算指令。两组除历史材料外共用同一检查输入和预算。规则组新增 2 处命中、丢失 3 处。旧 99 题无复核 F1 为 36.77%，题群和检查提示均不同。不能据不同批次的绝对分数判断纯组能力变化。该批已揭盲，不能再用于独立确证。
+
+[选题登记与物理复算](skill_transfer/fresh_registration.md) · [题族与来源](skill_transfer/fresh_scope.json) · [逐卷根因配对](skill_transfer/fresh_review.json) · [首检冻结指纹](skill_transfer/fresh-operations.json) · [成绩和回放指纹](skill_transfer/fresh_result.json) · [独立标注与首检原件](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/fresh-operations/) · [执行入口](../scripts/replicate_expert_skill.py)
+
 ## 当前冻结方案与开发结果
 
 2026-12-05。将 6 份初始开发卷与已揭盲的 18 份扩展卷合并，合计 24 卷、79 个有效根因，其中 34 个预先核实能用历史规则检查。每卷每组均由 GPT-OSS-120B medium 独立检查一次。两组共享完整的题面、上下文、30B 原答、分问检查及输出要求。规则组多读预配的原版专家 skill、对应历史例解和经物理复算的计算指令。模型在同次回答中记录方法应用，再给出独立诊断。盲裁只见诊断及原评测材料。[提示原文](skill_transfer/applications.txt) · [配对和计算依据](skill_transfer/operation_review.json) · [冻结协议](skill_transfer/operations_registration.md) · [请求指纹](skill_transfer/pooled-operations.json)
