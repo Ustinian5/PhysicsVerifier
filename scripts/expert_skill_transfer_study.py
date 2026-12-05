@@ -10,6 +10,7 @@ from scripts import expert_skill_single_pass as base
 
 DESIGN = base.cohort.PROJECT / 'experiments/skill_transfer'
 AREA = 'skill_transfer_study_20261205'
+POOLED = ('pooled-causes','pooled-applications')
 STOPWORDS = set('a an the is in and to for from when its as with or if at are be that it this by of use what check solution compare stated given extract which only not student'.split())
 
 
@@ -226,9 +227,9 @@ def historical_examples(results):
 
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    use_claims = version in ('claims','enriched','worked','counterexample','causes')
-    phases = ('pooled',) if version=='causes' else ('dev','replica') if use_claims else ('dev','validation')
-    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched','worked','counterexample','causes'):
+    use_claims = version in ('claims','enriched','worked','counterexample') or study in POOLED
+    phases = ('pooled',) if study in POOLED else ('dev','replica') if use_claims else ('dev','validation')
+    if phase not in phases or not (use_claims or version in ('ledger','inline','sections','quoted')):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -264,7 +265,7 @@ def prepare(results, study, *, register=False):
             additions, roots = supplemental_cards(results,visible,panel)
             extra_cards.update(additions)
             extra_roots.update(roots)
-    examples = historical_examples(results) if version in ('worked','causes') else {}
+    examples = historical_examples(results) if version=='worked' or study in POOLED else {}
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
         paired = [p for p in pairs if p['target_id'] == sid]
@@ -321,10 +322,10 @@ def passes_gate(results, study):
         return False
     six = blind/base.cohort.REGISTER.stem/'protocol'
     eighteen = blind/AREA/'validation-inline'
-    panels = [six,eighteen] if study=='pooled-causes' else [six if study.startswith('dev-') else eighteen]
+    panels = [six,eighteen] if study in POOLED else [six if study.startswith('dev-') else eighteen]
     baselines = [base.read(panel/'readout.json')['scores']['pure'] for panel in panels]
     reference = baselines[0]['f1']
-    if study=='pooled-causes':
+    if study in POOLED:
         reference = 2*sum(v['hits'] for v in baselines)/sum(v['gt']+v['locatable'] for v in baselines)
         details = base.read(blind/AREA/study/'scoring/details.json')
         good = [(a,b) for a,b in zip(details['pure'],details['skill']) if not a['failed'] and not b['failed']]
@@ -338,6 +339,10 @@ def passes_gate(results, study):
 
 def require_replication_gate(results, study):
     phase, version = study.split('-')
+    if study in POOLED:
+        for prior in POOLED[:POOLED.index(study)]:
+            if passes_gate(results,prior):
+                raise ValueError('An earlier pooled method met the development gate')
     if phase == 'replica' and not passes_gate(results,'dev-'+version):
         raise ValueError('Development gain did not meet the registered conditions')
     if study=='dev-enriched' and passes_gate(results,'dev-claims') and passes_gate(results,'replica-claims'):

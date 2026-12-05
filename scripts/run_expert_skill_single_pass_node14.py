@@ -5,6 +5,7 @@ import time
 import httpx
 
 from scripts import expert_skill_single_pass as trial
+from scripts import expert_skill_transfer_study as study
 from scripts import serve_frozen_bm25 as node
 from scripts.timed_retrieval_runtime import detached
 
@@ -13,13 +14,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'dev-counterexample', 'replica-counterexample', 'pooled-causes', 'continuation', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'dev-counterexample', 'replica-counterexample', *study.POOLED, 'continuation', 'validation-ledger', 'validation-inline'))
     parser.add_argument('--wait-for-card', action='store_true', help='Wait without opening a GPU service until an authorized card is idle')
     args = parser.parse_args()
     node.node()
     results = node.host.HOT / 'results/qwen30b_step_verifier'
     if args.study:
-        from scripts import expert_skill_transfer_study as study
         if args.study.startswith('validation-') and args.study != 'validation-' + study.choose(results):
             raise ValueError('Validation is reserved for the prespecified development winner')
         suites = {'development':('dev-ledger','dev-inline'), 'continuation':('replica-claims','dev-enriched')}
