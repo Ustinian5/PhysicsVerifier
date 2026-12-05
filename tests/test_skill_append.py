@@ -49,3 +49,13 @@ def test_search_hints_use_only_visible_text_and_skip_first_quote():
     assert result[0]['search_hints_only_not_error_labels']==[2,4]
     paper['row'].update(roots=['hidden'],id='changed',reference='pivot')
     assert add.anchor(paper)['cards']==result
+
+
+def test_screen_cannot_add_reorder_or_repeat_findings():
+    items = [dict(message='A'),dict(message='B')]
+    validate = add.screen_validator(items)
+    assert validate(dict(keep=[2])) == items[1:]
+    assert validate(dict(keep=[])) == []
+    for bad in [[True],[0],[-1],[3],[1,1],[2,1],'1',None]:
+        with pytest.raises(ValueError):
+            validate(dict(keep=bad))

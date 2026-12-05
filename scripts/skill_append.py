@@ -157,14 +157,31 @@ def with_guide(body,tests):
     return dict(body,messages=messages)
 
 
+def screen_validator(candidates):
+    def validate(obj):
+        keep = obj.get('keep')
+        if (not isinstance(keep,list) or
+                any(type(i) is not int or not 1<=i<=len(candidates) for i in keep)
+                or keep!=sorted(set(keep))):
+            raise ValueError('Invalid candidate subset')
+        return [candidates[i-1] for i in keep]
+    return validate
+
+
 def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
+    screen = out.name=='append-screen'
+    if screen:
+        source = out.parent/'append-compact'/'published.json'
+        require(sha(source)==read(DESIGN/'optimization_results.json')['compact']['files']['published.json'],
+                'Candidate drift')
+        candidates = {(x['id'],x['arm']):x['diagnostics'] for x in read(source)}
     derive = out.name=='append-derive'
     residual = out.name=='append-residual'
     if residual:
         lock_ordinary(out,papers)
-    prompt_file = DESIGN/('residual.txt' if residual else 'contrast.txt' if derive else 'check.txt')
+    prompt_file = DESIGN/('screen.txt' if screen else 'residual.txt' if residual else 'contrast.txt' if derive else 'check.txt')
     prompt = prompt_file.read_text().strip()
     jobs = {}
     for i,p in enumerate(papers):
@@ -173,7 +190,16 @@ def prepare(out,register=False):
             if out.name=='append-anchor':
                 p = anchor(p)
         for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
-            jobs[p['row']['id'],arm] = request(p,arm,cfg,prompt)
+            key = p['row']['id'],arm
+            body = request(p,'empty' if screen else arm,cfg,prompt)
+            if screen:
+                message = body['messages'][1]
+                data = json.loads(message['content'])
+                del data['historical_skills']
+                data['candidates'] = candidates[key]
+                message['content'] = json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|')
+                base.checker.assert_no_control_tokens(body['messages'])
+            jobs[key] = body
     stamp = dict(bundle=sha(out/'bundle.json'),prompt=sha(prompt_file),design=sha(DESIGN/'README.md'),
                  judge=digest(base.judge.contract()),config=digest(cfg),jobs=[[s,a,digest(v)] for (s,a),v in jobs.items()])
     registry = DESIGN/'freeze.json'
@@ -197,6 +223,10 @@ def prepare(out,register=False):
         stamp.update(method=sha(DESIGN/'derive.md'),actions=sha(DESIGN/'compact.txt'),
                      guides=[[s,a,digest(guide_request(v))] for (s,a),v in jobs.items()])
         require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
+    if screen:
+        registry = DESIGN/'screen.json'
+        stamp.update(method=sha(DESIGN/'screen.md'),candidates=sha(source))
+        require(stamp['bundle']==read(DESIGN/'compact.json')['bundle'],'Cohort drift')
     if register:
         write(registry,stamp)
     require(read(registry)==stamp,'Append registration mismatch')
@@ -250,22 +280,34 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
             require((folder/'result.json').is_file(),'Missing prior result')
         else:
             plan_used = plan
+        validate = validator(body,3 if derive else 2)
+        if out.name=='append-screen':
+            items = json.loads(body['messages'][1]['content'])['candidates']
+            if not items:
+                extra[sid,arm] = dict(diagnostics=[],failed=False,status='no_candidates')
+                continue
+            validate = screen_validator(items)
         require(client is not None or (folder/'result.json').exists(),'Missing saved supplement')
-        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validator(body,3 if derive else 2),
+        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validate,
                         plan_used,tokenizer,client,available=config['limits']['request_timeout_seconds'])
         require(read(folder/'request.json')['request']==body,'Incorrect actual input')
-        extra[sid,arm] = dict(diagnostics=result['value'] or [],failed=result['status']!='complete',
+        kept = result['value'] or []
+        if out.name=='append-screen' and result['status']!='complete':
+            kept = items
+        extra[sid,arm] = dict(diagnostics=kept,failed=result['status']!='complete',
                               sha256=sha(folder/'result.json'),status=result['status'])
     write(out/'published.json',[dict(id=s,arm=a,**v) for (s,a),v in extra.items()])
     rows = [p['row'] for p in papers]
     coverage = dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
     data = (rows,extra,coverage,dict(arms=list(ARMS[1:]),published=sha(out/'published.json')))
-    if out.name in REUSE_CONTROL:
+    if out.name in REUSE_CONTROL or out.name=='append-screen':
         _,_,tasks = base.judge.bind(out/'scoring',data,out/'blind_judge')
-        prior = out.parent/NAME/'blind_judge'
+        prior = out.parent/('append-compact' if out.name=='append-screen' else NAME)/'blind_judge'
         require(read(prior/'protocol.json')==base.judge.contract(),'Control judge changed')
         for key in tasks:
             original = prior/'judgments'/key
+            if out.name=='append-screen':
+                require((original/'result.json').exists(),'Missing original decision')
             if (original/'result.json').exists():
                 link = out/'blind_judge/judgments'/key
                 if not link.exists():
@@ -301,7 +343,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-residual','append-derive'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-screen','append-residual','append-derive'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
