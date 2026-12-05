@@ -109,13 +109,14 @@ def readout(details, designated):
                 other_gained_roots=sorted(gained - targeted), other_lost_roots=sorted(lost - targeted))
 
 
-def measure(results, *, endpoint, tokenizer, client):
+def measure(results, *, endpoint, tokenizer, client, prepared=None):
     """Run inside the project's server supervisor after resource and disconnect checks."""
     if endpoint not in {'http://127.0.0.1:18253/v1', 'http://127.0.0.1:18083/v1'}:
         raise ValueError('Select a registered loopback service')
     base = results / 'english_blind_verifier' / cohort.REGISTER.stem
-    with checker.run_lock(base / 'protocol.lock'):
-        out, requests, designated = prepare(results)
+    lock_path = base / 'protocol.lock' if prepared is None else prepared[0] / 'measure.lock'
+    with checker.run_lock(lock_path):
+        out, requests, designated = prepare(results) if prepared is None else prepared
         protocol = read(DESIGN / 'protocol.json')
         cfg = {name: protocol[name] for name in ('model', 'fixed_harmony_date', 'limits')}
         cfg.update(api_base=endpoint, online_reference_visible=False, freeze=read(out / 'freeze.json'))

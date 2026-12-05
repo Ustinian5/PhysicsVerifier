@@ -12,14 +12,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
+    parser.add_argument('--study', choices=('development', 'validation-ledger', 'validation-inline'))
     args = parser.parse_args()
     node.node()
     results = node.host.HOT / 'results/qwen30b_step_verifier'
-    out, _, _ = trial.prepare(results)
+    if args.study:
+        from scripts import expert_skill_transfer_study as study
+        if args.study.startswith('validation-') and args.study != 'validation-' + study.choose(results):
+            raise ValueError('Validation is reserved for the prespecified development winner')
+        names = ('dev-ledger', 'dev-inline') if args.study == 'development' else (args.study,)
+        batches = [study.prepare(results, name) for name in names]
+        out = batches[0][0].parent / 'development' if len(names)>1 else batches[0][0]
+        if len(names)>1:
+            trial.transport.immutable(out/'freeze.json', {name:trial.sha(batch[0]/'freeze.json')
+                                                        for name,batch in zip(names,batches)})
+    else:
+        batches = [None]
+        out, _, _ = trial.prepare(results)
     signature = trial.sha(out / 'freeze.json')
 
     def run(folder):
-        if (out / 'readout.json').is_file():
+        pending = [batch for batch in batches if not ((batch[0] if batch else out)/'readout.json').is_file()]
+        if not pending:
             return
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(node.host.HOT / 'models/gpt-oss-120b', local_files_only=True)
@@ -29,7 +43,8 @@ def main():
         node.require(card, 'No available node14 card')
         with node.service(folder, int(card[0]), out / 'STOP', signature) as url:
             with httpx.Client(trust_env=False) as client:
-                trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client)
+                for prepared in pending:
+                    trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client, prepared=prepared)
 
     detached(out, args.attempt, signature, run, args.action == 'confirm')
 
