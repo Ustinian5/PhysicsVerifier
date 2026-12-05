@@ -2,12 +2,14 @@
 import argparse
 import json
 import socket
+import re
 from scripts import replicate_expert_skill as trial
 
 base, study = trial.base, trial.study
 read, write, sha, digest, require = trial.read, trial.write, trial.sha, trial.digest, trial.require
 DESIGN = study.DESIGN.parent/'skill_append'
 NAME = 'append-v1'
+REUSE_CONTROL = ('append-compact','append-anchor')
 ARMS = ('pure','empty','skill')
 
 
@@ -89,6 +91,31 @@ def compact(paper):
     return dict(paper,cards=cards)
 
 
+def anchor(paper):
+    actions = (DESIGN/'compact.txt').read_text().splitlines()
+    cues = dict(zip(actions,(DESIGN/'anchor.txt').read_text().splitlines(),strict=True))
+    passages = study.claim_passages(paper['row']['prediction'])
+    quoted = [d['evidence']['quote'].strip() for d in paper['first']['diagnostics']]
+    cards = []
+    for card in paper['cards']:
+        terms = re.compile(cues[card['test']],re.I)
+        ranked = []
+        for n,part in enumerate(passages,1):
+            hits = {t.lower() for t in terms.findall(part)}
+            if not hits or any(q and q in part for q in quoted):
+                continue
+            weight = len(hits)*2 + int('=' in part) + int(any(c.isdigit() for c in part))
+            ranked.append((-weight,n))
+        starts = []
+        for _,n in sorted(ranked):
+            if all(abs(n-k)>1 for k in starts):
+                starts.append(n)
+            if len(starts)==3:
+                break
+        cards.append(dict(card,search_hints_only_not_error_labels=starts))
+    return dict(paper,cards=cards)
+
+
 def lock_ordinary(out,papers):
     prior = out.parent/NAME
     evidence = read(DESIGN/'results.json')['sha256']
@@ -141,16 +168,21 @@ def prepare(out,register=False):
     prompt = prompt_file.read_text().strip()
     jobs = {}
     for i,p in enumerate(papers):
-        if residual or derive or out.name=='append-compact':
+        if residual or derive or out.name in REUSE_CONTROL:
             p = compact(p)
+            if out.name=='append-anchor':
+                p = anchor(p)
         for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
             jobs[p['row']['id'],arm] = request(p,arm,cfg,prompt)
     stamp = dict(bundle=sha(out/'bundle.json'),prompt=sha(prompt_file),design=sha(DESIGN/'README.md'),
                  judge=digest(base.judge.contract()),config=digest(cfg),jobs=[[s,a,digest(v)] for (s,a),v in jobs.items()])
     registry = DESIGN/'freeze.json'
-    if out.name=='append-compact':
+    if out.name in REUSE_CONTROL:
         registry = DESIGN/'compact.json'
         stamp.update(parent=sha(DESIGN/'freeze.json'),method=sha(DESIGN/'compact.md'),actions=sha(DESIGN/'compact.txt'))
+        if out.name=='append-anchor':
+            registry = DESIGN/'anchor.json'
+            stamp.update(method=sha(DESIGN/'anchor.md'),cues=sha(DESIGN/'anchor.txt'))
         old = read(DESIGN/'freeze.json')
         require(all(old[k]==stamp[k] for k in ('judge','config','prompt','bundle')), 'Changed control')
         require([v for v in old['jobs'] if v[1]=='empty']==[v for v in stamp['jobs'] if v[1]=='empty'],
@@ -209,7 +241,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         jobs = guided
     for (sid,arm),body in jobs.items():
         folder = out/'checks'/arm/sid
-        if out.name=='append-compact' and arm=='empty':
+        if out.name in REUSE_CONTROL and arm=='empty':
             prior = out.parent/NAME
             require(read(prior/'freeze.json')==read(DESIGN/'freeze.json'),'Control archive changed')
             folder = prior/'checks'/arm/sid
@@ -228,7 +260,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
     rows = [p['row'] for p in papers]
     coverage = dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
     data = (rows,extra,coverage,dict(arms=list(ARMS[1:]),published=sha(out/'published.json')))
-    if out.name=='append-compact':
+    if out.name in REUSE_CONTROL:
         _,_,tasks = base.judge.bind(out/'scoring',data,out/'blind_judge')
         prior = out.parent/NAME/'blind_judge'
         require(read(prior/'protocol.json')==base.judge.contract(),'Control judge changed')
@@ -259,7 +291,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         indices = [i for i,p in enumerate(papers) if panel=='all' or p['panel']==panel]
         result[panel] = summary({a:[v[i] for i in indices] for a,v in merged.items()},
                                 {a:[d for i in indices for d in v[i]] for a,v in all_votes.items()})
-    if out.name=='append-compact':
+    if out.name in REUSE_CONTROL:
         require(merged['empty']==read(out.parent/NAME/'merged.json')['empty'],'Control changed on replay')
     write(out/'readout.json',result)
     return result
@@ -269,7 +301,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,'append-compact','append-residual','append-derive'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-residual','append-derive'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node

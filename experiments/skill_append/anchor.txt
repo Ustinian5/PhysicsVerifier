@@ -1,0 +1,17 @@
+pivot|hinge|rotat|angular|omega|alpha|centripetal|tangential|acceleration
+surface|normal|contact|sphere|cross|omega|roll
+flight|launch|projectile|velocity|perpendicular|angle|trajectory|maximum|minimum|range|optimum
+period|orbit|kepler|semi.major|seconds|10\^|radius
+current|wire|amp[eè]re|field|loop|enclosed|clockwise|direction|cancel
+roll|contact|slip|omega|torque|angular|tangential|restitution|constraint
+asymptot|impact parameter|angular momentum|closest|pericenter|infinity|perpendicular
+arc|lorentz|magnetic|radius|chord|boundary|exits|trajectory|deflect
+collision|impact|normal|tangential|offset|contact|cos|sin
+relative|reduced mass|radial|center of mass|acceleration|recoil|constraint
+friction|static|equilibrium|rest|maximum|normal|stick|threshold|slip|mu
+work|friction|distance|energy|compression|turning|displacement|kinetic|path
+spring|equilibrium|friction|turning|release|rest|amplitude|initial
+constraint|length|tension|taut|relative|radial|centripetal|slack|acceleration
+proper|time|dilat|gamma|tau|frame|derivative|relativ|acceleration
+defin|substitut|simplif|obtain|therefore|replace|where|denote|let |rearrang|equivalent
+dimension|units|speed|mass|energy|length|temperature|frequency|coefficient|argument

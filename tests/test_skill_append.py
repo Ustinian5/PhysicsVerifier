@@ -38,3 +38,14 @@ def test_repeated_claim_cannot_raise_hits():
     both = add.score(row,dict(first,diagnostics=[d,d]),[vote,vote])
     assert pure['hits']==both['hits']==1
     assert pure['locatable']==1 and both['locatable']==2
+
+
+def test_search_hints_use_only_visible_text_and_skip_first_quote():
+    test = (add.DESIGN/'compact.txt').read_text().splitlines()[0]
+    paper = dict(row=dict(prediction='pivot = 1\n\nangular acceleration = 2\n\nrotation\n\ncentripetal'),
+                 first=dict(diagnostics=[dict(evidence=dict(quote='pivot = 1'))]),
+                 cards=[dict(test=test)])
+    result = add.anchor(paper)['cards']
+    assert result[0]['search_hints_only_not_error_labels']==[2,4]
+    paper['row'].update(roots=['hidden'],id='changed',reference='pivot')
+    assert add.anchor(paper)['cards']==result
