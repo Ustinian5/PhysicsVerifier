@@ -4,6 +4,7 @@ import importlib.metadata
 import os
 from pathlib import Path
 import shlex
+import shutil
 import socket
 import sys
 import time
@@ -20,6 +21,9 @@ RUNS = HOT / 'physicsverifier_results'
 PROOF = RUNS / 'expert_rag_paired'
 ENV = Path('/home/visitor/huhengyuan/envs/physicsverifier')
 PORT = 18253
+HOT_MODEL = HOT/'physicsverifier_cache/oss120b_corrected/checkpoint'
+HOT_RECEIPT = HOT_MODEL.parent/'checkpoint_verified.json'
+SHARED_RECEIPT = '03ab215107b5fe8051290db48c60f7006e7349d34ba1064a57110a737d187c03'
 STAGES = ('dev-claims', 'replica-claims', 'dev-enriched', 'replica-enriched')
 
 
@@ -30,12 +34,45 @@ def check_host():
     os.environ['TIKTOKEN_ENCODINGS_BASE'] = '/home/visitor/huhengyuan/.cache/gptoss120b/harmony'
 
 
+def stage_hot_checkpoint():
+    manifest_path = PROOF/'manifest.json'
+    shared = PROOF/'checkpoint_cache.json'
+    host.require(base.sha(shared)==SHARED_RECEIPT and base.read(shared)['manifest']==base.sha(manifest_path),
+                 'Checkpoint manifest differs')
+    manifest = base.read(manifest_path)
+    source = Path(manifest['model'])
+    HOT_MODEL.mkdir(exist_ok=True,parents=True)
+    with base.checker.run_lock(HOT_MODEL.parent/'stage_checkpoint.lock'):
+        needed = sum(v['bytes'] for k,v in manifest['weights'].items() if not (HOT_MODEL/k).exists())
+        host.require(shutil.disk_usage(HOT_MODEL).free > needed+2**30, 'Insufficient local disk')
+        stats = {}
+        for name, entry in manifest['weights'].items():
+            host.require(Path(name).name==name, 'Invalid checkpoint entry')
+            target = HOT_MODEL/name
+            if not target.exists():
+                partial = target.with_name(name+'.part')
+                shutil.copyfile(source/name,partial)
+                host.require(partial.stat().st_size==entry['bytes'] and base.sha(partial)==entry['sha256'],
+                             'Copied checkpoint file differs: '+name)
+                partial.rename(target)
+            else:
+                host.require(target.stat().st_size==entry['bytes'] and base.sha(target)==entry['sha256'],
+                             'Existing checkpoint file differs: '+name)
+            stats[name] = dict(bytes=target.stat().st_size,mtime_ns=target.stat().st_mtime_ns)
+            print(name,flush=True)
+        base.transport.immutable(HOT_RECEIPT,dict(directory=str(HOT_MODEL),model=manifest['model'],
+                weights=manifest['weights'],manifest=base.sha(manifest_path),auditor_weight_stat_snapshot=stats))
+
+
 def launcher():
     manifest = base.read(PROOF / 'manifest.json')
     cache_path = PROOF / 'checkpoint_cache.json'
-    receipt = base.sha(cache_path)
-    host.require(receipt == '03ab215107b5fe8051290db48c60f7006e7349d34ba1064a57110a737d187c03',
+    host.require(base.sha(cache_path) == SHARED_RECEIPT and base.read(cache_path)['manifest']==base.sha(PROOF/'manifest.json'),
                  'Cached checkpoint verification changed')
+    if HOT_RECEIPT.exists():
+        host.require(base.read(HOT_RECEIPT)['directory']==str(HOT_MODEL), 'Unexpected local checkpoint')
+        cache_path = HOT_RECEIPT
+    receipt = base.sha(cache_path)
     cache = base.read(cache_path)
     protocol = base.read(base.DESIGN / 'protocol.json')
     model = protocol['model']
@@ -83,11 +120,14 @@ def next_stage(root, passes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('verify', 'run', 'confirm'))
+    parser.add_argument('action', choices=('verify', 'run', 'confirm', 'stage-checkpoint'))
     parser.add_argument('--study', default='dev-claims', choices=(*STAGES, 'dev-worked', 'replica-worked', 'continuation-node13'))
     parser.add_argument('--attempt', default=1, type=int)
     args = parser.parse_args()
     check_host()
+    if args.action == 'stage-checkpoint':
+        stage_hot_checkpoint()
+        return
     results = RUNS / 'skill_transfer_inputs'
     follow = args.study == 'continuation-node13'
     batches = {name:study.prepare(results,name) for name in (STAGES if follow else (args.study,))}
