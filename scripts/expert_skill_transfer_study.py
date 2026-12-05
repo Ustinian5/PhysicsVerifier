@@ -10,7 +10,7 @@ from scripts import expert_skill_single_pass as base
 
 DESIGN = base.cohort.PROJECT / 'experiments/skill_transfer'
 AREA = 'skill_transfer_study_20261205'
-POOLED = ('pooled-causes','pooled-applications')
+POOLED = ('pooled-causes','pooled-applications','pooled-operations')
 STOPWORDS = set('a an the is in and to for from when its as with or if at are be that it this by of use what check solution compare stated given extract which only not student'.split())
 
 
@@ -225,6 +225,36 @@ def historical_examples(results):
     return examples
 
 
+def verified_operations(results):
+    folder = results/'english_blind_verifier'/AREA/'operation-author'
+    done = base.read(folder/'complete.json')
+    operations = {}
+    for review in base.read(DESIGN/'operation_review.json'):
+        key = review['skill']
+        path = folder/'cards'/f'{key}.json'
+        card = base.read(path)
+        body = base.read(folder/'requests'/f'{key}.json')
+        if (base.sha(path) != review['receipt'] or done[key] != review['receipt']
+                or base.digest(body) != card['request'] or card['source'] != key
+                or card['model'] != body['model'] or card['model'] != 'gpt-6.2-astra'
+                or body['instructions'] != (DESIGN/'operation_author.txt').read_text().strip()
+                or body['tools'] or len(body['input']) != 1 or card['reason'] is not None):
+            raise ValueError('Changed expert operation')
+        source = json.loads(body['input'][0]['content'])
+        if base.digest(source)!=key or set(source)!={'title','text'}:
+            raise ValueError('Operation author did not receive the original historical skill')
+        raw, = [f for f in (folder/'responses'/key).glob('*.json') if base.sha(f)==card['receipt']]
+        response = base.read(raw)['response']
+        text = ''.join(p['text'] for m in response['output'] if m['type']=='message'
+                       for p in m['content'] if p['type']=='output_text')
+        if (response['model']!=card['model'] or response['status']!='completed'
+                or base.checker.parse_json(text)['skills']!=card['skills']):
+            raise ValueError('Original operation response differs')
+        operation, = card['skills']
+        operations[review['id'],key] = {k:operation[k] for k in ('title','text')}
+    return operations
+
+
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
     use_claims = version in ('claims','enriched','worked','counterexample') or study in POOLED
@@ -238,7 +268,7 @@ def prepare(results, study, *, register=False):
         intro = (DESIGN/'sections.txt').read_text().split('Return one JSON object',1)[0]
         prompt = intro + (DESIGN/'quoted_output.txt').read_text().strip()
     else:
-        template = 'claims' if version in ('enriched','worked') else version
+        template = {'enriched':'claims','worked':'claims','operations':'applications'}.get(version,version)
         prompt = (DESIGN / f'{template}.txt').read_text().strip()
     dev_pairs = [*original, *settings['additional_pairs']]
     pairs = list(dev_pairs) if phase == 'dev' else validation_pairs(results)
@@ -266,6 +296,7 @@ def prepare(results, study, *, register=False):
             extra_cards.update(additions)
             extra_roots.update(roots)
     examples = historical_examples(results) if version=='worked' or study in POOLED else {}
+    operations = verified_operations(results) if version=='operations' else {}
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
         paired = [p for p in pairs if p['target_id'] == sid]
@@ -276,10 +307,20 @@ def prepare(results, study, *, register=False):
         for arm in (base.ARMS if i%2 == 0 else reversed(base.ARMS)):
             sent = [cards[j] for j in jobs] + list(extra_cards.get(sid,{}).values()) if arm == 'skill' else []
             if examples:
-                sent = [dict(card, example_from_another_problem=examples[base.digest(card)])
-                        if base.digest(card) in examples else card for card in sent]
+                enriched = []
+                for card in sent:
+                    key = base.digest(card)
+                    item = dict(card)
+                    if key in examples:
+                        item['example_from_another_problem'] = examples[key]
+                    if (sid,key) in operations:
+                        item['calculation'] = operations.pop((sid,key))
+                    enriched.append(item)
+                sent = enriched
             requests[sid,arm] = requests_for('claims' if use_claims else version, settings, prompt,
                                             visible[sid]['target_submission'],sent)
+    if operations:
+        raise ValueError('Operation assigned to an absent historical skill')
     out = results / 'english_blind_verifier' / AREA / study
     receipt = dict(study=study, order=[list(k) for k in requests],
                    requests=base.digest([[*k,base.digest(v)] for k,v in requests.items()]),
@@ -356,6 +397,8 @@ def require_replication_gate(results, study):
 
 
 def reuse_source(root, name):
+    if name=='pooled-operations':
+        return root/'pooled-applications'
     phase, version = name.split('-')
     ancestors = {'worked':('enriched','claims'), 'enriched':('claims',),
                  'counterexample':('worked','enriched','claims')}

@@ -1,0 +1,139 @@
+[
+  {
+    "id": "cl_113_34159",
+    "skill": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "receipt": "91b42ce262d6d4840f62adb4c35221ab78b58868088ccfbf2c0a9335f7369aef",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "A/V 的量纲为长度的倒数，原答标成时间的倒数。"
+  },
+  {
+    "id": "cl_175_98235",
+    "skill": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "receipt": "91b42ce262d6d4840f62adb4c35221ab78b58868088ccfbf2c0a9335f7369aef",
+    "roots": [
+      "E4"
+    ],
+    "physical_check": "无量纲的 1 减去量纲为速度平方的项，根式中缺少速度平方归一化。"
+  },
+  {
+    "id": "cl_116_37539",
+    "skill": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "receipt": "91b42ce262d6d4840f62adb4c35221ab78b58868088ccfbf2c0a9335f7369aef",
+    "roots": [
+      "E1",
+      "E2",
+      "E4"
+    ],
+    "physical_check": "GMm 含一阶质量。原答驻点方程该项与角动量平方项差一阶质量，且所定义 alpha 量纲为 T²/L。"
+  },
+  {
+    "id": "cl_230_153846",
+    "skill": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "receipt": "91b42ce262d6d4840f62adb4c35221ab78b58868088ccfbf2c0a9335f7369aef",
+    "roots": [
+      "E5"
+    ],
+    "physical_check": "式右分母含一阶质量，分子仅加速度，故右侧量纲为 1/(质量·时间²)，不能等于角速度平方。"
+  },
+  {
+    "id": "cl_230_153846",
+    "skill": "456546eeabf6574bd29693ae057fb81b0eaecdc06f8c93f93ff652cc3f2f471d",
+    "receipt": "1cdbfaa1e3b88eb94bf9c74263a8b7a8c6d93053f10799cbbd4d12f40a898c1d",
+    "roots": [
+      "E7"
+    ],
+    "physical_check": "用原答定义的轴向角速度和指向接触点的负径向矢量，叉乘沿正切向，原答写成负切向。"
+  },
+  {
+    "id": "cl_210_133157",
+    "skill": "456546eeabf6574bd29693ae057fb81b0eaecdc06f8c93f93ff652cc3f2f471d",
+    "receipt": "1cdbfaa1e3b88eb94bf9c74263a8b7a8c6d93053f10799cbbd4d12f40a898c1d",
+    "roots": [
+      "E3"
+    ],
+    "physical_check": "块和板仅平移，接触点初始切向速度差为 −u，立即黏着与约束矛盾。"
+  },
+  {
+    "id": "cl_210_133157",
+    "skill": "89cac57fabe583b014ce6ecbd0e9975e042dab6647b48c7572138bd379a3ee88",
+    "receipt": "3d404a2a2e4aa0ac69f75574801730bb282886ede8af81e056100c151fb08ee0",
+    "roots": [
+      "E2"
+    ],
+    "physical_check": "匀速黏着期水平合力为零，弹力 −kx，所需摩擦 kx 在负位移时为负。"
+  },
+  {
+    "id": "cl_127_48223",
+    "skill": "37176e28766ed37125c190a23aa90e4a84ca3ab28f425951692dcb3597a929f4",
+    "receipt": "3d0f023dbd73b6221c461f8be0341cb8737639f05486a2c786bd2d3bea1b0602",
+    "roots": [
+      "E2"
+    ],
+    "physical_check": "在原答假定的同向电流下，取同向安培环正法向，两圆周在导线之间的切向相反，不能同向相加。"
+  },
+  {
+    "id": "cl_224_148434",
+    "skill": "89cac57fabe583b014ce6ecbd0e9975e042dab6647b48c7572138bd379a3ee88",
+    "receipt": "3d404a2a2e4aa0ac69f75574801730bb282886ede8af81e056100c151fb08ee0",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "代入竖直端点，墙面反力及地面所需水平摩擦均为零，符合静摩擦不等式，原答据措辞排除该端点。"
+  },
+  {
+    "id": "trainphysics_2991",
+    "skill": "456546eeabf6574bd29693ae057fb81b0eaecdc06f8c93f93ff652cc3f2f471d",
+    "receipt": "1cdbfaa1e3b88eb94bf9c74263a8b7a8c6d93053f10799cbbd4d12f40a898c1d",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "非正碰时初始切向相对速度为 Vb/(R_A+R_B)，只施加法向冲量不改变该量，无法实现原题要求的末态切向速度相等。"
+  },
+  {
+    "id": "trainphysics_3441",
+    "skill": "2624f795ab18d00e51d541d1b7a250ae1d38ac3c510e9380ef86795d00b6f3cd",
+    "receipt": "bd8a7f3c49cb92b796e11706f757e0adad3a5146a68c9d7322dd6aeb0267442b",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "按年和 AU，179³ 与 2533² 相差超过十分之一，正确半长轴约为 185.8 AU。"
+  },
+  {
+    "id": "trainphysics_12091",
+    "skill": "ceb4bc1e984cdfe8adebede42e560d7dbb4c6e6ee3885b6a6029e56f7232c485",
+    "receipt": "1451331c7cf32a9be3e56dda664b6485454b325bcd6fba8ac789bad85d6a396c",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "先除 dt/dτ=cosh η 得速度，再对坐标时间求导得 a′sech³η。原答把 a′cosh η 认作坐标加速度。"
+  },
+  {
+    "id": "trainphysics_11662",
+    "skill": "204157863fd97f8df32a1cb5c4237d148cb9f7125663b1fb770144bf4e940a71",
+    "receipt": "5bbc2fb0b07c288b596babc4a35d481db82f74960bad0865b1130db630aca964",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "初速与指向横梁的位移均有正水平、正竖直分量，点积为正，与原答的垂直断言冲突。"
+  },
+  {
+    "id": "trainphysics_5430",
+    "skill": "8de26da7c30cd1b33afce3e2e6364557213637789214ec0f3c77581e23d7499d",
+    "receipt": "2124312689da11d9fd5d2e56948ef352fc99ef8f8e9f09e4dc6539eda4a2a191",
+    "roots": [
+      "E1"
+    ],
+    "physical_check": "两端静止，故 ΔU=W_f<0。原答 ΔU+W_f=0 给出相反符号。"
+  },
+  {
+    "id": "trainphysics_2286",
+    "skill": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "receipt": "91b42ce262d6d4840f62adb4c35221ab78b58868088ccfbf2c0a9335f7369aef",
+    "roots": [
+      "E3"
+    ],
+    "physical_check": "代入系数后括号里出现时间平方减时间。该代入未改变括号的物理定义，等式不能成立。"
+  }
+]
