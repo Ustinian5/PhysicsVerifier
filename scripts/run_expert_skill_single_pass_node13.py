@@ -122,7 +122,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('verify', 'run', 'confirm', 'stage-checkpoint'))
     parser.add_argument('--study', default='dev-claims', choices=(*STAGES, 'dev-worked', 'replica-worked',
-                        'dev-counterexample','replica-counterexample','continuation-node13'))
+                        'dev-counterexample','replica-counterexample','pooled-causes','continuation-node13'))
     parser.add_argument('--attempt', default=1, type=int)
     args = parser.parse_args()
     check_host()
@@ -181,7 +181,8 @@ def main():
                             {k:base.sha(root/k/'readout.json') for k in STAGES if (root/k/'readout.json').is_file()})
                     reuse = study.reuse_source(root,name)
                     base.measure(results, endpoint=endpoint, tokenizer=tokenizer, client=client,
-                                 prepared=batches[name], reuse=reuse)
+                                 prepared=batches[name], reuse=reuse,
+                                 validator_for=study.cause_validator if name=='pooled-causes' else None)
                     study.record_original_targets(results,name)
                     name = pending()
 

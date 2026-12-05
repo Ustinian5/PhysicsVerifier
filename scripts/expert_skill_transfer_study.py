@@ -226,9 +226,9 @@ def historical_examples(results):
 
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    use_claims = version in ('claims','enriched','worked','counterexample')
-    phases = ('dev','replica') if use_claims else ('dev','validation')
-    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched','worked','counterexample'):
+    use_claims = version in ('claims','enriched','worked','counterexample','causes')
+    phases = ('pooled',) if version=='causes' else ('dev','replica') if use_claims else ('dev','validation')
+    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched','worked','counterexample','causes'):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -239,13 +239,18 @@ def prepare(results, study, *, register=False):
     else:
         template = 'claims' if version in ('enriched','worked') else version
         prompt = (DESIGN / f'{template}.txt').read_text().strip()
-    pairs = [*original, *settings['additional_pairs']] if phase == 'dev' else validation_pairs(results)
+    dev_pairs = [*original, *settings['additional_pairs']]
+    pairs = list(dev_pairs) if phase == 'dev' else validation_pairs(results)
+    if phase=='pooled':
+        if {p['target_id'] for p in dev_pairs} & {p['target_id'] for p in pairs}:
+            raise ValueError('Repeated paper in the pooled cohort')
+        pairs = dev_pairs + pairs
     ids = list(dict.fromkeys(p['target_id'] for p in pairs))
-    if phase != 'dev' and set(ids) & {p['target_id'] for p in original}:
+    if phase in ('replica','validation') and set(ids) & {p['target_id'] for p in original}:
         raise ValueError('Development question in validation set')
     rows, _ = base.cohort.benchmark(results / 'aligned_old99/evaluation')
     selected = {r['id']:r for r in rows if r['id'] in ids}
-    if phase != 'dev':
+    if phase in ('replica','validation'):
         development_ids = {p['target_id'] for p in original}
         screen = base.FamilyScreen([r for r in rows if r['id'] in development_ids])
         if any(screen.matches(row) for row in selected.values()):
@@ -253,8 +258,13 @@ def prepare(results, study, *, register=False):
     visible = {sid:dict(target_submission={k:selected[sid][k] for k in ('question','context','prediction')})
                for sid in ids}
     cards = base.historical_cards(results, pairs, visible)
-    extra_cards, extra_roots = supplemental_cards(results,visible,phase) if use_claims and version!='claims' else ({},{})
-    examples = historical_examples(results) if version == 'worked' else {}
+    extra_cards, extra_roots = {}, {}
+    if use_claims and version!='claims':
+        for panel in (('dev','replica') if phase=='pooled' else (phase,)):
+            additions, roots = supplemental_cards(results,visible,panel)
+            extra_cards.update(additions)
+            extra_roots.update(roots)
+    examples = historical_examples(results) if version in ('worked','causes') else {}
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
         paired = [p for p in pairs if p['target_id'] == sid]
@@ -287,17 +297,43 @@ def prepare(results, study, *, register=False):
     return out,requests,designated
 
 
+def cause_validator(body):
+    def validate(value):
+        causes = value.get('causes')
+        if not isinstance(causes,list):
+            raise ValueError('Missing independent causes')
+        diagnostics = []
+        for cause in causes:
+            if not isinstance(cause,dict) or 'root' not in cause:
+                raise ValueError('Missing root diagnosis')
+            effects = cause.get('effects',[])
+            if not isinstance(effects,list) or any(not isinstance(e,str) for e in effects):
+                raise ValueError('Invalid downstream effects')
+            diagnostics.append(cause['root'])
+        return base.checker.validate_diagnostics(dict(diagnostics=diagnostics))
+    return validate
+
+
 def passes_gate(results, study):
     blind = results/'english_blind_verifier'
     score = base.read(blind/AREA/study/'readout.json')
     if not score['formal_metrics_released']:
         return False
-    original = blind/base.cohort.REGISTER.stem/'protocol' if study.startswith('dev-') else blind/AREA/'validation-inline'
-    reference = base.read(original/'readout.json')['scores']['pure']
+    six = blind/base.cohort.REGISTER.stem/'protocol'
+    eighteen = blind/AREA/'validation-inline'
+    panels = [six,eighteen] if study=='pooled-causes' else [six if study.startswith('dev-') else eighteen]
+    baselines = [base.read(panel/'readout.json')['scores']['pure'] for panel in panels]
+    reference = baselines[0]['f1']
+    if study=='pooled-causes':
+        reference = 2*sum(v['hits'] for v in baselines)/sum(v['gt']+v['locatable'] for v in baselines)
+        details = base.read(blind/AREA/study/'scoring/details.json')
+        good = [(a,b) for a,b in zip(details['pure'],details['skill']) if not a['failed'] and not b['failed']]
+        if not good or base.paired_f1(*zip(*good))['delta_f1_pp'] <= 0:
+            return False
     hit = score['designated_hits']
     return (score['paired_f1']['delta_f1_pp'] >= 5 - 1e-10 and len(hit['skill']) > len(hit['pure'])
             and len(score['other_gained_roots']) >= len(score['other_lost_roots'])
-            and score['scores']['skill']['f1'] >= reference['f1'])
+            and score['scores']['skill']['f1'] >= reference)
 
 
 def require_replication_gate(results, study):
@@ -306,9 +342,10 @@ def require_replication_gate(results, study):
         raise ValueError('Development gain did not meet the registered conditions')
     if study=='dev-enriched' and passes_gate(results,'dev-claims') and passes_gate(results,'replica-claims'):
         raise ValueError('First method already met both development gates')
-    if phase=='dev' and version in ('worked','counterexample'):
-        earlier = ('claims','enriched') if version=='worked' else ('claims','enriched','worked')
-        for prior in earlier:
+    if study in ('dev-worked','dev-counterexample','pooled-causes'):
+        earlier = ('claims','enriched','worked','counterexample')
+        count = {'worked':2,'counterexample':3,'causes':4}[version]
+        for prior in earlier[:count]:
             if passes_gate(results,'dev-'+prior) and passes_gate(results,'replica-'+prior):
                 raise ValueError('An earlier method already met both development gates')
 

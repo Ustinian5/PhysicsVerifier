@@ -126,3 +126,13 @@ def test_replay_across_two_versions_verifies_the_actual_response(tmp_path):
     raw.write_text('{}')
     with pytest.raises(ValueError,match='result differs'):
         pilot.original_check(updated,'paper','pure',body)
+
+
+def test_causal_grouping_publishes_all_independent_roots_without_counting_their_effects():
+    from scripts.expert_skill_transfer_study import cause_validator
+
+    first = dict(message='Wrong conversion',evidence=dict(quote='converted'))
+    second = dict(message='Invalid division after conversion',evidence=dict(quote='divided'))
+    response = dict(causes=[dict(root=first,effects=['changed force','changed speed']),
+                            dict(root=second,effects=[])])
+    assert cause_validator({})(response) == [first,second]

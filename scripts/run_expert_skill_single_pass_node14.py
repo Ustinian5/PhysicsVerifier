@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'dev-counterexample', 'replica-counterexample', 'continuation', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'dev-counterexample', 'replica-counterexample', 'pooled-causes', 'continuation', 'validation-ledger', 'validation-inline'))
     parser.add_argument('--wait-for-card', action='store_true', help='Wait without opening a GPU service until an authorized card is idle')
     args = parser.parse_args()
     node.node()
@@ -71,6 +71,8 @@ def main():
                 for prepared in pending:
                     name = prepared[0].name if prepared else None
                     validator_for = None
+                    if name=='pooled-causes':
+                        validator_for = study.cause_validator
                     if name in ('dev-sections','dev-quoted'):
                         validator_for = study.section_validator if name=='dev-sections' else study.quoted_validator
                     source = study.reuse_source(prepared[0].parent,name) if name else None
