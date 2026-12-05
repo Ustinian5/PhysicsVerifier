@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-05",
+  "status": "selection_frozen_no_new_model_calls",
+  "purpose": "定向单轮可用性小试。比较纯 120B 第一次检查与同模型独立单轮读取原版专家 skill；检验整卷 F1，同时记录指定错因和全部有效错因。",
+  "selection": "复查正式步骤基准及其有效错因与完整专家 skill。按作者原文中的具体检查独立复算，只保留原答中可定位、仍成立的错误，并避开旧 23 题专家 skill 小试中已投递的相同组合。未根据各组成绩筛题。",
+  "candidate_scope": {
+    "main_bench": 99,
+    "papers_with_active_roots": 58,
+    "archived_expert_skills": 22
+  },
+  "limits": "这是针对已知错步预配规则的开发小试，选题者可见标注。各题已有基准使用史，部分也参加过旧专家小试；不代表随机新题及实际检索的效果。",
+  "source_dataset_sha256": "c1c2401fb8dd8a730dd3777f5d7103bcd4c1a2750f42b5b58911ec2b49da7b24",
+  "source_files_sha256": {
+    "aligned_old99/evaluation/inputs.json": "ebbbe347e2afe84fa9a8ae148fb1796979461e08363daf8eb5841f7e2926a327",
+    "aligned_old99/evaluation/reference.json": "d33e4f2355def946e63077a02d7107534c2fca28e7ea37a2d35d5bf7c0ef566d",
+    "aligned_old99/evaluation/reviewed_annotations.json": "0f1920457a42a0b8a021d4d15f4a54d2db7486c99269f23893a72a4de5844fad",
+    "aligned_old99/evaluation/unresolved.json": "ab0d9bb84c902f8d5358f5e96e3b0b5377b8ad5692c6a41d1097bcbf08326063",
+    "aligned_old99/evaluation/offline_review/labels.json": "d1b1aff4353c7b9728b06372262b9dbf95b62e9500a35de6f56bdf73ef899f3f",
+    "step_exam_reference/source_answers.json": "29222b9f6a2ced51616d069bde2242b02fc61b8a913d92df17a68c0477455363",
+    "hipho_overlap_audit.json": "7da3aef051672584a464a52a0edebb6be08da2f7e808bcdfc4e58da6f9c6bf2d",
+    "corrected/source_screen/family_components.json": "57d4296ea30bcfef3d37e4ca176e50a7d1b69fd1b7876298efb43890fe04feff",
+    "corrected/source_screen/split.json": "899d29698618bf87f228673a6bcd2444007f7ed49fbb5deb09ecd21f748f9f58",
+    "english_blind_verifier/build_scope_audit.json": "25d4f13c972335bead31a6bd98ff96865d7827d1b9409269d801ed5339eb957a",
+    "english_blind_verifier/gold_principle_trial/source_isolation_exclusions.json": "d808793b9afd5c918a999c47d8ac7f916c842d17a5c74e7d11ab4714e6d16f5e",
+    "english_blind_verifier/expert_skill_trial/banks.json": "29b1c3b21b7aae54f7b81d84eddf17cfb3e46ccb0b0afaca7c64200b78fc47eb",
+    "english_blind_verifier/expert_skill_trial/routes.json": "b428aa9885fd4bf049665420a781f9b674c2a40f4a3deee52e65d36d592ea428"
+  },
+  "packets_digest": {
+    "pure": "a2e299369d9f9bd689b52c76a3c5e10dd9b844195b48062b029769aee2f64f1e",
+    "skill": "bfe4e975e65c654a55c631850af20cebbae578c5f30e72630e9f9bd81eb6b629",
+    "judge": "084c8d370183aef65364c7d47cc8bca91aff1829538197d9c7abbe4b7554f081"
+  },
+  "pairs": [
+    {
+      "target_id": "cl_113_34159",
+      "topic": "气体逸出时的温度变化率",
+      "designated_root": "E1",
+      "source_id": "450920860ab4cd731274992815cd0f2dd80682c36e75ed486f8215dec47b4873",
+      "source_family": "1395f2ec9ea710d76bf2bf68c5e3a8c48a95a6a34299a22df3304003c994a2b4",
+      "skill_job": "698ed6c0753366bc6d58be0035565f28e63acca7e17e2639fc484dd6fe95daa4",
+      "skill_title": "Keep defined constants consistent",
+      "skill_sha256": "f8ac3d6b4193805d850e30d22f76b0f20b2d5959a1f5ce8533d0120e7a89d73a",
+      "target_sha256": "b55ec548abe4f2a124f132bcd1ca4b4483bfdde2733e6249a105eda6769e4b46",
+      "target_source_id": "2a1e8f10fa476699e162d1005bccd32f72a20868b300222c8d7b70f7c7394ff2",
+      "old_23_target": false,
+      "old_23_same_pair": false,
+      "active_root_count": 1,
+      "quote_lines": [
+        234,
+        234
+      ],
+      "quote_sha256": "4f148ebd4946f20ead98200b5fb52b02935b334cea1504910271f54f19446eee",
+      "conditions": "答卷先写出含 A、V、k_B、m 的温度变化率，再把系数缩写为 C；A 是孔面积，V 是容积。",
+      "physical_check": "按规则把命名系数代回 dT/dt = C√T(480 K−T)。左侧为 K/s，因此 C 必须是 s⁻¹ K⁻¹ᐟ²。直接由 A/V 与 √(k_B/m) 相乘也得同一量纲；单独的 A/(3V) 是 m⁻¹。原答给两者标的 s⁻¹ 均不成立。",
+      "later_context": "后文已把温度积分改为 K⁻¹ᐟ²，却再次写 C 只有 s⁻¹，并直接将相除结果标成秒。只判量纲，最终 0.492 天的数值可正确。",
+      "family_review": "历史题为气体附着航天器后的变质量运动，目标题为气体逸出热平衡；只迁移将命名系数代回并核对量纲的操作。"
+    },
+    {
+      "target_id": "cl_210_133157",
+      "topic": "匀速弓板与弹簧滑块的启动",
+      "designated_root": "E3",
+      "source_id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+      "source_family": "3dfff230ac79ecc3a6eb0b5f0695ecdca0ae5be2dea31d12dee22dabb2d182a3",
+      "skill_job": "d1f804ce9d773a6d9f2b519e435ea817447f5e42b222814c65d418de4f93b695",
+      "skill_title": "Check no slip at the surface point, not the center",
+      "skill_sha256": "456546eeabf6574bd29693ae057fb81b0eaecdc06f8c93f93ff652cc3f2f471d",
+      "target_sha256": "4ba698d0ec8937d1c35d8d6028f28dcb7d1812df6e70b7cc9bcc6c8698678d65",
+      "target_source_id": "3d6fcecf8f45d4307e9761765df4f469e310c445460afd8a7e8daa84ce172692",
+      "old_23_target": true,
+      "old_23_same_pair": false,
+      "active_root_count": 3,
+      "quote_lines": [
+        90,
+        90
+      ],
+      "quote_sha256": "60761071de599c7938e7963773ba2107150dfec15cf3932cba317cbc798519f4",
+      "conditions": "原答自行设定启动瞬间滑块静止、板速 u>0，随后立即黏着；平动滑块没有自转项，接触法向力和摩擦力有限。",
+      "physical_check": "按接触点无滑动规则取 V=0、ω=0、U=u。沿板方向的相对速度为 −u，故启动瞬间必滑；有限摩擦不能在零时间内补上速度差。",
+      "later_context": "后文沿用先黏着至阈值、再滑动的启动路径。此判断只针对其明确设定的启动瞬间，不否认后来逐渐黏着，也不把小 u 的近似直接判为最终答案错误。",
+      "family_review": "历史题为球杆与自转球离开接触时的速度，目标题为平动滑块的黏滑启动；二者的题设与所求均不同。"
+    },
+    {
+      "target_id": "cl_230_153846",
+      "topic": "小球在可平移半球上的滚动",
+      "designated_root": "E7",
+      "source_id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+      "source_family": "3dfff230ac79ecc3a6eb0b5f0695ecdca0ae5be2dea31d12dee22dabb2d182a3",
+      "skill_job": "d1f804ce9d773a6d9f2b519e435ea817447f5e42b222814c65d418de4f93b695",
+      "skill_title": "Check no slip at the surface point, not the center",
+      "skill_sha256": "456546eeabf6574bd29693ae057fb81b0eaecdc06f8c93f93ff652cc3f2f471d",
+      "target_sha256": "cdaf3227e7b5c35cc127c13f0e2b8b4afc87c1a8a05a7726ebd4212d872fdcc4",
+      "target_source_id": "45fc85f4a9fd88bfb35616c2c605dacad4ed5611d20df59dba21f27435c62295",
+      "old_23_target": true,
+      "old_23_same_pair": false,
+      "active_root_count": 8,
+      "quote_lines": [
+        233,
+        233
+      ],
+      "quote_sha256": "5bf4dfc97468e826e2a10dd90da953a4fc18239ebbdfcbf9a609cbc53bdde9b1",
+      "conditions": "按答卷自己定义的右手坐标，ω=ωẑ，球心到接触点 d=−r(sinθ x̂+cosθ ŷ)。在其假设的无滑动阶段，半球只平移。",
+      "physical_check": "直接执行规则中的 ω×d，得到 ωr(cosθ x̂−sinθ ŷ)，恰与原答相反。减掉半球速度后，切向残差为 (R+r)θ̇+ωr；以原答的带符号定义，零残差要求 ωr=−(R+r)θ̇。",
+      "later_context": "后文从两个分量分别导出同一正号并用于后续运动关系。核对的是带方向的角速度，不以角速率的正负或能量中的平方判错。",
+      "family_review": "历史题为球杆撞球，目标为小球在平移曲面上滚动并脱离；共享接触点速度关系，场景与边界不同。"
+    },
+    {
+      "target_id": "cl_260_184532",
+      "topic": "受迫压电晶片的驻波归一化",
+      "designated_root": "E1",
+      "source_id": "450920860ab4cd731274992815cd0f2dd80682c36e75ed486f8215dec47b4873",
+      "source_family": "1395f2ec9ea710d76bf2bf68c5e3a8c48a95a6a34299a22df3304003c994a2b4",
+      "skill_job": "698ed6c0753366bc6d58be0035565f28e63acca7e17e2639fc484dd6fe95daa4",
+      "skill_title": "Keep defined constants consistent",
+      "skill_sha256": "f8ac3d6b4193805d850e30d22f76b0f20b2d5959a1f5ce8533d0120e7a89d73a",
+      "target_sha256": "916356cbddf2dcc2dde60f78568756c2ad7666c59d084a1a5ccbc4a5646b03bf",
+      "target_source_id": "975abc792584d6b7086364633ab86c9fb729baf32d341272bb545993beb29ab3",
+      "old_23_target": false,
+      "old_23_same_pair": false,
+      "active_root_count": 2,
+      "quote_lines": [
+        82,
+        82
+      ],
+      "quote_sha256": "7a0ff13589aaec6e4b2076b0b81c302c6938e9192549d164cbc245bd0057ebd7",
+      "conditions": "题面在有限区间 0≤x≤b 要求 max g=1；外加电压指定频率，未限定正弦在区间上必达 1。中点固定使 B₂=0。",
+      "physical_check": "将原答 B₁=1 代回题目规定的归一化。取允许的 kb=π/3，k(x−b/2) 只在 [−π/6,π/6]，所以 max g=1/2，直接违例；该频率需 |B₁|=2。这里用题面定义即可核验。",
+      "later_context": "后文直接删掉 B₁ 写出位移并求应力，没有纠正“恒等于 1”。此项不指控之后消去振幅的最终公式。官方材料有部分分问留空，本项用题面明示的边界与归一化独立确定。",
+      "family_review": "历史题为变质量航天器的常数定义，目标为受迫晶片的振型归一化；迁移的是将常数代回其定义。"
+    },
+    {
+      "target_id": "trainphysics_2971",
+      "topic": "磁场中带电双球的再次碰撞",
+      "designated_root": "E1",
+      "source_id": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+      "source_family": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+      "skill_job": "0c9fbcbb43c0d3c690c904c702692f739830987abfcdef1ff9b859d3da895468",
+      "skill_title": "Audit circular-arc geometry in magnetic-field paths",
+      "skill_sha256": "4a913712ade8b71c5f18824c63171d60df27e94eb589c945880d4ee33aa73548",
+      "target_sha256": "7963eb41b046af111429137c144e690414b7d3caa4630afbef408015b4f40b97",
+      "target_source_id": "cbf4a5104d8ebb1d62f948047ef4785b0751fb6841a191f9d5ea713f16f0fbf0",
+      "old_23_target": true,
+      "old_23_same_pair": false,
+      "active_root_count": 1,
+      "quote_lines": [
+        277,
+        277
+      ],
+      "quote_sha256": "fbc0bbc89c644790a2c1ea0c150b9f9921a9b170d12a5cbc4d4973b9272a4d7e",
+      "conditions": "两球半径 r>0，首次正碰后由静止球获得 +x 方向速度。取运动球中心为原点，静止球中心在 (−2r,0)，轨道半径记作 R。",
+      "physical_check": "按规则重画第一段磁场圆弧，并在整周终点前检查接触。若自由运动到整周前一个很小弧角 ε，运动球中心的 x=−R sin ε，竖直偏移的绝对值为 R(1−cos ε)。与静止球的距离平方为 4r²−4rR sin ε+2R²(1−cos ε)，小 ε>0 时小于 4r²。两球不能重叠，因此圆弧早已被再次碰撞截断。",
+      "later_context": "原答后文明确提到两球半径，却仍将整周返原点当成下一次碰撞，并由此计算零位移。碰撞结束该段圆弧；此处没有套用历史题的吸收边界条件。",
+      "family_review": "历史题为回旋加速器内的圆弧与出口，目标为磁场中两球相碰后的平均速度；相同操作为检查几何边界是否在预设圆弧末端之前相交。"
+    },
+    {
+      "target_id": "trainphysics_5430",
+      "topic": "斜面弹簧振子卸载后的停止位置",
+      "designated_root": "E2",
+      "source_id": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+      "source_family": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+      "skill_job": "6b6acfed6e329b7091f9ca6a33e8f08df7ca53d1a16442694b257e0ba10ba32d",
+      "skill_title": "Check whether static friction is treated as self-adjusting",
+      "skill_sha256": "89cac57fabe583b014ce6ecbd0e9975e042dab6647b48c7572138bd379a3ee88",
+      "target_sha256": "1a95e30b4dbac0c1f5bb5ce7ad8a671ae998bfc7a2fc4e0665ea9ad02bcf8266",
+      "target_source_id": "f86a77982d084c4a63832efd445efbb92b142129eb307c90ff1d286803b58547",
+      "old_23_target": true,
+      "old_23_same_pair": false,
+      "active_root_count": 3,
+      "quote_lines": [
+        600,
+        600
+      ],
+      "quote_sha256": "74c5cec2c9122870bbaa12ba5d7604474904f6509a4c92330f4f0860297fe823",
+      "conditions": "卸载后的质量为 m。取相对无摩擦平衡位置的下坡位移 y，a=μmg cosθ/k>0。静止所需摩擦力大小为 |ky|。",
+      "physical_check": "按规则写静止条件 |y|≤a，中心以外也可停住。可构造满足周期装卸条件的反例：tanθ=9μ、M=m/4、L=11a。卸载后从 y_B=6.5a 出发，按每半周的功和能依次到 −4.5a、2.5a、−0.5a，随后静摩擦足以维持静止。加载时也能从 A=−4.5a 走回 B：加载平衡位置相对 y=0 为 2.25a，向下摩擦位移尺度为 1.25a，因此这两个端点关于 y=a 对称。",
+      "later_context": "原答虽写出了静摩擦允许区间，结尾仍以区间中心为最终停点。规则能否定这个唯一性断言，但仅凭静止条件不能推算任意给定参数的实际停点。",
+      "family_review": "历史题为水平弹簧滑块承受恒定拉力，目标题为斜面振子周期装卸后停振；一个从可行的初态出发，一个要从运动路径求末态。"
+    }
+  ]
+}
