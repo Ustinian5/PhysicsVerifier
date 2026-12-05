@@ -2,6 +2,20 @@
 
 当前研究问题与进度见[项目进展](../docs/项目进展.md)。
 
+## 扩展题集的单轮验证
+
+2026-12-05。先在原 6 题上比较两种改法，再按预先登记的选择规则，在与开发题隔离的 18 题上只验证一次。两组逐题各独立首检一次。扩展集有 61 个整卷有效错因，其中 18 个已用实收 skill 原文复算确认。扩展题未用于本轮提示开发，其中 12 题参加过更早的专家 skill 实验。这是预配规则的定向验证。[开发与验证约定](skill_transfer/registration.md) · [逐题物理审查](skill_transfer/validation.json)
+
+| 题集与方法 | 纯组 P / R / F1（%） | skill 组 P / R / F1（%） | ΔF1（百分点） |
+| --- | --- | --- | ---: |
+| 开发 6 题，同次输出中记录独立复算 | 70.00 / 38.89 / 50.00 | 55.56 / 27.78 / 37.04 | −12.96 |
+| 开发 6 题，按可见词汇提示候选段落 | 83.33 / 27.78 / 41.67 | 45.45 / 27.78 / 34.48 | −7.18 |
+| 验证 18 题，冻结的候选段落方案 | 57.89 / 18.03 / 27.50 | 55.56 / 16.39 / 25.32 | −2.18 |
+
+扩展集的 18 个预配错因中，纯组命中 2 个，skill 组命中 5 个。另 43 个错因的命中从 9 个降至 5 个。两组整卷分别命中 11 个和 10 个。按题配对的 ΔF1 95% bootstrap 区间为 [−10.95, +7.80] 个百分点，双侧置换 p=0.7305。两组均通过冻结盲裁验收。一份 skill 答卷的检查输出无法解析，按协议留在主分母；另算两组均正常的 17 题，差值仍为 −0.75 个百分点。正式结论取全部 18 题。[开发选择回执](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/selection.json) · [验证集盲裁成绩](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/validation-inline/readout.json)
+
+随后仅在原 6 道开发题试了分段检查，目标是保留未挂规则段落的命中。行号版两组各有两份检查输出引用了错误行号，盲裁也都未通过验收。随后将两组的证据格式换回直接摘引原文，重新做 12 次首检。纯组通过验收，整卷 F1 为 35.71%。skill 组仅发布两条诊断，最高可能 F1 为 20.00%，盲裁未通过。两个开发版本都未达到进入新验证集的条件。18 题的正式结果未重算。[分段设计](skill_transfer/sections_registration.md) · [引文修订](skill_transfer/quoted_registration.md) · [分段盲裁](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/dev-sections/readout.json) · [引文版盲裁](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/dev-quoted/readout.json)
+
 ## 单轮专家 skill 小试
 
 本次只比较同一 120B 首次检查有无预配历史经验。6 份 Qwen3-30B 原答在看本轮结果前冻结。每题两组各独立调用一次，共 12 次检查。3 题配 1 条、3 题配 2 条，共投递 9 次，涉及 6 条不同的原版专家 skill。[基础题集与语义审查](skill_single_pass_20261205.json) · [补充配对及复算](skill_single_pass/protocol.json)
