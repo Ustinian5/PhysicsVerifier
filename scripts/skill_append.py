@@ -76,19 +76,40 @@ def validator(body):
     return validate
 
 
+def compact(paper):
+    bank = read(study.DESIGN/'operation_inputs.json')
+    lines = (DESIGN/'compact.txt').read_text().splitlines()
+    actions = dict(zip(sorted(bank),lines,strict=True))
+    cards = []
+    for card in paper['cards']:
+        key = digest({k:card[k] for k in ('title','text')})
+        cards.append(dict(title=bank[key]['title'],test=actions[key]))
+    return dict(paper,cards=cards)
+
+
 def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
     prompt = (DESIGN/'check.txt').read_text().strip()
     jobs = {}
     for i,p in enumerate(papers):
+        if out.name=='append-compact':
+            p = compact(p)
         for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
             jobs[p['row']['id'],arm] = request(p,arm,cfg,prompt)
     stamp = dict(bundle=sha(out/'bundle.json'),prompt=sha(DESIGN/'check.txt'),design=sha(DESIGN/'README.md'),
                  judge=digest(base.judge.contract()),config=digest(cfg),jobs=[[s,a,digest(v)] for (s,a),v in jobs.items()])
+    registry = DESIGN/'freeze.json'
+    if out.name=='append-compact':
+        registry = DESIGN/'compact.json'
+        stamp.update(parent=sha(DESIGN/'freeze.json'),method=sha(DESIGN/'compact.md'),actions=sha(DESIGN/'compact.txt'))
+        old = read(DESIGN/'freeze.json')
+        require(all(old[k]==stamp[k] for k in ('judge','config','prompt','bundle')), 'Changed control')
+        require([v for v in old['jobs'] if v[1]=='empty']==[v for v in stamp['jobs'] if v[1]=='empty'],
+                'Empty input drift')
     if register:
-        write(DESIGN/'freeze.json',stamp)
-    require(read(DESIGN/'freeze.json')==stamp,'Append registration mismatch')
+        write(registry,stamp)
+    require(read(registry)==stamp,'Append registration mismatch')
     write(out/'freeze.json',stamp)
     return papers,jobs
 
@@ -115,9 +136,18 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
     extra = {}
     for (sid,arm),body in jobs.items():
         folder = out/'checks'/arm/sid
+        if out.name=='append-compact' and arm=='empty':
+            prior = out.parent/NAME
+            require(read(prior/'freeze.json')==read(DESIGN/'freeze.json'),'Control archive changed')
+            folder = prior/'checks'/arm/sid
+            old = dict(config,freeze=read(prior/'freeze.json'))
+            plan_used = dict(configuration=old,configuration_sha256=digest(old))
+            require((folder/'result.json').is_file(),'Missing prior result')
+        else:
+            plan_used = plan
         require(client is not None or (folder/'result.json').exists(),'Missing saved supplement')
         result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validator(body),
-                        plan,tokenizer,client,available=config['limits']['request_timeout_seconds'])
+                        plan_used,tokenizer,client,available=config['limits']['request_timeout_seconds'])
         require(read(folder/'request.json')['request']==body,'Incorrect actual input')
         extra[sid,arm] = dict(diagnostics=result['value'] or [],failed=result['status']!='complete',
                               sha256=sha(folder/'result.json'),status=result['status'])
@@ -125,6 +155,18 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
     rows = [p['row'] for p in papers]
     coverage = dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
     data = (rows,extra,coverage,dict(arms=list(ARMS[1:]),published=sha(out/'published.json')))
+    if out.name=='append-compact':
+        _,_,tasks = base.judge.bind(out/'scoring',data,out/'blind_judge')
+        prior = out.parent/NAME/'blind_judge'
+        require(read(prior/'protocol.json')==base.judge.contract(),'Control judge changed')
+        for key in tasks:
+            original = prior/'judgments'/key
+            if (original/'result.json').exists():
+                link = out/'blind_judge/judgments'/key
+                if not link.exists():
+                    link.parent.mkdir(parents=True,exist_ok=True)
+                    link.symlink_to(original,target_is_directory=True)
+                require(link.resolve()==original.resolve(),'Changed blind judgment')
     report = base.judge.evaluate(out/'scoring',data,out/'blind_judge',endpoint=endpoint,client=client,tokenizer=tokenizer)
     decisions = read(out/'scoring/decisions.json')
     merged, all_votes = {a:[] for a in ARMS},{a:[] for a in ARMS}
@@ -143,6 +185,8 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         indices = [i for i,p in enumerate(papers) if panel=='all' or p['panel']==panel]
         result[panel] = summary({a:[v[i] for i in indices] for a,v in merged.items()},
                                 {a:[d for i in indices for d in v[i]] for a,v in all_votes.items()})
+    if out.name=='append-compact':
+        require(merged['empty']==read(out.parent/NAME/'merged.json')['empty'],'Control changed on replay')
     write(out/'readout.json',result)
     return result
 
@@ -151,6 +195,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
+    parser.add_argument('--version',choices=(NAME,'append-compact'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
@@ -159,9 +204,12 @@ if __name__=='__main__':
     else:
         check()
         root = trial.node.RUNS/'skill_transfer_inputs' if on13 else trial.server.host.HOT/'results/qwen30b_step_verifier'
-    out = root/'english_blind_verifier'/study.AREA/NAME
+    out = root/'english_blind_verifier'/study.AREA/args.version
     if args.action=='register':
-        bind(root,out)
+        if args.version==NAME:
+            bind(root,out)
+        else:
+            write(out/'bundle.json',read(out.parent/NAME/'bundle.json'))
         prepare(out,True)
     else:
         batch = prepare(out)
