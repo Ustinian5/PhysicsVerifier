@@ -1,0 +1,40 @@
+import json
+
+import pytest
+
+from scripts import skill_append as add
+
+
+def test_only_material_varies_and_neither_arm_sees_grading():
+    first = [{'message':'initial','evidence':{'quote':'first'}}]
+    paper = dict(row=dict(question='question',context='',prediction='first\n\nsecond',roots=['hidden']),
+                 first=dict(diagnostics=first),cards=[dict(title='method',text='test')],votes=['hidden'])
+    cfg = add.read(add.base.DESIGN/'protocol.json')
+    empty, skill = [add.request(paper,arm,cfg,'prompt') for arm in ('empty','skill')]
+    left, right = [json.loads(job['messages'][1]['content']) for job in (empty,skill)]
+    assert right.pop('historical_skills') == paper['cards']
+    assert left.pop('historical_skills') == []
+    assert left == right and set(left) == {'question','context','student_passages','first_review'}
+    assert left['first_review']==first
+    check = add.validator(skill)
+    assert check(dict(additions=[]))==[]
+    assert check(dict(additions=[dict(passage=2,message='new')]))==[
+        dict(message='new',evidence=dict(quote='second'))]
+    for invalid in [0,-1,3,True,'1']:
+        with pytest.raises(ValueError):
+            check(dict(additions=[dict(passage=invalid,message='invalid')]))
+    with pytest.raises(ValueError):
+        check(dict(additions=[dict(passage=1,message='too many')]*3))
+
+
+def test_repeated_claim_cannot_raise_hits():
+    rows, examples, _, _ = add.base.judge.controls()
+    row, = rows
+    d = examples[row['id'],'pure']['diagnostics'][0]
+    vote = dict(span=None,effective_decision=dict(disposition='same_root',root_ids=['E1'],
+                source_quote=d['evidence']['quote'],rationale='Same error.'))
+    first = dict(diagnostics=[d],failed=False,status='complete')
+    pure = add.score(row,first,[vote])
+    both = add.score(row,dict(first,diagnostics=[d,d]),[vote,vote])
+    assert pure['hits']==both['hits']==1
+    assert pure['locatable']==1 and both['locatable']==2
