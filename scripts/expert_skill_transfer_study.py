@@ -198,10 +198,37 @@ def supplemental_cards(results, visible, phase):
     return materials, roots
 
 
+def historical_examples(results):
+    blind = results/'english_blind_verifier'
+    examples = {}
+    for signature, spec in base.read(DESIGN/'worked_examples.json').items():
+        collection, job = spec['collection'], spec['job']
+        if collection == 'expert_skill_trial':
+            path = blind/collection/'writer_inputs'/f'{job}.json'
+            record = base.read(path)
+            authored, = base.read(blind/collection/'banks.json')[job]['expert']['skills']
+        else:
+            if collection not in ('source-supplements', 'additional-sources'):
+                raise ValueError('Unknown historical collection')
+            folder = blind/AREA/collection
+            path = folder/'requests'/f'{job}.json'
+            record = json.loads(base.read(path)['input'][0]['content'])
+            item, = [x for x in base.read(folder/'cards'/f'{job}.json')['skills']
+                     if x['source_error']==spec['source_error']]
+            authored = {k:item[k] for k in ('title','text')}
+        error = record['historical_record']['historical_audit']['key_errors'][spec['source_error']-1]
+        if (base.sha(path) != spec['source_request_sha256'] or base.digest(authored) != signature
+                or base.digest([error['message'],error['correction']]) != spec['example_sha256']):
+            raise ValueError('Historical worked example changed')
+        examples[signature] = dict(historical_mistake=error['message'], historical_correction=error['correction'])
+    return examples
+
+
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    phases = ('dev','replica') if version in ('claims','enriched') else ('dev','validation')
-    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched'):
+    use_claims = version in ('claims','enriched','worked')
+    phases = ('dev','replica') if use_claims else ('dev','validation')
+    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched','worked'):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -210,7 +237,7 @@ def prepare(results, study, *, register=False):
         intro = (DESIGN/'sections.txt').read_text().split('Return one JSON object',1)[0]
         prompt = intro + (DESIGN/'quoted_output.txt').read_text().strip()
     else:
-        template = 'claims' if version == 'enriched' else version
+        template = 'claims' if use_claims else version
         prompt = (DESIGN / f'{template}.txt').read_text().strip()
     pairs = [*original, *settings['additional_pairs']] if phase == 'dev' else validation_pairs(results)
     ids = list(dict.fromkeys(p['target_id'] for p in pairs))
@@ -226,7 +253,8 @@ def prepare(results, study, *, register=False):
     visible = {sid:dict(target_submission={k:selected[sid][k] for k in ('question','context','prediction')})
                for sid in ids}
     cards = base.historical_cards(results, pairs, visible)
-    extra_cards, extra_roots = supplemental_cards(results,visible,phase) if version == 'enriched' else ({},{})
+    extra_cards, extra_roots = supplemental_cards(results,visible,phase) if version in ('enriched','worked') else ({},{})
+    examples = historical_examples(results) if version == 'worked' else {}
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
         paired = [p for p in pairs if p['target_id'] == sid]
@@ -236,13 +264,16 @@ def prepare(results, study, *, register=False):
             raise ValueError(f'Unknown active root on {sid}')
         for arm in (base.ARMS if i%2 == 0 else reversed(base.ARMS)):
             sent = [cards[j] for j in jobs] + list(extra_cards.get(sid,{}).values()) if arm == 'skill' else []
-            requests[sid,arm] = requests_for('claims' if version=='enriched' else version, settings, prompt,
+            if examples:
+                sent = [dict(card, example_from_another_problem=examples[base.digest(card)])
+                        if base.digest(card) in examples else card for card in sent]
+            requests[sid,arm] = requests_for('claims' if use_claims else version, settings, prompt,
                                             visible[sid]['target_submission'],sent)
     out = results / 'english_blind_verifier' / AREA / study
     receipt = dict(study=study, order=[list(k) for k in requests],
                    requests=base.digest([[*k,base.digest(v)] for k,v in requests.items()]),
                    designated=base.digest(designated), judge=base.digest(base.judge.contract()),
-                   registration=base.sha(DESIGN / (f'{version}_registration.md' if version in ('sections','quoted','claims','enriched') else 'registration.md')),
+                   registration=base.sha(DESIGN / (f'{version}_registration.md' if use_claims or version in ('sections','quoted') else 'registration.md')),
                    protocol=base.sha(base.DESIGN/'protocol.json'),
                    active_roots=sum(len(r['roots']) for r in selected.values()))
     stamp = DESIGN / f'{study}.json'
@@ -275,14 +306,26 @@ def require_replication_gate(results, study):
         raise ValueError('Development gain did not meet the registered conditions')
     if study=='dev-enriched' and passes_gate(results,'dev-claims') and passes_gate(results,'replica-claims'):
         raise ValueError('First method already met both development gates')
+    if study=='dev-worked':
+        for prior in ('claims','enriched'):
+            if passes_gate(results,'dev-'+prior) and passes_gate(results,'replica-'+prior):
+                raise ValueError('An earlier method already met both development gates')
+
+
+def reuse_source(root, name):
+    phase, version = name.split('-')
+    ancestors = {'worked':('enriched','claims'), 'enriched':('claims',)}
+    return next((root/f'{phase}-{v}' for v in ancestors.get(version,())
+                 if (root/f'{phase}-{v}'/'readout.json').is_file()), None)
 
 
 def record_original_targets(results, study):
-    if not study.endswith('-enriched'):
+    phase, version = study.split('-')
+    if version not in ('enriched','worked'):
         return
     out = results/'english_blind_verifier'/AREA/study
     score = base.read(out/'readout.json')
-    original, _, roots = prepare(results,study.replace('enriched','claims'))
+    original, _, roots = prepare(results,phase+'-claims')
     target = {f'{sid}/{rid}' for sid, ids in roots.items() for rid in ids}
     receipt = dict(readout=base.sha(out/'readout.json'), original_freeze=base.sha(original/'freeze.json'),
                    released=score['formal_metrics_released'])

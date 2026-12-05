@@ -107,3 +107,22 @@ def test_registered_followup_skips_failed_versions_and_stops_at_first_replicatio
     complete('dev-claims', False)
     (tmp_path / 'replica-claims' / 'readout.json').unlink()
     assert next_stage(tmp_path, measured.__getitem__) is None
+
+
+def test_replay_across_two_versions_verifies_the_actual_response(tmp_path):
+    import pytest
+
+    original, updated = tmp_path/'original', tmp_path/'updated'
+    body = {'test':'same input'}
+    for stage in (original,updated):
+        pilot.transport.immutable(stage/'requests/pure/paper.json',body)
+        pilot.transport.immutable(stage/'readout.json',{})
+    raw = original/'checks/pure/paper/result.json'
+    pilot.transport.immutable(raw,{'test':'actual first response'})
+    pilot.transport.immutable(updated/'reuse.json',dict(prior=original.name,
+        prior_readout=pilot.sha(original/'readout.json'),
+        checks=[dict(id='paper',arm='pure',sha256=pilot.sha(raw))]))
+    assert pilot.original_check(updated,'paper','pure',body)==original
+    raw.write_text('{}')
+    with pytest.raises(ValueError,match='result differs'):
+        pilot.original_check(updated,'paper','pure',body)

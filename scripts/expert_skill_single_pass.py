@@ -110,6 +110,31 @@ def readout(details, designated):
                 other_gained_roots=sorted(gained - targeted), other_lost_roots=sorted(lost - targeted))
 
 
+def original_check(prior, sid, arm, body):
+    """Follow a verified replay receipt back to the actual first model response."""
+    seen = set()
+    expected = None
+    while prior not in seen:
+        seen.add(prior)
+        if read(prior/'requests'/arm/f'{sid}.json') != body:
+            raise ValueError('Replayed first-check inputs differ')
+        result = prior/'checks'/arm/sid/'result.json'
+        if result.is_file():
+            if expected is not None and sha(result) != expected:
+                raise ValueError('Replayed first-check result differs')
+            return prior
+        receipt = read(prior/'reuse.json')
+        match, = [v for v in receipt['checks'] if (v['id'],v['arm'])==(sid,arm)]
+        name = receipt['prior']
+        if name in ('','.','..') or Path(name).name != name:
+            raise ValueError('Invalid prior study directory')
+        prior = prior.parent/name
+        if sha(prior/'readout.json') != receipt['prior_readout'] or expected not in (None, match['sha256']):
+            raise ValueError('Replayed first-check chain differs')
+        expected = match['sha256']
+    raise ValueError('Cycle in prior study receipts')
+
+
 def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_for=None, reuse=None):
     """Run inside the project's server supervisor after resource and disconnect checks."""
     if endpoint not in {'http://127.0.0.1:18253/v1', 'http://127.0.0.1:18083/v1'}:
@@ -128,13 +153,14 @@ def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_fo
         if reuse:
             if not (reuse/'readout.json').is_file() or read(reuse/'blind_judge/protocol.json') != judge.contract():
                 raise ValueError('Prior paired check is unfinished or used another judge')
-            old_cfg = dict(cfg, freeze=read(reuse/'freeze.json'))
-            old_plan = dict(configuration=old_cfg, configuration_sha256=digest(old_cfg))
         for (sid, arm), body in requests.items():
             folder = out / 'checks' / arm / sid
             validator = validator_for(body) if validator_for else checker.validate_diagnostics
             if reuse and read(reuse/'requests'/arm/f'{sid}.json') == body:
-                folder = reuse/'checks'/arm/sid
+                actual = original_check(reuse,sid,arm,body)
+                old_cfg = dict(cfg, freeze=read(actual/'freeze.json'))
+                old_plan = dict(configuration=old_cfg, configuration_sha256=digest(old_cfg))
+                folder = actual/'checks'/arm/sid
                 saved = transport.saved_request(folder, body['messages'], body['max_tokens'], validator,
                                                 old_plan, available=timeout)
                 reused[sid,arm] = sha(folder/'result.json')

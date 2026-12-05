@@ -84,7 +84,7 @@ def next_stage(root, passes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('verify', 'run', 'confirm'))
-    parser.add_argument('--study', default='dev-claims', choices=(*STAGES, 'continuation-node13'))
+    parser.add_argument('--study', default='dev-claims', choices=(*STAGES, 'dev-worked', 'replica-worked', 'continuation-node13'))
     parser.add_argument('--attempt', default=1, type=int)
     args = parser.parse_args()
     check_host()
@@ -138,8 +138,7 @@ def main():
                     if follow:
                         base.transport.immutable(out/'decisions'/f'{name}.json',
                             {k:base.sha(root/k/'readout.json') for k in STAGES if (root/k/'readout.json').is_file()})
-                    original = root/name.replace('enriched','claims')
-                    reuse = original if name.endswith('-enriched') and (original/'readout.json').exists() else None
+                    reuse = study.reuse_source(root,name)
                     base.measure(results, endpoint=endpoint, tokenizer=tokenizer, client=client,
                                  prepared=batches[name], reuse=reuse)
                     study.record_original_targets(results,name)

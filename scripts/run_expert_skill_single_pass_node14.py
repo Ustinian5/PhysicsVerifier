@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'continuation', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'continuation', 'validation-ledger', 'validation-inline'))
     parser.add_argument('--wait-for-card', action='store_true', help='Wait without opening a GPU service until an authorized card is idle')
     args = parser.parse_args()
     node.node()
@@ -73,14 +73,10 @@ def main():
                     validator_for = None
                     if name in ('dev-sections','dev-quoted'):
                         validator_for = study.section_validator if name=='dev-sections' else study.quoted_validator
-                    source = None
-                    if name in ('dev-enriched','replica-enriched'):
-                        original = prepared[0].parent/name.replace('enriched','claims')
-                        if (original/'readout.json').exists():
-                            source = original
+                    source = study.reuse_source(prepared[0].parent,name) if name else None
                     trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client, prepared=prepared,
                                   validator_for=validator_for, reuse=source)
-                    if name and name.endswith('-enriched'):
+                    if name and name.endswith(('-enriched','-worked')):
                         study.record_original_targets(results,name)
                     if args.study=='continuation' and name=='replica-claims' and study.passes_gate(results,name):
                         break
