@@ -45,7 +45,7 @@ def requests_for(version, settings, prompt, target, cards):
     methods = [dict(original=c, candidate_lines=candidate_lines(c, lines)) for c in cards] if version == 'inline' else cards
     numbered = [[i, line] for i, line in enumerate(lines, 1)]
     payload = dict(question=target['question'], context=target['context'])
-    if version == 'sections':
+    if version in ('sections','quoted'):
         sections = []
         segment = []
         size = 0
@@ -91,6 +91,21 @@ def section_validator(body):
     return validate
 
 
+def quoted_validator(body):
+    blocks = json.loads(body['messages'][1]['content'])['sections']
+    def validate(value):
+        if not isinstance(value.get('sections'),list):
+            raise ValueError('Missing section output')
+        diagnostics = []
+        for section in value['sections']:
+            index = section['section']
+            if type(index) is not int or not 1 <= index <= len(blocks):
+                raise ValueError('Invalid section')
+            diagnostics.extend(base.checker.validate_diagnostics(section))
+        return diagnostics
+    return validate
+
+
 def validation_pairs(results):
     expert = results / 'english_blind_verifier/expert_skill_trial'
     routes = base.read(expert / 'routes.json')
@@ -108,12 +123,16 @@ def validation_pairs(results):
 
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    if phase not in ('dev', 'validation') or version not in ('ledger','inline','sections'):
+    if phase not in ('dev', 'validation') or version not in ('ledger','inline','sections','quoted'):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
     settings = base.read(base.DESIGN / 'protocol.json')
-    prompt = (DESIGN / f'{version}.txt').read_text().strip()
+    if version == 'quoted':
+        intro = (DESIGN/'sections.txt').read_text().split('Return one JSON object',1)[0]
+        prompt = intro + (DESIGN/'quoted_output.txt').read_text().strip()
+    else:
+        prompt = (DESIGN / f'{version}.txt').read_text().strip()
     pairs = [*original, *settings['additional_pairs']] if phase == 'dev' else validation_pairs(results)
     ids = list(dict.fromkeys(p['target_id'] for p in pairs))
     if phase == 'validation' and set(ids) & {p['target_id'] for p in original}:
@@ -142,7 +161,7 @@ def prepare(results, study, *, register=False):
     receipt = dict(study=study, order=[list(k) for k in requests],
                    requests=base.digest([[*k,base.digest(v)] for k,v in requests.items()]),
                    designated=base.digest(designated), judge=base.digest(base.judge.contract()),
-                   registration=base.sha(DESIGN / ('sections_registration.md' if version=='sections' else 'registration.md')),
+                   registration=base.sha(DESIGN / (f'{version}_registration.md' if version in ('sections','quoted') else 'registration.md')),
                    protocol=base.sha(base.DESIGN/'protocol.json'),
                    active_roots=sum(len(r['roots']) for r in selected.values()))
     stamp = DESIGN / f'{study}.json'

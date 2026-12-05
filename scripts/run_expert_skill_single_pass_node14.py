@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'validation-ledger', 'validation-inline'))
     args = parser.parse_args()
     node.node()
     results = node.host.HOT / 'results/qwen30b_step_verifier'
@@ -44,7 +44,9 @@ def main():
         with node.service(folder, int(card[0]), out / 'STOP', signature) as url:
             with httpx.Client(trust_env=False) as client:
                 for prepared in pending:
-                    validator_for = study.section_validator if args.study=='dev-sections' else None
+                    validator_for = None
+                    if args.study in ('dev-sections','dev-quoted'):
+                        validator_for = study.section_validator if args.study=='dev-sections' else study.quoted_validator
                     trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client, prepared=prepared,
                                   validator_for=validator_for)
 
