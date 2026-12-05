@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'continuation', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'dev-worked', 'replica-worked', 'dev-counterexample', 'replica-counterexample', 'continuation', 'validation-ledger', 'validation-inline'))
     parser.add_argument('--wait-for-card', action='store_true', help='Wait without opening a GPU service until an authorized card is idle')
     args = parser.parse_args()
     node.node()
@@ -76,7 +76,7 @@ def main():
                     source = study.reuse_source(prepared[0].parent,name) if name else None
                     trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client, prepared=prepared,
                                   validator_for=validator_for, reuse=source)
-                    if name and name.endswith(('-enriched','-worked')):
+                    if name and name.endswith(('-enriched','-worked','-counterexample')):
                         study.record_original_targets(results,name)
                     if args.study=='continuation' and name=='replica-claims' and study.passes_gate(results,name):
                         break

@@ -121,7 +121,8 @@ def next_stage(root, passes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('verify', 'run', 'confirm', 'stage-checkpoint'))
-    parser.add_argument('--study', default='dev-claims', choices=(*STAGES, 'dev-worked', 'replica-worked', 'continuation-node13'))
+    parser.add_argument('--study', default='dev-claims', choices=(*STAGES, 'dev-worked', 'replica-worked',
+                        'dev-counterexample','replica-counterexample','continuation-node13'))
     parser.add_argument('--attempt', default=1, type=int)
     args = parser.parse_args()
     check_host()

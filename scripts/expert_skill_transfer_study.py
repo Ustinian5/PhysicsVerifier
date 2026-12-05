@@ -226,9 +226,9 @@ def historical_examples(results):
 
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    use_claims = version in ('claims','enriched','worked')
+    use_claims = version in ('claims','enriched','worked','counterexample')
     phases = ('dev','replica') if use_claims else ('dev','validation')
-    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched','worked'):
+    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched','worked','counterexample'):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -237,7 +237,7 @@ def prepare(results, study, *, register=False):
         intro = (DESIGN/'sections.txt').read_text().split('Return one JSON object',1)[0]
         prompt = intro + (DESIGN/'quoted_output.txt').read_text().strip()
     else:
-        template = 'claims' if use_claims else version
+        template = 'claims' if version in ('enriched','worked') else version
         prompt = (DESIGN / f'{template}.txt').read_text().strip()
     pairs = [*original, *settings['additional_pairs']] if phase == 'dev' else validation_pairs(results)
     ids = list(dict.fromkeys(p['target_id'] for p in pairs))
@@ -253,7 +253,7 @@ def prepare(results, study, *, register=False):
     visible = {sid:dict(target_submission={k:selected[sid][k] for k in ('question','context','prediction')})
                for sid in ids}
     cards = base.historical_cards(results, pairs, visible)
-    extra_cards, extra_roots = supplemental_cards(results,visible,phase) if version in ('enriched','worked') else ({},{})
+    extra_cards, extra_roots = supplemental_cards(results,visible,phase) if use_claims and version!='claims' else ({},{})
     examples = historical_examples(results) if version == 'worked' else {}
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
@@ -306,22 +306,24 @@ def require_replication_gate(results, study):
         raise ValueError('Development gain did not meet the registered conditions')
     if study=='dev-enriched' and passes_gate(results,'dev-claims') and passes_gate(results,'replica-claims'):
         raise ValueError('First method already met both development gates')
-    if study=='dev-worked':
-        for prior in ('claims','enriched'):
+    if phase=='dev' and version in ('worked','counterexample'):
+        earlier = ('claims','enriched') if version=='worked' else ('claims','enriched','worked')
+        for prior in earlier:
             if passes_gate(results,'dev-'+prior) and passes_gate(results,'replica-'+prior):
                 raise ValueError('An earlier method already met both development gates')
 
 
 def reuse_source(root, name):
     phase, version = name.split('-')
-    ancestors = {'worked':('enriched','claims'), 'enriched':('claims',)}
+    ancestors = {'worked':('enriched','claims'), 'enriched':('claims',),
+                 'counterexample':('worked','enriched','claims')}
     return next((root/f'{phase}-{v}' for v in ancestors.get(version,())
                  if (root/f'{phase}-{v}'/'readout.json').is_file()), None)
 
 
 def record_original_targets(results, study):
     phase, version = study.split('-')
-    if version not in ('enriched','worked'):
+    if version not in ('enriched','worked','counterexample'):
         return
     out = results/'english_blind_verifier'/AREA/study
     score = base.read(out/'readout.json')
