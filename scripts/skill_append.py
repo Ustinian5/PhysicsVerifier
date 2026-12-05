@@ -56,6 +56,8 @@ def request(paper, arm, config, prompt):
     message = body['messages'][1]
     data = json.loads(message['content'])
     data['first_review'] = paper['first']['diagnostics']
+    if 'ordinary' in paper:
+        data['ordinary_review'] = paper['ordinary']
     message['content'] = json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|')
     base.checker.assert_no_control_tokens(body['messages'])
     return body
@@ -87,17 +89,37 @@ def compact(paper):
     return dict(paper,cards=cards)
 
 
+def lock_ordinary(out,papers):
+    prior = out.parent/NAME
+    evidence = read(DESIGN/'results.json')['sha256']
+    for f in ('published.json','merged.json','scoring/first_pass.json','freeze.json'):
+        require(sha(prior/f)==evidence[f],'Ordinary review changed')
+    pub = {x['id']:x for x in read(prior/'published.json') if x['arm']=='empty'}
+    decisions = read(prior/'scoring/decisions.json')
+    for p,expected in zip(papers,read(prior/'merged.json')['empty'],strict=True):
+        row = p['row']
+        sid = row['id']
+        p['ordinary'] = pub[sid]['diagnostics']
+        p['locked'] = dict(p['first'],diagnostics=p['first']['diagnostics']+p['ordinary'])
+        p['votes'] += [decisions[digest([sid,base.judge.lines.messages(row,d)])] for d in p['ordinary']]
+        require(score(row,p['locked'],p['votes'])==expected,'Ordinary decisions changed')
+
+
 def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
-    prompt = (DESIGN/'check.txt').read_text().strip()
+    residual = out.name=='append-residual'
+    if residual:
+        lock_ordinary(out,papers)
+    prompt_file = DESIGN/('residual.txt' if residual else 'check.txt')
+    prompt = prompt_file.read_text().strip()
     jobs = {}
     for i,p in enumerate(papers):
-        if out.name=='append-compact':
+        if residual or out.name=='append-compact':
             p = compact(p)
         for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
             jobs[p['row']['id'],arm] = request(p,arm,cfg,prompt)
-    stamp = dict(bundle=sha(out/'bundle.json'),prompt=sha(DESIGN/'check.txt'),design=sha(DESIGN/'README.md'),
+    stamp = dict(bundle=sha(out/'bundle.json'),prompt=sha(prompt_file),design=sha(DESIGN/'README.md'),
                  judge=digest(base.judge.contract()),config=digest(cfg),jobs=[[s,a,digest(v)] for (s,a),v in jobs.items()])
     registry = DESIGN/'freeze.json'
     if out.name=='append-compact':
@@ -107,6 +129,11 @@ def prepare(out,register=False):
         require(all(old[k]==stamp[k] for k in ('judge','config','prompt','bundle')), 'Changed control')
         require([v for v in old['jobs'] if v[1]=='empty']==[v for v in stamp['jobs'] if v[1]=='empty'],
                 'Empty input drift')
+    if residual:
+        registry = DESIGN/'residual.json'
+        stamp.update(method=sha(DESIGN/'residual.md'),actions=sha(DESIGN/'compact.txt'),
+                     prior=sha(DESIGN/'results.json'))
+        require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
     if register:
         write(registry,stamp)
     require(read(registry)==stamp,'Append registration mismatch')
@@ -176,7 +203,8 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         for arm in ARMS:
             additions = [] if arm=='pure' else extra[sid,arm]['diagnostics']
             votes = p['votes']+[decisions[digest([sid,base.judge.lines.messages(row,d)])] for d in additions]
-            item = dict(p['first'],diagnostics=p['first']['diagnostics']+additions)
+            locked = p.get('locked',p['first'])
+            item = dict(locked,diagnostics=locked['diagnostics']+additions)
             merged[arm].append(score(row,item,votes))
             all_votes[arm].append(votes)
     write(out/'merged.json',merged)
@@ -195,7 +223,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,'append-compact'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,'append-compact','append-residual'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
