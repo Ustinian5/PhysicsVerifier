@@ -78,6 +78,24 @@ def prepare_new_sources(results):
     return out,jobs
 
 
+def prepare_operations(results):
+    blind = results/'english_blind_verifier'
+    out = blind/study.AREA/'operation-author'
+    prompt = (study.DESIGN/'operation_author.txt').read_text().strip()
+    cards = base.read(study.DESIGN/'operation_inputs.json')
+    jobs = {}
+    for signature, card in cards.items():
+        if set(card) != {'title','text'} or base.digest(card)!=signature:
+            raise ValueError('Unexpected historical method')
+        body = dict(model=MODEL, reasoning={'effort':'medium'}, tools=[], stream=True, store=False,
+                    max_output_tokens=8192, instructions=prompt,
+                    input=[dict(role='user',content=json.dumps(card,ensure_ascii=False))])
+        base.transport.immutable(out/'requests'/f'{signature}.json',body)
+        jobs[signature] = dict(source=signature,request=base.digest(body),errors=1)
+    base.transport.immutable(out/'freeze.json',dict(model=MODEL,jobs=jobs,prompt=base.digest(prompt)))
+    return out,jobs
+
+
 def request(out, job, spec, settings):
     body = base.read(out/'requests'/f'{job}.json')
     if base.digest(body) != spec['request']:
@@ -132,10 +150,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run','confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--new-sources', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--new-sources', action='store_true')
+    mode.add_argument('--operations', action='store_true')
     args = parser.parse_args()
     node.check_host()
     prepare_batch = prepare_new_sources if args.new_sources else prepare
+    if args.operations:
+        prepare_batch = prepare_operations
     out, jobs = prepare_batch(node.RUNS/'skill_transfer_inputs')
     def run(folder):
         settings = dotenv_values(base.cohort.PROJECT/'.env',interpolate=False)
