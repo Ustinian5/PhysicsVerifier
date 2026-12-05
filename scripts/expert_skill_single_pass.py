@@ -109,7 +109,7 @@ def readout(details, designated):
                 other_gained_roots=sorted(gained - targeted), other_lost_roots=sorted(lost - targeted))
 
 
-def measure(results, *, endpoint, tokenizer, client, prepared=None):
+def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_for=None):
     """Run inside the project's server supervisor after resource and disconnect checks."""
     if endpoint not in {'http://127.0.0.1:18253/v1', 'http://127.0.0.1:18083/v1'}:
         raise ValueError('Select a registered loopback service')
@@ -125,8 +125,9 @@ def measure(results, *, endpoint, tokenizer, client, prepared=None):
         publication = {}
         for (sid, arm), body in requests.items():
             folder = out / 'checks' / arm / sid
+            validator = validator_for(body) if validator_for else checker.validate_diagnostics
             saved = transport.request_once(out, folder, body['messages'], body['max_tokens'],
-                                           checker.validate_diagnostics, plan, tokenizer, client, available=timeout)
+                                           validator, plan, tokenizer, client, available=timeout)
             if read(folder / 'request.json')['request'] != body:
                 raise ValueError(f'Actual checker input changed: {sid} {arm}')
             failed = saved['status'] == 'content_failure'

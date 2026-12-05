@@ -43,11 +43,52 @@ def requests_for(version, settings, prompt, target, cards):
     body = base.request_body(settings, prompt, target, cards)
     lines = target['prediction'].splitlines(keepends=True)
     methods = [dict(original=c, candidate_lines=candidate_lines(c, lines)) for c in cards] if version == 'inline' else cards
-    payload = dict(question=target['question'], context=target['context'], historical_skills=methods,
-                   numbered_prediction=[[i, line] for i, line in enumerate(lines, 1)])
+    numbered = [[i, line] for i, line in enumerate(lines, 1)]
+    payload = dict(question=target['question'], context=target['context'])
+    if version == 'sections':
+        sections = []
+        segment = []
+        size = 0
+        for entry in numbered:
+            segment.append(entry)
+            size += len(entry[1])
+            if size >= 4000 and entry[1].strip() == '':
+                sections.append(segment)
+                segment, size = [], 0
+        if segment:
+            sections.append(segment)
+        blocks = [dict(section=i, lines=chunk, historical_skills=[]) for i,chunk in enumerate(sections,1)]
+        for card in cards:
+            # Score locally without referring to target annotations or earlier outputs.
+            starts = candidate_lines(card,lines)
+            rank = [sum(1 for n in starts if group[0][0] <= n <= group[-1][0]) for group in sections]
+            blocks[rank.index(max(rank))]['historical_skills'].append(card)
+        payload['sections'] = blocks
+    else:
+        payload.update(historical_skills=methods, numbered_prediction=numbered)
     body['messages'][1]['content'] = json.dumps(payload, ensure_ascii=False).replace('<|', '\\u003c|')
     base.checker.assert_no_control_tokens(body['messages'])
     return body
+
+
+def section_validator(body):
+    blocks = json.loads(body['messages'][1]['content'])['sections']
+    def validate(value):
+        sections = value.get('sections')
+        if not isinstance(sections,list):
+            raise ValueError('Missing section output')
+        out = []
+        for row in sections:
+            n = row['section']
+            if type(n) is not int or not 1 <= n <= len(blocks) or not isinstance(row['diagnostics'],list):
+                raise ValueError('Wrong section or missing diagnosis list')
+            lines = dict(blocks[n-1]['lines'])
+            for d in row['diagnostics']:
+                if type(d['line']) is not int or not lines.get(d['line'],'').strip():
+                    raise ValueError('Evidence line outside its section or blank')
+                out.append(dict(message=d['message'],evidence=dict(quote=lines[d['line']].strip())))
+        return base.checker.validate_diagnostics(dict(diagnostics=out))
+    return validate
 
 
 def validation_pairs(results):
@@ -67,7 +108,7 @@ def validation_pairs(results):
 
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    if phase not in ('dev', 'validation') or version not in ('ledger','inline'):
+    if phase not in ('dev', 'validation') or version not in ('ledger','inline','sections'):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -101,7 +142,8 @@ def prepare(results, study, *, register=False):
     receipt = dict(study=study, order=[list(k) for k in requests],
                    requests=base.digest([[*k,base.digest(v)] for k,v in requests.items()]),
                    designated=base.digest(designated), judge=base.digest(base.judge.contract()),
-                   registration=base.sha(DESIGN / 'registration.md'), protocol=base.sha(base.DESIGN/'protocol.json'),
+                   registration=base.sha(DESIGN / ('sections_registration.md' if version=='sections' else 'registration.md')),
+                   protocol=base.sha(base.DESIGN/'protocol.json'),
                    active_roots=sum(len(r['roots']) for r in selected.values()))
     stamp = DESIGN / f'{study}.json'
     if register:
