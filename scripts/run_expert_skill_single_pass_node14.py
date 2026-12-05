@@ -1,5 +1,6 @@
 """Host the frozen single-pass comparison on one available node14 card."""
 import argparse
+import time
 
 import httpx
 
@@ -12,7 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--wait-for-card', action='store_true', help='Wait without opening a GPU service until an authorized card is idle')
     args = parser.parse_args()
     node.node()
     results = node.host.HOT / 'results/qwen30b_step_verifier'
@@ -37,10 +39,15 @@ def main():
             return
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(node.host.HOT / 'models/gpt-oss-120b', local_files_only=True)
-        snapshot = node.host.resources()
-        eligible = [g for g in snapshot['gpus'] if int(g[0]) in (4, 5, 6, 7)]
-        card = node.host.idle_card(dict(snapshot, gpus=eligible))
-        node.require(card, 'No available node14 card')
+        while True:
+            node.require(not (out / 'STOP').exists(), 'STOP requested')
+            snapshot = node.host.resources()
+            eligible = [g for g in snapshot['gpus'] if int(g[0]) in (4, 5, 6, 7)]
+            card = node.host.idle_card(dict(snapshot, gpus=eligible))
+            if card:
+                break
+            node.require(args.wait_for_card, 'No available node14 card')
+            time.sleep(60)
         with node.service(folder, int(card[0]), out / 'STOP', signature) as url:
             with httpx.Client(trust_env=False) as client:
                 for prepared in pending:

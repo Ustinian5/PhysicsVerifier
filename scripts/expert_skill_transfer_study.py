@@ -17,6 +17,30 @@ def terms(text):
     return {w for w in re.findall(r'[a-z]{3,}', text.lower()) if w not in STOPWORDS}
 
 
+def claim_passages(prediction):
+    """Partition the original text at layout boundaries, retaining full display equations."""
+    passages = []
+    lines = []
+    math_end = None
+    for line in prediction.splitlines(keepends=True):
+        body = line.strip()
+        starts_item = re.match(r'(?:[-*+]\s+|\d+[.)]\s+|#{1,6}\s+)', body)
+        if body and lines and math_end is None and (not lines[-1].strip() or starts_item):
+            passages.append(''.join(lines))
+            lines = []
+        lines.append(line)
+        if math_end:
+            if math_end in body:
+                math_end = None
+        elif '$$' in body and body.count('$$') % 2:
+            math_end = '$$'
+        elif r'\[' in body and r'\]' not in body:
+            math_end = r'\]'
+    if lines:
+        passages.append(''.join(lines))
+    return passages
+
+
 def candidate_lines(card, lines):
     """Select separated text windows using only the original method and visible answer."""
     words = terms(card['text'] + ' ' + card['title'])
@@ -41,6 +65,13 @@ def candidate_lines(card, lines):
 
 def requests_for(version, settings, prompt, target, cards):
     body = base.request_body(settings, prompt, target, cards)
+    if version == 'claims':
+        payload = dict(question=target['question'], context=target['context'],
+                       student_passages=list(enumerate(claim_passages(target['prediction']), 1)),
+                       historical_skills=cards)
+        body['messages'][1]['content'] = json.dumps(payload, ensure_ascii=False).replace('<|', '\\u003c|')
+        base.checker.assert_no_control_tokens(body['messages'])
+        return body
     lines = target['prediction'].splitlines(keepends=True)
     methods = [dict(original=c, candidate_lines=candidate_lines(c, lines)) for c in cards] if version == 'inline' else cards
     numbered = [[i, line] for i, line in enumerate(lines, 1)]
@@ -123,7 +154,8 @@ def validation_pairs(results):
 
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    if phase not in ('dev', 'validation') or version not in ('ledger','inline','sections','quoted'):
+    if (phase not in ('dev', 'validation') or version not in ('ledger','inline','sections','quoted','claims')
+            or (version == 'claims' and phase != 'dev')):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -161,7 +193,7 @@ def prepare(results, study, *, register=False):
     receipt = dict(study=study, order=[list(k) for k in requests],
                    requests=base.digest([[*k,base.digest(v)] for k,v in requests.items()]),
                    designated=base.digest(designated), judge=base.digest(base.judge.contract()),
-                   registration=base.sha(DESIGN / (f'{version}_registration.md' if version in ('sections','quoted') else 'registration.md')),
+                   registration=base.sha(DESIGN / (f'{version}_registration.md' if version in ('sections','quoted','claims') else 'registration.md')),
                    protocol=base.sha(base.DESIGN/'protocol.json'),
                    active_roots=sum(len(r['roots']) for r in selected.values()))
     stamp = DESIGN / f'{study}.json'

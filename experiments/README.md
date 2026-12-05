@@ -2,6 +2,8 @@
 
 当前研究问题与进度见[项目进展](../docs/项目进展.md)。
 
+下一轮在原 6 份开发卷上检验逐项核查。两组逐项阅读相同原答，比较预配处新增命中能否转化为整卷净增益。[协议与晋级条件](skill_transfer/claims_registration.md) · [冻结请求指纹](skill_transfer/dev-claims.json)
+
 ## 扩展题集的单轮验证
 
 2026-12-05。先在原 6 题上比较两种改法，再按预先登记的选择规则，在与开发题隔离的 18 题上只验证一次。两组逐题各独立首检一次。扩展集有 61 个整卷有效错因，其中 18 个已用实收 skill 原文复算确认。扩展题未用于本轮提示开发，其中 12 题参加过更早的专家 skill 实验。这是预配规则的定向验证。[开发与验证约定](skill_transfer/registration.md) · [逐题物理审查](skill_transfer/validation.json)
