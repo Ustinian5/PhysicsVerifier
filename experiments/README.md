@@ -4,7 +4,16 @@
 
 ## 单轮专家 skill 小试
 
-本次只比较同一 120B 首次检查有无预配历史经验。6 份 Qwen3-30B 原答在看本轮结果前冻结。每题两组各独立调用一次，共 12 次检查。3 题配 1 条、3 题配 2 条，共投递 9 次，涉及 6 条不同的原版专家 skill。提示词、配对、顺序和计分已冻结，尚未运行模型。[基础题集与语义审查](skill_single_pass_20261205.json) · [补充配对及复算](skill_single_pass/protocol.json)
+本次只比较同一 120B 首次检查有无预配历史经验。6 份 Qwen3-30B 原答在看本轮结果前冻结。每题两组各独立调用一次，共 12 次检查。3 题配 1 条、3 题配 2 条，共投递 9 次，涉及 6 条不同的原版专家 skill。[基础题集与语义审查](skill_single_pass_20261205.json) · [补充配对及复算](skill_single_pass/protocol.json)
+
+**12 月 5 日实测结果。** 两组各完成 6 份首检，共 11 条诊断接受独立盲裁。纯组整卷 F1 为 41.67%。skill 组只发布 4 条诊断，即使四条各命中一个不同错因，F1 也最多为 2×4/(18+4) = 36.36%，比纯组至少低 5.30 个百分点。
+
+| 组别 | 发布诊断 | 可定位 | 已计命中 / 全部错因 | Precision | Recall | 整卷 F1 | 发布状态 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 纯 120B 首检 | 7 | 6 | 5 / 18 | 83.33% | 27.78% | 41.67% | 通过 |
+| 加专家 skill 首检 | 4 | 3 | 3 / 18 | 100.00% | 16.67% | 28.57% | 暂算，一条裁判行号无效 |
+
+按现有裁决暂算，skill 组低 13.10 个百分点。由于 skill 组盲裁未达冻结验收条件，正式差值未发布。12 份首检均正常完成，已在服务器离线复放计分并核对一致。服务器执行入口为 [run_expert_skill_single_pass_node14.py](../scripts/run_expert_skill_single_pass_node14.py)。[冻结结果](../results/qwen30b_step_verifier/english_blind_verifier/skill_single_pass_20261205/protocol/readout.json) · [首次盲裁及暂算计分](../results/qwen30b_step_verifier/english_blind_verifier/skill_single_pass_20261205/protocol/scoring/first_pass.json)
 
 | 冻结答卷 | skill 支持的具体检查 | 预先核实的错因 |
 | --- | --- | --- |
