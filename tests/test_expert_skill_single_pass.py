@@ -79,3 +79,31 @@ def test_checks_blind_judging_and_replay_use_one_request_per_job(tmp_path, monke
     assert report['scores']['skill']['locatable'] == 2 and report['scores']['pure']['locatable'] == 1
     assert report['paired_f1']['delta_f1_pp'] < 0
     assert report['designated_hits']['pure'] == report['designated_hits']['skill'] == [sid + '/E1']
+
+
+def test_registered_followup_skips_failed_versions_and_stops_at_first_replication(tmp_path):
+    from scripts.run_expert_skill_single_pass_node13 import next_stage
+
+    measured = {}
+    def complete(name, passed):
+        measured[name] = passed
+        root = tmp_path / name
+        root.mkdir(exist_ok=True)
+        (root / 'readout.json').touch()
+
+    assert next_stage(tmp_path, measured.__getitem__) == 'dev-claims'
+    complete('dev-claims', True)
+    assert next_stage(tmp_path, measured.__getitem__) == 'replica-claims'
+    complete('replica-claims', True)
+    assert next_stage(tmp_path, measured.__getitem__) is None
+    complete('replica-claims', False)
+    assert next_stage(tmp_path, measured.__getitem__) == 'dev-enriched'
+    complete('dev-enriched', False)
+    assert next_stage(tmp_path, measured.__getitem__) is None
+    complete('dev-enriched', True)
+    assert next_stage(tmp_path, measured.__getitem__) == 'replica-enriched'
+    complete('replica-enriched', True)
+    assert next_stage(tmp_path, measured.__getitem__) is None
+    complete('dev-claims', False)
+    (tmp_path / 'replica-claims' / 'readout.json').unlink()
+    assert next_stage(tmp_path, measured.__getitem__) is None
