@@ -63,11 +63,11 @@ def request(paper, arm, config, prompt):
     return body
 
 
-def validator(body):
+def validator(body,limit=2):
     passages = dict(json.loads(body['messages'][1]['content'])['student_passages'])
     def validate(obj):
         items = obj.get('additions')
-        if not isinstance(items,list) or len(items)>2:
+        if not isinstance(items,list) or len(items)>limit:
             raise ValueError('Invalid supplement')
         diagnoses = []
         for item in items:
@@ -105,17 +105,43 @@ def lock_ordinary(out,papers):
         require(score(row,p['locked'],p['votes'])==expected,'Ordinary decisions changed')
 
 
+def guide_request(body):
+    data = json.loads(body['messages'][1]['content'])
+    visible = {k:data[k] for k in ('question','context','historical_skills')}
+    messages = [dict(role='system',content=(DESIGN/'derive.txt').read_text().strip()),
+                dict(role='user',content=json.dumps(visible,ensure_ascii=False).replace('<|','\\u003c|'))]
+    base.checker.assert_no_control_tokens(messages)
+    return dict(body,messages=messages)
+
+
+def check_guide(obj):
+    items = obj.get('tests')
+    if not isinstance(items,list) or len(items)>6 or not all(isinstance(x,str) and x.strip() for x in items):
+        raise ValueError('Expected up to six checks')
+    return items
+
+
+def with_guide(body,tests):
+    data = json.loads(body['messages'][1]['content'])
+    del data['historical_skills']
+    data['independent_tests'] = tests
+    messages = [body['messages'][0],dict(role='user',content=json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|'))]
+    base.checker.assert_no_control_tokens(messages)
+    return dict(body,messages=messages)
+
+
 def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
+    derive = out.name=='append-derive'
     residual = out.name=='append-residual'
     if residual:
         lock_ordinary(out,papers)
-    prompt_file = DESIGN/('residual.txt' if residual else 'check.txt')
+    prompt_file = DESIGN/('residual.txt' if residual else 'contrast.txt' if derive else 'check.txt')
     prompt = prompt_file.read_text().strip()
     jobs = {}
     for i,p in enumerate(papers):
-        if residual or out.name=='append-compact':
+        if residual or derive or out.name=='append-compact':
             p = compact(p)
         for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
             jobs[p['row']['id'],arm] = request(p,arm,cfg,prompt)
@@ -133,6 +159,11 @@ def prepare(out,register=False):
         registry = DESIGN/'residual.json'
         stamp.update(method=sha(DESIGN/'residual.md'),actions=sha(DESIGN/'compact.txt'),
                      prior=sha(DESIGN/'results.json'))
+        require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
+    if derive:
+        registry = DESIGN/'derive.json'
+        stamp.update(method=sha(DESIGN/'derive.md'),actions=sha(DESIGN/'compact.txt'),
+                     guides=[[s,a,digest(guide_request(v))] for (s,a),v in jobs.items()])
         require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
     if register:
         write(registry,stamp)
@@ -161,6 +192,21 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
     config.update(api_base=endpoint,online_reference_visible=False,freeze=read(out/'freeze.json'))
     plan = dict(configuration=config,configuration_sha256=digest(config))
     extra = {}
+    derive = out.name=='append-derive'
+    if derive:
+        guided, receipts = {}, []
+        for (sid,arm),body in jobs.items():
+            folder = out/'guides'/arm/sid
+            packet = guide_request(body)
+            require(client is not None or (folder/'result.json').exists(),'Missing saved guide')
+            result = base.transport.request_once(out,folder,packet['messages'],packet['max_tokens'],check_guide,
+                                plan,tokenizer,client,available=config['limits']['request_timeout_seconds'])
+            require(read(folder/'request.json')['request']==packet,'Incorrect guide input')
+            guided[sid,arm] = with_guide(body,result['value'] or [])
+            receipts.append(dict(id=sid,arm=arm,status=result['status'],guide=sha(folder/'result.json'),
+                                 request=digest(guided[sid,arm])))
+        write(out/'guide_receipts.json',receipts)
+        jobs = guided
     for (sid,arm),body in jobs.items():
         folder = out/'checks'/arm/sid
         if out.name=='append-compact' and arm=='empty':
@@ -173,7 +219,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         else:
             plan_used = plan
         require(client is not None or (folder/'result.json').exists(),'Missing saved supplement')
-        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validator(body),
+        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validator(body,3 if derive else 2),
                         plan_used,tokenizer,client,available=config['limits']['request_timeout_seconds'])
         require(read(folder/'request.json')['request']==body,'Incorrect actual input')
         extra[sid,arm] = dict(diagnostics=result['value'] or [],failed=result['status']!='complete',
@@ -223,7 +269,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,'append-compact','append-residual'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,'append-compact','append-residual','append-derive'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
