@@ -135,7 +135,8 @@ def original_check(prior, sid, arm, body):
     raise ValueError('Cycle in prior study receipts')
 
 
-def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_for=None, reuse=None):
+def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_for=None, reuse=None,
+            independent_rows=None):
     """Run inside the project's server supervisor after resource and disconnect checks."""
     if endpoint not in {'http://127.0.0.1:18253/v1', 'http://127.0.0.1:18083/v1'}:
         raise ValueError('Select a registered loopback service')
@@ -147,6 +148,10 @@ def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_fo
         cfg = {name: protocol[name] for name in ('model', 'fixed_harmony_date', 'limits')}
         cfg.update(api_base=endpoint, online_reference_visible=False, freeze=read(out / 'freeze.json'))
         plan = dict(configuration=cfg, configuration_sha256=digest(cfg))
+        if independent_rows is not None:
+            if (digest(independent_rows) != cfg['freeze']['reference_digest']
+                    or [r['id'] for r in independent_rows] != list(designated)):
+                raise ValueError('Independent benchmark differs from frozen coverage')
         timeout = cfg['limits']['request_timeout_seconds']
         publication = {}
         reused = {}
@@ -174,7 +179,9 @@ def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_fo
                                          status=saved['status'], sha256=sha(folder / 'result.json'))
         transport.immutable(out / 'published_checks.json', [
             dict(id=sid, arm=arm, **result) for (sid, arm), result in publication.items()])
-        bench, _ = cohort.benchmark(results / 'aligned_old99/evaluation')
+        bench = independent_rows
+        if bench is None:
+            bench, _ = cohort.benchmark(results / 'aligned_old99/evaluation')
         by_id = {row['id']: row for row in bench}
         rows = [by_id[sid] for sid in designated]
         coverage = dict(evaluated_questions=len(rows), evaluated_active_roots=sum(len(r['gt']) for r in rows))

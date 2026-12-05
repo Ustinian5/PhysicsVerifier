@@ -1,6 +1,7 @@
 import json
 
 import httpx
+import pytest
 
 from rule_framework.verified_resume import read
 from scripts import expert_skill_single_pass as pilot
@@ -22,7 +23,8 @@ def test_skill_bundle_is_the_only_visible_difference():
                                         historical_skills=expected)
 
 
-def test_checks_blind_judging_and_replay_use_one_request_per_job(tmp_path, monkeypatch):
+@pytest.mark.parametrize('fresh', [False, True])
+def test_checks_blind_judging_and_replay_use_one_request_per_job(tmp_path, monkeypatch, fresh):
     rows, examples, _, _ = pilot.judge.controls()
     row, = rows
     sid = row['id']
@@ -30,7 +32,7 @@ def test_checks_blind_judging_and_replay_use_one_request_per_job(tmp_path, monke
     packets = {(sid, arm): pilot.request_body(case, 'Check the solution.', row, cards)
                for arm, cards in [('pure', []), ('skill', [dict(title='Method', text='Check the relation.')])]}
     out = tmp_path / 'pilot'
-    pilot.transport.immutable(out / 'freeze.json', {'test': True})
+    pilot.transport.immutable(out / 'freeze.json', {'test': True, 'reference_digest': pilot.digest(rows)})
     monkeypatch.setattr(pilot, 'prepare', lambda _: (out, packets, {sid: ['E1']}))
     monkeypatch.setattr(pilot.cohort, 'benchmark', lambda _: (rows, {}))
     # Exercise the real transport, on-disk publications and scorer with a synthetic service.
@@ -71,6 +73,12 @@ def test_checks_blind_judging_and_replay_use_one_request_per_job(tmp_path, monke
 
     with httpx.Client(transport=httpx.MockTransport(reply)) as client:
         options = dict(endpoint='http://127.0.0.1:18253/v1', tokenizer=tokenizer, client=client)
+        if fresh:
+            options['independent_rows'] = rows
+            monkeypatch.setattr(pilot.cohort, 'benchmark', lambda _: pytest.fail('Old benchmark in new run'))
+            with pytest.raises(ValueError, match='Independent benchmark'):
+                pilot.measure(tmp_path, **dict(options, independent_rows=[dict(row, roots=[])]))
+            assert not calls
         report = pilot.measure(tmp_path, **options)
         assert pilot.measure(tmp_path, **options) == report
     assert len(calls) == 3
