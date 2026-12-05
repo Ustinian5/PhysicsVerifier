@@ -80,6 +80,8 @@ def main():
                             source = original
                     trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client, prepared=prepared,
                                   validator_for=validator_for, reuse=source)
+                    if name and name.endswith('-enriched'):
+                        study.record_original_targets(results,name)
                     if args.study=='continuation' and name=='replica-claims' and study.passes_gate(results,name):
                         break
 

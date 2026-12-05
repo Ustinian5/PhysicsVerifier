@@ -99,6 +99,7 @@ def main():
                 original = out.parent/args.study.replace('enriched','claims')
                 reuse = original if args.study.endswith('-enriched') and (original/'readout.json').exists() else None
                 base.measure(results, endpoint=endpoint, tokenizer=tokenizer, client=client, prepared=batch, reuse=reuse)
+                study.record_original_targets(results,args.study)
 
     detached(out, args.attempt, signature, run, args.action == 'confirm', check_host=check_host)
 

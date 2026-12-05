@@ -277,6 +277,22 @@ def require_replication_gate(results, study):
         raise ValueError('First method already met both development gates')
 
 
+def record_original_targets(results, study):
+    if not study.endswith('-enriched'):
+        return
+    out = results/'english_blind_verifier'/AREA/study
+    score = base.read(out/'readout.json')
+    original, _, roots = prepare(results,study.replace('enriched','claims'))
+    target = {f'{sid}/{rid}' for sid, ids in roots.items() for rid in ids}
+    receipt = dict(readout=base.sha(out/'readout.json'), original_freeze=base.sha(original/'freeze.json'),
+                   released=score['formal_metrics_released'])
+    if receipt['released']:
+        details = base.read(out/'scoring/details.json')
+        receipt['hits'] = {arm:sorted({m['root_id'] for row in details[arm] for m in row['matches']} & target)
+                           for arm in base.ARMS}
+    base.transport.immutable(out/'original_designated.json',receipt)
+
+
 def choose(results):
     root = results/'english_blind_verifier'/AREA
     measured = {}
