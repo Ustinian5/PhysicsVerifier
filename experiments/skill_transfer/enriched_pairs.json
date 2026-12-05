@@ -1,0 +1,57 @@
+[
+  {
+    "target_id": "cl_113_34159",
+    "root": "E1",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "原答给 A/(3V) 的单位为 s⁻¹。A 是孔的面积，V 为容器体积，故 A/(3V) 是 m⁻¹，只有与有速率量纲的因子组合后才可能得到速率。这条规则直接核对两边单位，与原先的命名常数代回互补。"
+  },
+  {
+    "target_id": "cl_230_153846",
+    "root": "E2",
+    "collection": "source-supplements",
+    "job": "d1f804ce9d773a6d9f2b519e435ea817447f5e42b222814c65d418de4f93b695",
+    "source_error": 2,
+    "source_id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "card_sha256": "183c71541416ab8839100932bfe77e692b731f084aea04fdb6b8c1339cb0041d",
+    "author_result_sha256": "04e650039103df0c12fbfd39f35ce2e3e05023d89250b5173d5e17b9bdcd87d6",
+    "physical_check": "取两球面公切平面，外法向 n 从半球指向小球。两心位移为 (R+r)n，小球心到接触点为 −rn，所以接触点距半球心 R。原答得 R+2r，随后又把半球上的接触点放在 (R+r)n。后文改正了自转力臂，没有改正接触点的绝对位置。"
+  },
+  {
+    "target_id": "cl_230_153846",
+    "root": "E4",
+    "collection": "additional-sources",
+    "job": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+    "source_error": 1,
+    "source_id": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+    "card_sha256": "06a053acaca2d81f7ef69ddc7259ced6cfdc3c8f56e03c9f200e281e14e9574f",
+    "author_result_sha256": "0448c6ee56d6fc2e08460da7a94d681f3ea1c664e080ee30d5c8b6d302bb122d",
+    "physical_check": "取随半球平移且坐标轴不转的系，定长相对位置为 (R+r)(sinθ,cosθ)。按规则对位置两次求导，其径向分量为 −(R+r)θ̇²。按学生自己的加速度相加式回到地面系，再投影水平的 Ẍ 得 Ẍsinθ。其后原答仍用 Ẍcosθ。只使用固定相对原点的运动学，不假设实验室中的半球中心固定。"
+  },
+  {
+    "target_id": "cl_230_153846",
+    "root": "E5",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "原答定义 X=7m/5−m²cos²θ/(M+m)，量纲为质量。它把 m g(1−cosθ) 除以 (R+r)X 时漏掉分子 m，使 θ̇² 的右侧成 kg⁻¹s⁻²。这个少了质量因子的式子随后又代入相对速率。"
+  },
+  {
+    "target_id": "trainphysics_5430",
+    "root": "E3",
+    "collection": "source-supplements",
+    "job": "6b6acfed6e329b7091f9ca6a33e8f08df7ca53d1a16442694b257e0ba10ba32d",
+    "source_error": 3,
+    "source_id": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+    "card_sha256": "aa74011554b1ed65b8b96dc7bc335e437191f38cdfd6be872819df5796e240f7",
+    "author_result_sha256": "65f4e7fbb4266eb7dca1bf0015231b3bc57a29a60b31e113fec338fe03a8605c",
+    "physical_check": "使用历史规则中从一次零速度位置到下一次零速度位置的功–能映射。取下坡为正，返程质量 m，上坡时摩擦力向下，故 (x_A+x_B)k/2=mg(sinθ+μcosθ)。正常卸载时 B 到 A 是题设周期的一段，最后一次在 B 卸载后初态和力完全相同，到达 A 前也没有新的装载。端点映射相同，首段返程必为 L。原答称可能到不了 A，又用未施加周期条件的 x_B 给出最终公式。不用历史例子的自由初值区间。"
+  }
+]

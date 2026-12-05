@@ -32,8 +32,8 @@ def checking_plan(arm, signature):
     return dict(configuration=cfg, configuration_sha256=vr.digest([cfg,signature]))
 
 
-def detached(directory, attempt, signature, action, confirm):
-    b.node.node()
+def detached(directory, attempt, signature, action, confirm, *, check_host=None):
+    (check_host or b.node.node)()
     folder = directory/'attempts'/str(attempt)
     if confirm:
         b.node.confirm(folder,signature)

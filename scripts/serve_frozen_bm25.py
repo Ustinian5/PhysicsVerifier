@@ -54,7 +54,6 @@ def service(folder, gpu, stop_file, signature, *, fixed_date=CHECK_DATE):
     """The caller opens this context only when a verified new request is ready."""
     require(gpu in (4, 5, 6, 7), 'Unexpected stage or GPU')
     node()
-    port = host.PORT
     cfg = vr.read(host.OUT / 'plan.json')['configuration']
     expected = vr.read(host.OUT.parent / 'evaluation/runtime.json')['packages']
     environment = vr.read(host.CONTROL / 'environment.json')
@@ -66,10 +65,19 @@ def service(folder, gpu, stop_file, signature, *, fixed_date=CHECK_DATE):
     if redirect is not None:
         script = use_verified_checkpoint(script, redirect)
     require(fixed_date in (CHECK_DATE, '2026-11-07'), 'Unrecognized verifier service date')
-    date = fixed_date
+    with serve_verified_card(folder, gpu, stop_file, signature, model=cfg['model'], date=fixed_date,
+            script=script, project=host.ROOT, locks=host.HOT/'locks', cache=host.HOT/'cache/gptoss120b',
+            extra_env={'VLLM_MODEL_REDIRECT_PATH':str(redirect)}, proof=proof) as endpoint:
+        yield endpoint
+
+
+@contextmanager
+def serve_verified_card(folder, gpu, stop_file, signature, *, model, date, script, project, locks,
+                        cache, extra_env, proof):
+    port = host.PORT
     url = f'http://127.0.0.1:{port}'
     lock = host.final.base.r.run_lock
-    with lock(host.HOT / f'locks/organization_service_{port}.lock'), lock(host.HOT / f'locks/library_gpu_{gpu}.lock'):
+    with lock(locks / f'organization_service_{port}.lock'), lock(locks / f'library_gpu_{gpu}.lock'):
         while True:
             require(not stop_file.exists(), 'STOP requested')
             snapshot = host.resources()
@@ -80,14 +88,14 @@ def service(folder, gpu, stop_file, signature, *, fixed_date=CHECK_DATE):
             time.sleep(20)
         index, uuid = card
         env = dict(os.environ, STEP_OSS_GPU_INDEX=index, STEP_OSS_GPU_UUID=uuid,
-                   STEP_OSS_RUN_ROOT=str(folder / 'service'), STEP_OSS_CACHE_ROOT=str(host.HOT / 'cache/gptoss120b'),
-                   VLLM_MODEL_REDIRECT_PATH=str(redirect), PV_HARMONY_DATE=date)
+                   STEP_OSS_RUN_ROOT=str(folder / 'service'), STEP_OSS_CACHE_ROOT=str(cache),
+                   PV_HARMONY_DATE=date, **extra_env)
         with (folder / 'service.log').open('ab') as log:
-            proc = subprocess.Popen(['/bin/bash', '-c', script], cwd=host.ROOT, env=env, start_new_session=True,
+            proc = subprocess.Popen(['/bin/bash', '-c', script], cwd=project, env=env, start_new_session=True,
                                     stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         ready = False
         record = dict(pid=proc.pid, start=host.final.base.runtime.process_identity(proc.pid), gpu_uuid=uuid,
-                      gpu_index=index, port=port, preflight=snapshot, model=cfg['model'], fixed_date=date,
+                      gpu_index=index, port=port, preflight=snapshot, model=model, fixed_date=date,
                       weights_receipt_sha256=proof, launcher_sha256=hashlib.sha256(script.encode()).hexdigest(),
                       configuration_sha256=signature)
         try:
@@ -99,7 +107,7 @@ def service(folder, gpu, stop_file, signature, *, fixed_date=CHECK_DATE):
                         try:
                             response = client.get(url + '/v1/models')
                             if response.is_success:
-                                require([m['id'] for m in response.json()['data']] == [cfg['model']],
+                                require([m['id'] for m in response.json()['data']] == [model],
                                         'Unexpected deployed model')
                                 ready = True
                                 break

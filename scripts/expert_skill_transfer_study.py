@@ -152,10 +152,56 @@ def validation_pairs(results):
     return pairs
 
 
+def supplemental_cards(results, visible, phase):
+    materials = {}
+    roots = {}
+    blind = results/'english_blind_verifier'
+    allowed = {r['id'] for r in base.read(blind/'build_scope_audit.json')['source_rows'] if r['disposition']=='full_question'}
+    excluded = base.read(blind/'gold_principle_trial/source_isolation_exclusions.json')
+    screen = base.FamilyScreen([dict(id=sid, **v['target_submission']) for sid,v in visible.items()])
+    pairs_file = 'enriched_pairs.json' if phase=='dev' else 'replica_enriched_pairs.json'
+    available = {p['card_sha256'] for p in base.read(DESIGN/'enriched_pairs.json')}
+    for p in base.read(DESIGN/pairs_file):
+        sid, job = p['target_id'], p['job']
+        if sid not in visible or p['collection'] not in ('source-supplements','additional-sources'):
+            raise ValueError('Unknown target or source collection')
+        folder = blind/AREA/p['collection']
+        path = folder/'cards'/f'{job}.json'
+        record = base.read(path)
+        body = base.read(folder/'requests'/f'{job}.json')
+        spec = base.read(folder/'freeze.json')['jobs'][job]
+        source = record['source']
+        if (base.read(folder/'complete.json')[job] != base.sha(path) or base.sha(path) != p['author_result_sha256']
+                or record['reason'] is not None or record['model'] != body['model'] or body['model'] != 'gpt-6.2-astra'
+                or source != p['source_id'] or source != spec['source'] or source not in allowed or source in excluded
+                or base.digest(body) != record['request'] or record['request'] != spec['request']):
+            raise ValueError('Historical skill lineage changed')
+        sub = json.loads(body['input'][0]['content'])['historical_record']['historical_submission']
+        if screen.matches(dict(id=source,question=sub['question'],context=sub.get('Background from the construction problem source',''),
+                prediction=''.join(x['text'] for x in sub['prediction_lines']),
+                answer='\n'.join(sub['Official exam reference answer for the current problem']))):
+            raise ValueError('Historical skill source overlaps a target family')
+        receipts = [f for f in (folder/'responses'/job).glob('*.json') if base.sha(f) == record['receipt']]
+        raw, = receipts
+        response = base.read(raw)['response']
+        content = ''.join(p['text'] for item in response['output'] if item.get('type')=='message'
+                          for p in item['content'] if p.get('type')=='output_text')
+        if (response['model'] != record['model'] or response['status'] != 'completed'
+                or base.checker.parse_json(content)['skills'] != record['skills']):
+            raise ValueError('Expert output differs from the original response')
+        chosen, = [c for c in record['skills'] if c['source_error'] == p['source_error']]
+        card = {k:chosen[k] for k in ('title','text')}
+        if base.digest(card) != p['card_sha256'] or p['card_sha256'] not in available:
+            raise ValueError('Changed supplemental skill')
+        materials.setdefault(sid,{})[base.digest(card)] = card
+        roots.setdefault(sid,set()).add(p['root'])
+    return materials, roots
+
+
 def prepare(results, study, *, register=False):
     phase, version = study.split('-')
-    if (phase not in ('dev', 'validation') or version not in ('ledger','inline','sections','quoted','claims')
-            or (version == 'claims' and phase != 'dev')):
+    phases = ('dev','replica') if version in ('claims','enriched') else ('dev','validation')
+    if phase not in phases or version not in ('ledger','inline','sections','quoted','claims','enriched'):
         raise ValueError('Unknown study')
     base.cohort.materialize(results)
     original = base.read(base.cohort.REGISTER)['pairs']
@@ -164,14 +210,15 @@ def prepare(results, study, *, register=False):
         intro = (DESIGN/'sections.txt').read_text().split('Return one JSON object',1)[0]
         prompt = intro + (DESIGN/'quoted_output.txt').read_text().strip()
     else:
-        prompt = (DESIGN / f'{version}.txt').read_text().strip()
+        template = 'claims' if version == 'enriched' else version
+        prompt = (DESIGN / f'{template}.txt').read_text().strip()
     pairs = [*original, *settings['additional_pairs']] if phase == 'dev' else validation_pairs(results)
     ids = list(dict.fromkeys(p['target_id'] for p in pairs))
-    if phase == 'validation' and set(ids) & {p['target_id'] for p in original}:
+    if phase != 'dev' and set(ids) & {p['target_id'] for p in original}:
         raise ValueError('Development question in validation set')
     rows, _ = base.cohort.benchmark(results / 'aligned_old99/evaluation')
     selected = {r['id']:r for r in rows if r['id'] in ids}
-    if phase == 'validation':
+    if phase != 'dev':
         development_ids = {p['target_id'] for p in original}
         screen = base.FamilyScreen([r for r in rows if r['id'] in development_ids])
         if any(screen.matches(row) for row in selected.values()):
@@ -179,21 +226,23 @@ def prepare(results, study, *, register=False):
     visible = {sid:dict(target_submission={k:selected[sid][k] for k in ('question','context','prediction')})
                for sid in ids}
     cards = base.historical_cards(results, pairs, visible)
+    extra_cards, extra_roots = supplemental_cards(results,visible,phase) if version == 'enriched' else ({},{})
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
         paired = [p for p in pairs if p['target_id'] == sid]
         jobs = sorted({p['skill_job'] for p in paired})
-        designated[sid] = sorted({p['designated_root'] for p in paired})
+        designated[sid] = sorted({p['designated_root'] for p in paired} | extra_roots.get(sid,set()))
         if not set(designated[sid]) <= {r['root_id'] for r in selected[sid]['roots']}:
             raise ValueError(f'Unknown active root on {sid}')
         for arm in (base.ARMS if i%2 == 0 else reversed(base.ARMS)):
-            requests[sid,arm] = requests_for(version, settings, prompt, visible[sid]['target_submission'],
-                                            [cards[j] for j in jobs] if arm == 'skill' else [])
+            sent = [cards[j] for j in jobs] + list(extra_cards.get(sid,{}).values()) if arm == 'skill' else []
+            requests[sid,arm] = requests_for('claims' if version=='enriched' else version, settings, prompt,
+                                            visible[sid]['target_submission'],sent)
     out = results / 'english_blind_verifier' / AREA / study
     receipt = dict(study=study, order=[list(k) for k in requests],
                    requests=base.digest([[*k,base.digest(v)] for k,v in requests.items()]),
                    designated=base.digest(designated), judge=base.digest(base.judge.contract()),
-                   registration=base.sha(DESIGN / (f'{version}_registration.md' if version in ('sections','quoted','claims') else 'registration.md')),
+                   registration=base.sha(DESIGN / (f'{version}_registration.md' if version in ('sections','quoted','claims','enriched') else 'registration.md')),
                    protocol=base.sha(base.DESIGN/'protocol.json'),
                    active_roots=sum(len(r['roots']) for r in selected.values()))
     stamp = DESIGN / f'{study}.json'
@@ -205,6 +254,27 @@ def prepare(results, study, *, register=False):
         base.transport.immutable(out/'requests'/arm/f'{sid}.json',body)
     base.transport.immutable(out/'freeze.json',receipt)
     return out,requests,designated
+
+
+def passes_gate(results, study):
+    blind = results/'english_blind_verifier'
+    score = base.read(blind/AREA/study/'readout.json')
+    if not score['formal_metrics_released']:
+        return False
+    original = blind/base.cohort.REGISTER.stem/'protocol' if study.startswith('dev-') else blind/AREA/'validation-inline'
+    reference = base.read(original/'readout.json')['scores']['pure']
+    hit = score['designated_hits']
+    return (score['paired_f1']['delta_f1_pp'] >= 5 - 1e-10 and len(hit['skill']) > len(hit['pure'])
+            and len(score['other_gained_roots']) >= len(score['other_lost_roots'])
+            and score['scores']['skill']['f1'] >= reference['f1'])
+
+
+def require_replication_gate(results, study):
+    phase, version = study.split('-')
+    if phase == 'replica' and not passes_gate(results,'dev-'+version):
+        raise ValueError('Development gain did not meet the registered conditions')
+    if study=='dev-enriched' and passes_gate(results,'dev-claims') and passes_gate(results,'replica-claims'):
+        raise ValueError('First method already met both development gates')
 
 
 def choose(results):

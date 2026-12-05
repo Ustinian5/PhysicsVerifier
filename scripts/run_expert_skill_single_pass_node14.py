@@ -13,7 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
-    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'validation-ledger', 'validation-inline'))
+    parser.add_argument('--study', choices=('development', 'dev-sections', 'dev-quoted', 'dev-claims', 'dev-enriched', 'replica-claims', 'replica-enriched', 'continuation', 'validation-ledger', 'validation-inline'))
     parser.add_argument('--wait-for-card', action='store_true', help='Wait without opening a GPU service until an authorized card is idle')
     args = parser.parse_args()
     node.node()
@@ -22,9 +22,13 @@ def main():
         from scripts import expert_skill_transfer_study as study
         if args.study.startswith('validation-') and args.study != 'validation-' + study.choose(results):
             raise ValueError('Validation is reserved for the prespecified development winner')
-        names = ('dev-ledger', 'dev-inline') if args.study == 'development' else (args.study,)
+        suites = {'development':('dev-ledger','dev-inline'), 'continuation':('replica-claims','dev-enriched')}
+        names = suites.get(args.study,(args.study,))
+        if args.study != 'continuation':
+            for name in names:
+                study.require_replication_gate(results, name)
         batches = [study.prepare(results, name) for name in names]
-        out = batches[0][0].parent / 'development' if len(names)>1 else batches[0][0]
+        out = batches[0][0].parent / args.study if len(names)>1 else batches[0][0]
         if len(names)>1:
             trial.transport.immutable(out/'freeze.json', {name:trial.sha(batch[0]/'freeze.json')
                                                         for name,batch in zip(names,batches)})
@@ -34,7 +38,21 @@ def main():
     signature = trial.sha(out / 'freeze.json')
 
     def run(folder):
-        pending = [batch for batch in batches if not ((batch[0] if batch else out)/'readout.json').is_file()]
+        selected = batches
+        if args.study == 'continuation':
+            prior = out.parent/'dev-claims'
+            while not ((prior/'readout.json').is_file() and any(
+                    (p.parent/'release.json').is_file() and trial.read(p)['code']==0
+                    for p in (prior/'attempts').glob('*/exit.json'))):
+                node.require(not (out/'STOP').exists(), 'STOP requested')
+                time.sleep(30)
+            passed = study.passes_gate(results,'dev-claims')
+            trial.transport.immutable(out/'selection.json',dict(prior=trial.sha(prior/'readout.json'),
+                    next='replica-claims' if passed else 'dev-enriched'))
+            selected = batches if passed else batches[1:]
+        pending = [batch for batch in selected if not ((batch[0] if batch else out)/'readout.json').is_file()]
+        if args.study=='continuation' and (out.parent/'replica-claims/readout.json').exists() and study.passes_gate(results,'replica-claims'):
+            return
         if not pending:
             return
         from transformers import AutoTokenizer
@@ -51,11 +69,19 @@ def main():
         with node.service(folder, int(card[0]), out / 'STOP', signature) as url:
             with httpx.Client(trust_env=False) as client:
                 for prepared in pending:
+                    name = prepared[0].name if prepared else None
                     validator_for = None
-                    if args.study in ('dev-sections','dev-quoted'):
-                        validator_for = study.section_validator if args.study=='dev-sections' else study.quoted_validator
+                    if name in ('dev-sections','dev-quoted'):
+                        validator_for = study.section_validator if name=='dev-sections' else study.quoted_validator
+                    source = None
+                    if name in ('dev-enriched','replica-enriched'):
+                        original = prepared[0].parent/name.replace('enriched','claims')
+                        if (original/'readout.json').exists():
+                            source = original
                     trial.measure(results, endpoint=url, tokenizer=tokenizer, client=client, prepared=prepared,
-                                  validator_for=validator_for)
+                                  validator_for=validator_for, reuse=source)
+                    if args.study=='continuation' and name=='replica-claims' and study.passes_gate(results,name):
+                        break
 
     detached(out, args.attempt, signature, run, args.action == 'confirm')
 

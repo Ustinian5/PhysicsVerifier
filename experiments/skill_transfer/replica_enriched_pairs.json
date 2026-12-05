@@ -1,0 +1,79 @@
+[
+  {
+    "target_id": "cl_116_37539",
+    "root": "E1",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "末尾盒中的临界条件左边 ℓ² 为 M²L⁴/T²，右边 G²M²m/c² 为 ML⁴/T²，少一因子行星质量 m。在圆轨道的二次式中修正这同一质量因子后，判别式变为 ℓ²>12G²M²m²/c²。"
+  },
+  {
+    "target_id": "cl_116_37539",
+    "root": "E2",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "直接代入 [G]=L³/(MT²)，GMm 的单位是 ML³/T²，原答说成 L³/T²。故 ℓ²/(GMm) 的单位为 ML，原答错作 M²L，随后又将该量作末式的长度前因子。"
+  },
+  {
+    "target_id": "cl_116_37539",
+    "root": "E4",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "ℓ²/(GMm²c²) 的单位为 T²/L，原答称其无量纲。检查不依赖选用哪一套单位或某个参考答案。"
+  },
+  {
+    "target_id": "cl_175_98235",
+    "root": "E4",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "原答保留的精确扭矩表达式在 1 后减去有速率平方单位的量。其速度合成分母 1±uv/c² 已经无量纲；外层须再除 c²。最后报告低速式，没有修复这条精确推导。"
+  },
+  {
+    "target_id": "trainphysics_2286",
+    "root": "E3",
+    "collection": "additional-sources",
+    "job": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "source_error": 3,
+    "source_id": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3",
+    "card_sha256": "fe47889afbfcb6677b337737bda7a31d67b91efc597fe0789f531ac643347cda",
+    "author_result_sha256": "72241364dd3eb257c87c39f26af0c56a6fdf82339fba7d788b089b794a81ea54",
+    "physical_check": "原答化简前括号 sin(ω₀t)/ω₀−t 两项都是时间，化简后将第一项改为 sin(ω₀t)/ω₀²，成为时间平方减时间。随后 y 的正弦项保留这个多余的时间因子。"
+  },
+  {
+    "target_id": "trainphysics_7865",
+    "root": "E3",
+    "collection": "source-supplements",
+    "job": "d1f804ce9d773a6d9f2b519e435ea817447f5e42b222814c65d418de4f93b695",
+    "source_error": 2,
+    "source_id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "card_sha256": "183c71541416ab8839100932bfe77e692b731f084aea04fdb6b8c1339cb0041d",
+    "author_result_sha256": "04e650039103df0c12fbfd39f35ce2e3e05023d89250b5173d5e17b9bdcd87d6",
+    "physical_check": "取球碗触点公切面。碗上的接触点在从 O 经球心 C 向外的射线上，球心到触点半径向外，故由规则 −r n 得碗面指向球内的法向为 (O−C)/(R−r)。原答在后面的水平力平衡中仍令碗的法向向外。"
+  },
+  {
+    "target_id": "trainphysics_7865",
+    "root": "E4",
+    "collection": "source-supplements",
+    "job": "d1f804ce9d773a6d9f2b519e435ea817447f5e42b222814c65d418de4f93b695",
+    "source_error": 2,
+    "source_id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "card_sha256": "183c71541416ab8839100932bfe77e692b731f084aea04fdb6b8c1339cb0041d",
+    "author_result_sha256": "04e650039103df0c12fbfd39f35ce2e3e05023d89250b5173d5e17b9bdcd87d6",
+    "physical_check": "从球 1 的球心到两球接触点的半径沿 C₁ 到 C₂，故同一规则的面向球 1 的法向与之相反，沿 C₂ 到 C₁。原答及其后面对右球的分力式把左球的排斥力指向左侧。"
+  }
+]

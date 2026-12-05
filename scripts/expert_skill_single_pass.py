@@ -1,6 +1,7 @@
 """Prepare the two-arm pilot offline; measure() is the entry point for a detached server runner."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 from rule_framework.organization_followup import FamilyScreen
@@ -109,7 +110,7 @@ def readout(details, designated):
                 other_gained_roots=sorted(gained - targeted), other_lost_roots=sorted(lost - targeted))
 
 
-def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_for=None):
+def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_for=None, reuse=None):
     """Run inside the project's server supervisor after resource and disconnect checks."""
     if endpoint not in {'http://127.0.0.1:18253/v1', 'http://127.0.0.1:18083/v1'}:
         raise ValueError('Select a registered loopback service')
@@ -123,11 +124,23 @@ def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_fo
         plan = dict(configuration=cfg, configuration_sha256=digest(cfg))
         timeout = cfg['limits']['request_timeout_seconds']
         publication = {}
+        reused = {}
+        if reuse:
+            if not (reuse/'readout.json').is_file() or read(reuse/'blind_judge/protocol.json') != judge.contract():
+                raise ValueError('Prior paired check is unfinished or used another judge')
+            old_cfg = dict(cfg, freeze=read(reuse/'freeze.json'))
+            old_plan = dict(configuration=old_cfg, configuration_sha256=digest(old_cfg))
         for (sid, arm), body in requests.items():
             folder = out / 'checks' / arm / sid
             validator = validator_for(body) if validator_for else checker.validate_diagnostics
-            saved = transport.request_once(out, folder, body['messages'], body['max_tokens'],
-                                           validator, plan, tokenizer, client, available=timeout)
+            if reuse and read(reuse/'requests'/arm/f'{sid}.json') == body:
+                folder = reuse/'checks'/arm/sid
+                saved = transport.saved_request(folder, body['messages'], body['max_tokens'], validator,
+                                                old_plan, available=timeout)
+                reused[sid,arm] = sha(folder/'result.json')
+            else:
+                saved = transport.request_once(out, folder, body['messages'], body['max_tokens'],
+                                               validator, plan, tokenizer, client, available=timeout)
             if read(folder / 'request.json')['request'] != body:
                 raise ValueError(f'Actual checker input changed: {sid} {arm}')
             failed = saved['status'] == 'content_failure'
@@ -142,7 +155,23 @@ def measure(results, *, endpoint, tokenizer, client, prepared=None, validator_fo
         source = dict(arms=list(ARMS), freeze_sha256=sha(out / 'freeze.json'),
                       checks_sha256=sha(out / 'published_checks.json'))
         scores = out / 'scoring'
-        first = judge.evaluate(scores, (rows, publication, coverage, source), out / 'blind_judge',
+        data = (rows, publication, coverage, source)
+        if reuse:
+            _, _, jobs = judge.bind(scores, data, out/'blind_judge')
+            cached = []
+            for key in jobs:
+                original = reuse/'blind_judge/judgments'/key
+                if (original/'result.json').is_file():
+                    link = out/'blind_judge/judgments'/key
+                    if not link.exists():
+                        link.parent.mkdir(parents=True,exist_ok=True)
+                        link.symlink_to(os.path.relpath(original,link.parent),target_is_directory=True)
+                    if link.resolve() != original.resolve():
+                        raise ValueError('Different prior blind decision for the same input')
+                    cached.append(key)
+            transport.immutable(out/'reuse.json',dict(prior=reuse.name, prior_readout=sha(reuse/'readout.json'),
+                    checks=[dict(id=sid,arm=arm,sha256=v) for (sid,arm),v in reused.items()], blind_jobs=sorted(cached)))
+        first = judge.evaluate(scores, data, out / 'blind_judge',
                                endpoint=endpoint, client=client, tokenizer=tokenizer)
         result = assess(first)
         if result['formal_metrics_released']:

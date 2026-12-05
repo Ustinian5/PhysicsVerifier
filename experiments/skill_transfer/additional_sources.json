@@ -1,0 +1,18 @@
+{
+  "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3": {
+    "review_file": "author_reviews/26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3.json",
+    "review_sha256": "dfd6eb13d74f62b70f2ed1b8403d8dd79251cb59c4056547980014998085fe1f"
+  },
+  "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb": {
+    "review_file": "archived_source_reviews_reserves.json",
+    "review_sha256": "dc392f50929f3cf65adcb8c6b3bb633ccfb976c48ad12cbb30c55a07d0895c8a"
+  },
+  "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635": {
+    "review_file": "archived_source_reviews.json",
+    "review_sha256": "1400a02605a4a921b04eb9145d03a9ddcdd78d8b9e3fb0fbc77d76553f4b9797"
+  },
+  "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807": {
+    "review_file": "author_reviews/abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.json",
+    "review_sha256": "67e1ddecbba0e6524038c7a3011bec0f403910079c47c88f43f1f22a25bba22a"
+  }
+}
