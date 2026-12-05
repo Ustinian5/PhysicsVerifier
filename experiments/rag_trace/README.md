@@ -35,8 +35,24 @@
 
 因此，4 次自报采用中，3 次重验首检，1 次与无材料补检找到同一个新错因。模型写出的应用记录只说明它能给出相应证据，无法单凭自报证明案例改变了判断。
 
+## 120B 实测
+
+2026-12-05 在 node14 完成同一 6 题，首检沿用纯组，GPT-OSS-120B medium 各补检一次。12 次补检、6 条新增诊断盲裁。两组均保留首检。案例组独有补漏 0，无案例组独有 1 个，后者正确发现同一半盒相邻两轨之间有两次加速。两组都获分的导体球 E1 都在讨论自能，未指出有限点电荷的极化问题，仍有误判嫌疑。[逐题记录指纹与新增根因](pilot_result.json)
+
+6 份实收请求都含预配案例。下面根据历史原句、当前答卷与外显验算复核，不能据此断言模型的内部思考过程。
+
+| 答卷 | 120B 报告 | 核读结果 |
+| --- | --- | --- |
+| 斜面弹簧 | 采用 | 套用历史题左转折点，忽略本卷第 474、480 行已区分首段和后续运动。首检也已质疑累计耗散。 |
+| 玻璃球 | 采用 | 正确迁移摩擦力臂，但只核对了第 428 行的力方向，漏查第 529 行“力矩自动为零”。首检未报该错。 |
+| 回旋加速器 | 跳过 | 没有给出跳过理由或验算。 |
+| 日地转移 | 跳过 | 只排除了历史题同一乘法，没核对本题第 423 行的实际算术。 |
+| 足球、导体球 | 报告未提供 | 两卷均已收到案例，没有可核实的案例应用。导体球与无案例组重复。 |
+
+原盲裁合并整卷 F1 为首检 43.90%、无案例补检 48.89%、专家 RAG 补检 47.62%。小样本仅检查流程，不用于推断总体优劣。
+
 ## 复现
 
-在项目 conda 环境运行 `python -m scripts.rag_evidence_audit prepare` 回放旧实验、构造匿名复核输入。`python -m scripts.rag_trace prepare` 构造 120B 双组补检输入，加 `--demo` 构造专家模型的流程试跑输入。原件位于 `results/qwen30b_step_verifier/english_blind_verifier/single_pass_expert_rag/audit_only/`，新增证据位于同级 `rag_trace_20261205/`。其下 `audit/decisions` 与 `audit/freeze.json` 可按匿名编号查每条理由和组别，`demo/records` 每题有一份 empty 和一份 rag，`pilot` 仅有准备好的输入。
+在项目 conda 环境运行 `python -m scripts.rag_evidence_audit prepare` 回放旧实验、构造匿名复核输入。`python -m scripts.rag_trace prepare` 构造 120B 双组补检输入，加 `--demo` 构造专家模型的流程试跑输入。原件位于 `results/qwen30b_step_verifier/english_blind_verifier/single_pass_expert_rag/audit_only/`，新增证据位于同级 `rag_trace_20261205/`。其下 `audit/decisions` 与 `audit/freeze.json` 可按匿名编号查每条理由和组别，`demo/records` 每题有一份 empty 和一份 rag，`pilot` 保存 120B 实测的记录、盲裁、合并结果与回放回执。
 
 服务器按项目断连验收约定，在 tmux 中将 prepare 换为 run 并传入新的 `--attempt N`，退出原连接后另行执行同模块 confirm 和同一序号、同一模式。复核及演示用 node13 的项目接口，120B 用节点内的独立服务。已有响应从原件读回，输入漂移或在途记录不完整时停止。复核模型部分响应只给出数组，离线补回外层 items 键，未改变任何条目。
