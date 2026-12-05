@@ -1,0 +1,33 @@
+{
+  "selection_sha256": "a52ad9cd6f551b56b388e40b71792c4abc83afbf4afa1255f8a0c59e55713659",
+  "model": "/slow_share/jinjianhan/models/gpt-oss-120b",
+  "fixed_harmony_date": "2026-11-03",
+  "max_tokens": 16384,
+  "limits": {"context_window": 131072, "request_timeout_seconds": 1200},
+  "additional_pairs": [
+    {
+      "target_id": "cl_210_133157",
+      "designated_root": "E2",
+      "skill_job": "6b6acfed6e329b7091f9ca6a33e8f08df7ca53d1a16442694b257e0ba10ba32d",
+      "skill_sha256": "89cac57fabe583b014ce6ecbd0e9975e042dab6647b48c7572138bd379a3ee88",
+      "source_id": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+      "physical_check": "历史规则要求用受力平衡求实际静摩擦。黏着期间板匀速，块的加速度为零，−kx+f_s=0。按原答的坐标 x<0 时弹力向右、摩擦向左；原答在专门讨论负位移时却令摩擦向右。后文没有纠正这处分支；其静摩擦大小上限仍正确。与原配规则所验的初速度不满足黏着条件 E3 是两处独立错误。"
+    },
+    {
+      "target_id": "trainphysics_2971",
+      "designated_root": "E1",
+      "skill_job": "0eab87f34ee1c3850c8d7b3e9997dc87d47bf87a8344273da32aabd872583659",
+      "skill_sha256": "4ce28c555b248085c347cca1141f43233e556315bf5e5041fde8757a5510fe5c",
+      "source_id": "8a66a6276cd9d1a4d2d9b140eb539f93f389c64c5a11913ec99a66c4065c72b9",
+      "physical_check": "历史规则中接触中心距等于两半径之和，同样适用于球的过球心截面。第一次正碰偏心距为零，若被撞球球心在原点，沿 +x 入射球在首次接触处的球心就是 (−2r,0)。原答把两球心设在同一原点；后文虽提到有限半径，仍从重合的球心计算整周再碰。与原配弧线规则是对同一 E1 的互补证据，只记一次。"
+    },
+    {
+      "target_id": "trainphysics_5430",
+      "designated_root": "E1",
+      "skill_job": "211fde7bbe3de94f08bcc96304eed8bae9d74af4f7716fa1809f2cd0ba2b9160",
+      "skill_sha256": "8de26da7c30cd1b33afce3e2e6364557213637789214ec0f3c77581e23d7499d",
+      "source_id": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+      "physical_check": "从静止的 A 到静止的 B，按历史规则计算整段负摩擦功 −μ(m+M)gL cosθ 并核对能量平衡，得到 ΔUs+ΔUg=Wf。原答虽然算对 Wf 和路径长度，却写 0=ΔUs+ΔUg+Wf，使弹能增加量随摩擦增大。后文口头提到正确能量定理，返程方程和最终代换仍用错号。旧索引把此规则配到 E2；复算支持 E1。原配静摩擦规则另验永久静止条件 E2。"
+    }
+  ]
+}
