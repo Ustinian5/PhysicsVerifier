@@ -297,6 +297,10 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         extra[sid,arm] = dict(diagnostics=kept,failed=result['status']!='complete',
                               sha256=sha(folder/'result.json'),status=result['status'])
     write(out/'published.json',[dict(id=s,arm=a,**v) for (s,a),v in extra.items()])
+    # Empty candidate lists have no model receipt. Bind the sealed empty list itself.
+    for item in extra.values():
+        if item['status']=='no_candidates':
+            item['sha256'] = digest(item['diagnostics'])
     rows = [p['row'] for p in papers]
     coverage = dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
     data = (rows,extra,coverage,dict(arms=list(ARMS[1:]),published=sha(out/'published.json')))
@@ -361,4 +365,12 @@ if __name__=='__main__':
         prepare(out,True)
     else:
         batch = prepare(out)
-        trial.serve_batch(args,out,lambda *args:measure(out,*batch,*args),on13,check)
+        if args.version=='append-screen' and (out/'published.json').is_file():
+            def rescore(folder):
+                endpoint = 'http://127.0.0.1:'+('18253' if on13 else '18083')+'/v1'
+                result = measure(out,*batch,endpoint)
+                require(result==measure(out,*batch,endpoint),'Evidence replay mismatch')
+                write(folder/'replay.json',dict(result=sha(out/'readout.json'),freeze=sha(out/'freeze.json')))
+            trial.detached(out,args.attempt,sha(out/'freeze.json'),rescore,args.action=='confirm',check_host=check)
+        else:
+            trial.serve_batch(args,out,lambda *args:measure(out,*batch,*args),on13,check)
