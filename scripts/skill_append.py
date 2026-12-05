@@ -1,0 +1,168 @@
+"""Lock the original pure review, audit omissions and score both matched supplements."""
+import argparse
+import json
+import socket
+from scripts import replicate_expert_skill as trial
+
+base, study = trial.base, trial.study
+read, write, sha, digest, require = trial.read, trial.write, trial.sha, trial.digest, trial.require
+DESIGN = study.DESIGN.parent/'skill_append'
+NAME = 'append-v1'
+ARMS = ('pure','empty','skill')
+
+
+def bind(results, out):
+    papers = []
+    old_rows = {r['id']:r for r in base.cohort.benchmark(results/'aligned_old99/evaluation')[0]}
+    for panel in (trial.NAME,'pooled-operations'):
+        old = out.parent/panel
+        if panel==trial.NAME:
+            _, rows = trial.prepare(old)
+            registry = read(study.DESIGN/'fresh_result.json')['files']
+        else:
+            rows = [old_rows[sid] for sid,_ in read(old/'freeze.json')['order'][::2]]
+            registry = read(study.DESIGN/'selection.json')['studies'][panel]['files']
+        for file in ('freeze.json','published_checks.json','scoring/details.json','scoring/first_pass.json','readout.json'):
+            require(sha(old/file)==registry[file], 'Changed historical data: '+file)
+        pub = {p['id']:p for p in read(old/'published_checks.json') if p['arm']=='pure'}
+        decisions = read(old/'scoring/decisions.json')
+        actual = read(old/'scoring/details.json')['pure']
+        hashes = []
+        for sid,arm in read(old/'freeze.json')['order']:
+            body = read(old/'requests'/arm/(sid+'.json'))
+            hashes.append([sid,arm,digest(body)])
+        require(digest(hashes)==read(old/'freeze.json')['requests'],'Changed historical requests')
+        for row,expected in zip(rows,actual,strict=True):
+            sid = row['id']
+            body = read(old/'requests/skill'/(sid+'.json'))
+            payload = json.loads(body['messages'][1]['content'])
+            first = pub[sid]
+            votes = [decisions[digest([sid,base.judge.lines.messages(row,d)])] for d in first['diagnostics']]
+            require(score(row,first,votes)==expected,'Changed pure score')
+            papers.append(dict(row=row,first=first,votes=votes,cards=payload['historical_skills'],panel=panel))
+    require(len(papers)==len({p['row']['id'] for p in papers})==33,'Invalid panel coverage')
+    write(out/'bundle.json',papers)
+
+
+def score(row, item, votes):
+    return base.judge.reuse.location.score_row(row,item,[v['effective_decision'] for v in votes],
+                                               [v['span'] for v in votes])
+
+
+def request(paper, arm, config, prompt):
+    row = paper['row']
+    history = paper['cards'] if arm=='skill' else []
+    body = study.requests_for('claims',config,prompt,row,history)
+    message = body['messages'][1]
+    data = json.loads(message['content'])
+    data['first_review'] = paper['first']['diagnostics']
+    message['content'] = json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|')
+    base.checker.assert_no_control_tokens(body['messages'])
+    return body
+
+
+def validator(body):
+    passages = dict(json.loads(body['messages'][1]['content'])['student_passages'])
+    def validate(obj):
+        items = obj.get('additions')
+        if not isinstance(items,list) or len(items)>2:
+            raise ValueError('Invalid supplement')
+        diagnoses = []
+        for item in items:
+            if not isinstance(item,dict) or type(item.get('passage')) is not int or item['passage'] not in passages:
+                raise ValueError('Invalid passage')
+            diagnoses.append(dict(message=item.get('message'),evidence=dict(quote=passages[item['passage']].strip())))
+        return base.checker.validate_diagnostics(dict(diagnostics=diagnoses))
+    return validate
+
+
+def prepare(out,register=False):
+    papers = read(out/'bundle.json')
+    cfg = read(base.DESIGN/'protocol.json')
+    prompt = (DESIGN/'check.txt').read_text().strip()
+    jobs = {}
+    for i,p in enumerate(papers):
+        for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
+            jobs[p['row']['id'],arm] = request(p,arm,cfg,prompt)
+    stamp = dict(bundle=sha(out/'bundle.json'),prompt=sha(DESIGN/'check.txt'),design=sha(DESIGN/'README.md'),
+                 judge=digest(base.judge.contract()),config=digest(cfg),jobs=[[s,a,digest(v)] for (s,a),v in jobs.items()])
+    if register:
+        write(DESIGN/'freeze.json',stamp)
+    require(read(DESIGN/'freeze.json')==stamp,'Append registration mismatch')
+    write(out/'freeze.json',stamp)
+    return papers,jobs
+
+
+def summary(details,votes):
+    scores = {a:base.judge.judge.match.summarize(rows) for a,rows in details.items()}
+    first = {a:base.judge.counts(v) for a,v in votes.items()}
+    status = base.assess(dict(protocol=base.judge.contract()['protocol'],first_pass=first,
+                        provisional_scores=scores,coverage=dict(papers=len(details['pure'])),
+                        recorded_tasks={a:len(v) for a,v in details.items()}))
+    roots = {a:{m['root_id'] for r in rows for m in r['matches']} for a,rows in details.items()}
+    return dict(accepted=status['formal_metrics_released'],first_pass=first,scores=scores,
+                new={a:sorted(roots[a]-roots['pure']) for a in ARMS[1:]},
+                lost={a:sorted(roots['pure']-roots[a]) for a in ARMS[1:]},
+                comparisons={a+'_vs_'+b:base.paired_f1(details[b],details[a])
+                             for a,b in [('skill','pure'),('empty','pure'),('skill','empty')]})
+
+
+def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
+    cfg = read(base.DESIGN/'protocol.json')
+    config = {k:cfg[k] for k in ('model','limits','fixed_harmony_date')}
+    config.update(api_base=endpoint,online_reference_visible=False,freeze=read(out/'freeze.json'))
+    plan = dict(configuration=config,configuration_sha256=digest(config))
+    extra = {}
+    for (sid,arm),body in jobs.items():
+        folder = out/'checks'/arm/sid
+        require(client is not None or (folder/'result.json').exists(),'Missing saved supplement')
+        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validator(body),
+                        plan,tokenizer,client,available=config['limits']['request_timeout_seconds'])
+        require(read(folder/'request.json')['request']==body,'Incorrect actual input')
+        extra[sid,arm] = dict(diagnostics=result['value'] or [],failed=result['status']!='complete',
+                              sha256=sha(folder/'result.json'),status=result['status'])
+    write(out/'published.json',[dict(id=s,arm=a,**v) for (s,a),v in extra.items()])
+    rows = [p['row'] for p in papers]
+    coverage = dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
+    data = (rows,extra,coverage,dict(arms=list(ARMS[1:]),published=sha(out/'published.json')))
+    report = base.judge.evaluate(out/'scoring',data,out/'blind_judge',endpoint=endpoint,client=client,tokenizer=tokenizer)
+    decisions = read(out/'scoring/decisions.json')
+    merged, all_votes = {a:[] for a in ARMS},{a:[] for a in ARMS}
+    for p in papers:
+        row = p['row']
+        sid = row['id']
+        for arm in ARMS:
+            additions = [] if arm=='pure' else extra[sid,arm]['diagnostics']
+            votes = p['votes']+[decisions[digest([sid,base.judge.lines.messages(row,d)])] for d in additions]
+            item = dict(p['first'],diagnostics=p['first']['diagnostics']+additions)
+            merged[arm].append(score(row,item,votes))
+            all_votes[arm].append(votes)
+    write(out/'merged.json',merged)
+    result = dict(supplements=base.assess(report),failed=[list(k) for k,v in extra.items() if v['failed']])
+    for panel in (trial.NAME,'pooled-operations','all'):
+        indices = [i for i,p in enumerate(papers) if panel=='all' or p['panel']==panel]
+        result[panel] = summary({a:[v[i] for i in indices] for a,v in merged.items()},
+                                {a:[d for i in indices for d in v[i]] for a,v in all_votes.items()})
+    write(out/'readout.json',result)
+    return result
+
+
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action',choices=('register','run','confirm','replay'))
+    parser.add_argument('--attempt',type=int,default=1)
+    args = parser.parse_args()
+    on13 = socket.gethostname().split('.')[0]=='node13'
+    check = trial.node.check_host if on13 else trial.server.node
+    if args.action=='register':
+        root = base.cohort.PROJECT/'results/qwen30b_step_verifier'
+    else:
+        check()
+        root = trial.node.RUNS/'skill_transfer_inputs' if on13 else trial.server.host.HOT/'results/qwen30b_step_verifier'
+    out = root/'english_blind_verifier'/study.AREA/NAME
+    if args.action=='register':
+        bind(root,out)
+        prepare(out,True)
+    else:
+        batch = prepare(out)
+        trial.serve_batch(args,out,lambda *args:measure(out,*batch,*args),on13,check)

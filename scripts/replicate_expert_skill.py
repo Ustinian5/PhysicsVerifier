@@ -169,10 +169,14 @@ def main():
     batch, rows = prepare(out,args.action=='register')
     if local:
         return
-    signature = sha(out/'freeze.json')
     def measure(endpoint, tokenizer=None, client=None):
         return base.measure(results,endpoint=endpoint,tokenizer=tokenizer,client=client,
                             prepared=batch,independent_rows=rows)
+    serve_batch(args,out,measure,on13,check)
+
+
+def serve_batch(args,out,measure,on13,check):
+    signature = sha(out/'freeze.json')
     def run(folder):
         if (out/'readout.json').exists():
             endpoint = 'http://127.0.0.1:'+('18253' if on13 else '18083')+'/v1'
