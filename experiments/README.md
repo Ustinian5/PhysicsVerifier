@@ -2,7 +2,27 @@
 
 当前研究问题与进度见[项目进展](../docs/项目进展.md)。
 
-同一批 6 份开发卷的三版结果如下。纯 120B 首检整卷 F1 为 46.15%。三版规则组的盲裁均未通过冻结验收，表中规则组指标为暂算值，不能发布为正式差值。两组均在 node13 检查一次，实收请求相同的检查和裁决按原件复用。纯组的一卷响应返回了无外层对象的数组，按冻结约定记作内容失败。[逐项协议](skill_transfer/claims_registration.md) · [冻结结果、原始响应及逐条裁决](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/)
+## 当前冻结方案与开发结果
+
+2026-12-05。将 6 份初始开发卷与已揭盲的 18 份扩展卷合并，合计 24 卷、79 个有效根因，其中 34 个预先核实能用历史规则检查。每卷每组均由 GPT-OSS-120B medium 独立检查一次。两组共享完整的题面、上下文、30B 原答、分问检查及输出要求。规则组多读预配的原版专家 skill、对应历史例解和经物理复算的计算指令。模型在同次回答中记录方法应用，再给出独立诊断。盲裁只见诊断及原评测材料。[提示原文](skill_transfer/applications.txt) · [配对和计算依据](skill_transfer/operation_review.json) · [冻结协议](skill_transfer/operations_registration.md) · [请求指纹](skill_transfer/pooled-operations.json)
+
+| 24 卷方法 | 纯组 P / R / F1（%） | 规则组 P / R / F1（%） | 整卷 F1 差（百分点） |
+| --- | --- | --- | ---: |
+| 独立错因及后果 | 73.33 / 13.92 / 23.40 | 62.50 / 12.66 / 21.05 | 两组盲裁未达标，暂算 −2.35 |
+| 逐条应用规则 | 50.00 / 15.19 / 23.30 | 46.67 / 17.72 / 25.69 | +2.39 |
+| 逐条应用并附计算指令 | 50.00 / 15.19 / 23.30 | 57.58 / 24.05 / 33.93 | **+10.63** |
+
+最终版命中从 12 增至 19，预配处从 5 增至 8，其余从 7 增至 11。去掉纯组一卷格式失败的配对后，纯组 24.00%、规则组 33.33%。原 6 卷、18 卷分别高 13.39、10.05 个百分点。同期纯组低于两批历史纯组合并的 30.77%，最终版比历史纯组高 3.16 个百分点。主差值使用同提示纯组。
+
+配对 bootstrap 的 95% 区间为 +2.48 至 +19.97 个百分点，双侧置换检验 p=0.024。多轮开发选优，以上统计量作探索性描述。该结果限于预配历史材料的开发卷。独立确认的样本量估计约为 146 个适配题族。[晋级口径](skill_transfer/causes_registration.md) · [服务器复放与结果指纹](skill_transfer/selection.json) · [原始裁决与计分](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/pooled-operations/readout.json)
+
+GPT-6.2-Astra medium 每次只读一条历史规则，共提炼 17 条计算指令。实读复算后采用 8 条，投递 15 次。相对逐条应用版仅 13 份规则组请求改变，复用完全相同的 35 次首检和 41 次盲裁。三批重放一致。复现时按各版本的冻结原件和首次裁决检查，使用[离线验收脚本](../scripts/freeze_skill_development.py)。
+
+## 6 卷开发记录
+
+反例版的 12 次首检中，两组各有 3 份引文格式失败，其余答卷未报告错误，未产生可发布的 F1。[反例版记录](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/dev-counterexample/readout.json)
+
+其余三版沿用同一批 6 份开发卷。纯 120B 首检整卷 F1 为 46.15%。三版规则组的盲裁均未通过冻结验收，表中规则组指标为暂算值，不能发布为正式差值。两组均在 node13 检查一次，实收请求相同的检查和裁决按原件复用。纯组的一卷响应返回了无外层对象的数组，按冻结约定记作内容失败。[逐项协议](skill_transfer/claims_registration.md) · [冻结结果、原始响应及逐条裁决](../results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/)
 
 | 6 卷版本 | 纯组 P / R / F1（%） | 规则组暂算 P / R / F1（%） | 规则组已计命中 / 全部错因 |
 | --- | --- | --- | --- |
@@ -12,7 +32,7 @@
 
 补配版在可判记录中找回一个预配错误，同时漏掉纯组已命中的另一个。历史例解版多命中的一处出现在纯组输出格式失败的答卷上，同一上游错误的多个后果也被重复报告。[历史例解协议](skill_transfer/worked_registration.md) · [反例检验协议](skill_transfer/counterexample_registration.md) · [24 卷独立错因方案](skill_transfer/causes_registration.md)
 
-备选版只改变给 120B 的历史规则。专家从 10 份隔离的历史材料中提炼候选，经物理复算，选出 4 条规则用于原 6 题中的 3 题，预配覆盖从 8 个错因增至 12 个，整卷分母仍为 18。这是输入覆盖情况。成绩以盲裁为准。另在已揭盲的 18 份开发复验卷上冻结这 4 条规则的适配记录。[补配协议](skill_transfer/enriched_registration.md) · [6 题配对依据](skill_transfer/enriched_pairs.json) · [18 题配对依据](skill_transfer/replica_enriched_pairs.json)
+补配版只改变给 120B 的历史规则。专家从 10 份隔离的历史材料中提炼候选，经物理复算，选出 4 条规则用于原 6 题中的 3 题，预配覆盖从 8 个错因增至 12 个，整卷分母仍为 18。另在已揭盲的 18 份开发复验卷上冻结这 4 条规则的适配记录。[补配协议](skill_transfer/enriched_registration.md) · [6 题配对依据](skill_transfer/enriched_pairs.json) · [18 题配对依据](skill_transfer/replica_enriched_pairs.json)
 
 ## 扩展题集的单轮验证
 

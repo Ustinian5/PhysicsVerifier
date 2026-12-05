@@ -10,7 +10,7 @@ from scripts import expert_skill_single_pass as base
 
 DESIGN = base.cohort.PROJECT / 'experiments/skill_transfer'
 AREA = 'skill_transfer_study_20261205'
-POOLED = ('pooled-causes','pooled-applications','pooled-operations','pooled-slots')
+POOLED = ('pooled-causes','pooled-applications','pooled-operations')
 STOPWORDS = set('a an the is in and to for from when its as with or if at are be that it this by of use what check solution compare stated given extract which only not student'.split())
 
 
@@ -66,18 +66,10 @@ def candidate_lines(card, lines):
 
 def requests_for(version, settings, prompt, target, cards):
     body = base.request_body(settings, prompt, target, cards)
-    if version in ('claims','slots'):
+    if version == 'claims':
         payload = dict(question=target['question'], context=target['context'],
                        student_passages=list(enumerate(claim_passages(target['prediction']), 1)),
                        historical_skills=cards)
-        if version=='slots':
-            methods = {f'S{i}':card for i,card in enumerate(cards,1)}
-            payload['historical_skills'] = methods
-            payload['report_form'] = dict(
-                parts=[dict(requested_result='...',independent_check='...')],
-                tests={key:dict(quantities='...',student_assertion='...',calculation='...',comparison='...')
-                       for key in methods},
-                diagnostics=[dict(message='...',evidence=dict(quote='...'))])
         body['messages'][1]['content'] = json.dumps(payload, ensure_ascii=False).replace('<|', '\\u003c|')
         base.checker.assert_no_control_tokens(body['messages'])
         return body
@@ -304,8 +296,7 @@ def prepare(results, study, *, register=False):
             extra_cards.update(additions)
             extra_roots.update(roots)
     examples = historical_examples(results) if version=='worked' or study in POOLED else {}
-    operations = verified_operations(results) if version in ('operations','slots') else {}
-    layout = 'claims' if use_claims and version!='slots' else version
+    operations = verified_operations(results) if version=='operations' else {}
     requests, designated = {}, {}
     for i, sid in enumerate(ids):
         paired = [p for p in pairs if p['target_id'] == sid]
@@ -326,7 +317,7 @@ def prepare(results, study, *, register=False):
                         item['calculation'] = operations.pop((sid,key))
                     enriched.append(item)
                 sent = enriched
-            requests[sid,arm] = requests_for(layout, settings, prompt,
+            requests[sid,arm] = requests_for('claims' if use_claims else version, settings, prompt,
                                             visible[sid]['target_submission'],sent)
     if operations:
         raise ValueError('Operation assigned to an absent historical skill')
