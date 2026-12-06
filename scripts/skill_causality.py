@@ -31,9 +31,9 @@ def jobs_for(papers, cfg, prompt, bank, execute=False):
     return jobs
 
 
-def local_validator(body):
+def local_validator(body,limit=None):
     data=json.loads(body['messages'][1]['content'])
-    parse=app.validator(body,data['test_slots'])
+    parse=app.validator(body,data['test_slots'] if limit is None else limit)
     def validate(obj):
         corrected=[]
         for item in obj['additions']:
