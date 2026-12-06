@@ -36,9 +36,14 @@ def expert_card(area,pair,targets):
     return card
 
 
-def bind(area,*,partial=False):
+def bind(area,*,partial=False,initial=False):
     plan=read(D/'review.json')
-    require(set(plan)<=set(map(str,CANDIDATES)) and (partial or len(plan)==len(CANDIDATES)),'Incomplete review')
+    candidates=set(map(str,CANDIDATES))
+    pending=read(D/'pending.json')
+    require(set(plan)<=candidates and (partial or initial or set(plan)==candidates),'Incomplete review')
+    if initial:
+        require(set(plan)==candidates-set(pending) and {k for k,v in plan.items() if v['pairs']}=={'245','194'},
+                'Changed first segment')
     source=area/NAME/'annotation'
     require(sha(source.parent/'annotation_inputs.json')==read(D/'partition.json')['annotations'] and
             read(source/'inputs.json')==read(source.parent/'annotation_inputs.json'),'Annotation cohort drift')
@@ -70,18 +75,38 @@ def bind(area,*,partial=False):
         papers.append(dict(row=row,cards=cards,receipts=receipts,pairs=design['pairs'],candidate=int(i)))
     if not partial:
         require(papers,'No eligible transfer')
-        out=area/runner.VERSION
-        write(out/'judging_only.json',papers)
-        write(out/'visible.json',[dict(row={k:p['row'][k] for k in ('id','question','context','prediction')},
-                                      cards=p['cards']) for p in papers])
-        write(D/'binding.json',dict(reference=sha(out/'judging_only.json'),review=sha(D/'review.json'),
-                                    visible=sha(out/'visible.json'),scope=sha(D/'partition.json')))
+        first=[p for p in papers if str(p['candidate']) not in pending]
+        rest=[p for p in papers if str(p['candidate']) in pending]
+        stamp=dict(reference=digest(first),pending=sha(D/'pending.json'),
+                   reviewed=digest({k:v for k,v in plan.items() if k not in pending}),
+                   scope=sha(D/'partition.json'))
+        if initial:
+            write(D/'initial.json',stamp)
+        require(stamp==read(D/'initial.json'),'Earlier review or pending list changed')
+        for p in rest:
+            expected=pending[str(p['candidate'])]
+            for pair in p['pairs']:
+                require(dict(pair,roots=[]) in expected,'New test added after first segment')
+        for suffix,group in [('-a',first),('-b',rest)]:
+            if not group:
+                continue
+            out=area/(runner.VERSION+suffix)
+            write(out/'judging_only.json',group)
+            write(out/'visible.json',[dict(row={k:p['row'][k] for k in ('id','question','context','prediction')},
+                                          cards=p['cards']) for p in group])
+        if not initial:
+            write(D/'binding.json',dict(reference=digest(papers),review=sha(D/'review.json'),
+                                        segments=['a','b'] if rest else ['a'],scope=sha(D/'partition.json')))
     return papers
 
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--initial',action='store_true')
+    args=parser.parse_args()
     results=rep.base.cohort.PROJECT/'results/qwen30b_step_verifier'
     prepare(results)
     for variant in (False,True):
         history.prepare(results,variant)
-    bind(results/'english_blind_verifier'/rep.study.AREA)
+    bind(results/'english_blind_verifier'/rep.study.AREA,initial=args.initial)

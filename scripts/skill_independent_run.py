@@ -57,9 +57,13 @@ def register(out,create):
     first=first_jobs(papers,cfg)
     stamp=dict(visible=sha(out/'visible.json'),prompts={k:sha(p) for k,p in PROMPTS.items()},
                cfg=digest(cfg),first=[digest(x) for x in first.values()],runner=sha(Path(__file__)))
+    require(out.name in (VERSION+'-a',VERSION+'-b'),'Unexpected segment')
+    if out.name.endswith('-b'):
+        original=read(D/(VERSION+'-a.json'))
+        require(all(stamp[k]==original[k] for k in ('prompts','cfg','runner')),'Protocol drift')
     if create:
-        write(D/(VERSION+'.json'),stamp)
-    require(read(D/(VERSION+'.json'))==stamp,'Unregistered deployment')
+        write(D/(out.name+'.json'),stamp)
+    require(read(D/(out.name+'.json'))==stamp,'Unregistered deployment')
     write(out/'freeze.json',stamp)
     return papers,cfg,first
 
@@ -88,6 +92,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
+    parser.add_argument('--segment',choices=('a','b'),required=True)
     args=parser.parse_args()
     local=args.action=='register'
     on13=socket.gethostname().split('.')[0]=='node13'
@@ -97,7 +102,7 @@ def main():
     else:
         check()
         root=rep.node.RUNS/'skill_transfer_inputs' if on13 else rep.server.host.HOT/'results/qwen30b_step_verifier'
-    out=root/'english_blind_verifier'/rep.study.AREA/VERSION
+    out=root/'english_blind_verifier'/rep.study.AREA/(VERSION+'-'+args.segment)
     args0=register(out,local)
     if not local:
         rep.serve_batch(args,out,lambda *params:measure(out,*args0,*params),on13,check)

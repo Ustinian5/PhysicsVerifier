@@ -119,10 +119,29 @@ def isolate_entries(source):
 def independent_entries(source):
     from scripts.skill_independent_run import D,VERSION
     scope=read(D/'binding.json')
-    require(sha(source/'judging_only.json')==scope['reference'] and
-            sha(source/'visible.json')==scope['visible']==read(D/(VERSION+'.json'))['visible']
-            and read(source/'freeze.json')==read(D/(VERSION+'.json')),'Incorrect test binding')
-    papers=read(source/'judging_only.json')
+    require(scope['segments'] in (['a'],['a','b']) and scope['review']==sha(D/'review.json')
+            and scope['scope']==sha(D/'partition.json'),'Incomplete or altered selection')
+    papers=[]
+    entries=[]
+    for segment in scope['segments']:
+        folder=source.parent/(VERSION+'-'+segment)
+        freeze=read(D/(folder.name+'.json'))
+        require(sha(folder/'visible.json')==freeze['visible'] and read(folder/'freeze.json')==freeze,
+                'Incorrect test binding')
+        group=read(folder/'judging_only.json')
+        visible=[dict(row={k:p['row'][k] for k in ('id','question','context','prediction')},
+                      cards=p['cards']) for p in group]
+        require(read(folder/'visible.json')==visible,'Mismatched private and visible papers')
+        if segment=='a':
+            require(digest(group)==read(D/'initial.json')['reference'],'Changed early cohort')
+        papers.extend(group)
+        entries.extend(independent_segment(folder,group))
+    require(digest(papers)==scope['reference'] and len({e['id'] for e in entries})==len(papers),
+            'Missing or repeated paper')
+    return entries
+
+
+def independent_segment(source,papers):
     report=read(source/'readout.json')
     require(sha(source/'published.json')==report['published']==report['verify']['published'],
             'Unverified diagnostics')

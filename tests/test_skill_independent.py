@@ -55,3 +55,28 @@ def test_new_panel_scores_whole_paper_and_duplicate_penalty(tmp_path):
     assert result['scores']['empty']['f1']==0.4
     assert result['scores']['skill']['f1']==0.8
     assert result['comparisons']['skill_vs_empty']['paired_two_sided_p']==1
+
+
+def test_segment_binding_anonymizes_every_arm_and_locks_first(tmp_path):
+    from scripts import skill_semantic as blind
+    papers=[dict(row=dict(id='s',question='q',context='',prediction='answer',roots=[dict(root_id='E1')]),
+                 cards=[dict(title='historical title',text='hidden method')])]
+    report={}
+    for step,arms in [('first',['pure']),('discover',blind.c.ARMS),('verify',blind.c.ARMS)]:
+        data=[dict(id='s',arm=g,diagnostics=[dict(message=step+str(i),evidence=dict(quote='answer'))])
+              for i,g in enumerate(arms)]
+        path=tmp_path/step/'published.json'
+        s.write(path,data)
+        report[step]=dict(published=s.sha(path))
+    s.write(tmp_path/'published.json',data)
+    s.write(tmp_path/'readout.json',dict(report,published=report['verify']['published']))
+    entry,=blind.independent_segment(tmp_path,papers)
+    assert len(entry['data']['candidates'])==7
+    assert all(ids[0]==entry['arms']['pure'][0] for ids in entry['arms'].values())
+    for model,effort in blind.MODELS:
+        packet=blind.packet(entry['data'],model,effort)
+        assert all(x not in str(packet['input']) for x in ('historical title','hidden method','draft_skill','"arm"'))
+    import pytest
+    (tmp_path/'first/published.json').write_text('[]')
+    with pytest.raises(ValueError):
+        blind.independent_segment(tmp_path,papers)
