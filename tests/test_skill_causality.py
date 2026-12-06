@@ -148,3 +148,20 @@ def test_frozen_evidence_preserves_denominator_without_new_findings(tmp_path):
     blind.summarize(entries,tmp_path)
     score=blind.read(tmp_path/'scores.json')['consensus']['all']['scores']['empty']
     assert score['hits']==2 and score['published']==4
+
+
+def test_complete_carries_only_same_arm_independent_verdicts(tmp_path):
+    saved={m:dict(empty=dict(roots=[],count=0),title=dict(roots=[],count=1),
+                  skill=dict(roots=['E1'],count=1))
+           for m in [k for k,_ in blind.MODELS]+['consensus','location']}
+    entries=[dict(id=str(i),panel=panel,arms=dict(empty=[1],title=[],skill=[1]),
+                  data=dict(candidates=[1],roots=[dict(root_id='E1'),dict(root_id='E2')]),
+                  expected=['E2'],carried=saved)
+             for i,panel in enumerate(('fresh-operations','pooled-operations'))]
+    for i in range(2):
+        for model,_ in blind.MODELS:
+            blind.write(tmp_path/model/str(i)/'grades.json',dict(grades=[dict(root='E2')]))
+    blind.summarize(entries,tmp_path)
+    rows=blind.read(tmp_path/'consensus.json')
+    assert [(rows[g][0]['roots'],rows[g][0]['locatable']) for g in ('empty','title','skill')]==[
+        (['E2'],1),([],1),(['E1','E2'],2)]

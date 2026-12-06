@@ -44,8 +44,38 @@ def focus_entries(source):
     return entries
 
 
+def previous_claims(folder,entries):
+    """Keep only the 39 single-claim decisions, excluding all shared first-pass calls."""
+    record=read(folder/'attempts/1/replay.json')
+    require(record==dict(result=sha(folder/'scores.json'),freeze=sha(folder/'freeze.json')) and
+            record['result']=='21ee97927d172706c61ff537f5b6f9d943950f60b95795904d930065278f5769' and
+            record['freeze']=='5296843e4292111611d2f6afe935da1fb80481a7bab1586c4e402a8d3950c753' and
+            read(folder/'freeze.json')['bindings']==sha(folder/'bindings.json'),'Changed prior review')
+    previous=read(folder/'bindings.json')
+    for mode in [m for m,_ in MODELS]+['consensus','location']:
+        path=folder/(mode+'.json')
+        expected=('ec421148ea4e3ef1c9cabe79e441e0155f48523ab451c988f969ed1b4b5ee7f7' if mode=='location'
+                  else '470b8f31f59be1e04b9cbab8ad4fb5895e1af4d7349e2027688c1d53ae211cff')
+        require(sha(path)==expected,'Changed per-paper decisions')
+        scores=read(path)
+        for pos,(e,old) in enumerate(zip(entries,previous,strict=True)):
+            require(e['id']==old['id'] and e['data']['roots']==old['data']['roots'],'Changed paper')
+            first=old['locked'][mode]
+            saved=e.setdefault('carried',{}).setdefault(mode,{})
+            for g in c.ARMS:
+                score=scores[g][pos]
+                count=len(old['arms'][g])
+                roots=set(score['roots'])-set(first['roots'])
+                available={old['expected'][k-1] for k in old['arms'][g]}
+                require(score['id']==e['id'] and score['locatable']==count+first['count']
+                        and set(first['roots'])<=set(score['roots']) and roots<=available
+                        and not available.intersection(e['expected'])-{None},'Overlapping claim sets')
+                saved[g]=dict(count=count,roots=sorted(roots))
+
+
 def isolate_entries(source):
     from scripts import skill_isolate as isolate, skill_focus as focus
+    complete=source.name=="causal-complete"
     jobs=isolate.prepare(source)
     require(sha(source/'published.json')==read(source/'readout.json')['published'],'Changed proposals')
     records=read(source/'published.json')
@@ -65,7 +95,7 @@ def isolate_entries(source):
         arms={g:[] for g in c.ARMS}
         for n in marks:
             q=steps[n-1].strip()
-            if q in seen:
+            if (q in seen)!=complete:
                 continue
             for g in c.ARMS:
                 ds=bykey[sid+'_'+str(n),g]
@@ -77,13 +107,17 @@ def isolate_entries(source):
         e['data']['candidates']=candidates
         e['expected']=[roots.get(x['evidence']['quote']) for x in candidates]
         e['arms']={g:[order.index(digest(x))+1 for x in ds] for g,ds in arms.items()}
+        if complete:
+            continue
         e['locked']={m:dict(roots=read(prior/(m+'.json'))['empty'][pos]['roots'],
                             count=len(locked)) for m in [k for k,_ in MODELS]+['consensus','location']}
+    if complete:
+        previous_claims(source.parent/'causal-quote/semantic-quote',entries)
     return entries
 
 
 def prepare(source, batch):
-    if batch in ('isolate','quote'):
+    if batch in ('isolate','quote','complete'):
         return isolate_entries(source)
     if batch=='focus':
         return focus_entries(source)
@@ -203,6 +237,8 @@ def summarize(entries,out):
                         decisions.append(read(out/m/str(i)/'grades.json')['grades'])
             for g,indices in entry['arms'].items():
                 locked=entry.get('locked',{}).get(mode,dict(roots=[],count=0))
+                if 'carried' in entry:
+                    locked=entry['carried'][mode][g]
                 keys=set(locked['roots'])
                 for idx in indices:
                     votes={q[idx-1]['root'] for q in decisions}
@@ -270,7 +306,7 @@ def reuse_grades(source,out,entries):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate','quote'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate','quote','complete'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node
