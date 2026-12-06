@@ -90,3 +90,13 @@ def test_local_anchor_requires_unique_literal():
         return check(dict(additions=[dict(passage=1,anchor=fragment,message='The statement is false.')]))[0]['evidence']['quote']
     assert quote('unique equation')==data['student_passages'][1][1]
     assert quote('some shared text')==quote('missing')==data['student_passages'][0][1]
+
+
+def test_oracle_never_removes_locked_false_positives():
+    from scripts.skill_attribution import ceiling
+    initial=dict(id='a',gt=3,locatable=3,roots=['E2'])
+    rows=dict(pure=[initial],skill=[dict(initial,locatable=8,roots=['E2','E3'])])
+    assert ceiling(rows)['skill']==dict(hits=2,kept=4,gt=3,f1=4/7)
+    rows['skill'][0]['roots']=['E3']
+    with pytest.raises(ValueError):
+        ceiling(rows)
