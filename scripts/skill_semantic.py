@@ -1,0 +1,159 @@
+"""Blind two independent physics referees to methods, groups and previous verdicts."""
+import argparse
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+import httpx
+from dotenv import dotenv_values
+from scripts import skill_causality as c, author_skill_supplements as author
+from scripts.response_stream import read_response_stream
+
+read, write, sha, digest, require = c.read,c.write,c.sha,c.digest,c.require
+MODELS = [('gpt-6.2-astra','medium'),('gpt-6.1-sol','high')]
+
+
+def prepare(source, batch):
+    papers = read(source/'bundle.json')
+    require(sha(source/'bundle.json')==read(c.DESIGN/'original.json')['bundle'],'Cohort changed')
+    labels = {}
+    for version in (['parallel','reverse'] if batch=='prior' else [batch]):
+        path = source/(version+'.json' if batch=='prior' else 'published.json')
+        if batch=='prior':
+            expected = read(c.app.DESIGN/'stability_results.json')[version]['files']['published.json']
+        else:
+            expected = read(source/'readout.json')['published']
+        require(sha(path)==expected,'Unverified proposals')
+        for q in read(path):
+            key = (version+'_' if batch=='prior' else '')+q['arm']
+            labels.setdefault(key,{})[q['id']]=q['diagnostics']
+    require(len(labels)==(4 if batch=='prior' else 3),'Missing comparison')
+    entries = []
+    for p in papers:
+        row=p['row']
+        first=p['first']['diagnostics']
+        arms={g:first+byid[row['id']] for g,byid in labels.items()}
+        arms['pure']=first
+        pool={digest(x):x for items in arms.values() for x in items}
+        ordered=sorted(pool)
+        candidates=[dict(id=i+1,**pool[k]) for i,k in enumerate(ordered)]
+        data={k:row[k] for k in ('question','context','prediction','roots')}
+        data['candidates']=candidates
+        entries.append(dict(id=row['id'],panel=p['panel'],data=data,
+                  arms={g:[ordered.index(digest(x))+1 for x in items] for g,items in arms.items()}))
+    return entries
+
+
+def packet(data,model,effort):
+    items=data['candidates']
+    if model==MODELS[1][0]:
+        items=list(reversed(items))
+    return dict(model=model,reasoning=dict(effort=effort),tools=[],stream=True,store=False,
+                max_output_tokens=16384,instructions=(c.DESIGN/'judge.txt').read_text().strip(),
+                input=[dict(role='user',content=json.dumps(dict(data,candidates=items),ensure_ascii=False))])
+
+
+def parse(response,body,data):
+    require(response.get('model')==body['model'] and response.get('status')=='completed' and
+            response.get('reasoning',{}).get('effort')==body['reasoning']['effort'],'Invalid referee response')
+    content=''.join(p['text'] for m in response['output'] if m['type']=='message'
+                    for p in m['content'] if p['type']=='output_text')
+    grades=c.base.checker.parse_json(content)['grades']
+    roots={x['root_id'] for x in data['roots']}
+    require(sorted(g['id'] for g in grades)==list(range(1,len(data['candidates'])+1)),'Missing grade')
+    for g in grades:
+        require(type(g['id']) is int and g['status'] in ('correct','other','invalid','uncertain') and
+                (g['root'] in roots if g['status']=='correct' else g['root'] is None) and
+                isinstance(g['reason'],str) and g['reason'].strip(),'Invalid grade')
+    return sorted(grades,key=lambda g:g['id'])
+
+
+def grade(job,settings):
+    folder,body,data=job
+    write(folder/'request.json',body)
+    for slot in ('OPENAI_API_KEY','BACKUP'):
+        if not settings.get(slot):
+            continue
+        path=folder/(slot+'.json')
+        if not path.exists():
+            rec=dict(request=digest(body),started=time.time(),slot=slot)
+            write(path,rec)
+            with httpx.Client(headers={'Authorization':'Bearer '+settings[slot]},follow_redirects=False) as client:
+                try:
+                    with client.stream('POST',author.URL+'/responses',json=body,timeout=1200) as response:
+                        read_response_stream(response,rec,path,started=time.monotonic(),timeout=1200,save=author.node.host.vr.atomic)
+                except httpx.HTTPStatusError:
+                    pass
+        rec=read(path)
+        require(rec['request']==digest(body),'Referee input changed')
+        if rec.get('http_status') in (402,429) and slot=='OPENAI_API_KEY':
+            continue
+        grades=parse(rec.get('response') or {},body,data)
+        write(folder/'grades.json',dict(grades=grades,receipt=sha(path)))
+        return
+    raise ValueError('No available project credential')
+
+
+def summarize(entries,out):
+    scores={}
+    arms=list(entries[0]['arms'])
+    for mode in [m for m,_ in MODELS]+['consensus']:
+        rows={g:[] for g in arms}
+        for i,entry in enumerate(entries):
+            decisions=[]
+            if entry['data']['candidates']:
+                for m,_ in MODELS:
+                    if mode in ('consensus',m):
+                        decisions.append(read(out/m/str(i)/'grades.json')['grades'])
+            for g,indices in entry['arms'].items():
+                keys={ds[0]['root'] for idx in indices if len({q[idx-1]['root'] for q in decisions})==1
+                      for ds in [[q[idx-1] for q in decisions]] if ds[0]['root']}
+                rows[g].append(dict(id=entry['id'],gt=len(entry['data']['roots']),locatable=len(indices),
+                                    hits=len(keys),roots=sorted(keys)))
+        write(out/(mode+'.json'),rows)
+        panels={}
+        for panel in ['all','fresh-operations','pooled-operations']:
+            subset={g:[z for z,e in zip(items,entries,strict=True) if panel=='all' or e['panel']==panel]
+                    for g,items in rows.items()}
+            summary={}
+            for g,items in subset.items():
+                h,n,b=(sum(r[k] for r in items) for k in ('hits','locatable','gt'))
+                summary[g]=dict(hits=h,published=n,gt=b,precision=h/n if n else 0,recall=h/b,f1=2*h/(n+b))
+            comparisons={g+'_vs_'+other:c.base.paired_f1(subset[other],subset[g]) for g in arms
+                    if g.endswith('skill') for other in (g[:-5]+'empty',g[:-5]+'title') if other in arms}
+            panels[panel]=dict(scores=summary,comparisons=comparisons)
+        scores[mode]=panels
+    write(out/'scores.json',scores)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices=['run','confirm'])
+    parser.add_argument('--batch',choices=['prior','original'],required=True)
+    parser.add_argument('--attempt',type=int,required=True)
+    args=parser.parse_args()
+    node=author.node
+    node.check_host()
+    source=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/c.app.study.AREA/c.NAME
+    out=source/('semantic-'+args.batch)
+    entries=prepare(source,args.batch)
+    write(out/'bindings.json',entries)
+    jobs=[(out/m/str(i),packet(e['data'],m,f),e['data']) for i,e in enumerate(entries)
+          if e['data']['candidates'] for m,f in MODELS]
+    write(out/'freeze.json',dict(bindings=sha(out/'bindings.json'),method=sha(c.DESIGN/'judging.md'),
+                                   requests=[digest(b) for _,b,_ in jobs]))
+    def run(folder):
+        settings=dotenv_values(c.base.cohort.PROJECT/'.env',interpolate=False)
+        require(settings['OPENAI_BASE_URL'].rstrip('/')==author.URL,'Endpoint changed')
+        for i in range(0,len(jobs),2):
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                fs=[executor.submit(grade,job,settings) for job in jobs[i:i+2]]
+                for f in fs:
+                    f.result()
+            node.host.vr.atomic(out/'progress.json',dict(done=i+len(fs),total=len(jobs),unix=time.time()))
+        summarize(entries,out)
+        write(folder/'replay.json',dict(result=sha(out/'scores.json'),freeze=sha(out/'freeze.json')))
+    author.detached(out,args.attempt,sha(out/'freeze.json'),run,args.action=='confirm',check_host=node.check_host)
+
+
+if __name__=='__main__':
+    main()
