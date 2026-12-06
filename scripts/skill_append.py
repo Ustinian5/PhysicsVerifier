@@ -9,6 +9,7 @@ base, study = trial.base, trial.study
 read, write, sha, digest, require = trial.read, trial.write, trial.sha, trial.digest, trial.require
 DESIGN = study.DESIGN.parent/'skill_append'
 NAME = 'append-v1'
+FILTERS = ('append-screen','append-parallel')
 REUSE_CONTROL = ('append-compact','append-anchor')
 ARMS = ('pure','empty','skill')
 
@@ -197,18 +198,26 @@ def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
     witness = out.name=='append-witness'
-    screen = out.name=='append-screen'
+    parallel = out.name=='append-parallel'
+    screen = out.name in FILTERS
     if screen:
         source = out.parent/'append-compact'/'published.json'
         require(sha(source)==read(DESIGN/'optimization_results.json')['compact']['files']['published.json'],
                 'Candidate drift')
         candidates = {(x['id'],x['arm']):x['diagnostics'] for x in read(source)}
+        if parallel:
+            other = out.parent/'append-witness'/'published.json'
+            second = {(x['id'],x['arm']):x['diagnostics'] for x in read(other)}
+            require(second.keys()==candidates.keys(),'Unpaired proposals')
+            candidates = {k:v+second[k] for k,v in candidates.items()}
     derive = out.name=='append-derive'
     novel = out.name=='append-novel'
     residual = novel or out.name=='append-residual'
     if residual:
         lock_ordinary(out,papers)
     prompt_file = DESIGN/('screen.txt' if screen else 'residual.txt' if residual else 'contrast.txt' if derive else 'check.txt')
+    if parallel:
+        prompt_file = DESIGN/'parallel.txt'
     if novel:
         prompt_file = DESIGN/'novel.txt'
     if witness:
@@ -259,8 +268,11 @@ def prepare(out,register=False):
                      guides=[[s,a,digest(guide_request(v))] for (s,a),v in jobs.items()])
         require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
     if screen:
-        registry = DESIGN/'screen.json'
-        stamp.update(method=sha(DESIGN/'screen.md'),candidates=sha(source))
+        version = 'parallel' if parallel else 'screen'
+        registry = DESIGN/(version+'.json')
+        stamp.update(method=sha(DESIGN/(version+'.md')),candidates=sha(source))
+        if parallel:
+            stamp.update(second=sha(other))
         require(stamp['bundle']==read(DESIGN/'compact.json')['bundle'],'Cohort drift')
     if witness:
         registry = DESIGN/'witness.json'
@@ -324,7 +336,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
             validate = novel_validator(body)
         if out.name=='append-witness':
             validate = witness_validator(body)
-        if out.name=='append-screen':
+        if out.name in FILTERS:
             items = json.loads(body['messages'][1]['content'])['candidates']
             if not items:
                 extra[sid,arm] = dict(diagnostics=[],failed=False,status='no_candidates')
@@ -335,7 +347,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
                         plan_used,tokenizer,client,available=config['limits']['request_timeout_seconds'])
         require(read(folder/'request.json')['request']==body,'Incorrect actual input')
         kept = result['value'] or []
-        if out.name=='append-screen' and result['status']!='complete':
+        if out.name in FILTERS and result['status']!='complete':
             kept = items
         extra[sid,arm] = dict(diagnostics=kept,failed=result['status']!='complete',
                               sha256=sha(folder/'result.json'),status=result['status'])
@@ -347,13 +359,15 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
     rows = [p['row'] for p in papers]
     coverage = dict(evaluated_questions=len(rows),evaluated_active_roots=sum(len(r['gt']) for r in rows))
     data = (rows,extra,coverage,dict(arms=list(ARMS[1:]),published=sha(out/'published.json')))
-    if out.name in REUSE_CONTROL or out.name=='append-screen':
+    if out.name in REUSE_CONTROL or out.name in FILTERS:
         _,_,tasks = base.judge.bind(out/'scoring',data,out/'blind_judge')
-        prior = out.parent/('append-compact' if out.name=='append-screen' else NAME)/'blind_judge'
+        prior = out.parent/('append-compact' if out.name in FILTERS else NAME)/'blind_judge'
         require(read(prior/'protocol.json')==base.judge.contract(),'Control judge changed')
         for key in tasks:
             original = prior/'judgments'/key
-            if out.name=='append-screen':
+            if out.name=='append-parallel' and not (original/'result.json').is_file():
+                original = out.parent/'append-witness'/'blind_judge'/'judgments'/key
+            if out.name in FILTERS:
                 require((original/'result.json').exists(),'Missing original decision')
             if (original/'result.json').exists():
                 link = out/'blind_judge/judgments'/key
@@ -390,7 +404,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-novel','append-witness','append-screen','append-residual','append-derive'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-novel','append-witness',*FILTERS,'append-residual','append-derive'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
@@ -408,7 +422,7 @@ if __name__=='__main__':
         prepare(out,True)
     else:
         batch = prepare(out)
-        if args.version=='append-screen' and (out/'published.json').is_file():
+        if args.version in FILTERS and (out/'published.json').is_file():
             def rescore(folder):
                 endpoint = 'http://127.0.0.1:'+('18253' if on13 else '18083')+'/v1'
                 result = measure(out,*batch,endpoint)
