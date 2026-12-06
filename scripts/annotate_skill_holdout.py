@@ -12,9 +12,15 @@ def main():
     parser.add_argument('action', choices=('run', 'confirm'))
     parser.add_argument('--attempt', type=int, required=True)
     parser.add_argument('--credential', choices=('OPENAI_API_KEY','BACKUP'), default='OPENAI_API_KEY')
+    parser.add_argument('--independent',action='store_true')
     args = parser.parse_args()
     node.check_host()
     root = node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/node.study.AREA/'fresh-operations'
+    if args.independent:
+        from scripts.skill_independent import D, NAME
+        root = root.parent/NAME
+        if node.base.sha(root/'annotation_inputs.json')!=node.base.read(D/'partition.json')['annotations']:
+            raise ValueError('Changed development inputs')
     source = root/'annotation_inputs.json'
     out = root/'annotation'
     env = node.base.cohort.PROJECT/'.env'

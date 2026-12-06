@@ -96,16 +96,20 @@ def prepare_operations(results):
     return out,jobs
 
 
-def request(out, job, spec, settings):
+def request(out, job, spec, settings, *, quota_retries=0):
     body = base.read(out/'requests'/f'{job}.json')
     if base.digest(body) != spec['request']:
         raise ValueError('Author input changed')
     folder = out/'responses'/job
-    for slot in ('OPENAI_API_KEY','BACKUP'):
-        path = folder/f'{slot}.json'
+    for attempt in range(2*(quota_retries+1)):
+        slot = ('OPENAI_API_KEY','BACKUP')[attempt % 2]
+        suffix = '' if attempt<2 else '-retry'+str(attempt//2)
+        path = folder/f'{slot}{suffix}.json'
         if not path.exists():
             if not settings.get(slot):
                 continue
+            if attempt>=2:
+                time.sleep(min(120,10*2**(attempt//2)))
             rec = dict(body=spec['request'], slot=slot, started=time.time())
             base.transport.immutable(path,rec)
             with httpx.Client(headers={'Authorization':'Bearer '+settings[slot]}, follow_redirects=False) as client:
@@ -118,6 +122,8 @@ def request(out, job, spec, settings):
         if saved['body'] != spec['request']:
             raise ValueError('Response belongs to a different request')
         result = saved.get('response') or {}
+        if quota_retries and (saved.get('http_status')==429 or (result.get('error') or {}).get('code')=='rate_limit_exceeded'):
+            continue
         if saved.get('http_status') in (402,429) and slot=='OPENAI_API_KEY':
             continue
         if (result.get('status') not in ('completed','incomplete') or result.get('model') != MODEL
