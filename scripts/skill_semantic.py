@@ -15,7 +15,38 @@ _QUOTA_LOCK = Lock()
 MODELS = [('gpt-6.2-astra','medium'),('gpt-6.1-sol','high')]
 
 
+def focus_entries(source):
+    from scripts import skill_focus as focus
+    focus.prepare(source)
+    require(sha(source/'published.json')==read(source/'readout.json')['published'],'Changed findings')
+    pub=read(source/'published.json')
+    bykey={(x['id'],x['arm']):x['diagnostics'] for x in pub}
+    entries=[]
+    for paper,marks,items,_ in focus.selection(source):
+        row=paper['row']
+        sid=row['id']
+        steps=c.app.study.claim_passages(row['prediction'])
+        target={steps[x['target']-1].strip():x['root'] for x in items}
+        excerpts={steps[m-1].strip() for m in marks}
+        require(len(excerpts)==len(marks),'Ambiguous excerpt')
+        arms={g:bykey[sid,g] for g in c.ARMS}
+        pool={digest(x):x for findings in arms.values() for x in findings}
+        order=sorted(pool)
+        candidates=[dict(id=i+1,**pool[key]) for i,key in enumerate(order)]
+        require(all(x['evidence']['quote'] in excerpts for x in candidates),'Unknown passage')
+        data={k:row[k] for k in ('question','context','prediction')}
+        data.update(roots=[r for r in row['roots'] if r['root_id'] in target.values()],candidates=candidates)
+        require(len(data['roots'])==len(items),'Incorrect reference set')
+        entries.append(dict(id=sid,panel=paper['panel'],data=data,
+                            expected=[target.get(x['evidence']['quote']) for x in candidates],
+                            arms={g:[order.index(digest(x))+1 for x in dx] for g,dx in arms.items()}))
+    require(len(entries)*len(c.ARMS)==len(bykey)==len(pub),'Coverage drift')
+    return entries
+
+
 def prepare(source, batch):
+    if batch=='focus':
+        return focus_entries(source)
     papers = read(source/'bundle.json')
     require(sha(source/'bundle.json')==read(c.DESIGN/'original.json')['bundle'],'Cohort changed')
     labels = {}
@@ -119,7 +150,10 @@ def grade(job,settings):
 def summarize(entries,out):
     scores={}
     arms=list(entries[0]['arms'])
-    for mode in [m for m,_ in MODELS]+['consensus']:
+    modes=[m for m,_ in MODELS]+['consensus']
+    if 'expected' in entries[0]:
+        modes.append('location')
+    for mode in modes:
         rows={g:[] for g in arms}
         for i,entry in enumerate(entries):
             decisions=[]
@@ -131,6 +165,12 @@ def summarize(entries,out):
                 keys=set()
                 for idx in indices:
                     votes={q[idx-1]['root'] for q in decisions}
+                    if 'expected' in entry:
+                        expected=entry['expected'][idx-1]
+                        if mode=='location':
+                            votes={expected}
+                        elif votes!={expected}:
+                            continue
                     if len(votes)==1 and None not in votes:
                         keys.update(votes)
                 rows[g].append(dict(id=entry['id'],gt=len(entry['data']['roots']),locatable=len(indices),
@@ -189,7 +229,7 @@ def reuse_grades(source,out,entries):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original','execute','combine','local'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node

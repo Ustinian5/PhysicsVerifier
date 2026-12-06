@@ -100,3 +100,30 @@ def test_oracle_never_removes_locked_false_positives():
     rows['skill'][0]['roots']=['E3']
     with pytest.raises(ValueError):
         ceiling(rows)
+
+
+def test_focus_locality_and_ablation_boundaries():
+    from scripts import skill_focus as focus
+    data = dict(marked_passages=[1,3],student_passages=[[1,'before'],[2,'not tested'],[3,'after']])
+    check = focus.validate(dict(messages=[{},dict(content=json.dumps(data))]))
+    item = dict(passage=1,message='false')
+    assert check(dict(additions=[item]))==[dict(evidence=dict(quote='before'),message='false')]
+    for wrong in [[dict(item,passage=2)],[item,item]]:
+        with pytest.raises(ValueError):
+            check(dict(additions=wrong))
+
+
+def test_focus_referees_cannot_reassign_a_correct_control(tmp_path):
+    entries=[]
+    for i,panel in enumerate(('fresh-operations','pooled-operations')):
+        entries.append(dict(id=str(i),panel=panel,arms=dict(empty=[1],title=[2],skill=[3]),
+                     data=dict(candidates=[1,2,3],roots=[dict(root_id='E1'),dict(root_id='E2')]),
+                     expected=[None,'E1','E2']))
+        for model,_ in blind.MODELS:
+            blind.write(tmp_path/model/str(i)/'grades.json',dict(grades=[dict(root='E2')]*3))
+    blind.summarize(entries,tmp_path)
+    scores=blind.read(tmp_path/'scores.json')
+    assert [v['hits'] for v in blind.read(tmp_path/'consensus.json')['empty']]==[0,0]
+    assert scores['consensus']['all']['scores']['title']['hits']==0
+    assert scores['location']['all']['scores']['title']['hits']==2
+    assert scores['consensus']['all']['scores']['skill']['hits']==2
