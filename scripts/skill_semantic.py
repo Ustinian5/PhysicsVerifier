@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import time
+from threading import Lock
 from concurrent.futures import ThreadPoolExecutor
 import httpx
 from dotenv import dotenv_values
@@ -10,6 +11,7 @@ from scripts import skill_causality as c, author_skill_supplements as author
 from scripts.response_stream import read_response_stream
 
 read, write, sha, digest, require = c.read,c.write,c.sha,c.digest,c.require
+_QUOTA_LOCK = Lock()
 MODELS = [('gpt-6.2-astra','medium'),('gpt-6.1-sol','high')]
 
 
@@ -66,6 +68,10 @@ def parse(response,body,data):
     roots={x['root_id'] for x in data['roots']}
     require(sorted(g['id'] for g in grades)==list(range(1,len(data['candidates'])+1)),'Missing grade')
     for g in grades:
+        # A named topic on a negative verdict is not a credited refutation.
+        if g['status'] in ('invalid','other','uncertain') and g['root'] in roots:
+            g['rejected_root']=g['root']
+            g['root']=None
         require(type(g['id']) is int and g['status'] in ('correct','other','invalid','uncertain') and
                 (g['root'] in roots if g['status']=='correct' else g['root'] is None) and
                 isinstance(g['reason'],str) and g['reason'].strip(),'Invalid grade')
@@ -75,11 +81,18 @@ def parse(response,body,data):
 def grade(job,settings):
     folder,body,data=job
     write(folder/'request.json',body)
-    for slot in ('OPENAI_API_KEY','BACKUP'):
+    quota_flag=folder.parent.parent/'primary_quota_failed.json'
+    for attempt in range(8):
+        slot = ('OPENAI_API_KEY','BACKUP')[attempt%2]
         if not settings.get(slot):
             continue
-        path=folder/(slot+'.json')
+        suffix = '' if attempt<2 else '-retry'+str(attempt//2)
+        path=folder/(slot+suffix+'.json')
         if not path.exists():
+            if slot=='OPENAI_API_KEY' and quota_flag.exists():
+                continue
+            if attempt>=2:
+                time.sleep(min(90,10*2**(attempt//2)))
             rec=dict(request=digest(body),started=time.time(),slot=slot)
             write(path,rec)
             with httpx.Client(headers={'Authorization':'Bearer '+settings[slot]},follow_redirects=False) as client:
@@ -91,7 +104,11 @@ def grade(job,settings):
         rec=read(path)
         require(rec['request']==digest(body),'Referee input changed')
         err=((rec.get('response') or {}).get('error') or {}).get('code')
-        if (rec.get('http_status') in (402,429) or err=='rate_limit_exceeded') and slot=='OPENAI_API_KEY':
+        if rec.get('http_status')==429 or err=='rate_limit_exceeded':
+            continue
+        if (rec.get('http_status')==402 or err=='pre_consume_token_quota_failed') and slot=='OPENAI_API_KEY':
+            with _QUOTA_LOCK:
+                write(quota_flag,dict(unavailable=True))
             continue
         grades=parse(rec.get('response') or {},body,data)
         write(folder/'grades.json',dict(grades=grades,receipt=sha(path)))

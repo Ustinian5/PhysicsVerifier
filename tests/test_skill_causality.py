@@ -28,7 +28,8 @@ def test_semantics_reject_invalid_roots_and_reused_ids():
     grade=dict(id=1,root='E1',status='correct',reason='test')
     no=dict(id=2,root=None,status='other',reason='other')
     assert check([no,grade])==[grade,no]
-    for bad in [[grade,grade],[dict(grade,root='E3'),no],[dict(grade,status='invalid'),no]]:
+    assert check([dict(grade,status='invalid'),no])[0]['root'] is None
+    for bad in [[grade,grade],[dict(grade,root='E3'),no], [dict(grade,status='unknown'),no]]:
         with pytest.raises(ValueError):
             check(bad)
 

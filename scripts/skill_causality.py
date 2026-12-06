@@ -36,11 +36,34 @@ def prepare(out,register):
     papers = read(out/'bundle.json')
     require(sha(out/'bundle.json')==read(app.DESIGN/'freeze.json')['bundle'],'Changed cohort')
     execute = out.name=='causal-execute'
+    combine = out.name=='causal-combine'
     registry = DESIGN/('execute.json' if execute else 'original.json')
     prompt = (DESIGN/('execute.txt' if execute else 'check.txt')).read_text().strip()
+    if combine:
+        registry = DESIGN/'combine.json'
+        prompt = (DESIGN/'combine.txt').read_text().strip()
     jobs = jobs_for(papers,cfg,prompt,read(app.study.DESIGN/'operation_inputs.json'),execute)
+    if combine:
+        candidates={key:{} for key in jobs}
+        sources={}
+        for name in ('original','execute'):
+            source=out.parent/('causal-'+name)/'published.json'
+            sources[name]=sha(source)
+            records=read(source)
+            require(len(records)==len(jobs) and {(r['id'],r['arm']) for r in records}==set(jobs),'Wrong arms')
+            for r in records:
+                for finding in r['diagnostics']:
+                    candidates[r['id'],r['arm']][digest(finding)]=finding
+        for key,body in jobs.items():
+            msg=body['messages'][1]
+            data=json.loads(msg['content'])
+            data['candidates']=list(candidates[key].values())
+            msg['content']=json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|')
+            base.checker.assert_no_control_tokens(body['messages'])
     stamp = dict(protocol=sha(DESIGN/'README.md'),bundle=sha(out/'bundle.json'),cfg=digest(cfg),
                  jobs=[[s,a,digest(b)] for (s,a),b in jobs.items()])
+    if combine:
+        stamp.update(sources=sources,method=sha(DESIGN/'combine.md'))
     if execute:
         stamp.update(method=sha(DESIGN/'execute.md'))
     if register:
@@ -58,16 +81,25 @@ def run(out,jobs,endpoint,tokenizer=None,client=None):
     records = []
     for (sid,arm),body in jobs.items():
         folder = out/'checks'/arm/sid
+        combine = out.name=='causal-combine'
+        if combine:
+            items=json.loads(body['messages'][1]['content'])['candidates']
+            if not items:
+                records.append(dict(id=sid,arm=arm,diagnostics=[],status='no_candidates',sha256=digest([])))
+                continue
+            validate=app.screen_validator(items)
+        else:
+            validate=app.witness_validator(body) if out.name=='causal-execute' else app.validator(body)
         require(client is not None or (folder/'result.json').exists(),'Missing record')
-        validate = app.witness_validator if out.name=='causal-execute' else app.validator
-        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validate(body),
+        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validate,
                         plan,tokenizer,client,available=config['limits']['request_timeout_seconds'])
         require(read(folder/'request.json')['request']==body,'Request drift')
-        records.append(dict(id=sid,arm=arm,diagnostics=result['value'] or [],status=result['status'],
+        findings = items if combine and result['status']!='complete' else result['value'] or []
+        records.append(dict(id=sid,arm=arm,diagnostics=findings,status=result['status'],
                             sha256=sha(folder/'result.json')))
     write(out/'published.json',records)
-    result = dict(published=sha(out/'published.json'),calls=len(records),
-                  failures=[[x['id'],x['arm']] for x in records if x['status']!='complete'])
+    result = dict(published=sha(out/'published.json'),calls=sum(x['status']!='no_candidates' for x in records),
+                  failures=[[x['id'],x['arm']] for x in records if x['status'] not in ('complete','no_candidates')])
     write(out/'readout.json',result)
     return result
 
@@ -76,7 +108,9 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('action',choices=['register','confirm','run','replay'])
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--execute',action='store_true')
+    version=parser.add_mutually_exclusive_group()
+    version.add_argument('--execute',action='store_true')
+    version.add_argument('--combine',action='store_true')
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
@@ -86,7 +120,7 @@ if __name__=='__main__':
     else:
         check()
         root = trial.node.RUNS/'skill_transfer_inputs' if on13 else trial.server.host.HOT/'results/qwen30b_step_verifier'
-    out = root/'english_blind_verifier'/app.study.AREA/('causal-execute' if args.execute else NAME)
+    out = root/'english_blind_verifier'/app.study.AREA/('causal-combine' if args.combine else 'causal-execute' if args.execute else NAME)
     if register:
         write(out/'bundle.json',read(out.parent/app.NAME/'bundle.json'))
     jobs = prepare(out,register)
