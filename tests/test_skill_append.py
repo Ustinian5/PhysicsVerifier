@@ -59,3 +59,14 @@ def test_screen_cannot_add_reorder_or_repeat_findings():
     for bad in [[True],[0],[-1],[3],[1,1],[2,1],'1',None]:
         with pytest.raises(ValueError):
             validate(dict(keep=bad))
+
+
+def test_witness_publishes_only_disproved_passages():
+    body = dict(messages=[{},dict(content=json.dumps(dict(test_slots=2,student_passages=[[1,'one'],[2,'two']])))])
+    parse = add.witness_validator(body)
+    err = dict(passage=2,verdict='error',message='contradiction')
+    assert parse(dict(tests=[dict(passage=0,verdict='unknown'),err])) == [
+        dict(message='contradiction',evidence=dict(quote='two'))]
+    for bad in [[err]*3,[dict(err,passage=0)],[dict(err,verdict='maybe')]]:
+        with pytest.raises(ValueError):
+            parse(dict(tests=bad))

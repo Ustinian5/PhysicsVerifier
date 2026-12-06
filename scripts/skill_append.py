@@ -80,6 +80,21 @@ def validator(body,limit=2):
     return validate
 
 
+def witness_validator(body):
+    payload = json.loads(body['messages'][1]['content'])
+    limit = payload['test_slots']
+    parse = validator(body,limit)
+    def validate(obj):
+        tests = obj.get('tests')
+        if not isinstance(tests,list) or len(tests)>limit:
+            raise ValueError('Invalid tests')
+        for test in tests:
+            if not isinstance(test,dict) or test.get('verdict') not in ('error','clear','unknown'):
+                raise ValueError('Invalid verdict')
+        return parse(dict(additions=[t for t in tests if t['verdict']=='error']))
+    return validate
+
+
 def compact(paper):
     bank = read(study.DESIGN/'operation_inputs.json')
     lines = (DESIGN/'compact.txt').read_text().splitlines()
@@ -171,6 +186,7 @@ def screen_validator(candidates):
 def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
+    witness = out.name=='append-witness'
     screen = out.name=='append-screen'
     if screen:
         source = out.parent/'append-compact'/'published.json'
@@ -182,21 +198,26 @@ def prepare(out,register=False):
     if residual:
         lock_ordinary(out,papers)
     prompt_file = DESIGN/('screen.txt' if screen else 'residual.txt' if residual else 'contrast.txt' if derive else 'check.txt')
+    if witness:
+        prompt_file = DESIGN/'witness.txt'
     prompt = prompt_file.read_text().strip()
     jobs = {}
     for i,p in enumerate(papers):
-        if residual or derive or out.name in REUSE_CONTROL:
+        if witness or residual or derive or out.name in REUSE_CONTROL:
             p = compact(p)
             if out.name=='append-anchor':
                 p = anchor(p)
         for arm in (ARMS[1:] if i%2==0 else ARMS[:0:-1]):
             key = p['row']['id'],arm
             body = request(p,'empty' if screen else arm,cfg,prompt)
-            if screen:
+            if screen or witness:
                 message = body['messages'][1]
                 data = json.loads(message['content'])
-                del data['historical_skills']
-                data['candidates'] = candidates[key]
+                if witness:
+                    data['test_slots'] = len(p['cards'])+1
+                else:
+                    del data['historical_skills']
+                    data['candidates'] = candidates[key]
                 message['content'] = json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|')
                 base.checker.assert_no_control_tokens(body['messages'])
             jobs[key] = body
@@ -226,6 +247,10 @@ def prepare(out,register=False):
     if screen:
         registry = DESIGN/'screen.json'
         stamp.update(method=sha(DESIGN/'screen.md'),candidates=sha(source))
+        require(stamp['bundle']==read(DESIGN/'compact.json')['bundle'],'Cohort drift')
+    if witness:
+        registry = DESIGN/'witness.json'
+        stamp.update(method=sha(DESIGN/'witness.md'),actions=sha(DESIGN/'compact.txt'))
         require(stamp['bundle']==read(DESIGN/'compact.json')['bundle'],'Cohort drift')
     if register:
         write(registry,stamp)
@@ -281,6 +306,8 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         else:
             plan_used = plan
         validate = validator(body,3 if derive else 2)
+        if out.name=='append-witness':
+            validate = witness_validator(body)
         if out.name=='append-screen':
             items = json.loads(body['messages'][1]['content'])['candidates']
             if not items:
@@ -347,7 +374,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-screen','append-residual','append-derive'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-witness','append-screen','append-residual','append-derive'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
