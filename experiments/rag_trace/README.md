@@ -56,3 +56,11 @@
 在项目 conda 环境运行 `python -m scripts.rag_evidence_audit prepare` 回放旧实验、构造匿名复核输入。`python -m scripts.rag_trace prepare` 构造 120B 双组补检输入，加 `--demo` 构造专家模型的流程试跑输入。原件位于 `results/qwen30b_step_verifier/english_blind_verifier/single_pass_expert_rag/audit_only/`，新增证据位于同级 `rag_trace_20261205/`。其下 `audit/decisions` 与 `audit/freeze.json` 可按匿名编号查每条理由和组别，`demo/records` 每题有一份 empty 和一份 rag，`pilot` 保存 120B 实测的记录、盲裁、合并结果与回放回执。
 
 服务器按项目断连验收约定，在 tmux 中将 prepare 换为 run 并传入新的 `--attempt N`，退出原连接后另行执行同模块 confirm 和同一序号、同一模式。复核及演示用 node13 的项目接口，120B 用节点内的独立服务。已有响应从原件读回，输入漂移或在途记录不完整时停止。复核模型部分响应只给出数组，离线补回外层 items 键，未改变任何条目。
+
+## 12 月 6 日分步补检
+
+沿用 6 题纯组首检，GPT-OSS-120B medium 先[单独读历史审核](extract.txt)，每份提取两条方法。无案例组以空输入生成一对通用方法，六题共用。随后两组每题各调用两次，每次[执行一条](execute.txt)，仅给方法的触发条件、操作、判据及当前题面、上下文、原答和此前诊断。第二次可见同组第一次新增诊断。每组有 12 次针对答卷的补检，离线提取次数分别为 6 和 1。入口为 scripts.rag_trace 的 --methods 模式。
+
+[实测结果和指纹](methods_result.json)。28 个有效根因，首检与两组补检后均命中 9 个，各组独有补漏均为零。整卷 F1 首检 43.90%，无案例 40.91%，RAG 41.86%。两组差异来自可定位诊断数。补检新增的 7 条诊断经盲裁均未增加命中。沿用的首检分数仍有旧裁判分歧。
+
+RAG 12 次输出中，7 次判不适用，1 次称已报，1 次仅返回空诊断，3 次给出具体验算并报错。逐条核读，足球题把下坡的驻点条件移到上坡，分母 Lu−H 对应的导数分子应为 Lu²−2Hu−L，学生的负号正确。斜面题两次均套用水平弹簧的往返路径和耗散公式，未重建本题的分段运动，首检也已质疑累计耗散。没有新增的有效错因。结构解析成功不代表方法已执行。原始证据位于 english_blind_verifier/rag_methods_20261206 下的 extract、execute、records、scoring 与 merged.json。

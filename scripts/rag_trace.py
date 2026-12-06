@@ -138,6 +138,11 @@ def measure(batch, endpoint, tokenizer=None, client=None):
                                   status=result['status'],sha256=sha(where/'result.json'))
             write(out/'records'/f'{name}.json',traces[name])
             print(name,traces[name]['flags'],flush=True)
+    score_extra(batch,extra,endpoint,tokenizer,client)
+
+
+def score_extra(batch,extra,endpoint,tokenizer,client):
+    out, _, old, rows, pub = batch
     # Pass only the new diagnosis and target quote to the original blind judge.
     write(out/'published.json',[dict(id=sid,arm=a,**v) for (sid,a),v in extra.items()])
     coverage = dict(evaluated_questions=len(PILOT),evaluated_active_roots=sum(len(rows[s]['gt']) for s in PILOT))
@@ -168,16 +173,23 @@ def main():
     p.add_argument('action',choices=['prepare','run','confirm'])
     p.add_argument('--attempt',type=int,default=1)
     p.add_argument('--demo',action='store_true')
+    p.add_argument('--methods',action='store_true')
     args = p.parse_args()
+    if args.methods:
+        require(not args.demo,'Methods study is 120B only')
+        from scripts import rag_methods
+        build, evaluate = rag_methods.prepare, rag_methods.measure
+    else:
+        build, evaluate = lambda root:prepare(root,args.demo), measure
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = node.check_host if on13 else server.node
     if args.action=='prepare':
         root = base.cohort.PROJECT/'results/qwen30b_step_verifier'
-        print(prepare(root,args.demo)[0])
+        print(build(root)[0])
         return
     check()
     root = node.RUNS/'skill_transfer_inputs' if on13 else server.host.HOT/'results/qwen30b_step_verifier'
-    batch = prepare(root,args.demo)
+    batch = build(root)
     out = batch[0]
     signature = sha(out/'freeze.json')
 
@@ -185,7 +197,7 @@ def main():
         if args.demo:
             return run_demo(batch)
         if (out/'readout.json').exists():
-            return measure(batch,'http://127.0.0.1:'+('18253' if on13 else '18083')+'/v1')
+            return evaluate(batch,'http://127.0.0.1:'+('18253' if on13 else '18083')+'/v1')
         from transformers import AutoTokenizer
         snapshot = server.host.resources()
         if not on13:
@@ -203,8 +215,8 @@ def main():
             service = server.service(*params)
         tokenizer = AutoTokenizer.from_pretrained(model,local_files_only=True)
         with service as url, httpx.Client(trust_env=False) as client:
-            measure(batch,url,tokenizer,client)
-        measure(batch,url)
+            evaluate(batch,url,tokenizer,client)
+        evaluate(batch,url)
         write(folder/'replay.json',dict(result=sha(out/'readout.json'),freeze=signature))
     detached(out,args.attempt,signature,run,args.action=='confirm',check_host=check)
 

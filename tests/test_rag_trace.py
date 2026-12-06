@@ -50,3 +50,15 @@ def test_diagnosis_separate_and_single():
     assert 'verdict_conflict' in trace.inspect_record(record(verdict='new_error'),example())['flags']
     with pytest.raises(ValueError):
         trace.inspect_record(record(diagnoses=['a','b']),example())
+
+
+def test_separate_method_calls():
+    from scripts import rag_methods as m
+    source = m.messages('extract',dict(historical_review=CASE))
+    assert json.loads(source[-1]['content'])=={'historical_review':CASE}
+    method = dict(trigger='motion',operation='sum paths',criterion='positive length')
+    assert m.methods(dict(methods=[method,method]))==[method,method]
+    with pytest.raises(ValueError):
+        m.methods(dict(methods=[method]))
+    with pytest.raises(ValueError):
+        m.check(dict(verdict='new_error',diagnoses=[]))
