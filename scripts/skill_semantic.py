@@ -83,7 +83,7 @@ def isolate_entries(source):
 
 
 def prepare(source, batch):
-    if batch=='isolate':
+    if batch in ('isolate','quote'):
         return isolate_entries(source)
     if batch=='focus':
         return focus_entries(source)
@@ -270,7 +270,7 @@ def reuse_grades(source,out,entries):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate','quote'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node
