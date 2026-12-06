@@ -44,7 +44,47 @@ def focus_entries(source):
     return entries
 
 
+def isolate_entries(source):
+    from scripts import skill_isolate as isolate, skill_focus as focus
+    jobs=isolate.prepare(source)
+    require(sha(source/'published.json')==read(source/'readout.json')['published'],'Changed proposals')
+    records=read(source/'published.json')
+    require([(v['id'],v['arm']) for v in records]==list(jobs),'Unpaired isolated proposals')
+    bykey={(v['id'],v['arm']):v['diagnostics'] for v in records}
+    prior=source.parent/focus.NAME/'semantic-focus'
+    require(sha(prior/'scores.json')=='8e74fcce4ac731afaed6df7e517c865dd93c378872dd8f9cbfac6eea0bf27c39','Original score changed')
+    entries=focus_entries(source.parent/focus.NAME)
+    require(read(prior/'bindings.json')==entries,'Original binding changed')
+    for pos,(e,(p,marks,items,_)) in enumerate(zip(entries,focus.selection(source),strict=True)):
+        sid=e['id']
+        require(p['row']['id']==sid,'Changed order')
+        steps=c.app.study.claim_passages(p['row']['prediction'])
+        roots={steps[x['target']-1].strip():x['root'] for x in items}
+        locked=[e['data']['candidates'][idx-1] for idx in e['arms']['empty']]
+        seen={z['evidence']['quote'] for z in locked}
+        arms={g:[] for g in c.ARMS}
+        for n in marks:
+            q=steps[n-1].strip()
+            if q in seen:
+                continue
+            for g in c.ARMS:
+                ds=bykey[sid+'_'+str(n),g]
+                require(len(ds)<=1 and all(dx['evidence']['quote']==q for dx in ds),'Unbound diagnostic')
+                arms[g].extend(ds)
+        pool={digest(x):x for ds in arms.values() for x in ds}
+        order=sorted(pool)
+        candidates=[dict(id=i+1,**pool[key]) for i,key in enumerate(order)]
+        e['data']['candidates']=candidates
+        e['expected']=[roots.get(x['evidence']['quote']) for x in candidates]
+        e['arms']={g:[order.index(digest(x))+1 for x in ds] for g,ds in arms.items()}
+        e['locked']={m:dict(roots=read(prior/(m+'.json'))['empty'][pos]['roots'],
+                            count=len(locked)) for m in [k for k,_ in MODELS]+['consensus','location']}
+    return entries
+
+
 def prepare(source, batch):
+    if batch=='isolate':
+        return isolate_entries(source)
     if batch=='focus':
         return focus_entries(source)
     papers = read(source/'bundle.json')
@@ -162,7 +202,8 @@ def summarize(entries,out):
                     if mode in ('consensus',m):
                         decisions.append(read(out/m/str(i)/'grades.json')['grades'])
             for g,indices in entry['arms'].items():
-                keys=set()
+                locked=entry.get('locked',{}).get(mode,dict(roots=[],count=0))
+                keys=set(locked['roots'])
                 for idx in indices:
                     votes={q[idx-1]['root'] for q in decisions}
                     if 'expected' in entry:
@@ -173,7 +214,7 @@ def summarize(entries,out):
                             continue
                     if len(votes)==1 and None not in votes:
                         keys.update(votes)
-                rows[g].append(dict(id=entry['id'],gt=len(entry['data']['roots']),locatable=len(indices),
+                rows[g].append(dict(id=entry['id'],gt=len(entry['data']['roots']),locatable=len(indices)+locked['count'],
                                     hits=len(keys),roots=sorted(keys)))
         write(out/(mode+'.json'),rows)
         panels={}
@@ -229,7 +270,7 @@ def reuse_grades(source,out,entries):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node

@@ -138,3 +138,13 @@ def test_isolated_verdict_is_bound_to_its_single_prompted_passage():
         dict(message='wrong step',evidence=dict(quote='second'))]
     with pytest.raises(ValueError):
         parse(dict(wrong='true',comparison='unclear'))
+
+
+def test_frozen_evidence_preserves_denominator_without_new_findings(tmp_path):
+    locked={m:dict(roots=['E1'],count=2) for m in [k for k,_ in blind.MODELS]+['consensus','location']}
+    entries=[dict(id=str(i),panel=panel,arms=dict(empty=[],title=[],skill=[]),
+                  data=dict(candidates=[],roots=[dict(root_id='E1')]),expected=[],locked=locked)
+             for i,panel in enumerate(('fresh-operations','pooled-operations'))]
+    blind.summarize(entries,tmp_path)
+    score=blind.read(tmp_path/'scores.json')['consensus']['all']['scores']['empty']
+    assert score['hits']==2 and score['published']==4
