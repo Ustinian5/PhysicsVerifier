@@ -151,23 +151,63 @@ def summarize(entries,out):
     write(out/'scores.json',scores)
 
 
+def reuse_grades(source,out,entries):
+    # The merger only selects from the sealed proposals, so no referee may be resampled.
+    sources=[]
+    for batch in ('original','execute'):
+        previous=source.parent/('causal-'+batch)
+        folder=previous/('semantic-'+batch)
+        require(sha(previous/'published.json')==read(source/'freeze.json')['sources'][batch],
+                'Proposal source drift')
+        require(read(folder/'freeze.json')['bindings']==sha(folder/'bindings.json'),'Changed grading entries')
+        require((folder/'scores.json').is_file(),'Original grading incomplete')
+        sources.append((folder,read(folder/'bindings.json')))
+    for i,entry in enumerate(entries):
+        if not entry['data']['candidates']:
+            continue
+        for model,_ in MODELS:
+            evidence={}
+            for folder,records in sources:
+                prior=records[i]
+                require(prior['id']==entry['id'] and prior['data']['roots']==entry['data']['roots'],
+                        'Unpaired semantic review')
+                if not prior['data']['candidates']:
+                    continue
+                grades=read(folder/model/str(i)/'grades.json')['grades']
+                for item,grade in zip(prior['data']['candidates'],grades,strict=True):
+                    require(grade['id']==item['id'],'Incorrect judgment reference')
+                    key=digest({k:v for k,v in item.items() if k!='id'})
+                    evidence.setdefault(key,[]).append(grade['root'])
+            retained=[]
+            for item in entry['data']['candidates']:
+                decisions=evidence[digest({k:v for k,v in item.items() if k!='id'})]
+                retained.append(dict(id=item['id'],root=decisions[0] if len(set(decisions))==1 else None,
+                                     decisions=decisions))
+            write(out/model/str(i)/'grades.json',dict(grades=retained))
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original','execute'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute','combine','local'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node
     node.check_host()
-    source=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/c.app.study.AREA/('causal-execute' if args.batch=='execute' else c.NAME)
+    source=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/c.app.study.AREA/(c.NAME if args.batch=='prior' else 'causal-'+args.batch)
     out=source/('semantic-'+args.batch)
     entries=prepare(source,args.batch)
     write(out/'bindings.json',entries)
-    jobs=[(out/m/str(i),packet(e['data'],m,f),e['data']) for i,e in enumerate(entries)
+    jobs=[] if args.batch=='combine' else [(out/m/str(i),packet(e['data'],m,f),e['data']) for i,e in enumerate(entries)
           if e['data']['candidates'] for m,f in MODELS]
     write(out/'freeze.json',dict(bindings=sha(out/'bindings.json'),method=sha(c.DESIGN/'judging.md'),
                                    requests=[digest(b) for _,b,_ in jobs]))
     def run(folder):
+        if args.batch=='combine':
+            reuse_grades(source,out,entries)
+            summarize(entries,out)
+            write(folder/'replay.json',dict(result=sha(out/'scores.json'),freeze=sha(out/'freeze.json')))
+            return
         settings=dotenv_values(c.base.cohort.PROJECT/'.env',interpolate=False)
         require(settings['OPENAI_BASE_URL'].rstrip('/')==author.URL,'Endpoint changed')
         for i in range(0,len(jobs),2):

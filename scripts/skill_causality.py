@@ -31,6 +31,20 @@ def jobs_for(papers, cfg, prompt, bank, execute=False):
     return jobs
 
 
+def local_validator(body):
+    data=json.loads(body['messages'][1]['content'])
+    parse=app.validator(body,data['test_slots'])
+    def validate(obj):
+        corrected=[]
+        for item in obj['additions']:
+            anchor=item.get('anchor')
+            matches=[n for n,s in data['student_passages'] if isinstance(anchor,str)
+                     and len(anchor.strip())>=8 and anchor in s]
+            corrected.append(dict(item,passage=matches[0] if len(matches)==1 else item.get('passage')))
+        return parse(dict(additions=corrected))
+    return validate
+
+
 def prepare(out,register):
     cfg = read(base.DESIGN/'protocol.json')
     papers = read(out/'bundle.json')
@@ -42,7 +56,11 @@ def prepare(out,register):
     if combine:
         registry = DESIGN/'combine.json'
         prompt = (DESIGN/'combine.txt').read_text().strip()
-    jobs = jobs_for(papers,cfg,prompt,read(app.study.DESIGN/'operation_inputs.json'),execute)
+    local = out.name=='causal-local'
+    if local:
+        registry = DESIGN/'local.json'
+        prompt = (DESIGN/'local.txt').read_text().strip()
+    jobs = jobs_for(papers,cfg,prompt,read(app.study.DESIGN/'operation_inputs.json'),execute or local)
     if combine:
         candidates={key:{} for key in jobs}
         sources={}
@@ -66,6 +84,8 @@ def prepare(out,register):
         stamp.update(sources=sources,method=sha(DESIGN/'combine.md'))
     if execute:
         stamp.update(method=sha(DESIGN/'execute.md'))
+    if local:
+        stamp.update(method=sha(DESIGN/'local.md'))
     if register:
         write(registry,stamp)
     require(stamp==read(registry),'Changed input')
@@ -88,6 +108,8 @@ def run(out,jobs,endpoint,tokenizer=None,client=None):
                 records.append(dict(id=sid,arm=arm,diagnostics=[],status='no_candidates',sha256=digest([])))
                 continue
             validate=app.screen_validator(items)
+        elif out.name=='causal-local':
+            validate=local_validator(body)
         else:
             validate=app.witness_validator(body) if out.name=='causal-execute' else app.validator(body)
         require(client is not None or (folder/'result.json').exists(),'Missing record')
@@ -111,6 +133,7 @@ if __name__=='__main__':
     version=parser.add_mutually_exclusive_group()
     version.add_argument('--execute',action='store_true')
     version.add_argument('--combine',action='store_true')
+    version.add_argument('--local',action='store_true')
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
@@ -120,7 +143,7 @@ if __name__=='__main__':
     else:
         check()
         root = trial.node.RUNS/'skill_transfer_inputs' if on13 else trial.server.host.HOT/'results/qwen30b_step_verifier'
-    out = root/'english_blind_verifier'/app.study.AREA/('causal-combine' if args.combine else 'causal-execute' if args.execute else NAME)
+    out = root/'english_blind_verifier'/app.study.AREA/('causal-local' if args.local else 'causal-combine' if args.combine else 'causal-execute' if args.execute else NAME)
     if register:
         write(out/'bundle.json',read(out.parent/app.NAME/'bundle.json'))
     jobs = prepare(out,register)

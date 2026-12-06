@@ -45,3 +45,48 @@ def test_consensus_does_not_mix_disagreeing_diagnoses(tmp_path):
     results=c.read(tmp_path/'scores.json')['consensus']['all']['scores']
     assert results['skill']['hits']==2 and results['skill']['published']==6
     assert results['title']['hits']==0
+
+
+def test_execute_slots_and_anonymous_order():
+    cards=[dict(title='same prompt',text=k) for k in ['one','two']]
+    p=dict(row=dict(id='id',question='q',context='',prediction='student',roots=['hidden']),
+           first=dict(diagnostics=[]),cards=cards)
+    jobs=c.jobs_for([p],c.read(c.base.DESIGN/'protocol.json'),'common',{c.digest(x):x for x in cards},True)
+    values=[json.loads(v['messages'][1]['content']) for v in jobs.values()]
+    assert [v.pop('historical_skills') for v in values]==[[],[dict(title='same prompt')]*2,cards]
+    assert values[0]==values[1]==values[2] and values[0]['test_slots']==2
+    data=dict(question='q',candidates=[dict(id=1),dict(id=2)])
+    ordered=[json.loads(blind.packet(data,m,f)['input'][0]['content'])['candidates'] for m,f in blind.MODELS]
+    assert ordered==[data['candidates'],data['candidates'][::-1]]
+
+
+def test_combination_requires_all_previous_votes(tmp_path):
+    combo=tmp_path/'causal-combine'
+    proposals=[dict(message='a'),dict(message='b')]
+    data=dict(roots=[dict(root_id='E1')],candidates=[dict(id=k+1,**q) for k,q in enumerate(proposals)])
+    entries=[dict(id='one',data=data)]
+    sources={}
+    for name in ['original','execute']:
+        root=tmp_path/('causal-'+name)
+        c.write(root/'published.json',proposals)
+        sources[name]=c.sha(root/'published.json')
+        folder=root/('semantic-'+name)
+        c.write(folder/'bindings.json',entries)
+        c.write(folder/'freeze.json',dict(bindings=c.sha(folder/'bindings.json')))
+        c.write(folder/'scores.json',{})
+        for m,_ in blind.MODELS:
+            c.write(folder/m/'0/grades.json',dict(grades=[
+                dict(id=1,root='E1'),dict(id=2,root='E1' if name=='original' else None)]))
+    c.write(combo/'freeze.json',dict(sources=sources))
+    blind.reuse_grades(combo,combo/'scores',entries)
+    for m,_ in blind.MODELS:
+        assert [g['root'] for g in c.read(combo/'scores'/m/'0/grades.json')['grades']]==['E1',None]
+
+
+def test_local_anchor_requires_unique_literal():
+    data=dict(student_passages=[[1,'some shared text'],[2,'some shared text then unique equation']],test_slots=1)
+    check=c.local_validator(dict(messages=[{},dict(content=json.dumps(data))]))
+    def quote(fragment):
+        return check(dict(additions=[dict(passage=1,anchor=fragment,message='The statement is false.')]))[0]['evidence']['quote']
+    assert quote('unique equation')==data['student_passages'][1][1]
+    assert quote('some shared text')==quote('missing')==data['student_passages'][0][1]
