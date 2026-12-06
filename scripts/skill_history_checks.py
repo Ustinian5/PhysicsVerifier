@@ -8,9 +8,10 @@ from scripts.timed_retrieval_runtime import detached
 
 SOURCES=(39,196,199,203,218,221,239,254,323,358,432,462,607,689,707,914,915)
 LIB='independent-history1'
+REFERENCE_SOURCES=(0,44,112,295,604,814,908,1277,1421,1496)
 
 
-def prepare(results):
+def prepare(results,reference=False):
     base=results/'english_blind_verifier'
     full=base/'full_reference_units'
     area=base/rep.study.AREA
@@ -24,39 +25,50 @@ def prepare(results):
     screen=rep.base.FamilyScreen(read(area/NAME/'annotation_inputs.json')+
                                  read(results/'hipho_overlap_audit.json')['question_references']+
                                  read(results/'aligned_old99/evaluation/inputs.json'))
-    out=area/LIB
+    out=area/('independent-marking1' if reference else LIB)
+    prompt_file=D/('reference_author.txt' if reference else 'author.txt')
     jobs={}
-    prompt=(D/'author.txt').read_text().strip()
-    for n in SOURCES:
-        case=cases[n]
-        sid,=case['source_ids']
+    prompt=prompt_file.read_text().strip()
+    indices=REFERENCE_SOURCES if reference else SOURCES
+    for n in indices:
+        if reference:
+            sid=records[n]['id']
+        else:
+            case=cases[n]
+            sid,=case['source_ids']
         source=rows[sid]
         require(sid in allowed and sid not in excluded and not screen.matches(
             dict(source,answer=json.dumps(source['official_reference'],ensure_ascii=False))),f'Overlap {n}')
-        before,audit=case['text'].rsplit('\n\nFirst 120B review\n',1)
-        require(before=='Historical problem\n'+source['question']+'\n\nOriginal 30B answer (may contain errors)\n'+source['prediction'],'Unbound review')
+        if reference:
+            audit=dict(key_errors=source['official_reference']['marking'],origin='historical marking points')
+            require(audit['key_errors'],'Missing reference criteria')
+        else:
+            before,raw=case['text'].rsplit('\n\nFirst 120B review\n',1)
+            require(before=='Historical problem\n'+source['question']+'\n\nOriginal 30B answer (may contain errors)\n'+source['prediction'],'Unbound review')
+            audit=json.loads(raw)
         history=dict(historical_submission={k:source[k] for k in ('question','context','prediction','official_reference')},
-                     historical_audit=json.loads(audit))
+                     historical_audit=audit)
         jobs[sid]=author.register_request(out,sid,sid,history,None,prompt)
-    require(len(jobs)==len(SOURCES),'Repeated source')
-    stamp=dict(model=author.MODEL,jobs=jobs,source_cases=sha(full/'libraries/cases.json'),prompt=sha(D/'author.txt'))
+    require(len(jobs)==len(indices),'Repeated source')
+    stamp=dict(model=author.MODEL,jobs=jobs,source_cases=sha(full/'libraries/cases.json'),prompt=sha(prompt_file))
     write(out/'freeze.json',stamp)
-    write(D/'history.json',stamp)
+    write(D/('marking.json' if reference else 'history.json'),stamp)
 
 
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=('prepare','run','confirm'))
     parser.add_argument('--attempt',type=int,default=1)
+    parser.add_argument('--reference',action='store_true')
     args=parser.parse_args()
     if args.action=='prepare':
-        prepare(rep.base.cohort.PROJECT/'results/qwen30b_step_verifier')
+        prepare(rep.base.cohort.PROJECT/'results/qwen30b_step_verifier',args.reference)
         return
     node=author.node
     node.check_host()
-    out=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/rep.study.AREA/LIB
+    out=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/rep.study.AREA/('independent-marking1' if args.reference else LIB)
     stamp=read(out/'freeze.json')
-    require(stamp==read(D/'history.json') and stamp['prompt']==sha(D/'author.txt'),'Changed historical jobs')
+    require(stamp==read(D/('marking.json' if args.reference else 'history.json')) and stamp['prompt']==sha(D/('reference_author.txt' if args.reference else 'author.txt')),'Changed historical jobs')
     def run(folder):
         cfg=dotenv_values(rep.base.cohort.PROJECT/'.env',interpolate=False)
         require(cfg['OPENAI_BASE_URL'].rstrip('/')==author.URL,'Changed endpoint')
