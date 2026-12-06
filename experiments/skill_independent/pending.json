@@ -1,0 +1,40 @@
+{
+  "98": [
+    {
+      "source_id": "b069f12ef48a0f1bffb81e890f2c061c390f5f9f2848712fea2c0ac23e90aea2",
+      "bank": "independent-marking1",
+      "index": 0,
+      "skill_sha256": "2947bf9a2807a0e28d0679abf7160c591078530ce8ed1388d6be7d6d140358b0",
+      "roots": [],
+      "check": "历史题为两种离子的一维弹性碰撞。代入质量比 1:12，正碰一次最少保留 121/169 的动能。即使连续正碰 20 次仍约 2.19 keV，不可能只有 0.025 eV。原答将正碰的剩余能量误称最大。仅预配其正碰能量上下界，不能声称卡给出了散射平均分布。"
+    }
+  ],
+  "157": [
+    {
+      "source_id": "c4d8c65eb772010b9663e7bf2ab9567ab4dde1bb479bda806b4a2d1de1a14b53",
+      "bank": "independent-marking1",
+      "index": 1,
+      "skill_sha256": "6f9036e0c09f1673c3d52ba698cf34d7840f0cd00a265f7de1c3bdf65e1967cc",
+      "roots": [],
+      "check": "题面给出的 V 线半角为 α。卡给出半无限直线端点的有符号投影核算。P* 的 s=d cosα，r=d sinα，外点 s 反号。两侧臂的场相加，内点幅值正比 (1+cosα)/sinα=cot(α/2)，外点才是 tan(α/2)。原答最终断言二者等幅，毋须知道图示电流方向。"
+    }
+  ],
+  "91": [
+    {
+      "source_id": "c3759f066fd185fe7062ddaab4cd96c729bbceea55911fb71762fb3010ef0c34",
+      "bank": "independent-history1",
+      "index": 0,
+      "skill_sha256": "136693b675c4a3d7106858a91ce08972bfc6d05263aa634d314a22746ff49ec4",
+      "roots": [],
+      "check": "取 A 指向 B 为正。抛出物沿正方向相对 A 的速率为 u，因此 55(v_A′−1.2)+5u=0。原答终式取 v_A′=1.2+u/11，代回剩 10u，表明把接近的人放到了错误一侧。"
+    },
+    {
+      "source_id": "febe4de80ac7942ce767346057884b97aa5ee78fcaffd805d6e9b706c3adb01d",
+      "bank": "independent-history1",
+      "index": 0,
+      "skill_sha256": "97cfd9f08217c773f2e6d6c3f6d3ecace6e3f7ac51c48b8c1320174257701c1b",
+      "roots": [],
+      "check": "原答以球静止为避免相撞的阈值。按卡以接球后的两个人为对象检查间距。取 v_A′=1.2−u/11，v_B′=[−36+5(v_A′+u)]/50，二人同速为 u=9.9。u=1.32 时仍在接近，接球本身不保证安全。"
+    }
+  ]
+}
