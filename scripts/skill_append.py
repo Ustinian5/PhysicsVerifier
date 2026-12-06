@@ -9,7 +9,8 @@ base, study = trial.base, trial.study
 read, write, sha, digest, require = trial.read, trial.write, trial.sha, trial.digest, trial.require
 DESIGN = study.DESIGN.parent/'skill_append'
 NAME = 'append-v1'
-FILTERS = ('append-screen','append-parallel')
+MERGERS = ('append-parallel','append-reverse')
+FILTERS = ('append-screen',*MERGERS)
 REUSE_CONTROL = ('append-compact','append-anchor')
 ARMS = ('pure','empty','skill')
 
@@ -198,7 +199,7 @@ def prepare(out,register=False):
     papers = read(out/'bundle.json')
     cfg = read(base.DESIGN/'protocol.json')
     witness = out.name=='append-witness'
-    parallel = out.name=='append-parallel'
+    parallel = out.name in MERGERS
     screen = out.name in FILTERS
     if screen:
         source = out.parent/'append-compact'/'published.json'
@@ -209,7 +210,8 @@ def prepare(out,register=False):
             other = out.parent/'append-witness'/'published.json'
             second = {(x['id'],x['arm']):x['diagnostics'] for x in read(other)}
             require(second.keys()==candidates.keys(),'Unpaired proposals')
-            candidates = {k:v+second[k] for k,v in candidates.items()}
+            candidates = {k:(second[k]+v if out.name=='append-reverse' else v+second[k])
+                          for k,v in candidates.items()}
     derive = out.name=='append-derive'
     novel = out.name=='append-novel'
     residual = novel or out.name=='append-residual'
@@ -268,11 +270,13 @@ def prepare(out,register=False):
                      guides=[[s,a,digest(guide_request(v))] for (s,a),v in jobs.items()])
         require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
     if screen:
-        version = 'parallel' if parallel else 'screen'
+        version = out.name.removeprefix('append-')
         registry = DESIGN/(version+'.json')
         stamp.update(method=sha(DESIGN/(version+'.md')),candidates=sha(source))
         if parallel:
             stamp.update(second=sha(other))
+            if out.name=='append-reverse':
+                stamp.update(original=sha(DESIGN/'parallel.json'))
         require(stamp['bundle']==read(DESIGN/'compact.json')['bundle'],'Cohort drift')
     if witness:
         registry = DESIGN/'witness.json'
@@ -342,6 +346,15 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
                 extra[sid,arm] = dict(diagnostics=[],failed=False,status='no_candidates')
                 continue
             validate = screen_validator(items)
+            if out.name=='append-reverse':
+                prior = out.parent/'append-parallel'
+                archived = prior/'checks'/arm/sid
+                require(read(prior/'freeze.json')==read(DESIGN/'parallel.json'),'Original merger drift')
+                if read(archived/'request.json')['request']==body:
+                    folder = archived
+                    require((folder/'result.json').is_file(),'Missing identical proposal review')
+                    old = dict(config,freeze=read(prior/'freeze.json'))
+                    plan_used = dict(configuration=old,configuration_sha256=digest(old))
         require(client is not None or (folder/'result.json').exists(),'Missing saved supplement')
         result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validate,
                         plan_used,tokenizer,client,available=config['limits']['request_timeout_seconds'])
@@ -365,7 +378,7 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         require(read(prior/'protocol.json')==base.judge.contract(),'Control judge changed')
         for key in tasks:
             original = prior/'judgments'/key
-            if out.name=='append-parallel' and not (original/'result.json').is_file():
+            if out.name in MERGERS and not (original/'result.json').is_file():
                 original = out.parent/'append-witness'/'blind_judge'/'judgments'/key
             if out.name in FILTERS:
                 require((original/'result.json').exists(),'Missing original decision')
