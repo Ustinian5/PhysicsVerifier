@@ -127,3 +127,14 @@ def test_focus_referees_cannot_reassign_a_correct_control(tmp_path):
     assert scores['consensus']['all']['scores']['title']['hits']==0
     assert scores['location']['all']['scores']['title']['hits']==2
     assert scores['consensus']['all']['scores']['skill']['hits']==2
+
+
+def test_isolated_verdict_is_bound_to_its_single_prompted_passage():
+    from scripts import skill_isolate
+    data=dict(student_passages=[[1,'first'],[2,'second']],passage_to_test=2)
+    parse=skill_isolate.validate(dict(messages=[{},dict(content=json.dumps(data))]))
+    assert parse(dict(wrong=False,comparison='fine'))==[]
+    assert parse(dict(wrong=True,comparison='wrong step',passage=1))==[
+        dict(message='wrong step',evidence=dict(quote='second'))]
+    with pytest.raises(ValueError):
+        parse(dict(wrong='true',comparison='unclear'))
