@@ -93,7 +93,7 @@ def prepare(out,register):
     return jobs
 
 
-def run(out,jobs,endpoint,tokenizer=None,client=None):
+def run(out,jobs,endpoint,tokenizer=None,client=None,*,validator_factory=None):
     cfg = read(base.DESIGN/'protocol.json')
     config = {k:cfg[k] for k in ('model','limits','fixed_harmony_date')}
     config.update(api_base=endpoint,online_reference_visible=False,freeze=read(out/'freeze.json'))
@@ -108,6 +108,8 @@ def run(out,jobs,endpoint,tokenizer=None,client=None):
                 records.append(dict(id=sid,arm=arm,diagnostics=[],status='no_candidates',sha256=digest([])))
                 continue
             validate=app.screen_validator(items)
+        elif validator_factory:
+            validate=validator_factory(body)
         elif out.name=='causal-local':
             validate=local_validator(body)
         else:
