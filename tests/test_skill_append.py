@@ -70,3 +70,13 @@ def test_witness_publishes_only_disproved_passages():
     for bad in [[err]*3,[dict(err,passage=0)],[dict(err,verdict='maybe')]]:
         with pytest.raises(ValueError):
             parse(dict(tests=bad))
+
+
+def test_novel_requires_a_single_valid_finding_or_explicit_abstention():
+    body = dict(messages=[{},dict(content=json.dumps(dict(student_passages=[[1,'one']])))])
+    parse = add.novel_validator(body)
+    assert parse(dict(passage=0,message='')) == []
+    assert parse(dict(passage=1,message='false')) == [dict(message='false',evidence=dict(quote='one'))]
+    for bad in [dict(passage=False,message=''),dict(passage=0,message='error'),dict(additions=[])]:
+        with pytest.raises(ValueError):
+            parse(bad)

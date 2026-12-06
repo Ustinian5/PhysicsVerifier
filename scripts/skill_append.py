@@ -80,6 +80,16 @@ def validator(body,limit=2):
     return validate
 
 
+def novel_validator(body):
+    parse = validator(body,1)
+    def validate(obj):
+        n = obj.get('passage')
+        if type(n) is int and n==0 and obj.get('message')=='':
+            return []
+        return parse(dict(additions=[obj]))
+    return validate
+
+
 def witness_validator(body):
     payload = json.loads(body['messages'][1]['content'])
     limit = payload['test_slots']
@@ -194,10 +204,13 @@ def prepare(out,register=False):
                 'Candidate drift')
         candidates = {(x['id'],x['arm']):x['diagnostics'] for x in read(source)}
     derive = out.name=='append-derive'
-    residual = out.name=='append-residual'
+    novel = out.name=='append-novel'
+    residual = novel or out.name=='append-residual'
     if residual:
         lock_ordinary(out,papers)
     prompt_file = DESIGN/('screen.txt' if screen else 'residual.txt' if residual else 'contrast.txt' if derive else 'check.txt')
+    if novel:
+        prompt_file = DESIGN/'novel.txt'
     if witness:
         prompt_file = DESIGN/'witness.txt'
     prompt = prompt_file.read_text().strip()
@@ -235,8 +248,9 @@ def prepare(out,register=False):
         require([v for v in old['jobs'] if v[1]=='empty']==[v for v in stamp['jobs'] if v[1]=='empty'],
                 'Empty input drift')
     if residual:
-        registry = DESIGN/'residual.json'
-        stamp.update(method=sha(DESIGN/'residual.md'),actions=sha(DESIGN/'compact.txt'),
+        version = 'novel' if novel else 'residual'
+        registry = DESIGN/(version+'.json')
+        stamp.update(method=sha(DESIGN/(version+'.md')),actions=sha(DESIGN/'compact.txt'),
                      prior=sha(DESIGN/'results.json'))
         require(stamp['bundle']==read(DESIGN/'freeze.json')['bundle'],'Cohort drift')
     if derive:
@@ -306,6 +320,8 @@ def measure(out,papers,jobs,endpoint,tokenizer=None,client=None):
         else:
             plan_used = plan
         validate = validator(body,3 if derive else 2)
+        if out.name=='append-novel':
+            validate = novel_validator(body)
         if out.name=='append-witness':
             validate = witness_validator(body)
         if out.name=='append-screen':
@@ -374,7 +390,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('register','run','confirm','replay'))
     parser.add_argument('--attempt',type=int,default=1)
-    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-witness','append-screen','append-residual','append-derive'),default=NAME)
+    parser.add_argument('--version',choices=(NAME,*REUSE_CONTROL,'append-novel','append-witness','append-screen','append-residual','append-derive'),default=NAME)
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
