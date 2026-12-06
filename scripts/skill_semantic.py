@@ -133,6 +133,8 @@ def independent_entries(source):
                       cards=p['cards']) for p in group]
         require(read(folder/'visible.json')==visible,'Mismatched private and visible papers')
         if segment=='a':
+            require(read(D/'sealed_a.json')==dict(result=sha(folder/'readout.json'),freeze=sha(folder/'freeze.json')),
+                    'Changed sealed first segment')
             require(digest(group)==read(D/'initial.json')['reference'],'Changed early cohort')
         papers.extend(group)
         entries.extend(independent_segment(folder,group))
