@@ -23,6 +23,8 @@
 
 24 题的旧 +10.63 使用了改写过的纯组提示。按原首检计划，同题纯组命中 21 个、专家组 19 个。另 9 题按原提示和原 120B 隐组裁判补齐，纯组一份输出解析失败，按原协议计入。合并 33 题后，纯组共命中 30 个，双路补查命中 49 个。两种顺序共用补查候选，差别来自去重。只看双方首检均有效的 31 题，正反序分别高 8.95、9.21 个百分点。两者为同一开发集的回顾性对照，受已知裁判争议影响，不能单独证明规则正文的贡献或稳定复现。差值按未舍入值计算。
 
+[双路补查逐项语义复核](skill_append/direct_audit.md)显示，逆序相对固定首检新增 26 个计分命中，只有 3 个能对应具体规则操作且两种普通双路均未得分。其中 1 个同时满足定位准确和对照完整。另 7 个新增得分存在明确问题，不能将整套流程的 10.54 个百分点归于专家正文。
+
 [逐方案题号、输入摘要、同题 P/R/F1 和配对统计](fixed_step_direct.json) 中，comparisons 的 panel 对应 panels 的 ids。旧 6 题与 18 题合为 24 题，追加 9 个新题族组成 33 题。早期 9 题局部补查与新增 9 题是两套题。原文三组双裁改用全部诊断作分母，局部实验又给定候选原句，均只列题单与同题首检，不直接相减。未通过原盲裁验收的方案同样只列基线。
 
 [原首检计划](../results/qwen30b_step_verifier/english_blind_verifier/step_pure/plan.json) · [原逐题计分](../results/qwen30b_step_verifier/english_blind_verifier/step_judge_lines/pure/details.json) · [新增 9 题首检](../scripts/fixed_step_direct.py) · [配对汇总](../scripts/score_fixed_step_direct.py)
