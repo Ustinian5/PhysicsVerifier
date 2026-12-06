@@ -41,3 +41,17 @@ def test_blind_verification_cannot_introduce_evidence():
         runner.accept(jobs['A','empty'])(dict(accepted=[changed]))
     with pytest.raises(ValueError):
         runner.accept(body)(dict(accepted=[changed,changed]))
+
+
+def test_new_panel_scores_whole_paper_and_duplicate_penalty(tmp_path):
+    from scripts import skill_semantic as blind
+    for m,_ in blind.MODELS:
+        s.write(tmp_path/m/'0/grades.json',dict(grades=[dict(root='E1'),dict(root='E1'),dict(root='E2')]))
+    entry=dict(id='q',panel='independent',data=dict(roots=[1,2,3],candidates=[1,2,3]),
+               arms=dict(pure=[1],empty=[1,2],title=[1],skill=[1,3]))
+    blind.summarize([entry],tmp_path)
+    result=s.read(tmp_path/'scores.json')['consensus']['all']
+    assert result['scores']['pure']['f1']==0.5
+    assert result['scores']['empty']['f1']==0.4
+    assert result['scores']['skill']['f1']==0.8
+    assert result['comparisons']['skill_vs_empty']['paired_two_sided_p']==1

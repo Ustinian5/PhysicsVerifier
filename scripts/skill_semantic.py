@@ -116,7 +116,47 @@ def isolate_entries(source):
     return entries
 
 
+def independent_entries(source):
+    from scripts.skill_independent_run import D,VERSION
+    scope=read(D/'binding.json')
+    require(sha(source/'judging_only.json')==scope['reference'] and
+            sha(source/'visible.json')==scope['visible']==read(D/(VERSION+'.json'))['visible']
+            and read(source/'freeze.json')==read(D/(VERSION+'.json')),'Incorrect test binding')
+    papers=read(source/'judging_only.json')
+    report=read(source/'readout.json')
+    require(sha(source/'published.json')==report['published']==report['verify']['published'],
+            'Unverified diagnostics')
+    ids=[p['row']['id'] for p in papers]
+    selected={}
+    for step,arms in [('first',['pure']),('discover',c.ARMS),('verify',c.ARMS)]:
+        path=source/step/'published.json'
+        require(sha(path)==report[step]['published'],'Changed proposals')
+        items=read(path)
+        mapping={(x['id'],x['arm']):x['diagnostics'] for x in items}
+        require(len(mapping)==len(items) and set(mapping)=={(sid,g) for sid in ids for g in arms},
+                'Incomplete paired review')
+        selected[step]=mapping
+    entries=[]
+    for p in papers:
+        row=p['row']
+        sid=row['id']
+        first=selected['first'][sid,'pure']
+        arms={'pure':first}
+        for g in c.ARMS:
+            arms[g]=first+selected['verify'][sid,g]
+            arms['draft_'+g]=first+selected['discover'][sid,g]
+        pool={digest(x):x for items in arms.values() for x in items}
+        order=sorted(pool)
+        data={k:row[k] for k in ('question','context','prediction','roots')}
+        data['candidates']=[dict(id=n+1,**pool[h]) for n,h in enumerate(order)]
+        entries.append(dict(id=sid,panel='independent',data=data,
+                            arms={g:[order.index(digest(x))+1 for x in items] for g,items in arms.items()}))
+    return entries
+
+
 def prepare(source, batch):
+    if batch=='independent':
+        return independent_entries(source)
     if batch in ('isolate','quote','complete'):
         return isolate_entries(source)
     if batch=='focus':
@@ -254,7 +294,7 @@ def summarize(entries,out):
                                     hits=len(keys),roots=sorted(keys)))
         write(out/(mode+'.json'),rows)
         panels={}
-        for panel in ['all','fresh-operations','pooled-operations']:
+        for panel in (['all'] if entries[0]['panel']=='independent' else ['all','fresh-operations','pooled-operations']):
             subset={g:[z for z,e in zip(items,entries,strict=True) if panel=='all' or e['panel']==panel]
                     for g,items in rows.items()}
             summary={}
@@ -306,12 +346,15 @@ def reuse_grades(source,out,entries):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate','quote','complete'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute','combine','local','focus','isolate','quote','complete','independent'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node
     node.check_host()
     source=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/c.app.study.AREA/(c.NAME if args.batch=='prior' else 'causal-'+args.batch)
+    if args.batch=='independent':
+        from scripts.skill_independent_run import VERSION
+        source=source.parent/VERSION
     out=source/('semantic-'+args.batch)
     entries=prepare(source,args.batch)
     write(out/'bindings.json',entries)
