@@ -1,6 +1,7 @@
 """Three matched review arms. Freeze all proposals before anonymous semantic scoring."""
 import argparse
 import socket
+import json
 from scripts import skill_append as app
 
 base, trial = app.base, app.trial
@@ -10,7 +11,7 @@ NAME = 'causal-original'
 ARMS = ('empty','title','skill')
 
 
-def jobs_for(papers, cfg, prompt, bank):
+def jobs_for(papers, cfg, prompt, bank, execute=False):
     jobs = {}
     for i,p in enumerate(papers):
         cards = [{k:c[k] for k in ('title','text')} for c in p['cards']]
@@ -19,6 +20,14 @@ def jobs_for(papers, cfg, prompt, bank):
             material = [dict(title=c['title']) for c in cards] if arm=='title' else cards
             jobs[p['row']['id'],arm] = app.request(dict(p,cards=material),
                     'empty' if arm=='empty' else 'skill',cfg,prompt)
+            if execute:
+                body = jobs[p['row']['id'],arm]
+                msg = body['messages'][1]
+                data = json.loads(msg['content'])
+                data['test_slots'] = len(cards)
+                data['historical_skills'] = data.pop('historical_skills')
+                msg['content'] = json.dumps(data,ensure_ascii=False).replace('<|','\\u003c|')
+                base.checker.assert_no_control_tokens(body['messages'])
     return jobs
 
 
@@ -26,12 +35,17 @@ def prepare(out,register):
     cfg = read(base.DESIGN/'protocol.json')
     papers = read(out/'bundle.json')
     require(sha(out/'bundle.json')==read(app.DESIGN/'freeze.json')['bundle'],'Changed cohort')
-    jobs = jobs_for(papers,cfg,(DESIGN/'check.txt').read_text().strip(),read(app.study.DESIGN/'operation_inputs.json'))
+    execute = out.name=='causal-execute'
+    registry = DESIGN/('execute.json' if execute else 'original.json')
+    prompt = (DESIGN/('execute.txt' if execute else 'check.txt')).read_text().strip()
+    jobs = jobs_for(papers,cfg,prompt,read(app.study.DESIGN/'operation_inputs.json'),execute)
     stamp = dict(protocol=sha(DESIGN/'README.md'),bundle=sha(out/'bundle.json'),cfg=digest(cfg),
                  jobs=[[s,a,digest(b)] for (s,a),b in jobs.items()])
+    if execute:
+        stamp.update(method=sha(DESIGN/'execute.md'))
     if register:
-        write(DESIGN/'original.json',stamp)
-    require(stamp==read(DESIGN/'original.json'),'Changed input')
+        write(registry,stamp)
+    require(stamp==read(registry),'Changed input')
     write(out/'freeze.json',stamp)
     return jobs
 
@@ -45,7 +59,8 @@ def run(out,jobs,endpoint,tokenizer=None,client=None):
     for (sid,arm),body in jobs.items():
         folder = out/'checks'/arm/sid
         require(client is not None or (folder/'result.json').exists(),'Missing record')
-        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],app.validator(body),
+        validate = app.witness_validator if out.name=='causal-execute' else app.validator
+        result = base.transport.request_once(out,folder,body['messages'],body['max_tokens'],validate(body),
                         plan,tokenizer,client,available=config['limits']['request_timeout_seconds'])
         require(read(folder/'request.json')['request']==body,'Request drift')
         records.append(dict(id=sid,arm=arm,diagnostics=result['value'] or [],status=result['status'],
@@ -61,6 +76,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('action',choices=['register','confirm','run','replay'])
     parser.add_argument('--attempt',type=int,default=1)
+    parser.add_argument('--execute',action='store_true')
     args = parser.parse_args()
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = trial.node.check_host if on13 else trial.server.node
@@ -70,7 +86,7 @@ if __name__=='__main__':
     else:
         check()
         root = trial.node.RUNS/'skill_transfer_inputs' if on13 else trial.server.host.HOT/'results/qwen30b_step_verifier'
-    out = root/'english_blind_verifier'/app.study.AREA/NAME
+    out = root/'english_blind_verifier'/app.study.AREA/('causal-execute' if args.execute else NAME)
     if register:
         write(out/'bundle.json',read(out.parent/app.NAME/'bundle.json'))
     jobs = prepare(out,register)

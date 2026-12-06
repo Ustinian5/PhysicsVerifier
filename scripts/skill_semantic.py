@@ -1,6 +1,7 @@
 """Blind two independent physics referees to methods, groups and previous verdicts."""
 import argparse
 import json
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 import httpx
@@ -57,6 +58,10 @@ def parse(response,body,data):
             response.get('reasoning',{}).get('effort')==body['reasoning']['effort'],'Invalid referee response')
     content=''.join(p['text'] for m in response['output'] if m['type']=='message'
                     for p in m['content'] if p['type']=='output_text')
+    # A stored response duplicated a null token between a numeric ID and its root.
+    # Only remove the malformed delimiter. The full sequence and all fields must validate.
+    content=re.sub(r'("id":\d+)":null,"root":null,',r'\1,"root":null,',content)
+    content=re.sub(r'("id":\d+)":,"root":',r'\1,"root":',content)
     grades=c.base.checker.parse_json(content)['grades']
     roots={x['root_id'] for x in data['roots']}
     require(sorted(g['id'] for g in grades)==list(range(1,len(data['candidates'])+1)),'Missing grade')
@@ -85,7 +90,8 @@ def grade(job,settings):
                     pass
         rec=read(path)
         require(rec['request']==digest(body),'Referee input changed')
-        if rec.get('http_status') in (402,429) and slot=='OPENAI_API_KEY':
+        err=((rec.get('response') or {}).get('error') or {}).get('code')
+        if (rec.get('http_status') in (402,429) or err=='rate_limit_exceeded') and slot=='OPENAI_API_KEY':
             continue
         grades=parse(rec.get('response') or {},body,data)
         write(folder/'grades.json',dict(grades=grades,receipt=sha(path)))
@@ -105,8 +111,11 @@ def summarize(entries,out):
                     if mode in ('consensus',m):
                         decisions.append(read(out/m/str(i)/'grades.json')['grades'])
             for g,indices in entry['arms'].items():
-                keys={ds[0]['root'] for idx in indices if len({q[idx-1]['root'] for q in decisions})==1
-                      for ds in [[q[idx-1] for q in decisions]] if ds[0]['root']}
+                keys=set()
+                for idx in indices:
+                    votes={q[idx-1]['root'] for q in decisions}
+                    if len(votes)==1 and None not in votes:
+                        keys.update(votes)
                 rows[g].append(dict(id=entry['id'],gt=len(entry['data']['roots']),locatable=len(indices),
                                     hits=len(keys),roots=sorted(keys)))
         write(out/(mode+'.json'),rows)
@@ -128,12 +137,12 @@ def summarize(entries,out):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('action',choices=['run','confirm'])
-    parser.add_argument('--batch',choices=['prior','original'],required=True)
+    parser.add_argument('--batch',choices=['prior','original','execute'],required=True)
     parser.add_argument('--attempt',type=int,required=True)
     args=parser.parse_args()
     node=author.node
     node.check_host()
-    source=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/c.app.study.AREA/c.NAME
+    source=node.RUNS/'skill_transfer_inputs'/'english_blind_verifier'/c.app.study.AREA/('causal-execute' if args.batch=='execute' else c.NAME)
     out=source/('semantic-'+args.batch)
     entries=prepare(source,args.batch)
     write(out/'bindings.json',entries)
