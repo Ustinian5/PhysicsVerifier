@@ -121,7 +121,8 @@ def audit(out,endpoint,tokenizer=None,client=None):
         msg=body['messages'][1]
         payload=json.loads(msg['content'])
         del payload['historical_skills']
-        payload['candidates']=candidates
+        # Saved JSON sorts keys. Restore the original wire order on replay.
+        payload['candidates']=[dict(message=d['message'],evidence=d['evidence']) for d in candidates]
         msg['content']=json.dumps(payload,ensure_ascii=False).replace('<|','\\u003c|')
         r=call(out/'merge'/arm/sid,body,a.screen_validator(candidates))
         return r['value'] if r['status']=='complete' else candidates
@@ -156,7 +157,8 @@ def audit(out,endpoint,tokenizer=None,client=None):
             votes[arm].append(vs)
     write(out/'details.json',details)
     result=dict(arms=base.assess(report),scores={k:base.judge.judge.match.summarize(v) for k,v in details.items()},
-                first_pass={k:base.judge.counts(v) for k,v in votes.items()},unique=report['unique'])
+                first_pass={k:base.judge.counts([v for row in group for v in row])
+                            for k,group in votes.items()},unique=report['unique'])
     write(out/'readout.json',result)
     return result
 
@@ -172,8 +174,20 @@ def main():
     server.node()
     out=server.host.HOT/'results/qwen30b_step_verifier/english_blind_verifier'/NAME
     cfg=read(out/'freeze.json')
-    require(cfg['runner']==sha(Path(__file__)) and cfg['data']==sha(out/'data.json')
-            and cfg['judge']==digest(base.judge.contract()),'Changed freeze')
+    require(cfg['data']==sha(out/'data.json') and cfg['judge']==digest(base.judge.contract()),'Changed freeze')
+    if args.action=='replay':
+        # The archived launch predates the count and serialization fixes. Replay
+        # only saved calls, with both inputs and all published artifacts pinned.
+        receipt=read(out/'offline_replay.json')
+        def verify(folder):
+            require(receipt['freeze']==sha(out/'freeze.json') and
+                    receipt['result']==sha(out/'readout.json'),'Changed release')
+            require(audit(out,'http://127.0.0.1:18253/v1')==read(out/'readout.json') and
+                    all(sha(out/k)==s for k,s in receipt['before'].items()),'Replay mismatch')
+            write(folder/'replay.json',dict(result=receipt['result'],runner=sha(Path(__file__))))
+        return runner.detached(out,args.attempt,sha(out/'freeze.json'),verify,False,check_host=server.node)
+    if args.action=='run':
+        require(cfg['runner']==sha(Path(__file__)),'Changed inference code')
     original=server.serve_verified_card
     def batched(*args,**kw):
         script=kw['script']

@@ -1,0 +1,1013 @@
+{
+  "gains": {
+    "compact_skill": [
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "student: du_x/dt = -μ_k g (u_x/u + 5/2 u_y/u) ; correct: du_x/dt = -(7/2) μ_k g (u_x/u)",
+        "i": 2,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "edaf0099bc74d9f30e2c68dc19d7e167c9771a5d49cc494757c5d08c4564afa0",
+        "root": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f/E2",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty"
+        ],
+        "card": 0,
+        "comparison": "actual work distance = leg extension d (≠ R)",
+        "i": 3,
+        "index": 1,
+        "operation": "pushes over a distance R",
+        "quoted": false,
+        "report": "cb580f06b3ea42edefb03af14d40111a6468ef5a607e60b95c3bfa72a40aea1b",
+        "root": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11/E2",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 0,
+        "comparison": "student h = d/3  ≠  correct h = (d/3) - (2/3)·x_max",
+        "i": 4,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "7257eaa77effbdcd0240584c434a1567a24b2d4b7c2182bc39369f6b5f00455f",
+        "root": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77/E4",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "M*a = -k*x + f (student) ≠ M*a = -k*x - f (correct)",
+        "i": 5,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "a4b9b86e2160fe4ba3f9e45d72520e29fb2f572a63e941a34c89f13f619b9dfa",
+        "root": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe/E1",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [],
+        "card": 0,
+        "comparison": "requires a < g cotθ in addition to a ≤ g(μ_s - tanθ)/(1+μ_s tanθ)",
+        "i": 6,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "f4470796472eb4c2d93df0b4531fc058a0c6747a5158f0cb472fcd80cdfc3787",
+        "root": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a/E4",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "(4π R^2 Ω μ)/(λ c) ≠ (8π^2 R^2 Ω)/(λ c)",
+        "i": 7,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "fe59e9b5c0e2f20d11228ed399b7219c299ae616bf4d8fdfa23bf271795576ac",
+        "root": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E1",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [],
+        "card": 0,
+        "comparison": "A/(3V) = 3.333e-9 m⁻¹  ≠ 3.333e-9 s⁻¹",
+        "i": 9,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "193a97384dd7122f62a1b6ad54a1fa053a4661593a61ffcd2ba684a42a9b47a5",
+        "root": "cl_113_34159/E1",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "student f = -μ₂ N, correct f = +μ₂ N",
+        "i": 10,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "35f10af6ac96b13052c04025c194fac9213ad5faf6664fc93c2df7d7651b1aa3",
+        "root": "cl_210_133157/E1",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 0,
+        "comparison": "student: G M m r^2 - ℓ^2 r + 3 G M ℓ^2 / c^2 = 0 vs correct: G M m^2 r^2 - ℓ^2 r + 3 G M ℓ^2 / c^2 = 0",
+        "i": 16,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "a6a177dee1fc5335615809f36a4dfb01089efb517b5758d69d7d0d5cd1e1cbdd",
+        "root": "cl_116_37539/E1",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [],
+        "card": 0,
+        "comparison": "perpendicular condition ⇒ v_y = -4.4 v_x; substituting into x=vt and y=v t -½gt² gives v_0^2 < 0, contradicting the requirement v_0^2 > 0",
+        "i": 27,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "b98259d593e07f0fc0cf8c9567c0459fc1f2a17af6ca2d50d64679ca385358bd",
+        "root": "trainphysics_11662/E1",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 0,
+        "comparison": "v·r=0 ⇒ v_y = -4.4 v_x; leads to v_0^2 = 2g y = 49 m²/s², which cannot also satisfy the horizontal range 11 m (requires additional speed), so the condition is contradictory",
+        "i": 27,
+        "index": 1,
+        "operation": "",
+        "quoted": false,
+        "report": "7e0f300c6728c0497ba1ac6c91861159a39de77d4c2209e6897d670eb3a0f1b8",
+        "root": "trainphysics_11662/E2",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "N_b sinθ - N_m + f_b sinθ = 0 ≠ N_b sinθ - N_m - f_b sinθ = 0",
+        "i": 28,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "48263f85cc1fa4b467b9a1ee6403c368d9b1aeba150ef4e7a10c47f371df1ca9",
+        "root": "trainphysics_7865/E5",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "student claim: system is a forced harmonic oscillator; correct: acceleration is externally prescribed, not proportional to displacement",
+        "i": 29,
+        "index": 1,
+        "operation": "",
+        "quoted": false,
+        "report": "10ce13843251d9e4d9e8bef250ac29d5f83b659392aaab563659b236cbb5aeaf",
+        "root": "trainphysics_2286/E5",
+        "route": "compact",
+        "source": "independent"
+      }
+    ],
+    "dual_skill": [
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 0,
+        "comparison": "h = d/3 ≠ (d – 2 x_max)/3 (derived)",
+        "i": 4,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "7e026cd76be0b24c0f04fa12c004af32b8f9d3d47e18ba93814b23df4fd726e2",
+        "root": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77/E4",
+        "route": "witness",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 1,
+        "comparison": "correct sign gives a = -(2/3)k/M x vs student's a = -2k/M x",
+        "i": 5,
+        "index": 0,
+        "operation": "M a = -kx + f",
+        "quoted": false,
+        "report": "6a7d763107b137c2638cef2dfea649a3a74db4dc9109d6cad1da628d12790e23",
+        "root": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 0,
+        "comparison": "requires a < g cotθ in addition to a ≤ g(μ_s - tanθ)/(1+μ_s tanθ)",
+        "i": 6,
+        "index": 1,
+        "operation": "",
+        "quoted": false,
+        "report": "f4470796472eb4c2d93df0b4531fc058a0c6747a5158f0cb472fcd80cdfc3787",
+        "root": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a/E4",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "C units s^{-1} ≠ required 1/(K^{1/2}s)",
+        "i": 9,
+        "index": 1,
+        "operation": "Keep defined constants consistent",
+        "quoted": false,
+        "report": "c77376b1991e3dfad51e09424f1b4946da9fe46d433af555eaed5eb6a38ec3a2",
+        "root": "cl_113_34159/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "(\\mu_1+\\mu_2)N/\\sqrt{k m} \\neq (\\mu_1-\\mu_2)N/\\sqrt{k m}",
+        "i": 10,
+        "index": 2,
+        "operation": "",
+        "quoted": false,
+        "report": "5f32e9f4f6028c1394707a1f79e199540058eba9fdd366e9bfad1f2fb4ecc137",
+        "root": "cl_210_133157/E1",
+        "route": "witness",
+        "source": "independent"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "|r_contact| = R vs claimed |r_contact| = (R+2r)/(R+r)·|r_rel|",
+        "i": 11,
+        "index": 0,
+        "operation": "r_contact = r_rel * (R+2r)/(R+r)",
+        "quoted": false,
+        "report": "bff86e1565339b16f30acbcd92baa44c506ba5045f483e696a67c28f165d28c8",
+        "root": "cl_230_153846/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 1,
+        "comparison": "G M m^2 r^2 ≠ G M m r^2",
+        "i": 16,
+        "index": 0,
+        "operation": "Compare signs, numerical factors, powers and units",
+        "quoted": true,
+        "report": "1b1848bd468fc4c84cf7da7b9f75aa35ecec0d6886c3e4e94a92c126f9df30d2",
+        "root": "cl_116_37539/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 2,
+        "comparison": "dim(LHS)=M^2L^4T^{-2} ≠ dim(RHS)=M^{-1}L^4T^{-2}",
+        "i": 16,
+        "index": 1,
+        "operation": "reduce every additive term to base units",
+        "quoted": true,
+        "report": "259712c0876911f003d5f375a5cd74b5e1e67d8da93f83c8d59b512f97a491d8",
+        "root": "cl_116_37539/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "πa^2  ≪  πa^2(1+4GM/(aσ^2))",
+        "i": 23,
+        "index": 0,
+        "operation": "r×mv; only perpendicular offset b contributes",
+        "quoted": true,
+        "report": "f2bad1ded8026dc09ab7769af8eef27fba042f4afbec8abdcfbbacf255b66443",
+        "root": "cl_104_24899/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "a_calc≈185 AU ≠ 179.457 AU",
+        "i": 24,
+        "index": 0,
+        "operation": "a=(GM T²/(4π²))^(1/3)",
+        "quoted": true,
+        "report": "ae7c520cc2a8c730ae678c461233355e1910dce8c0b03a3288c99e171614182e",
+        "root": "trainphysics_3441/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "d^2 x/dt'^2 = a' cosh(a' t'/c) ≠ a'",
+        "i": 26,
+        "index": 0,
+        "operation": "a' = d^2 x / d t'^2",
+        "quoted": false,
+        "report": "e186ea971611a638debbeb4f4f6b26188ea2a292ea43af9a96eee8365771bd22",
+        "root": "trainphysics_12091/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 1,
+        "comparison": "v·r ≠ 0 for the optimal trajectory",
+        "i": 27,
+        "index": 0,
+        "operation": "velocity at target is perpendicular to position vector",
+        "quoted": false,
+        "report": "b759a5e6147138cf7e5f2d7675e0ae5e0553c493c3236c09baeb37969434e1dd",
+        "root": "trainphysics_11662/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "N_b sinθ - N_m + f_b sinθ = 0 ≠ N_b sinθ - N_m - f_b sinθ = 0",
+        "i": 28,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "48263f85cc1fa4b467b9a1ee6403c368d9b1aeba150ef4e7a10c47f371df1ca9",
+        "root": "trainphysics_7865/E5",
+        "route": "compact",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "student claim F = -q B d ω0 (cosθ, sinθ) vs correct F = +q B d ω0 (cosθ, sinθ)",
+        "i": 29,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "fa4ac4e42097f38ad71e855925b5466f0f8c2e879d4524377b648bcba64c0dc1",
+        "root": "trainphysics_2286/E1",
+        "route": "witness",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "student claim: system is a forced harmonic oscillator; correct: acceleration is externally prescribed, not proportional to displacement",
+        "i": 29,
+        "index": 2,
+        "operation": "",
+        "quoted": false,
+        "report": "10ce13843251d9e4d9e8bef250ac29d5f83b659392aaab563659b236cbb5aeaf",
+        "root": "trainphysics_2286/E5",
+        "route": "compact",
+        "source": "independent"
+      }
+    ],
+    "witness_skill": [
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 1,
+        "comparison": "u(t)=R ω₀ − μ_k g t ≠ R ω₀ − (7/2) μ_k g t",
+        "i": 2,
+        "index": 0,
+        "operation": "velocity of bottom point expression",
+        "quoted": false,
+        "report": "c7589605c592728a1c8aee37b655a10c8ff8eccf293678ad0e931b5bfd4d91e5",
+        "root": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 0,
+        "comparison": "h = d/3 ≠ (d – 2 x_max)/3 (derived)",
+        "i": 4,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "7e026cd76be0b24c0f04fa12c004af32b8f9d3d47e18ba93814b23df4fd726e2",
+        "root": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77/E4",
+        "route": "witness",
+        "source": "independent"
+      },
+      {
+        "also_empty": [
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 1,
+        "comparison": "correct sign gives a = -(2/3)k/M x vs student's a = -2k/M x",
+        "i": 5,
+        "index": 0,
+        "operation": "M a = -kx + f",
+        "quoted": false,
+        "report": "6a7d763107b137c2638cef2dfea649a3a74db4dc9109d6cad1da628d12790e23",
+        "root": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "units: m ≠ s",
+        "i": 7,
+        "index": 0,
+        "operation": "\\Delta t = \\frac{4\\pi R^2 \\Omega N}{c \\mu}",
+        "quoted": false,
+        "report": "e78d0ab671c3c8ce2ecf466bb72d9bfa97bd763a53db55ca8ac834063a4a5031",
+        "root": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E3",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "C units s^{-1} ≠ required 1/(K^{1/2}s)",
+        "i": 9,
+        "index": 1,
+        "operation": "Keep defined constants consistent",
+        "quoted": false,
+        "report": "c77376b1991e3dfad51e09424f1b4946da9fe46d433af555eaed5eb6a38ec3a2",
+        "root": "cl_113_34159/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "(\\mu_1+\\mu_2)N/\\sqrt{k m} \\neq (\\mu_1-\\mu_2)N/\\sqrt{k m}",
+        "i": 10,
+        "index": 2,
+        "operation": "",
+        "quoted": false,
+        "report": "5f32e9f4f6028c1394707a1f79e199540058eba9fdd366e9bfad1f2fb4ecc137",
+        "root": "cl_210_133157/E1",
+        "route": "witness",
+        "source": "independent"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "|r_contact| = R vs claimed |r_contact| = (R+2r)/(R+r)·|r_rel|",
+        "i": 11,
+        "index": 0,
+        "operation": "r_contact = r_rel * (R+2r)/(R+r)",
+        "quoted": false,
+        "report": "bff86e1565339b16f30acbcd92baa44c506ba5045f483e696a67c28f165d28c8",
+        "root": "cl_230_153846/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 3,
+        "comparison": "Correct N = mg cosθ – m(R+r)θ̇² + m a_hem cosθ",
+        "i": 11,
+        "index": 1,
+        "operation": "N = mg cosθ + m (R+r) θ̇²",
+        "quoted": false,
+        "report": "0073c9469ab11c33da0071224a59d3eb5aa0d1c41e218cce8fb38d7c58279f98",
+        "root": "cl_230_153846/E4",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 1,
+        "comparison": "G M m^2 r^2 ≠ G M m r^2",
+        "i": 16,
+        "index": 0,
+        "operation": "Compare signs, numerical factors, powers and units",
+        "quoted": true,
+        "report": "1b1848bd468fc4c84cf7da7b9f75aa35ecec0d6886c3e4e94a92c126f9df30d2",
+        "root": "cl_116_37539/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 2,
+        "comparison": "dim(LHS)=M^2L^4T^{-2} ≠ dim(RHS)=M^{-1}L^4T^{-2}",
+        "i": 16,
+        "index": 1,
+        "operation": "reduce every additive term to base units",
+        "quoted": true,
+        "report": "259712c0876911f003d5f375a5cd74b5e1e67d8da93f83c8d59b512f97a491d8",
+        "root": "cl_116_37539/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "πa^2  ≪  πa^2(1+4GM/(aσ^2))",
+        "i": 23,
+        "index": 0,
+        "operation": "r×mv; only perpendicular offset b contributes",
+        "quoted": true,
+        "report": "f2bad1ded8026dc09ab7769af8eef27fba042f4afbec8abdcfbbacf255b66443",
+        "root": "cl_104_24899/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "a_calc≈185 AU ≠ 179.457 AU",
+        "i": 24,
+        "index": 0,
+        "operation": "a=(GM T²/(4π²))^(1/3)",
+        "quoted": true,
+        "report": "ae7c520cc2a8c730ae678c461233355e1910dce8c0b03a3288c99e171614182e",
+        "root": "trainphysics_3441/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [],
+        "card": 1,
+        "comparison": "d^2 x/dt'^2 = a' cosh(a' t'/c) ≠ a'",
+        "i": 26,
+        "index": 0,
+        "operation": "a' = d^2 x / d t'^2",
+        "quoted": false,
+        "report": "e186ea971611a638debbeb4f4f6b26188ea2a292ea43af9a96eee8365771bd22",
+        "root": "trainphysics_12091/E1",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty"
+        ],
+        "card": 1,
+        "comparison": "v·r ≠ 0 for the optimal trajectory",
+        "i": 27,
+        "index": 0,
+        "operation": "velocity at target is perpendicular to position vector",
+        "quoted": false,
+        "report": "b759a5e6147138cf7e5f2d7675e0ae5e0553c493c3236c09baeb37969434e1dd",
+        "root": "trainphysics_11662/E2",
+        "route": "witness",
+        "source": "skill"
+      },
+      {
+        "also_empty": [
+          "compact_empty",
+          "dual_empty",
+          "witness_empty"
+        ],
+        "card": 0,
+        "comparison": "student claim F = -q B d ω0 (cosθ, sinθ) vs correct F = +q B d ω0 (cosθ, sinθ)",
+        "i": 29,
+        "index": 0,
+        "operation": "",
+        "quoted": false,
+        "report": "fa4ac4e42097f38ad71e855925b5466f0f8c2e879d4524377b648bcba64c0dc1",
+        "root": "trainphysics_2286/E1",
+        "route": "witness",
+        "source": "independent"
+      }
+    ]
+  },
+  "sha256": {
+    "data.json": "35937acb70dcc55a07e1cda17c3d4fc13e5a62df31e48838c1e8a9ff61026ee7",
+    "details.json": "54077eeb4891e2d13a93e7bc50e7a1da450834a0704747975ffef9f05f929e9f",
+    "freeze.json": "0664cb5efb483c457d2fe1aca338ad05e0ffba5628ebfde67360c57dc0b644b3",
+    "merged.json": "909cbe458ae63c68b276119c53196b07068cdb30fe37c8d34fc213a27e0291e4",
+    "proposals.json": "5a4ba5cb977f28c6439b80f447f6dd9cafb62ad41823c04205ed9834d03442bf",
+    "readout.json": "946cf4cc2d4a98739630ecc7792b4161bf8be32ee715bbe2ca415dab7e208ffc"
+  },
+  "stats": {
+    "compact_empty": {
+      "counts": {
+        "claimed": 0,
+        "failed_inputs": 1,
+        "missing_trace": 0,
+        "quoted": 0,
+        "reports": 42
+      },
+      "scores": {
+        "all_published": {
+          "f1": 0.42574257425742573,
+          "precision": 0.46236559139784944,
+          "recall": 0.3944954128440367
+        },
+        "f1": 0.4321608040201005,
+        "failed": 1,
+        "gt": 109,
+        "hits": 43,
+        "locatable": 90,
+        "precision": 0.4777777777777778,
+        "published": 93,
+        "questions": 33,
+        "recall": 0.3944954128440367,
+        "unclear": 1,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      },
+      "vs_direct": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 4.999519892455908,
+        "exact_permutation": false,
+        "informative_pairs": 25,
+        "paired_bootstrap_ci95_pp": [
+          -1.2582047052859102,
+          12.484443229602368
+        ],
+        "paired_two_sided_p": 0.15119848801511984,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      }
+    },
+    "compact_skill": {
+      "counts": {
+        "claimed": 0,
+        "failed_inputs": 0,
+        "missing_trace": 0,
+        "quoted": 0,
+        "reports": 45
+      },
+      "scores": {
+        "all_published": {
+          "f1": 0.4195121951219512,
+          "precision": 0.4479166666666667,
+          "recall": 0.3944954128440367
+        },
+        "f1": 0.42574257425742573,
+        "failed": 1,
+        "gt": 109,
+        "hits": 43,
+        "locatable": 93,
+        "precision": 0.46236559139784944,
+        "published": 96,
+        "questions": 33,
+        "recall": 0.3944954128440367,
+        "unclear": 1,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      },
+      "vs_direct": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 4.357696916188431,
+        "exact_permutation": false,
+        "informative_pairs": 29,
+        "paired_bootstrap_ci95_pp": [
+          -1.9449787378035515,
+          11.842700526001423
+        ],
+        "paired_two_sided_p": 0.20921790782092178,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      },
+      "vs_empty": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -0.641822976267477,
+        "exact_permutation": true,
+        "informative_pairs": 15,
+        "paired_bootstrap_ci95_pp": [
+          -4.854409797351071,
+          3.240773550344875
+        ],
+        "paired_two_sided_p": 0.80029296875,
+        "permutation_draws": 32768,
+        "seed": 20261126
+      }
+    },
+    "dual_empty": {
+      "counts": {
+        "claimed": 0,
+        "failed_inputs": 1,
+        "missing_trace": 0,
+        "quoted": 0,
+        "reports": 40
+      },
+      "scores": {
+        "all_published": {
+          "f1": 0.46,
+          "precision": 0.5054945054945055,
+          "recall": 0.42201834862385323
+        },
+        "f1": 0.467005076142132,
+        "failed": 1,
+        "gt": 109,
+        "hits": 46,
+        "locatable": 88,
+        "precision": 0.5227272727272727,
+        "published": 91,
+        "questions": 33,
+        "recall": 0.42201834862385323,
+        "unclear": 0,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      },
+      "vs_direct": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 8.483947104659059,
+        "exact_permutation": false,
+        "informative_pairs": 23,
+        "paired_bootstrap_ci95_pp": [
+          2.2514030457468714,
+          16.140667149388083
+        ],
+        "paired_two_sided_p": 0.01711982880171198,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      }
+    },
+    "dual_skill": {
+      "counts": {
+        "claimed": 16,
+        "failed_inputs": 1,
+        "missing_trace": 0,
+        "quoted": 5,
+        "reports": 43
+      },
+      "scores": {
+        "all_published": {
+          "f1": 0.4433497536945813,
+          "precision": 0.4787234042553192,
+          "recall": 0.41284403669724773
+        },
+        "f1": 0.45,
+        "failed": 1,
+        "gt": 109,
+        "hits": 45,
+        "locatable": 91,
+        "precision": 0.4945054945054945,
+        "published": 94,
+        "questions": 33,
+        "recall": 0.41284403669724773,
+        "unclear": 0,
+        "unlocatable": 3,
+        "unresolved_overlap": 1
+      },
+      "vs_direct": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 6.783439490445858,
+        "exact_permutation": false,
+        "informative_pairs": 25,
+        "paired_bootstrap_ci95_pp": [
+          -0.015485877506058182,
+          14.507724232983346
+        ],
+        "paired_two_sided_p": 0.06170938290617094,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      },
+      "vs_empty": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -1.7005076142132012,
+        "exact_permutation": false,
+        "informative_pairs": 20,
+        "paired_bootstrap_ci95_pp": [
+          -7.699791572478368,
+          3.9411778855572988
+        ],
+        "paired_two_sided_p": 0.5921240787592124,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      }
+    },
+    "pure": {
+      "counts": {},
+      "scores": {
+        "all_published": {
+          "f1": 0.375,
+          "precision": 0.5882352941176471,
+          "recall": 0.27522935779816515
+        },
+        "f1": 0.3821656050955414,
+        "failed": 1,
+        "gt": 109,
+        "hits": 30,
+        "locatable": 48,
+        "precision": 0.625,
+        "published": 51,
+        "questions": 33,
+        "recall": 0.27522935779816515,
+        "unclear": 0,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      }
+    },
+    "witness_empty": {
+      "counts": {
+        "claimed": 2,
+        "failed_inputs": 0,
+        "missing_trace": 0,
+        "quoted": 0,
+        "reports": 39
+      },
+      "scores": {
+        "all_published": {
+          "f1": 0.4020100502512563,
+          "precision": 0.4444444444444444,
+          "recall": 0.3669724770642202
+        },
+        "f1": 0.40816326530612246,
+        "failed": 1,
+        "gt": 109,
+        "hits": 40,
+        "locatable": 87,
+        "precision": 0.45977011494252873,
+        "published": 90,
+        "questions": 33,
+        "recall": 0.3669724770642202,
+        "unclear": 1,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      },
+      "vs_direct": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 2.5997660210581017,
+        "exact_permutation": false,
+        "informative_pairs": 20,
+        "paired_bootstrap_ci95_pp": [
+          -2.5698723986781777,
+          8.564881615111597
+        ],
+        "paired_two_sided_p": 0.3376766232337677,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      }
+    },
+    "witness_skill": {
+      "counts": {
+        "claimed": 29,
+        "failed_inputs": 1,
+        "missing_trace": 0,
+        "quoted": 7,
+        "reports": 50
+      },
+      "scores": {
+        "all_published": {
+          "f1": 0.42857142857142855,
+          "precision": 0.44554455445544555,
+          "recall": 0.41284403669724773
+        },
+        "f1": 0.43478260869565216,
+        "failed": 1,
+        "gt": 109,
+        "hits": 45,
+        "locatable": 98,
+        "precision": 0.45918367346938777,
+        "published": 101,
+        "questions": 33,
+        "recall": 0.41284403669724773,
+        "unclear": 0,
+        "unlocatable": 3,
+        "unresolved_overlap": 1
+      },
+      "vs_direct": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 5.261700360011076,
+        "exact_permutation": false,
+        "informative_pairs": 28,
+        "paired_bootstrap_ci95_pp": [
+          -1.5053169085393703,
+          12.989648900686982
+        ],
+        "paired_two_sided_p": 0.15169848301516986,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      },
+      "vs_empty": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": 2.6619343389529746,
+        "exact_permutation": false,
+        "informative_pairs": 19,
+        "paired_bootstrap_ci95_pp": [
+          -3.916610916517714,
+          9.790467415467408
+        ],
+        "paired_two_sided_p": 0.4592154078459215,
+        "permutation_draws": 100000,
+        "seed": 20261126
+      }
+    }
+  },
+  "unfiltered": {
+    "empty": {
+      "all_published": {
+        "f1": 0.3983402489626556,
+        "precision": 0.36363636363636365,
+        "recall": 0.44036697247706424
+      },
+      "f1": 0.40336134453781514,
+      "failed": 1,
+      "gt": 109,
+      "hits": 48,
+      "locatable": 129,
+      "precision": 0.37209302325581395,
+      "published": 132,
+      "questions": 33,
+      "recall": 0.44036697247706424,
+      "unclear": 2,
+      "unlocatable": 3,
+      "unresolved_overlap": 0
+    },
+    "skill": {
+      "all_published": {
+        "f1": 0.4,
+        "precision": 0.3493150684931507,
+        "recall": 0.46788990825688076
+      },
+      "f1": 0.40476190476190477,
+      "failed": 1,
+      "gt": 109,
+      "hits": 51,
+      "locatable": 143,
+      "precision": 0.35664335664335667,
+      "published": 146,
+      "questions": 33,
+      "recall": 0.46788990825688076,
+      "unclear": 1,
+      "unlocatable": 3,
+      "unresolved_overlap": 1
+    }
+  },
+  "replay": {
+    "result": "946cf4cc2d4a98739630ecc7792b4161bf8be32ee715bbe2ca415dab7e208ffc",
+    "runner": "4b4fe9193e4b477f4a9940769da53ef58cd208990c31f4860b04d2b0f06351e9"
+  }
+}
