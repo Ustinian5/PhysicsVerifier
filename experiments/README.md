@@ -4,7 +4,7 @@
 
 [固定首检上的单路与双路补查实测](skill_route_trace/README.md)记录了 33 卷新增的规则使用证据与无材料对照。下表是历史方案回顾。
 
-[十六轮无材料复查及专家增量语义复核](pure_union/README.md)
+[二十轮无材料复查及专家增量语义复核](pure_union/README.md)
 
 ## 固定纯组首检
 

@@ -1,4 +1,4 @@
-"""Continue the verified ten-round search until the registered plateau, without a fixed round cap."""
+"""Continue the verified ten-round search through the user-requested twentieth round."""
 import argparse
 import socket
 import time
@@ -8,7 +8,8 @@ from unittest.mock import patch
 from scripts import pure_union as prev
 from scripts.pure_union import a, base, runner, read, write, digest, require, sha, hits
 
-NAME = 'pure_plateau_20261207'
+PRIOR = 'pure_plateau_20261207'
+NAME = 'pure_twenty_20261207'
 D = prev.DESIGN
 HOST = runner.server.host
 
@@ -42,6 +43,17 @@ def seed(old):
         append(data['first'],read(p/'published.json'))
         found |= hits(read(p/'scoring/details.json')['empty'])
     require(found==set(report['union']) and len(found)==133,'Different initial union')
+    previous = read(D/'plateau.json')
+    require(sha(D/'plateau.json')==read(D/'plateau_replay.json')['result'],'Prior replay drift')
+    for n in range(11,17):
+        p = old.parent/PRIOR/f'round{n}'
+        for k,h in previous['sources'][p.name].items():
+            require(sha(p/k)==h,'Prior release drift')
+        append(data['first'],read(p/'published.json'))
+        found |= hits(read(p/'scoring/details.json')['empty'])
+    require(found==set(previous['union']) and len(found)==142,'Incorrect continuation')
+    report['increments'].extend(previous['increments'])
+    report['union']=previous['union']
     return data,report
 
 
@@ -50,7 +62,7 @@ def register(old):
     return dict(seed=sha(D/'comparison.json'),history=digest(data['first']),
                 original=sha(D/'freeze.json'),runner=sha(Path(__file__)),batch=prev.BATCH,
                 prompt=sha(D/'review.txt'),judge=digest(base.judge.contract()),
-                start=11,max_last_two=read(D/'freeze.json')['max_last_two'],papers=85,roots=188)
+                start=17,end=20,previous=sha(D/'plateau.json'),papers=85,roots=188)
 
 
 def audit(out,endpoint,tokenizer=None,client=None):
@@ -66,7 +78,7 @@ def audit(out,endpoint,tokenizer=None,client=None):
     increments = report['increments']
     counts, sources = [], {}
     shared = out/'blind_judge'
-    while sum(map(len,increments[-2:]))>f['max_last_two']:
+    while len(increments)<=f['end']:
         n = len(increments)
         folder = out/f'round{n:02}'
         def check(row):
@@ -106,7 +118,7 @@ def audit(out,endpoint,tokenizer=None,client=None):
         print(n,len(union),len(increments[-1]),scores['unique'],flush=True)
     require(sha(D/'historical_roots.json')==read(D/'comparison.json')['history'],'Old control drift')
     prior = read(D/'historical_roots.json')['prior_no_material']
-    result = dict(increments=increments[11:],counts=counts,union=sorted(union),extended=len(union.union(prior)),
+    result = dict(increments=increments[f['start']:],counts=counts,union=sorted(union),extended=len(union.union(prior)),
                   sources=sources,freeze=sha(out/'freeze.json'))
     write(out/'readout.json',result)
     return result
@@ -119,14 +131,14 @@ def main():
     args = p.parse_args()
     if args.action=='prepare':
         root = Path('results/qwen30b_step_verifier/english_blind_verifier')
-        write(D/'continuation.json',register(root/prev.NAME))
+        write(D/'twenty.json',register(root/prev.NAME))
         return
     on13 = socket.gethostname().split('.')[0]=='node13'
     check = runner.node.check_host if on13 else runner.server.node
     check()
     root = runner.node.RUNS/'skill_transfer_inputs' if on13 else HOST.HOT/'results/qwen30b_step_verifier'
     out = root/'english_blind_verifier'/NAME
-    f = read(D/'continuation.json')
+    f = read(D/'twenty.json')
     require(f==register(out.parent/prev.NAME),'Continuation drift')
     write(out/'freeze.json',f)
     original = runner.server.serve_verified_card
