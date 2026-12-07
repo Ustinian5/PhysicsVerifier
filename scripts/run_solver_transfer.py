@@ -23,6 +23,11 @@ WEIGHTS = Path("/slow_share2/huhengyuan/models") / MODEL
 PORT = 18839
 URL = f"http://127.0.0.1:{PORT}"
 PLAN = "62275451f8a28b56e6c841add42bb31c938e11073c80d0a5b91332a42a38c669"
+if os.environ.get("SOLVER_TRIAL", "pilot") == "hard":
+    OUT = host.HOT / "results/solver_transfer_1207_hard"
+    PLAN = "d8d0214cd6940c5f72bf6ae3a31e61393818eea492e1cc840a6fbdb4ed0872ce"
+elif os.environ.get("SOLVER_TRIAL", "pilot") != "pilot":
+    raise ValueError("Unknown trial")
 ARMS = ("pure", "experience", "expert")
 
 
