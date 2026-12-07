@@ -1,0 +1,72 @@
+{
+  "state": "archived_without_unblinding",
+  "archived": "2026-12-07",
+  "revision": "9bce366c199ba72f4684b51c050fd3927fbb5cd2",
+  "groups": {
+    "dev": 80,
+    "replica1": 80,
+    "replica2": 80
+  },
+  "completed": [
+    245,
+    255,
+    296,
+    194,
+    163,
+    404
+  ],
+  "remaining_annotations": [
+    115,
+    98,
+    157,
+    320,
+    35,
+    91,
+    43,
+    100,
+    381,
+    421
+  ],
+  "checks": {
+    "first": 2,
+    "discover": 6,
+    "verify": 6
+  },
+  "stage_a": [
+    245,
+    194
+  ],
+  "pending_review": [
+    98,
+    157,
+    91
+  ],
+  "stopped": "platform_quota_low",
+  "sealed": {
+    "freeze": "dc168d70fef662e7d22545030de9fb118b82ecbfcc516a89f19fb1f2d7aac0e9",
+    "result": "5bd068d00cccbfe0db66383ca4b01c10e22be1b114fd632f23f05d03dd737882"
+  },
+  "root": "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205",
+  "directories": {
+    "experiments/skill_independent": {
+      "files": 14,
+      "sha256": "f724ea7705cbb434f808ced7007fead41a03b1f2d472f646493b8b7bb3d8ebe9"
+    },
+    "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/independent-dev1": {
+      "files": 64,
+      "sha256": "d92e177903adfbe0950725062dc55f378e05d06795679f413541982c9f08e219"
+    },
+    "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/independent-discover1-a": {
+      "files": 94,
+      "sha256": "860c73075c070c1589f1b970e7c3dec7fb74a4cf54c31b747832397fcd2d9685"
+    },
+    "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/independent-history1": {
+      "files": 82,
+      "sha256": "63c4c3847ac92c09d1f9fe9685e63d7430f10793d1927970b8aa563e934c606d"
+    },
+    "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/independent-marking1": {
+      "files": 47,
+      "sha256": "73b5088c034eb7d2e1eed75ff96c55aed1b15d012e6249e40af7af3d7dfa6132"
+    }
+  }
+}
