@@ -8,7 +8,7 @@ import socket
 import subprocess
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 
@@ -177,7 +177,7 @@ def jobs(plan, arms=ARMS):
     return result
 
 
-def generate(folder, output=OUT, arms=ARMS):
+def generate(folder, output=OUT, arms=ARMS, *, continuous=False):
     requests = jobs(vr.read(output / "plan.json"), arms)
     raw = output / "raw"
     raw.mkdir(exist_ok=True)
@@ -220,12 +220,20 @@ def generate(folder, output=OUT, arms=ARMS):
                 print(key, time.time(), flush=True)
 
             with ThreadPoolExecutor(12) as pool:
-                for start in range(0, len(pending), 12):
-                    list(pool.map(solve, pending[start : start + 12]))
-                    vr.atomic(
-                        folder / "progress.json",
-                        {"done": len(list(raw.glob("*.json"))), "total": len(requests)},
-                    )
+                def progress():
+                    vr.atomic(folder / "progress.json", {
+                        "done": len(list(raw.glob("*.json"))), "total": len(requests)
+                    })
+
+                if continuous:
+                    futures = [pool.submit(solve, key) for key in pending]
+                    for future in as_completed(futures):
+                        future.result()
+                        progress()
+                else:
+                    for start in range(0, len(pending), 12):
+                        list(pool.map(solve, pending[start : start + 12]))
+                        progress()
     mapping = output / "mapping.json"
     if not mapping.exists():
         keys = list(requests)
