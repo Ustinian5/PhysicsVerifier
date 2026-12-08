@@ -10,11 +10,15 @@ import re
 import secrets
 from unittest.mock import patch
 
+from rule_framework.organization_followup import FamilyScreen
+from scripts.rebuild_qwen30b_corpus import solver_messages
 from scripts import run_matched_expansion_skills as sources
 
 vr, require = sources.vr, sources.require
 author, scorer, solver = sources.author, sources.scorer, sources.solver
-OUT = author.ROOT / "solver_matched_five_1208"
+ORIGINAL_OUT = author.ROOT / "solver_matched_five_1208"
+REUSE_OUT = author.ROOT / "solver_reuse_expanded_1208"
+OUT = ORIGINAL_OUT
 MATERIAL = ("rule120b", "ruleexpert", "skill120b", "skillexpert")
 ARMS = ("pure", *MATERIAL)
 SEEDS = (120811, 120812, 120813)
@@ -134,17 +138,22 @@ def rendered(path, job, role):
     return {kind: re.sub(r"\x1b\[[0-9;]*m", "", text) for kind, text in fields.items()}
 
 
-def freeze(review_path, shards):
-    authors = vr.read(OUT / "authors.json")
-    review = vr.read(review_path)
-    require(set(review) == {str(x["index"]) for x in authors["rows"]}, "Missing applicability judgment")
+def material_bank(folder, authors):
     material = {}
     for key, job in authors["jobs"].items():
         pair = {}
         for root, role, label in (("production", "chat", "120b"), ("expert", "response", "expert")):
-            for kind, text in rendered(OUT / root / "cards" / f"{key}.json", job, role).items():
+            for kind, text in rendered(folder / root / "cards" / f"{key}.json", job, role).items():
                 pair[kind + label] = text
         material[key] = pair
+    return material
+
+
+def freeze(review_path, shards):
+    authors = vr.read(OUT / "authors.json")
+    review = vr.read(review_path)
+    require(set(review) == {str(x["index"]) for x in authors["rows"]}, "Missing applicability judgment")
+    material = material_bank(OUT, authors)
     rows, judge = [], []
     for q in authors["rows"]:
         entry = review[str(q["index"])]
@@ -157,6 +166,10 @@ def freeze(review_path, shards):
         rows.append({k: q[k] for k in ("index", "id", "family", "messages")} | pair)
         judge.append({k: q[k] for k in ("index", "reference", "rubric")}
                      | {"question": q["messages"][1]["content"]})
+    write_plan(rows, judge, review, shards, len(review), vr.sha(OUT / "authors.json"))
+
+
+def write_plan(rows, judge, review, shards, screened, authors_sha, **extra):
     require(rows and 1 <= shards <= len(rows), "Empty cohort")
     # Keep all five arms for a question on the same GPU. Put long prompts on
     # alternating shards without revealing the grade or assigning by arm.
@@ -165,11 +178,84 @@ def freeze(review_path, shards):
     sources.previous.immutable(OUT / "review.json", review)
     sources.previous.immutable(OUT / "judge_questions.json", judge)
     sources.previous.immutable(OUT / "plan.json", dict(
-        rows=rows, seeds=list(SEEDS), shards=assignment, screened=len(review),
-        authors=vr.sha(OUT / "authors.json"), review=vr.sha(OUT / "review.json"),
-        judge=vr.sha(OUT / "judge_questions.json"),
+        rows=rows, seeds=list(SEEDS), shards=assignment, screened=screened,
+        authors=authors_sha, review=vr.sha(OUT / "review.json"),
+        judge=vr.sha(OUT / "judge_questions.json"), **extra,
     ))
     print(len(rows), vr.sha(OUT / "plan.json"), flush=True)
+
+
+def freeze_reuse(path, shards):
+    review = vr.read(path)
+    authors_path = ORIGINAL_OUT / "authors.json"
+    require(vr.sha(authors_path) == review["prior_author"], "Archived authors changed")
+    authors = vr.read(authors_path)
+    material = material_bank(ORIGINAL_OUT, authors)
+    base = author.HISTORICAL
+    split = vr.read(base / "corrected/source_screen/split.json")
+    families = {m: c["id"] for c in vr.read(base / "corrected/source_screen/family_components.json")["components"]
+                for m in c["members"]}
+    references = {r["id"]: r["variants"] for r in vr.read(base / "corrected/source_screen/references_private.json")["references"]}
+    source_questions = {r["id"]: r["question"] for r in vr.read(base / "source_question_inventory.json")["questions"]}
+    legacy = vr.read(base / "aligned_old99/evaluation/inputs.json")
+    legacy_refs = vr.read(base / "step_exam_reference/source_answers.json")["answers"]
+    historical = [{"id": job["source"], "question": json.loads(job["chat"]["messages"][1]["content"])["historical_question"]}
+                  for job in authors["jobs"].values()]
+    previous = [r for period in (*COHORTS, ORIGINAL_OUT.name)
+                for r in vr.read(author.ROOT / period / "plan.json")["rows"]]
+    protected_path = OUT / "isolation_inputs/confirmation_pool_screen.json"
+    partition_path = OUT / "isolation_inputs/partition.json"
+    for source_path in (protected_path, partition_path):
+        require(vr.sha(source_path) == review["isolation"][source_path.name], "Protection manifest changed")
+    protected = vr.read(protected_path)
+    blocked = {families[x["id"]] for x in split["build"]} | {r["family"] for r in previous}
+    blocked.update(r["component"] for r in protected["survivors"])
+    blocked.update(c for group in vr.read(partition_path)["groups"].values() for c in group)
+    guard = FamilyScreen(historical + split["build"] + vr.read(base / "hipho_overlap_audit.json")["question_references"]
+                         + [{"id": r["id"], "question": r["messages"][1]["content"]} for r in previous])
+    rows, judge = [], []
+    for entry in review["entries"]:
+        number, source = entry["index"], entry["origin"]
+        sid = entry["id"]
+        if source == "older_benchmark":
+            item = legacy[number - 1000]
+            saved = legacy_refs[item["id"]]
+            require(saved["source_id"] == sid and saved["input_sha256"] == vr.digest(item)
+                    and not item["context"], "Historical answer binding changed")
+            question, reference = item["question"], saved["label"]
+        else:
+            if source == "reserve":
+                item = split["reserve"][number]
+            else:
+                require(source == "incomplete_old_screen", "Unknown target origin")
+                item = split["excluded"][number - 2000]
+                require(item["self_contained"] == "uncertain" and item["reason"].lower().startswith((
+                    "missing or repeated eligibility decisions", "review id mismatch", "expecting ",
+                    "invalid \\escape", "unterminated ", "extra data", "unparseable",
+                )), "Old screen issued a content decision")
+            require(item["id"] == sid, "Question source changed")
+            question = source_questions[sid]
+            variant, = references[sid]
+            reference = variant["value"]
+        require(vr.digest(question) == entry["question"] and vr.digest(reference) == entry["reference"],
+                "Reviewed question or reference changed")
+        row = {"id": sid, "question": question}
+        family = families.get(sid, sid)
+        require(family == entry["family"] and family not in blocked and not guard.matches(row),
+                "Target overlaps a prior family")
+        pair = material[entry["leaf"]]
+        require(set(pair) == set(MATERIAL) and vr.digest(pair) == entry["material"]
+                and entry["audit"] and entry["rubric"], "Unreviewed material or rubric")
+        rows.append(dict(index=number, id=sid, family=family, messages=solver_messages(row)) | pair)
+        judge.append(dict(index=number, question=question, reference=reference, rubric=entry["rubric"]))
+        blocked.add(family)
+    targets = [{"id": r["id"], "question": r["messages"][1]["content"]} for r in rows]
+    for target in targets:
+        require(not FamilyScreen([r for r in targets if r["id"] != target["id"]]).matches(target),
+                "New targets share a stem")
+    require(len(rows) == len({r["index"] for r in rows}), "Repeated target index")
+    write_plan(rows, judge, review, shards, review["screened"], review["prior_author"],
+               earlier_result=vr.sha(ORIGINAL_OUT / "result.json"))
 
 
 def shard_plan(plan, shard):
@@ -242,16 +328,8 @@ def paired(left, right):
                 exact_two_sided_p=sum(v for k, v in distribution.items() if abs(k) >= observed) / (2**len(gaps)))
 
 
-def score(folder, signature):
-    plan = vr.read(OUT / "plan.json")
-    grade = vr.read(OUT / "grades.json")
-    require(plan["judge"] == vr.sha(OUT / "judge_questions.json") == grade["judge"],
-            "Grading rubric changed")
-    with patch.object(scorer, "paired", paired):
-        scorer.score(folder, OUT, ARMS, signature)
-    result = vr.read(OUT / "result.json")
+def add_comparisons(result):
     arms = result["by_arm"]
-    result["screened"] = plan["screened"]
     result["vs_rule"] = {a: paired(arms[r], arms[a])
                          for a, r in (("skill120b", "rule120b"), ("skillexpert", "ruleexpert"))}
     result["expert_vs_120b"] = {form: paired(arms[form + "120b"], arms[form + "expert"])
@@ -261,10 +339,36 @@ def score(folder, signature):
     for i, (p, arm) in enumerate(pvalues):
         last = min(1.0, max(last, (len(pvalues) - i) * p))
         result["vs_pure"][arm]["holm_p"] = last
+
+
+def score(folder, signature):
+    plan = vr.read(OUT / "plan.json")
+    grade = vr.read(OUT / "grades.json")
+    require(plan["judge"] == vr.sha(OUT / "judge_questions.json") == grade["judge"],
+            "Grading rubric changed")
+    with patch.object(scorer, "paired", paired):
+        scorer.score(folder, OUT, ARMS, signature)
+    result = vr.read(OUT / "result.json")
+    result["screened"] = plan["screened"]
+    add_comparisons(result)
+    if "earlier_result" in plan:
+        path = ORIGINAL_OUT / "result.json"
+        require(vr.sha(path) == plan["earlier_result"], "Prior results changed")
+        prior = vr.read(path)
+        require(prior["seeds"] == result["seeds"] and not (set(prior["indices"]) & set(result["indices"])),
+                "Pooled readout mixes different seeds or overlapping questions")
+        arms = {arm: prior["by_arm"][arm] + result["by_arm"][arm] for arm in ARMS}
+        combined = dict(indices=prior["indices"] + result["indices"], seeds=result["seeds"], by_arm=arms,
+                        correct={arm: sum(map(sum, values)) for arm, values in arms.items()},
+                        per_arm=prior["per_arm"] + result["per_arm"], earlier_result=plan["earlier_result"],
+                        vs_pure={arm: paired(arms["pure"], arms[arm]) for arm in MATERIAL})
+        add_comparisons(combined)
+        result["combined_exploratory"] = combined
     vr.atomic(OUT / "result.json", result)
 
 
 def main():
+    global OUT
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("stage", choices=("register", "production", "expert", "freeze", "solve", "collect", "score"))
     args.add_argument("--selection", type=Path)
@@ -276,13 +380,17 @@ def main():
     args.add_argument("--gpu", type=int)
     args.add_argument("--attempt", type=int, default=1)
     args.add_argument("--confirm", action="store_true")
+    args.add_argument("--reuse", action="store_true", help="Use the separate archived-material expansion cohort")
     opt = args.parse_args()
     solver.check_host()
+    OUT = REUSE_OUT if opt.reuse else ORIGINAL_OUT
+    if opt.reuse:
+        require(opt.stage in ("freeze", "solve", "collect", "score"), "Reuse mode uses archived author outputs")
     if opt.stage == "register":
         register(opt.selection)
         return
     if opt.stage == "freeze":
-        freeze(opt.review, opt.shards)
+        (freeze_reuse if opt.reuse else freeze)(opt.review, opt.shards)
         return
     writing = opt.stage in ("production", "expert")
     p = OUT / ("authors.json" if writing else "plan.json")
