@@ -87,6 +87,8 @@ def main():
                    gold_sources=len(sources), gold_cards=sum(map(len, rules.values())),
                    gold_matches=dict(Counter(x["grade"] for x in matched.values())),
                    compact_requests=len(requests), fingerprint=vr.digest(requests))
+    out = out / "archive"
+    out.mkdir(exist_ok=True)
     save(out / "material_audit.json", dict(summary=summary, operations=ops, deliveries=[list(x) for x in deliveries],
                                           matched_rules={str(k): v for k, v in matched.items()}))
     save(out / "compact_candidate.json", plan)
