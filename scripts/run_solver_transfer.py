@@ -151,11 +151,11 @@ def service(folder):
             host.release(proc, record, folder, ready, URL)
 
 
-def jobs(plan):
+def jobs(plan, arms=ARMS):
     result = {}
     for row in plan["rows"]:
         for seed in plan["seeds"]:
-            for arm in ARMS:
+            for arm in arms:
                 messages = [dict(m) for m in row["messages"]]
                 if arm != "pure":
                     messages[1]["content"] += (
@@ -177,9 +177,9 @@ def jobs(plan):
     return result
 
 
-def generate(folder):
-    requests = jobs(vr.read(OUT / "plan.json"))
-    raw = OUT / "raw"
+def generate(folder, output=OUT, arms=ARMS):
+    requests = jobs(vr.read(output / "plan.json"), arms)
+    raw = output / "raw"
     raw.mkdir(exist_ok=True)
 
     def answer(key):
@@ -226,7 +226,7 @@ def generate(folder):
                         folder / "progress.json",
                         {"done": len(list(raw.glob("*.json"))), "total": len(requests)},
                     )
-    mapping = OUT / "mapping.json"
+    mapping = output / "mapping.json"
     if not mapping.exists():
         keys = list(requests)
         secrets.SystemRandom().shuffle(keys)
@@ -237,7 +237,7 @@ def generate(folder):
         "Mapping drift",
     )
     vr.atomic(
-        OUT / "blind.json",
+        output / "blind.json",
         [
             {"id": i, "index": int(k.split("-")[0]), "answer": answer(k)}
             for i, k in ids.items()

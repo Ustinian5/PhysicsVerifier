@@ -39,13 +39,15 @@ def paired(a, b):
     }
 
 
-def score(folder):
-    plan = vr.read(OUT / "plan.json")
-    blind = vr.read(OUT / "blind.json")
-    grades = vr.read(OUT / "grades.json")
-    require(vr.sha(OUT / "blind.json") == grades["blind"], "Changed blinded responses")
-    keys = vr.read(OUT / "mapping.json")
-    requests = jobs(plan)
+def score(folder, output=OUT, arms=ARMS, signature=PLAN):
+    plan = vr.read(output / "plan.json")
+    blind = vr.read(output / "blind.json")
+    grades = vr.read(output / "grades.json")
+    require(
+        vr.sha(output / "blind.json") == grades["blind"], "Changed blinded responses"
+    )
+    keys = vr.read(output / "mapping.json")
+    requests = jobs(plan, arms)
     require(
         set(keys) == set(grades["marks"]) == {r["id"] for r in blind}
         and set(keys.values()) == set(requests)
@@ -55,7 +57,7 @@ def score(folder):
     answers = {}
     for r in blind:
         key = keys[r["id"]]
-        saved = vr.read(OUT / "raw" / (key + ".json"))
+        saved = vr.read(output / "raw" / (key + ".json"))
         require(
             saved["request"] == requests[key]
             and int(key.split("-")[0]) == r["index"]
@@ -65,25 +67,23 @@ def score(folder):
         answers[key] = grades["marks"][r["id"]]["correct"]
         require(type(answers[key]) is bool, "Invalid grade")
     indices = [r["index"] for r in plan["rows"]]
-    require(
-        len({r["family"] for r in plan["rows"]}) == len(indices), "Repeated family"
-    )
+    require(len({r["family"] for r in plan["rows"]}) == len(indices), "Repeated family")
     by_arm = {
         arm: [[answers[f"{i}-{s}-{arm}"] for s in plan["seeds"]] for i in indices]
-        for arm in ARMS
+        for arm in arms
     }
     scores = {arm: sum(map(sum, v)) for arm, v in by_arm.items()}
     result = {
-        "plan": PLAN,
-        "grades": vr.sha(OUT / "grades.json"),
+        "plan": signature,
+        "grades": vr.sha(output / "grades.json"),
         "indices": indices,
         "seeds": plan["seeds"],
         "by_arm": by_arm,
         "correct": scores,
         "per_arm": len(indices) * len(plan["seeds"]),
-        "vs_pure": {arm: paired(by_arm["pure"], by_arm[arm]) for arm in ARMS[1:]},
+        "vs_pure": {arm: paired(by_arm["pure"], by_arm[arm]) for arm in arms[1:]},
     }
-    vr.atomic(OUT / "result.json", result)
+    vr.atomic(output / "result.json", result)
     print(scores, result["vs_pure"])
 
 
