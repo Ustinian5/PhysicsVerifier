@@ -1,0 +1,24 @@
+{
+  "batches": {
+    "expansion": {
+      "freeze": "dd51aef51542e2f69d8703f37e0264d56796df1176612b0b60fce237b5bf3d0a",
+      "rules": 48,
+      "sources": 25,
+      "targets": 26,
+      "verified": "fdb6dbbdedc61cb329e18d0b7f2032eea4529fa1e3fd03640cdd2d90e323c28d"
+    },
+    "hard17": {
+      "freeze": "90b89db88cf90afa834be88fe9a0230b8e6d55025f1bb3d369f7622494a7cc20",
+      "rules": 26,
+      "sources": 14,
+      "targets": 17,
+      "verified": "eeefe0603ab10ea3dec3538b524abe2c08717806721f3c342a218e92d2098153"
+    }
+  },
+  "expansion_isolation_sha256": "3b6051c52fc641c36742485dd5a28db3922fa2e4ba38bc85a3cd2b968e9a80ff",
+  "model": "gpt-6.2-astra",
+  "prompt_sha256": "d62ddd83d62ecf1474ceddea68d8054b7b2ab5d35b35ca6078ff76aec98aefc8",
+  "unique_historical_requests": 32,
+  "unique_request_rules": 61,
+  "version": "tree-extract-20261110"
+}
