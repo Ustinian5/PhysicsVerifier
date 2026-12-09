@@ -1,5 +1,6 @@
 """Reissue only the four supplemental skills with the initial expert writer."""
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import sys
@@ -70,14 +71,16 @@ def run(folder):
         signal.alarm(0)
         pipe.unlink(missing_ok=True)
     require(settings["OPENAI_BASE_URL"].rstrip("/") == m.author.earlier.URL, "Endpoint mismatch")
-    slots = [s for s in ("OPENAI_API_KEY", "BACKUP") if settings.get(s)]
-    for key, job in sorted(vr.read(OUT / "authors.json").items()):
+    reviewed = set(vr.read(folder.parent.parent / "reviewed_empty.json")) if (OUT / "reviewed_empty.json").exists() else set()
+    def send(item):
+        key, job = item
+        slots = [s for s in ("OPENAI_API_KEY", "BACKUP") if settings.get(s)]
         body = job["response"]
         root = OUT / "raw" / key
         saved = OUT / "cards" / (key + ".json")
         if saved.exists():
             require(vr.read(saved)["request"] == vr.digest(body), "Changed skill request")
-            continue
+            return
         m.previous.immutable(root / "request.json", body)
         for slot in slots.copy():
             path = root / (slot + ("" if folder.name == "1" else "-" + folder.name) + ".json")
@@ -85,8 +88,13 @@ def run(folder):
                 if prior.name == "request.json" or prior == path:
                     continue
                 previous = vr.read(prior)
-                require(previous["request"] == vr.digest(body) and
-                        previous.get("http_status") in (401, 402, 403, 429), "Review prior response first")
+                require(previous["request"] == vr.digest(body), "Changed request")
+                if previous.get("http_status") not in (401, 402, 403, 429, 502, 503, 504):
+                    # Only a reviewed, interrupted stream with no text may be continued.
+                    events = prior.with_suffix(".events.jsonl")
+                    require(events.exists() and vr.sha(events) in reviewed and not previous.get("response")
+                            and not any(json.loads(line).get("delta", "").strip()
+                                        for line in events.read_text().splitlines()), "Review prior response first")
             if not path.exists():
                 rec = dict(request=vr.digest(body), slot=slot, started=time.time())
                 vr.atomic(path, rec)
@@ -114,6 +122,8 @@ def run(folder):
             break
         else:
             raise ValueError("No working project credential")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(send, sorted(vr.read(OUT / "authors.json").items())))
 
 
 if __name__ == "__main__":
