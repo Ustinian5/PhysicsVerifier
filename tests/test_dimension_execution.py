@@ -1,0 +1,25 @@
+import json
+
+import pytest
+
+from scripts.prepare_dimension_execution import messages, execution_batches, check_returns, windows
+
+
+def test_assignment_with_skips_and_return_binding():
+    rows = [[i, "x = y"] for i in range(1,11)]
+    request = messages("plan", dict(student_passages=rows), {"title":"HIDDEN"}, list(range(1,11)))
+    plan = [dict(id=i,tasks=[dict(quote=t,compare="x versus y",definition_ids=[])]) for i,t in rows]
+    with pytest.raises(ValueError):
+        execution_batches(request,dict(plan=plan[:-1]))
+    plan[-1].update(tasks=[],skip="not a claim")
+    batches = execution_batches(request,dict(plan=plan))
+    assert len(batches)==2 and "HIDDEN" not in str(batches)
+    task, = json.loads(batches[1][1]["content"])["tasks"]
+    with pytest.raises(ValueError):
+        check_returns(batches[1],dict(checks=[]))
+    check_returns(batches[1],dict(checks=[dict(task,verdict="compatible",dimensions="L = L")]))
+
+
+def test_blocks_preserve_tail():
+    ids = list(range(1,223))
+    assert sum(windows(ids),[]) == ids and 212 in windows(ids)[8]

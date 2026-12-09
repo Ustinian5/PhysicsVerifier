@@ -1,6 +1,6 @@
 # 实验清单
 
-当前只推进[固定 33 题的 30B 首答对照](solver_transfer/README.md)。研究目标见[项目进展](../docs/项目进展.md)。
+当前准备[量纲检查执行小试](dimension_execution/README.md)。[固定 33 题的 30B 首答对照](solver_transfer/README.md)已完成。研究目标见[项目进展](../docs/项目进展.md)。
 
 ## 归档
 
