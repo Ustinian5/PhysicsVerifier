@@ -3,7 +3,7 @@ import json
 import random
 from pathlib import Path
 
-from scripts import prepare_fixed33_solver as fixed
+from scripts import timed_retrieval_runtime as fixed
 
 vr = fixed.vr
 OUT = Path("results/dimension_execution")
@@ -65,6 +65,7 @@ def check_returns(batch, result):
 
 
 def prepare():
+    from scripts import prepare_fixed33_solver as fixed
     original = fixed.OUT / "original"
     spec = vr.read(original / "authors.json")["17"]
     receipt = vr.read(original / "cards/17.json")
