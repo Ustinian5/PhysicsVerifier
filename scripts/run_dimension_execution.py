@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import httpx
 
+from scripts import bound_dimension as bound
 from scripts import prepare_dimension_execution as prep
 from scripts import run_solver_transfer as s
 from scripts import serve_frozen_bm25 as node
@@ -27,8 +28,12 @@ def inputs():
     return jobs
 
 
+def root_for(key):
+    return ROOT/"bound" if key.split("-")[0] in bound.SCOPES else ROOT
+
+
 def raw(key):
-    return ROOT/"raw"/(key+".json")
+    return root_for(key)/"raw"/(key+".json")
 
 
 def decode(data):
@@ -38,6 +43,9 @@ def decode(data):
 
 
 def validate(key, msgs, data):
+    if key.split("-")[0] in bound.SCOPES:
+        bound.rows(msgs,data)
+        return []
     obj = decode(data)
     if key.startswith(("plan-", "block-")):
         return prep.execution_batches(msgs, obj)
@@ -55,7 +63,12 @@ def run(folder, stage, gpu, sig):
     host.set_environment()
     from transformers import AutoTokenizer
     jobs = inputs()
-    if stage == "located":
+    if stage.startswith("bound-"):
+        paper = stage.split("-")[1]
+        require(paper in ("8","16","20"), "Wrong paper")
+        jobs = {k:v for k,v in bound.build(jobs).items() if k.split("-")[1]==paper}
+        vr.atomic(folder/"inputs.json",{k:vr.digest(v) for k,v in jobs.items()})
+    elif stage == "located":
         jobs = {k:v for k,v in jobs.items() if k.startswith("located-")}
     else:
         require(stage in ("8","16","20"), "Wrong paper")
@@ -98,7 +111,7 @@ def run(folder, stage, gpu, sig):
                 validate_effective_input(data,tok,node.CHECK_DATE)
                 received = tok.decode(data["prompt_token_ids"],skip_special_tokens=False)
                 require(all(m["content"] in received for m in msgs), "Incomplete input")
-                path.parent.mkdir(exist_ok=True)
+                path.parent.mkdir(parents=True,exist_ok=True)
                 temp.rename(path)
             saved = vr.read(path)
             require(saved["request"]==body, "Checkpoint drift")
@@ -111,9 +124,9 @@ def run(folder, stage, gpu, sig):
             return {f"exec-{key}-{j}":v for j,v in enumerate(batches)}
 
         with ThreadPoolExecutor(6) as pool:
-            for types in [("located-","direct-","plan-"),("block-",)]:
+            for types in [("located-","direct-","plan-"),("block-",),("all-","select-")]:
                 initial = sorted(((k,v) for k,v in jobs.items() if k.startswith(types)),
-                                 key=lambda pair:int(pair[0].split("-")[2]) if pair[0].startswith("block-") else 0)
+                                 key=lambda pair:int(pair[0].split("-")[2]) if pair[0].startswith(("block-","all-","select-")) else 0)
                 follow = {}
                 for result in pool.map(call,initial):
                     follow.update(result)
@@ -122,6 +135,6 @@ def run(folder, stage, gpu, sig):
 
 if __name__ == "__main__":
     stage, gpu, attempt, mode = sys.argv[1:]
-    sig = vr.digest([stage,gpu,vr.sha(Path(__file__)),vr.sha(Path(prep.__file__)),SHA])
+    sig = vr.digest([stage,gpu,vr.sha(Path(__file__)),vr.sha(Path(prep.__file__)),vr.sha(Path(bound.__file__)),vr.sha(bound.PROMPT),SHA])
     s.detached(ROOT/stage,int(attempt),sig,lambda folder:run(folder,stage,int(gpu),sig),
                mode=="confirm",check_host=s.check_host)

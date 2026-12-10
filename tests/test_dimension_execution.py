@@ -23,3 +23,16 @@ def test_assignment_with_skips_and_return_binding():
 def test_blocks_preserve_tail():
     ids = list(range(1,223))
     assert sum(windows(ids),[]) == ids and 212 in windows(ids)[8]
+
+
+def test_bound_records_are_isolated_and_do_not_rebind():
+    from scripts.bound_dimension import build, rows
+    req = messages("plan", dict(student_passages=[[7,"x"],[8,"y"],[9,"z"]]), {"title":"note"}, [7,8,9])
+    jobs = build({"block-8-0-title":req})
+    a,b = jobs.values()
+    assert a[1]==b[1] and a[0]!=b[0]
+    text = "S01\tBAD\tA\tB\nS02\tOK\tC\tD\nS01\tBAD\tE\tF\nS03\tOK\nS04\tOK\tG\tH"
+    choice = dict(finish_reason="stop",message=dict(content=text))
+    assert rows(a,dict(choices=[choice]))=={8:dict(verdict="OK",task="C",evidence="D")}
+    choice["finish_reason"]="length"
+    assert not rows(a,dict(choices=[choice]))
