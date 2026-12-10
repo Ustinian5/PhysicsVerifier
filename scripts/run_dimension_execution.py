@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import httpx
 
-from scripts import bound_dimension as bound
+from scripts import bound_dimension as bound, inner_dimension as inner
 from scripts import prepare_dimension_execution as prep
 from scripts import run_solver_transfer as s
 from scripts import serve_frozen_bm25 as node
@@ -29,6 +29,8 @@ def inputs():
 
 
 def root_for(key):
+    if key.startswith("inner-"):
+        return ROOT/"inner"
     return ROOT/"bound" if key.split("-")[0] in bound.SCOPES else ROOT
 
 
@@ -43,6 +45,9 @@ def decode(data):
 
 
 def validate(key, msgs, data):
+    if key.startswith("inner-"):
+        inner.rows(msgs,data)
+        return []
     if key.split("-")[0] in bound.SCOPES:
         bound.rows(msgs,data)
         return []
@@ -63,10 +68,14 @@ def run(folder, stage, gpu, sig):
     host.set_environment()
     from transformers import AutoTokenizer
     jobs = inputs()
-    if stage.startswith("bound-"):
+    if stage.startswith(("bound-","inner-")):
         paper = stage.split("-")[1]
         require(paper in ("8","16","20"), "Wrong paper")
-        jobs = {k:v for k,v in bound.build(jobs).items() if k.split("-")[1]==paper}
+        module = inner if stage.startswith("inner-") else bound
+        panel = module.build(jobs)
+        if module is inner:
+            require(vr.digest(panel)==inner.FROZEN,"Changed operator panel")
+        jobs = {k:v for k,v in panel.items() if k.split("-")[1]==paper}
         vr.atomic(folder/"inputs.json",{k:vr.digest(v) for k,v in jobs.items()})
     elif stage == "located":
         jobs = {k:v for k,v in jobs.items() if k.startswith("located-")}
@@ -124,9 +133,9 @@ def run(folder, stage, gpu, sig):
             return {f"exec-{key}-{j}":v for j,v in enumerate(batches)}
 
         with ThreadPoolExecutor(6) as pool:
-            for types in [("located-","direct-","plan-"),("block-",),("all-","select-")]:
+            for types in [("located-","direct-","plan-"),("block-",),("all-","select-","inner-")]:
                 initial = sorted(((k,v) for k,v in jobs.items() if k.startswith(types)),
-                                 key=lambda pair:int(pair[0].split("-")[2]) if pair[0].startswith(("block-","all-","select-")) else 0)
+                                 key=lambda pair:int(pair[0].split("-")[2]) if pair[0].startswith(("block-","all-","select-","inner-")) else 0)
                 follow = {}
                 for result in pool.map(call,initial):
                     follow.update(result)
@@ -135,6 +144,6 @@ def run(folder, stage, gpu, sig):
 
 if __name__ == "__main__":
     stage, gpu, attempt, mode = sys.argv[1:]
-    sig = vr.digest([stage,gpu,vr.sha(Path(__file__)),vr.sha(Path(prep.__file__)),vr.sha(Path(bound.__file__)),vr.sha(bound.PROMPT),SHA])
+    sig = vr.digest([stage,gpu,vr.sha(Path(__file__)),vr.sha(Path(prep.__file__)),vr.sha(Path(bound.__file__)),vr.sha(bound.PROMPT),vr.sha(Path(inner.__file__)),vr.sha(inner.PROMPT),SHA])
     s.detached(ROOT/stage,int(attempt),sig,lambda folder:run(folder,stage,int(gpu),sig),
                mode=="confirm",check_host=s.check_host)

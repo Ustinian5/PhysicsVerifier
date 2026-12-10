@@ -4,15 +4,14 @@ import secrets
 import sys
 from pathlib import Path
 
-from scripts.run_dimension_execution import ROOT, bound, inputs, prep, raw, require, s, vr
+from scripts.run_dimension_execution import ROOT, bound, inner, inputs, prep, raw, require, s, vr
 
-OUT = ROOT/"bound"
 FROZEN = "524cc1b804c5ce6baba5cb402c79244139ccbedf92a748ee38a47627f6dc3736"
 
 
-def collect():
-    jobs = bound.build(inputs())
-    require(vr.digest(jobs)==FROZEN, "Bound input drift")
+def collect(module=bound):
+    jobs = module.build(inputs())
+    require(vr.digest(jobs)==(inner.FROZEN if module is inner else FROZEN), "Bound input drift")
     labels = vr.read(ROOT/"offline_labels.json")
     require(vr.digest({int(k):v for k,v in labels.items()})==vr.read(ROOT/"manifest.json")["labels"],
             "Label drift")
@@ -23,10 +22,13 @@ def collect():
         saved = vr.read(raw(key))
         require(saved["request"]["messages"]==msgs, "Request drift")
         data = saved["response"]
-        valid = bound.rows(msgs,data)
+        valid = module.rows(msgs,data)
         focus = json.loads(msgs[1]["content"])["focus"]
         audit[key] = dict(sha=vr.sha(raw(key)), usage=data["usage"], seconds=saved["seconds"],
                           returned=len(valid), assigned=len(focus), finish=data["choices"][0]["finish_reason"])
+        if module is inner:
+            audit[key].update(returned=sum(map(len,valid.values())),
+                              assigned=sum(len(v["slots"]) for v in focus.values()))
         marked = {q[k]:k for q in labels[p]["probes"] for k in ("target","control")}
         for item in focus.values():
             i = item["id"]
@@ -34,12 +36,13 @@ def collect():
                 site = f"{p}.{i}"
                 kinds[site] = marked[i]
                 evidence[f"{group}/{site}"] = dict(site=site,text=item["text"],row=valid.get(i))
-    require(len(evidence)==40 and len(audit)==128, "Panel changed")
+    require((len(evidence),len(audit))==((20,64) if module is inner else (40,128)), "Panel changed")
     return audit,evidence,kinds
 
 
-def process(action):
-    audit,evidence,kinds = collect()
+def process(action,module=bound):
+    OUT = ROOT/("inner" if module is inner else "bound")
+    audit,evidence,kinds = collect(module)
     if action=="blind":
         names = list(evidence)
         secrets.SystemRandom().shuffle(names)
@@ -63,10 +66,11 @@ def process(action):
         if mark=="-":
             continue
         row = evidence[name]["row"]
-        require(row and row["verdict"]!="SKIP","No evidence")
+        findings = list(row.values()) if module is inner else [row]
+        require(any(x and x["verdict"]!="SKIP" for x in findings),"No evidence")
         r[kinds[site]].append(site)
         if mark in ("H","F"):
-            require(row["verdict"]=="BAD" and (mark=="H")==(kinds[site]=="target"),"Wrong judgment")
+            require(any(x["verdict"]=="BAD" for x in findings) and (mark=="H")==(kinds[site]=="target"),"Wrong judgment")
             r["hit" if mark=="H" else "fp"].append(site)
     for group,r in result.items():
         scope,arm = group.split("-")
@@ -79,7 +83,9 @@ def process(action):
 
 
 if __name__=="__main__":
-    action,attempt,mode=sys.argv[1:]
-    sig=vr.digest([action,vr.sha(Path(__file__)),vr.sha(Path(bound.__file__)),FROZEN])
-    s.detached(OUT/action,int(attempt),sig,lambda folder:process(action),
+    module = inner if sys.argv[1]=="inner" else bound
+    OUT = ROOT/("inner" if module is inner else "bound")
+    action,attempt,mode=sys.argv[2:] if module is inner else sys.argv[1:]
+    sig=vr.digest([action,vr.sha(Path(__file__)),vr.sha(Path(module.__file__)),vr.sha(module.PROMPT),FROZEN])
+    s.detached(OUT/action,int(attempt),sig,lambda folder:process(action,module),
                mode=="confirm",check_host=s.check_host)

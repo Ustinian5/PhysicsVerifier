@@ -36,3 +36,16 @@ def test_bound_records_are_isolated_and_do_not_rebind():
     assert rows(a,dict(choices=[choice]))=={8:dict(verdict="OK",task="C",evidence="D")}
     choice["finish_reason"]="length"
     assert not rows(a,dict(choices=[choice]))
+
+
+def test_independent_operator_slots():
+    from scripts.inner_dimension import build, rows
+    req = messages("plan", dict(student_passages=[[7,r"x = \sqrt{1 - (v + u)^2}"]]), {"title":"note"}, [7])
+    msgs = build({"block-8-0-title":req})["inner-8-0-title"]
+    operators = json.loads(msgs[1]["content"])["focus"]["S01"]["slots"]
+    assert len(operators)==4 and "⟦-⟧" in operators["S01C03"]
+    content = "S01C03 BAD 1 vs speed squared\nS01C04 OK speeds\nS01C04 BAD duplicate\nS02C01 OK other"
+    choice = dict(finish_reason="stop",message=dict(content=content))
+    assert list(rows(msgs,dict(choices=[choice]))[7])==["S01C03"]
+    choice["finish_reason"]="length"
+    assert rows(msgs,dict(choices=[choice]))[7]=={}
