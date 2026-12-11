@@ -2,10 +2,12 @@
 import argparse
 from pathlib import Path
 import shutil
+import tempfile
 import time
 
 from rule_framework.current_120b_tree import current_catalog
 from scripts import release_reference_tree as build
+from scripts.audit_verifier_library_scale import RecordedResponses
 
 vr, require, pipeline = build.vr, build.require, build.pipeline
 
@@ -22,25 +24,30 @@ def replay(out, cfg, bundle, completed):
     progress = Replay()
     english = pipeline.en.active(cfg)
     options = dict(english=english, optional_fields=pipeline.review_fields.compact(bundle))
+    # Decode the original Harmony messages to retain the author's JSON key order
+    # in assistant drafts serialized by the omission-repair prompt.
     raw_files = {}
+    for path in (out / 'decoded').glob('tree_*/*.json'):
+        ev = vr.read(path)['evidence']
+        raw_files[ev['file']] = ev['sha256']
+    journal = RecordedResponses(out, raw_files, cfg['transport'])
+    from transformers import AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(build.node.host.HOT / 'models/gpt-oss-120b', local_files_only=True)
+    with tempfile.TemporaryDirectory(dir=out, prefix='.replay-') as temp:
+        scratch = Path(temp)
 
-    def call(stage, key, payload):
-        saved = vr.read(out / 'decoded' / ('tree_' + stage) / (vr.digest(key) + '.json'))
-        evidence = saved['evidence']
-        path = out / evidence['file']
-        require(vr.sha(path) == evidence['sha256'], 'Changed author receipt')
-        record = vr.read(path)
-        body = record['request']
-        require(record['status'] == 'received' and
-                record['response']['model'] == body['model'] == cfg['transport']['model'] and
-                body['messages'] == pipeline.tree.messages(stage, payload, **options), 'Tree request drift')
-        raw_files[evidence['file']] = evidence['sha256']
-        return saved['value']
+        def call(stage, key, payload):
+            name = 'tree_' + stage
+            messages = pipeline.tree.messages(stage, payload, **options)
+            value, _ = pipeline.model_json(scratch, journal, tokenizer, name, key, messages)
+            relative = Path('decoded') / name / (vr.digest(key) + '.json')
+            require(vr.read(scratch / relative) == vr.read(out / relative), 'Original effective input or output changed')
+            return value
 
-    organizer = pipeline.tree.Organizer(bundle, progress, call, english=english)
-    while progress.state['jobs_committed'] < completed['jobs_committed']:
-        organizer.step()
-    require(completed == progress.state, 'Original requests do not reproduce the saved tree')
+        organizer = pipeline.tree.Organizer(bundle, progress, call, english=english)
+        while progress.state['jobs_committed'] < completed['jobs_committed']:
+            organizer.step()
+    require(completed == progress.state and journal.seen == set(raw_files), 'Original requests do not reproduce the saved tree')
     return organizer, raw_files
 
 
