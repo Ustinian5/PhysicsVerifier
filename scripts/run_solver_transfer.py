@@ -41,11 +41,12 @@ def check_host():
 
 
 @contextmanager
-def service(folder):
+def service(folder, gpu_indices=range(4, 8)):
     host.PORT = PORT
     host.set_environment()
     with ExitStack() as stack:
-        for gpu in range(4, 8):
+        choice = None
+        for gpu in gpu_indices:
             snap = host.resources()
             choice = host.idle_card(
                 dict(snap, gpus=[g for g in snap["gpus"] if int(g[0]) == gpu])

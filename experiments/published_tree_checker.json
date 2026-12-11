@@ -1,0 +1,149 @@
+{
+  "step": {
+    "receipt_sha256": "eed9f476f482c8941b6a9341ca7d374e43b019c359862227eb5b4c06edcf7c2a",
+    "accepted": {
+      "pure": true,
+      "rule_tree": true
+    },
+    "catalog_sha256": "7b5b7056cd03ac1e3d7bd8223660cf5242a41386c3ad36d7919b35d744651a98",
+    "coverage": {
+      "evaluated_active_roots": 163,
+      "evaluated_questions": 99,
+      "held_ids": [
+        "cl_191_114424"
+      ],
+      "registered_active_roots": 164,
+      "registered_questions": 100
+    },
+    "full_reference_tree": {
+      "all_published": {
+        "f1": 0.21875,
+        "precision": 0.7241379310344828,
+        "recall": 0.12883435582822086
+      },
+      "f1": 0.2198952879581152,
+      "failed": 5,
+      "gt": 163,
+      "hits": 21,
+      "locatable": 28,
+      "precision": 0.75,
+      "published": 29,
+      "questions": 99,
+      "recall": 0.12883435582822086,
+      "unclear": 0,
+      "unlocatable": 1,
+      "unresolved_overlap": 0
+    },
+    "label_only_tree": {
+      "all_published": {
+        "f1": 0.19387755102040816,
+        "precision": 0.5757575757575758,
+        "recall": 0.1165644171779141
+      },
+      "f1": 0.19791666666666666,
+      "failed": 6,
+      "gt": 163,
+      "hits": 19,
+      "locatable": 29,
+      "precision": 0.6551724137931034,
+      "published": 33,
+      "questions": 99,
+      "recall": 0.1165644171779141,
+      "unclear": 1,
+      "unlocatable": 4,
+      "unresolved_overlap": 0
+    },
+    "pure": {
+      "all_published": {
+        "f1": 0.36283185840707965,
+        "precision": 0.6507936507936508,
+        "recall": 0.25153374233128833
+      },
+      "f1": 0.36771300448430494,
+      "failed": 0,
+      "gt": 163,
+      "hits": 41,
+      "locatable": 60,
+      "precision": 0.6833333333333333,
+      "published": 63,
+      "questions": 99,
+      "recall": 0.25153374233128833,
+      "unclear": 1,
+      "unlocatable": 3,
+      "unresolved_overlap": 0
+    },
+    "questions": 99,
+    "source_sha256": "642ad2d8e6da4dcde80b22b44113d5c2c577e23e609f783681ff762c2d69ad3f",
+    "vs_label_only": {
+      "bootstrap_draws": 10000,
+      "delta_f1_pp": 2.197862129144852,
+      "exact_permutation": false,
+      "informative_pairs": 23,
+      "lost_roots": 8,
+      "newly_matched_roots": 10,
+      "paired_bootstrap_ci95_pp": [
+        -5.457220067539417,
+        9.041846188504971
+      ],
+      "paired_two_sided_p": 0.5399446005539945,
+      "permutation_draws": 100000,
+      "seed": 20261126
+    },
+    "vs_pure": {
+      "bootstrap_draws": 10000,
+      "delta_f1_pp": -14.781771652618975,
+      "exact_permutation": false,
+      "informative_pairs": 25,
+      "lost_roots": 24,
+      "newly_matched_roots": 4,
+      "paired_bootstrap_ci95_pp": [
+        -22.931194156780318,
+        -7.174531024531025
+      ],
+      "paired_two_sided_p": 0.0005399946000539995,
+      "permutation_draws": 100000,
+      "seed": 20261126
+    }
+  },
+  "final": {
+    "receipt_sha256": "3df180e9e8fc970c8e56ebf10faf40f6091607b1c0a3a7a7eab94d2acaf4a853",
+    "catalog_sha256": "7b5b7056cd03ac1e3d7bd8223660cf5242a41386c3ad36d7919b35d744651a98",
+    "full_reference_tree": {
+      "f1": 0.6481994459833795,
+      "precision": 0.9140625,
+      "recall": 0.5021459227467812
+    },
+    "label_only_tree": {
+      "f1": 0.6611570247933884,
+      "precision": 0.9302325581395349,
+      "recall": 0.5128205128205128
+    },
+    "pure": {
+      "f1": 0.651685393258427,
+      "precision": 0.9508196721311475,
+      "recall": 0.49572649572649574
+    },
+    "questions": 467,
+    "source_sha256": "0003ecdda52529b9eb5bde99ca9feb076ba853a8e2f55d76700b42212a4a0dd4",
+    "vs_label_only": {
+      "delta_f1_pp": -1.295757881000893,
+      "exact_permutation": true,
+      "informative_pairs": 59,
+      "paired_bootstrap_ci95_pp": [
+        -6.3647801930949175,
+        4.010367337971785
+      ],
+      "paired_two_sided_p": 0.6556394547668932
+    },
+    "vs_pure": {
+      "delta_f1_pp": -0.3485947275047465,
+      "exact_permutation": true,
+      "informative_pairs": 54,
+      "paired_bootstrap_ci95_pp": [
+        -5.460366000173455,
+        4.787598469153341
+      ],
+      "paired_two_sided_p": 0.9418316005305367
+    }
+  }
+}

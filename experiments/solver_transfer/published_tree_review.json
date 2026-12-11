@@ -1,0 +1,769 @@
+{
+  "bank": "46a9ac1f0bcc7ce3219130f5bcd78ae12bd1055bd0db39d1f21b1067f4babe4d",
+  "selection": "fixed panel; audited delivered source families only; individual notes may target one intermediate step",
+  "excluded_examples": [
+    "49a555f4116a7da9863db7bb3a86c2c343c478220d94d1764a3c2ae6d246974d",
+    "b29bd1247a0bec1055aa3abf55fa5df56e291086e866d147f714f33ea5d9488a"
+  ],
+  "rows": [
+    {
+      "index": 1,
+      "rule120b": {
+        "id": "exp_41fa45284f356f55",
+        "sources": [
+          "0ed5315308a29ef4e48e567484354e30bf02ca257c550811e77687a21e7ebcd0"
+        ],
+        "scope": "电感项为 LI²/2，电容项独立。只取电流这一自由度。",
+        "source_questions": {
+          "0ed5315308a29ef4e48e567484354e30bf02ca257c550811e77687a21e7ebcd0": "ce02c2b5609c5f5e1e92093576515bc61d5c5e4cf5c69cebca73298c72866194"
+        }
+      },
+      "treeexpert": {
+        "id": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572.0",
+        "sources": [
+          "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572"
+        ],
+        "scope": "电荷取广义坐标且电流为其导数，一个二次动能项的热平均是 kT/2。",
+        "source_questions": {
+          "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572": "ea094db5253f78a6cab9bf235bf5e34bd69986ab2d8750135feec0851c555921"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "rule120b": {
+        "id": "exp_3334177f01c48fcd",
+        "sources": [
+          "e00f917954567251b0e2fbe4f4a5f1c7f25d501449acd03a7ca054ec0940a4b4"
+        ],
+        "scope": "导体的切向加速度为 Rβ，可算电子的惯性驱动。",
+        "source_questions": {
+          "e00f917954567251b0e2fbe4f4a5f1c7f25d501449acd03a7ca054ec0940a4b4": "3228b47359ceace8d77c99c756bc22e100648b83deda4701e0e82a8d6b66497d"
+        }
+      },
+      "treeexpert": {
+        "id": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0",
+        "sources": [
+          "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635"
+        ],
+        "scope": "刚体加速度分解后，只有切向分量对闭环电动势有贡献。",
+        "source_questions": {
+          "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635": "35fbb40da31ab33ab53f37dd9eb3fc4052d7c09f21be1c6dad19071564d4a7fc"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "rule120b": {
+        "id": "exp_74e0a85af5df1a93",
+        "sources": [
+          "ca6e516200e79e598fef279de3546a45feaaa05a6f1fdc132329a414f23f7c07"
+        ],
+        "scope": "用球底相对地面滑速定动摩擦方向。",
+        "source_questions": {
+          "ca6e516200e79e598fef279de3546a45feaaa05a6f1fdc132329a414f23f7c07": "1c9394e39f39a937ff94826bc0e8f2d2357c228f41352c67bf41908647f232c1"
+        }
+      },
+      "treeexpert": {
+        "id": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0",
+        "sources": [
+          "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20"
+        ],
+        "scope": "先计算两接触点的相对滑动再确定摩擦力。",
+        "source_questions": {
+          "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20": "84af978118b7014db6da7c493f9514e15c4ade29a425f91516e9c221e982266d"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "rule120b": {
+        "id": "exp_423c8c84078321de",
+        "sources": [
+          "febe4de80ac7942ce767346057884b97aa5ee78fcaffd805d6e9b706c3adb01d"
+        ],
+        "scope": "原本静止的两物体相互推离，蛙相对叶片的水平速度应包含叶片的反冲。",
+        "source_questions": {
+          "febe4de80ac7942ce767346057884b97aa5ee78fcaffd805d6e9b706c3adb01d": "2c7c43685c3621916d7f0d2e4426390e6c73289a275a3acca00cdc5f40d58aa9"
+        }
+      },
+      "treeexpert": {
+        "id": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f.1",
+        "sources": [
+          "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f"
+        ],
+        "scope": "起跳时水平方向无外冲量，由蛙的速度可确定荷叶反冲。",
+        "source_questions": {
+          "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f": "1573ed696f3bfcb0d4bb0fb16f4b02841a4aa7734173a0e5bc2d03bbf4ffe72c"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "rule120b": {
+        "id": "exp_f40a54b8fd0131ba",
+        "sources": [
+          "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1"
+        ],
+        "scope": "在两个转折点间计入全程的摩擦功。",
+        "source_questions": {
+          "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1": "744f83d373842b5f74a4fbd09ea68969b9180f0e08ba869628ca40e749b3112e"
+        }
+      },
+      "treeexpert": {
+        "id": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1.0",
+        "sources": [
+          "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1"
+        ],
+        "scope": "分别计算下落、压缩和反弹各段实际路程。",
+        "source_questions": {
+          "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1": "744f83d373842b5f74a4fbd09ea68969b9180f0e08ba869628ca40e749b3112e"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "rule120b": {
+        "id": "exp_e5ecfc1005a8de50",
+        "sources": [
+          "e3a092e664e316e3523ad25c2a7006d0fce946f5f9cdf4ff5c97676569270487"
+        ],
+        "scope": "圆柱纯滚时同时计平动和转动动能，以速度约束求有效质量。",
+        "source_questions": {
+          "e3a092e664e316e3523ad25c2a7006d0fce946f5f9cdf4ff5c97676569270487": "87a325dc1dec24f510e707010752fed473279ab03f482ca33d40a7c76693c716"
+        }
+      },
+      "treeexpert": {
+        "id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+        "sources": [
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb"
+        ],
+        "scope": "地面接触点切向速度为零，消去圆柱自转速度。",
+        "source_questions": {
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb": "e710ce1d30f818b383f8bf2edbf2d2edeb90a5321fb1096fedfc630686aab51f"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "rule120b": {
+        "id": "exp_69a9654882f19f15",
+        "sources": [
+          "481a566fdec3ded5a2dd7edc3810a0cc0504ef4da131e0ba8dd6660de0a1a5e4"
+        ],
+        "scope": "由倾角确定法向力，以 μN 约束摩擦合力。",
+        "source_questions": {
+          "481a566fdec3ded5a2dd7edc3810a0cc0504ef4da131e0ba8dd6660de0a1a5e4": "297b15f5af34f8ed6c5566bc1c70fc7da9f4a5a9a6c1436bd88ea99cee7ea881"
+        }
+      },
+      "treeexpert": {
+        "id": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+        "sources": [
+          "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779"
+        ],
+        "scope": "每个接触的合摩擦力均须落在静摩擦上限内。",
+        "source_questions": {
+          "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779": "ee38b4eb8107502f7f567c89b58c3a098b2ed1773d7209ed6e93972743e045f4"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "rule120b": {
+        "id": "exp_61009a1ecf4cad27",
+        "sources": [
+          "8d6809b5a588d99121cd246267c875ee58d000bc4c1bdde224d56dcc3351a3f1"
+        ],
+        "scope": "将环展开，沿两方向各写光束与运动接收端的相遇条件；光速需在同一系确定。",
+        "source_questions": {
+          "8d6809b5a588d99121cd246267c875ee58d000bc4c1bdde224d56dcc3351a3f1": "936cefce1105be2a67c435b436f34d282a2f54e4807870ac2d791964c1bf9829"
+        }
+      },
+      "treeexpert": {
+        "id": "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7.0",
+        "sources": [
+          "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7"
+        ],
+        "scope": "由光束和接收端到达同一位置的时间相等，确定相遇时刻。",
+        "source_questions": {
+          "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7": "61321ba609919249c83e651866175aa23ac80b42cf1e845d1c5057158bceb806"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "rule120b": {
+        "id": "exp_15041a5bdb92990d",
+        "sources": [
+          "a035fdeb1044e1f46abeca493ee4bed275dcc6221f23b80f71c20502fa1d0656"
+        ],
+        "scope": "紧绕长螺线管的内外场差由单位长度匝数及电流决定，转杆使用内部场。",
+        "source_questions": {
+          "a035fdeb1044e1f46abeca493ee4bed275dcc6221f23b80f71c20502fa1d0656": "2025b67c714375ab513b59dff463760ea5bf69374ed5e861e288c5d08a840a01"
+        }
+      },
+      "treeexpert": {
+        "id": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd.0",
+        "sources": [
+          "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd"
+        ],
+        "scope": "正确计数所围匝电流，再联立转杆的动力学。",
+        "source_questions": {
+          "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd": "1d6416dda79eaaa20cefa793b6c84a73d5f26aa8710605b2ec6784b4a48e9e1e"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "rule120b": {
+        "id": "exp_07bbc11f69e5ab78",
+        "sources": [
+          "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987"
+        ],
+        "scope": "对两侧逸流分别按密度与温度计算粒子通量。",
+        "source_questions": {
+          "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987": "93db72a8fa2887b08f055b3487be0343fb66d7030d650a4b2d683ac459fce27e"
+        }
+      },
+      "treeexpert": {
+        "id": "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987.0",
+        "sources": [
+          "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987"
+        ],
+        "scope": "用穿孔速率加权求入射分子携带的平均能量。",
+        "source_questions": {
+          "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987": "93db72a8fa2887b08f055b3487be0343fb66d7030d650a4b2d683ac459fce27e"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "rule120b": {
+        "id": "exp_e0158817829ef508",
+        "sources": [
+          "ee6e1603059452a117402b2c383b64b3121425571d194f4d6f9d1249e0681eaa"
+        ],
+        "scope": "分开判断静摩擦阶段和启动滑动的阈值。",
+        "source_questions": {
+          "ee6e1603059452a117402b2c383b64b3121425571d194f4d6f9d1249e0681eaa": "00d2236341bf7d5831be1e92fd46fda7dc9afcb0c40aa8aa4127081b20ab9275"
+        }
+      },
+      "treeexpert": {
+        "id": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0",
+        "sources": [
+          "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20"
+        ],
+        "scope": "切换到滑动阶段后，由块与板的相对滑动方向确定动摩擦。",
+        "source_questions": {
+          "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20": "84af978118b7014db6da7c493f9514e15c4ade29a425f91516e9c221e982266d"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "rule120b": {
+        "id": "exp_dc80da2a3cceeee6",
+        "sources": [
+          "e00f917954567251b0e2fbe4f4a5f1c7f25d501449acd03a7ca054ec0940a4b4"
+        ],
+        "scope": "在球心连线的径向方程中保留相对运动的向心项，另计支座加速度。",
+        "source_questions": {
+          "e00f917954567251b0e2fbe4f4a5f1c7f25d501449acd03a7ca054ec0940a4b4": "3228b47359ceace8d77c99c756bc22e100648b83deda4701e0e82a8d6b66497d"
+        }
+      },
+      "treeexpert": {
+        "id": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+        "sources": [
+          "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1"
+        ],
+        "scope": "接触消失前球与半球中心间距固定，二次求导得到相对径向加速度。",
+        "source_questions": {
+          "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1": "8dc97b6c4683565dbcb9f8c2f43bfb4d6418fdfb7d209b47f95236f1c1a148cf"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "rule120b": {
+        "id": "exp_d961656d9766e84f",
+        "sources": [
+          "46f6d02f4644b742c4ad94ccdbdcb2014147b7bee46c13149af7aac154649ff5"
+        ],
+        "scope": "平行电极的基准电容按介质介电常数、面积和厚度计算。",
+        "source_questions": {
+          "46f6d02f4644b742c4ad94ccdbdcb2014147b7bee46c13149af7aac154649ff5": "72fc4a87cfc4c42d48f7c7132037dc8d743e44ea4c2304df7fa3f2e2e8570eb8"
+        }
+      },
+      "treeexpert": {
+        "id": "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba.1",
+        "sources": [
+          "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba"
+        ],
+        "scope": "由电势差的有向积分确定电场和电极电压的符号。",
+        "source_questions": {
+          "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba": "4e24e5d92c43b356be074c2558e9722ceae30ef3ccddc47221a168650d0bbf7c"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "rule120b": {
+        "id": "exp_29c2fc894f8ffdd9",
+        "sources": [
+          "88d3f3331680be962994df9a0b9cc83e3f1c15af03e5f35aaa990a3e13ee9e25"
+        ],
+        "scope": "两次碰撞之间按电荷量绝对值乘 B 再除 m 求回旋频率。",
+        "source_questions": {
+          "88d3f3331680be962994df9a0b9cc83e3f1c15af03e5f35aaa990a3e13ee9e25": "f5e55f5892b9842d9c5662fe255efc03d0ecfe402e9bf275b4b84abf10fd0928"
+        }
+      },
+      "treeexpert": {
+        "id": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5.0",
+        "sources": [
+          "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5"
+        ],
+        "scope": "两碰撞点相连的是弦；平均速度需用位移与实际绕弧时间。",
+        "source_questions": {
+          "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5": "32d4ddbddb03afb937ed20ba19793fe78e2feb0b151c78236ce31c3857b169fa"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "rule120b": {
+        "id": "exp_f40a54b8fd0131ba",
+        "sources": [
+          "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1"
+        ],
+        "scope": "分段在相邻转折点间作功，摩擦耗散按路程计。",
+        "source_questions": {
+          "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1": "744f83d373842b5f74a4fbd09ea68969b9180f0e08ba869628ca40e749b3112e"
+        }
+      },
+      "treeexpert": {
+        "id": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e.0",
+        "sources": [
+          "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e"
+        ],
+        "scope": "在速度为零时以静摩擦不等式判断最终停点，另加沿斜面的重力分量。",
+        "source_questions": {
+          "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e": "5a4f81c1311b4838c24585e33c90ca777ece3aed1de6924cdec8d3ddef2e130c"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "rule120b": {
+        "id": "exp_dc80da2a3cceeee6",
+        "sources": [
+          "e00f917954567251b0e2fbe4f4a5f1c7f25d501449acd03a7ca054ec0940a4b4"
+        ],
+        "scope": "最低点用相对碗心的速度列径向方程，补入支座平动。",
+        "source_questions": {
+          "e00f917954567251b0e2fbe4f4a5f1c7f25d501449acd03a7ca054ec0940a4b4": "3228b47359ceace8d77c99c756bc22e100648b83deda4701e0e82a8d6b66497d"
+        }
+      },
+      "treeexpert": {
+        "id": "6cae52a06bc3962b5ea6709993689e30e25ece88a83dad483975a55f5868ce6d.0",
+        "sources": [
+          "6cae52a06bc3962b5ea6709993689e30e25ece88a83dad483975a55f5868ce6d"
+        ],
+        "scope": "系统水平外力为零且初始总动量为零，可消去可动底座的速度。",
+        "source_questions": {
+          "6cae52a06bc3962b5ea6709993689e30e25ece88a83dad483975a55f5868ce6d": "041346f1ae670ca237511dc28563a42a16ab5aef03e62951e11b8ef027140fd6"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "rule120b": {
+        "id": "exp_e02b6ffc82c9127e",
+        "sources": [
+          "21e2de545a4aa3850967da2172d9cff1abb29379369838fa4d34c7e101930236"
+        ],
+        "scope": "用角动量消去角速度得到径向能量项；圆轨道还需满足驻点条件。",
+        "source_questions": {
+          "21e2de545a4aa3850967da2172d9cff1abb29379369838fa4d34c7e101930236": "8b7c28aca69146b923b5156c8cf18e33167fb2bd5f139d1d6cd91ac5523c1b15"
+        }
+      },
+      "treeexpert": {
+        "id": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06.1",
+        "sources": [
+          "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06"
+        ],
+        "scope": "由角动量写离心项随半径的幂次，另外加入题给相对论修正项。",
+        "source_questions": {
+          "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06": "cbddabe9bc9055421ad9a5646424f2cb5cce64b4dcb0aeaf17bfbc10e6192cdb"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "rule120b": {
+        "id": "exp_8b309079251fea09",
+        "sources": [
+          "970068e0ce737042f6261c71b95ac12f6015f4760def892b1328b55debf5ad07"
+        ],
+        "scope": "共转的两点分别满足 v=ωR，速差取半径差。",
+        "source_questions": {
+          "970068e0ce737042f6261c71b95ac12f6015f4760def892b1328b55debf5ad07": "c84d5f5489bdf9ec6e6320a8e228360175ce06298a11d0a4d967925ce8ac7a8a"
+        }
+      },
+      "treeexpert": {
+        "id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+        "sources": [
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb"
+        ],
+        "scope": "刚体上两点的速度差为角速度与位置差的叉积。",
+        "source_questions": {
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb": "e710ce1d30f818b383f8bf2edbf2d2edeb90a5321fb1096fedfc630686aab51f"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "rule120b": {
+        "id": "exp_7ff7472ebd6d259a",
+        "sources": [
+          "c4d8c65eb772010b9663e7bf2ab9567ab4dde1bb479bda806b4a2d1de1a14b53"
+        ],
+        "scope": "环路以内的电流取有向和，分别处理导体内外。",
+        "source_questions": {
+          "c4d8c65eb772010b9663e7bf2ab9567ab4dde1bb479bda806b4a2d1de1a14b53": "cbfad3d7f9a50e3fc3f9f4f53b3f9e96fde9986d8cbee35adc1e9fec974ab069"
+        }
+      },
+      "treeexpert": {
+        "id": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd.0",
+        "sources": [
+          "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd"
+        ],
+        "scope": "积分面只计穿面电流，并用对称性将环量还原为场强。",
+        "source_questions": {
+          "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd": "1d6416dda79eaaa20cefa793b6c84a73d5f26aa8710605b2ec6784b4a48e9e1e"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "rule120b": {
+        "id": "exp_d6995703c70dcabe",
+        "sources": [
+          "5f680b1904cfbe4b1e9512c84f6bbbce3354fb6eba085b56ab30245cb1d2b63c"
+        ],
+        "scope": "有限子体积内按带符号电荷密度积分；穿过中面的是位移扫过薄层的电子。",
+        "source_questions": {
+          "5f680b1904cfbe4b1e9512c84f6bbbce3354fb6eba085b56ab30245cb1d2b63c": "724e3a35dbd6af3782654be163815c518e490566afe566f816e538705a93b587"
+        }
+      },
+      "treeexpert": {
+        "id": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3.0",
+        "sources": [
+          "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3"
+        ],
+        "scope": "由跨界电流等于区域内电量变化核对过面电量，圆边界的专用公式不照搬。",
+        "source_questions": {
+          "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3": "a0d5292824f216076d8b5659a55abea0fae198e9f86914ffb9cbb3ebb9c9aeb8"
+        }
+      }
+    },
+    {
+      "index": 21,
+      "rule120b": {
+        "id": "exp_ce43564a80852662",
+        "sources": [
+          "835a6074a6b335bdbf24e457fc19a358419b0b115d3b54014f3bfcdb4c41e4a8"
+        ],
+        "scope": "仅沿运动方向收缩长度，另行合成各边库仑力矩。",
+        "source_questions": {
+          "835a6074a6b335bdbf24e457fc19a358419b0b115d3b54014f3bfcdb4c41e4a8": "bd5b378200ec6e1a0e81873835b8f1aedcdc2bcc3d01bca07cd7b07b9e648cf3"
+        }
+      },
+      "treeexpert": {
+        "id": "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b.1",
+        "sources": [
+          "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b"
+        ],
+        "scope": "计算运动系中的电荷间距须采用该系的同时事件。",
+        "source_questions": {
+          "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b": "ee904929ba62916a9543feec6e8ffd48104fbf5627fb26951365ae21846d85b1"
+        }
+      }
+    },
+    {
+      "index": 22,
+      "rule120b": {
+        "id": "exp_c5ff926a26ba2278",
+        "sources": [
+          "88c66421a14c2d9851fc119004931dfac7f9300411227bf4298e6f2b4c45d3a6"
+        ],
+        "scope": "选地面接触点取矩，消去此处两项未知力。",
+        "source_questions": {
+          "88c66421a14c2d9851fc119004931dfac7f9300411227bf4298e6f2b4c45d3a6": "d7e073b774949b438c4604680af35e984ff94d8bf63b4ab122aa0511d13d816a"
+        }
+      },
+      "treeexpert": {
+        "id": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+        "sources": [
+          "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779"
+        ],
+        "scope": "对墙和地分别检查法向及摩擦边界，并联立力矩平衡。",
+        "source_questions": {
+          "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779": "ee38b4eb8107502f7f567c89b58c3a098b2ed1773d7209ed6e93972743e045f4"
+        }
+      }
+    },
+    {
+      "index": 23,
+      "rule120b": {
+        "id": "exp_5cf1825d27cca676",
+        "sources": [
+          "9d4e594f3611e0217fc877f18d73f753907ab722fc6f1382dc2ac58d1eabcfc5"
+        ],
+        "scope": "分离或碰撞后按两端相对速度的符号重设初值。",
+        "source_questions": {
+          "9d4e594f3611e0217fc877f18d73f753907ab722fc6f1382dc2ac58d1eabcfc5": "41c16cbab63884c38708d9aa9a8e83704f957715e65f6e46ec6ed6f5b3c4b7d8"
+        }
+      },
+      "treeexpert": {
+        "id": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f.0",
+        "sources": [
+          "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f"
+        ],
+        "scope": "对正碰按接近、分离相对速度处理弹性恢复条件，再重设两块初值。",
+        "source_questions": {
+          "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f": "1573ed696f3bfcb0d4bb0fb16f4b02841a4aa7734173a0e5bc2d03bbf4ffe72c"
+        }
+      }
+    },
+    {
+      "index": 24,
+      "rule120b": {
+        "id": "exp_8e9aeb3185755ce6",
+        "sources": [
+          "e6a14169167f4fc760f9628e24352b26e7a2fc783720b9aeecf588f9d78735f9"
+        ],
+        "scope": "束缚轨道能量随轨道尺度的导数把能损率换成收缩率。",
+        "source_questions": {
+          "e6a14169167f4fc760f9628e24352b26e7a2fc783720b9aeecf588f9d78735f9": "d6de5fffb580cfdc135d952d3316a2cb14ae36a4ca95d8cef0332e7f8c11aeb5"
+        }
+      },
+      "treeexpert": {
+        "id": "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50.0",
+        "sources": [
+          "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50"
+        ],
+        "scope": "由束缚二体轨道的负机械能建立轨道尺度与能量的关系。",
+        "source_questions": {
+          "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50": "50593a4d8bc991592243c47845dc39392c2f63cede480cedd0e540764f4a063c"
+        }
+      }
+    },
+    {
+      "index": 25,
+      "rule120b": {
+        "id": "exp_4013860065b77db6",
+        "sources": [
+          "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50"
+        ],
+        "scope": "在近日点用活力公式，对高偏心率取近抛物极限。",
+        "source_questions": {
+          "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50": "3c3ea8666993daa5b9fffde795f80f70d640c4433aff1bee2774e67061086a82"
+        }
+      },
+      "treeexpert": {
+        "id": "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50.0",
+        "sources": [
+          "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50"
+        ],
+        "scope": "用比机械能 v²/2−GM/r 的近零负值确定近日点速度的近似。",
+        "source_questions": {
+          "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50": "50593a4d8bc991592243c47845dc39392c2f63cede480cedd0e540764f4a063c"
+        }
+      }
+    },
+    {
+      "index": 26,
+      "rule120b": {
+        "id": "exp_0d433c5a64866bbc",
+        "sources": [
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb"
+        ],
+        "scope": "同时施加法向恢复和接触处切向相对速度为零两项条件。",
+        "source_questions": {
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb": "e710ce1d30f818b383f8bf2edbf2d2edeb90a5321fb1096fedfc630686aab51f"
+        }
+      },
+      "treeexpert": {
+        "id": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+        "sources": [
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb"
+        ],
+        "scope": "接触点切向速度须包含两个圆盘各自的自转速度。",
+        "source_questions": {
+          "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb": "e710ce1d30f818b383f8bf2edbf2d2edeb90a5321fb1096fedfc630686aab51f"
+        }
+      }
+    },
+    {
+      "index": 27,
+      "rule120b": {
+        "id": "exp_b90fc28e57fd1fd8",
+        "sources": [
+          "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06"
+        ],
+        "scope": "区分瞬时共动惯性系和持续加速坐标，使用时间变换求固有时。",
+        "source_questions": {
+          "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06": "be94758cd6527e5802d034ea518eea4204e41d5061249f4f23d2b5b3afb21f06"
+        }
+      },
+      "treeexpert": {
+        "id": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06.0",
+        "sources": [
+          "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06"
+        ],
+        "scope": "恒固有加速度下，实验室时间正比于快度的双曲正弦。",
+        "source_questions": {
+          "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06": "be94758cd6527e5802d034ea518eea4204e41d5061249f4f23d2b5b3afb21f06"
+        }
+      }
+    },
+    {
+      "index": 28,
+      "rule120b": {
+        "id": "exp_51b419c84c37288e",
+        "sources": [
+          "8909f6e21d4712f6ef715bb92b9882a981cbc6402c614c5c11b8e6c55b6fa442"
+        ],
+        "scope": "射门轨迹只需经过横梁下缘，勿添加恰在最高点等额外条件。",
+        "source_questions": {
+          "8909f6e21d4712f6ef715bb92b9882a981cbc6402c614c5c11b8e6c55b6fa442": "1c412ed271338fe0ca89a35b3abb72bee081ea44f8dd0fc2d4054edc90473ed8"
+        }
+      },
+      "treeexpert": {
+        "id": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487.1",
+        "sources": [
+          "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487"
+        ],
+        "scope": "竖直可达性给初速度分量下界，需与水平到达条件共同优化。",
+        "source_questions": {
+          "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487": "ffaa9eee0c9b063f09d6c9888d31c546e107d0df0a0da71b0f6c31f58c8d9227"
+        }
+      }
+    },
+    {
+      "index": 29,
+      "rule120b": {
+        "id": "exp_c5ff926a26ba2278",
+        "sources": [
+          "88c66421a14c2d9851fc119004931dfac7f9300411227bf4298e6f2b4c45d3a6"
+        ],
+        "scope": "对每颗球选接触点列力矩方程，消去该点作用力。",
+        "source_questions": {
+          "88c66421a14c2d9851fc119004931dfac7f9300411227bf4298e6f2b4c45d3a6": "d7e073b774949b438c4604680af35e984ff94d8bf63b4ab122aa0511d13d816a"
+        }
+      },
+      "treeexpert": {
+        "id": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+        "sources": [
+          "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779"
+        ],
+        "scope": "分别对球间和碗壁接触施加各自的摩擦上限与力矩平衡。",
+        "source_questions": {
+          "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779": "ee38b4eb8107502f7f567c89b58c3a098b2ed1773d7209ed6e93972743e045f4"
+        }
+      }
+    },
+    {
+      "index": 30,
+      "rule120b": {
+        "id": "exp_062eff26a01f34f1",
+        "sources": [
+          "f27f77e606028b55c20679362cc417de45b25f6dc9b94830f15d7063b4e23bf3"
+        ],
+        "scope": "按电荷的符号分别写两端的速度叉乘磁场，避免把负电荷的力写反。",
+        "source_questions": {
+          "f27f77e606028b55c20679362cc417de45b25f6dc9b94830f15d7063b4e23bf3": "6b5785505f3452dcd5570a5ea9d45a5b65e4dd9b020a740ee183afa46f4b11c3"
+        }
+      },
+      "treeexpert": {
+        "id": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+        "sources": [
+          "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1"
+        ],
+        "scope": "定长杆两端的相对速度与加速度须同时满足定长条件。",
+        "source_questions": {
+          "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1": "8dc97b6c4683565dbcb9f8c2f43bfb4d6418fdfb7d209b47f95236f1c1a148cf"
+        }
+      }
+    },
+    {
+      "index": 31,
+      "rule120b": {
+        "id": "exp_f7ba39acd0c7ddef",
+        "sources": [
+          "1413d76b3a2faa09c1ff6a8378f1b18bc605c43c86302204603be783d9bc4228"
+        ],
+        "scope": "隔板刚离开凸缘时用压力差乘面积平衡重量。",
+        "source_questions": {
+          "1413d76b3a2faa09c1ff6a8378f1b18bc605c43c86302204603be783d9bc4228": "4a40e1bdaad23495681feb4947256b278c7152ffbcf7c5f9211692ff3598c628"
+        }
+      },
+      "treeexpert": {
+        "id": "37947ede4a192928b89d2eee96a75f377c8b15707788f8b164a2b96ab8e91515.1",
+        "sources": [
+          "37947ede4a192928b89d2eee96a75f377c8b15707788f8b164a2b96ab8e91515"
+        ],
+        "scope": "密封仍成立时不能把两腔压力直接取成相等。",
+        "source_questions": {
+          "37947ede4a192928b89d2eee96a75f377c8b15707788f8b164a2b96ab8e91515": "88d7a757dc51af4ff706a459aacb1c0d2c548c3563041ef823adc7c6d9aaa890"
+        }
+      }
+    },
+    {
+      "index": 32,
+      "rule120b": {
+        "id": "exp_2654f5a2e0f8d3fb",
+        "sources": [
+          "c6be3d0d96d5e1c1ae6a9cefaa832e078aeba4cc2d12332ab5fa9a457c9535fe"
+        ],
+        "scope": "电力只在有场区沿 x 位移做功，结合系统能量及绳长约束。",
+        "source_questions": {
+          "c6be3d0d96d5e1c1ae6a9cefaa832e078aeba4cc2d12332ab5fa9a457c9535fe": "4ebe64332b1ff3d2d03a27a806e67134184c063997de19ee98efe1f61d13cfdb"
+        }
+      },
+      "treeexpert": {
+        "id": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+        "sources": [
+          "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1"
+        ],
+        "scope": "由绷紧的定长条件建立径向相对加速度。",
+        "source_questions": {
+          "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1": "8dc97b6c4683565dbcb9f8c2f43bfb4d6418fdfb7d209b47f95236f1c1a148cf"
+        }
+      }
+    },
+    {
+      "index": 33,
+      "rule120b": {
+        "id": "exp_1c0a937a624aa40b",
+        "sources": [
+          "79e9397664c5ad67701f35c0a18920937a25a35a12fb4ec114ad6203726cc9c0"
+        ],
+        "scope": "对两个外粒子分别用各自质量和轨道半径写向心力。",
+        "source_questions": {
+          "79e9397664c5ad67701f35c0a18920937a25a35a12fb4ec114ad6203726cc9c0": "34395b3fc3c45cbd709c9ef07e6e7237f34ed65f5950a7bfca87b446fd34e2a4"
+        }
+      },
+      "treeexpert": {
+        "id": "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705.0",
+        "sources": [
+          "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705"
+        ],
+        "scope": "要求每个粒子的库仑合力沿半径并供给向心力。",
+        "source_questions": {
+          "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705": "3baecb080d9932b69499c7ec5637e3242b9d6a988202dbc3509937866cfc8361"
+        }
+      }
+    }
+  ]
+}
