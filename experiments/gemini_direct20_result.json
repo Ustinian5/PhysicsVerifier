@@ -1,0 +1,417 @@
+{
+  "as_of": "2026-12-13",
+  "experiment": "gemini_direct20_20261213",
+  "checker": "gemini-3.8-flash",
+  "original_solver": "Qwen3-30B-A3B-Instruct-2507",
+  "material_author": "GPT-OSS-120B",
+  "selection": "experiments/manual_retrieval_alignment/selection.json",
+  "sample": "20 previously used families from B1, 35 model-annotated roots, 6 questions without annotated errors. Only the IDs came from manual selection.",
+  "delivery": "Reuse the B1 automatic retrieval result unchanged. Add six native skills or full-reference published leaves to the STEP_DIRECT user object. No PREPARE turn or second check. Hide target reference and labels.",
+  "catalog_sha256": "7b5b7056cd03ac1e3d7bd8223660cf5242a41386c3ad36d7919b35d744651a98",
+  "unique_items": {
+    "flat_skills": 109,
+    "rule_tree": 104
+  },
+  "generation": {
+    "pure": "Frozen B1 Gemini pure. Empty retrieval falls back to that same response.",
+    "reused_pure": 20,
+    "new_calls": 38,
+    "fallback": [
+      "cl_163_85244"
+    ],
+    "max_tokens": 16384,
+    "temperature": 0,
+    "top_p": 1,
+    "decoding": "Parent decoder. Failed content contributes zero diagnoses, no resampling."
+  },
+  "scoring": {
+    "method": "Micro F1 = 2h/(p+g). h counts distinct correctly diagnosed roots per question, p all published diagnoses, g all reference roots. No failed check removed.",
+    "contrasts": "20 families, all published micro F1. Holm over two comparisons against pure.",
+    "sensitivity": "Delivered excludes only the question without a source packet. B1 CHECK scores describe a different prompt, conversation and remaining budget.",
+    "test": "Family-paired percentile bootstrap and two-sided permutation against pure. 32768 draws, seed 20261212. Confidence intervals in percentage points.",
+    "machine": "B1 independent_step_match_120b_lines_v1. Blind to arms, exact canonical reuse.",
+    "independent": "GPT-6.2-Astra. Three disjoint blind packets, one reviewer per diagnosis. 24 published, 22 distinct. Same reference roots. Only disagreement concerns a later self-correction on cl_224_148434/E3."
+  },
+  "machine": {
+    "primary": {
+      "questions": 20,
+      "scores": {
+        "flat_skills": {
+          "f1": 0.3333333333333333,
+          "failures": 1,
+          "g": 35,
+          "h": 7,
+          "p": 7,
+          "precision": 1.0,
+          "recall": 0.2
+        },
+        "pure": {
+          "f1": 0.3333333333333333,
+          "failures": 1,
+          "g": 35,
+          "h": 7,
+          "p": 7,
+          "precision": 1.0,
+          "recall": 0.2
+        },
+        "rule_tree": {
+          "f1": 0.4,
+          "failures": 1,
+          "g": 35,
+          "h": 9,
+          "p": 10,
+          "precision": 0.9,
+          "recall": 0.2571428571428571
+        }
+      },
+      "vs_pure": {
+        "flat_skills": {
+          "ci95_pp": [
+            -11.314042081426615,
+            10.239651416122003
+          ],
+          "delta_pp": 0.0,
+          "extra_unmatched": 0,
+          "gained": 1,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 20,
+          "p": 1.0,
+          "test": "paired permutation"
+        },
+        "rule_tree": {
+          "ci95_pp": [
+            -9.999999999999998,
+            25.024630541871918
+          ],
+          "delta_pp": 6.6666666666666705,
+          "extra_unmatched": 1,
+          "gained": 3,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 20,
+          "p": 0.7473526808874241,
+          "test": "paired permutation"
+        }
+      }
+    },
+    "delivered": {
+      "questions": 19,
+      "scores": {
+        "flat_skills": {
+          "f1": 0.3076923076923077,
+          "failures": 1,
+          "g": 33,
+          "h": 6,
+          "p": 6,
+          "precision": 1.0,
+          "recall": 0.18181818181818182
+        },
+        "pure": {
+          "f1": 0.3076923076923077,
+          "failures": 1,
+          "g": 33,
+          "h": 6,
+          "p": 6,
+          "precision": 1.0,
+          "recall": 0.18181818181818182
+        },
+        "rule_tree": {
+          "f1": 0.38095238095238093,
+          "failures": 1,
+          "g": 33,
+          "h": 8,
+          "p": 9,
+          "precision": 0.8888888888888888,
+          "recall": 0.24242424242424243
+        }
+      },
+      "vs_pure": {
+        "flat_skills": {
+          "ci95_pp": [
+            -12.305986696230597,
+            11.249999999999998
+          ],
+          "delta_pp": 0.0,
+          "extra_unmatched": 0,
+          "gained": 1,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 19,
+          "p": 1.0,
+          "test": "paired permutation"
+        },
+        "rule_tree": {
+          "ci95_pp": [
+            -10.678531701890986,
+            26.984126984126984
+          ],
+          "delta_pp": 7.326007326007322,
+          "extra_unmatched": 1,
+          "gained": 3,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 19,
+          "p": 0.7524489609081754,
+          "test": "paired permutation"
+        }
+      }
+    }
+  },
+  "independent": {
+    "primary": {
+      "questions": 20,
+      "scores": {
+        "flat_skills": {
+          "f1": 0.3333333333333333,
+          "failures": 1,
+          "g": 35,
+          "h": 7,
+          "p": 7,
+          "precision": 1.0,
+          "recall": 0.2
+        },
+        "pure": {
+          "f1": 0.3333333333333333,
+          "failures": 1,
+          "g": 35,
+          "h": 7,
+          "p": 7,
+          "precision": 1.0,
+          "recall": 0.2
+        },
+        "rule_tree": {
+          "f1": 0.35555555555555557,
+          "failures": 1,
+          "g": 35,
+          "h": 8,
+          "p": 10,
+          "precision": 0.8,
+          "recall": 0.22857142857142856
+        }
+      },
+      "vs_pure": {
+        "flat_skills": {
+          "ci95_pp": [
+            -11.314042081426615,
+            10.239651416122003
+          ],
+          "delta_pp": 0.0,
+          "extra_unmatched": 0,
+          "gained": 1,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 20,
+          "p": 1.0,
+          "test": "paired permutation"
+        },
+        "rule_tree": {
+          "ci95_pp": [
+            -10.472541507024264,
+            15.829269118742802
+          ],
+          "delta_pp": 2.2222222222222254,
+          "extra_unmatched": 2,
+          "gained": 2,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 20,
+          "p": 1.0,
+          "test": "paired permutation"
+        }
+      }
+    },
+    "delivered": {
+      "questions": 19,
+      "scores": {
+        "flat_skills": {
+          "f1": 0.3076923076923077,
+          "failures": 1,
+          "g": 33,
+          "h": 6,
+          "p": 6,
+          "precision": 1.0,
+          "recall": 0.18181818181818182
+        },
+        "pure": {
+          "f1": 0.3076923076923077,
+          "failures": 1,
+          "g": 33,
+          "h": 6,
+          "p": 6,
+          "precision": 1.0,
+          "recall": 0.18181818181818182
+        },
+        "rule_tree": {
+          "f1": 0.3333333333333333,
+          "failures": 1,
+          "g": 33,
+          "h": 7,
+          "p": 9,
+          "precision": 0.7777777777777778,
+          "recall": 0.21212121212121213
+        }
+      },
+      "vs_pure": {
+        "flat_skills": {
+          "ci95_pp": [
+            -12.305986696230597,
+            11.249999999999998
+          ],
+          "delta_pp": 0.0,
+          "extra_unmatched": 0,
+          "gained": 1,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 19,
+          "p": 1.0,
+          "test": "paired permutation"
+        },
+        "rule_tree": {
+          "ci95_pp": [
+            -11.173178754813865,
+            17.47967479674797
+          ],
+          "delta_pp": 2.5641025641025603,
+          "extra_unmatched": 2,
+          "gained": 2,
+          "holm_p": 1,
+          "lost": 1,
+          "n_families": 19,
+          "p": 1.0,
+          "test": "paired permutation"
+        }
+      }
+    }
+  },
+  "prior_B1_on_delivered_machine": {
+    "empty": {
+      "f1": 0.3,
+      "g": 33,
+      "h": 6,
+      "p": 7,
+      "precision": 0.8571428571428571,
+      "recall": 0.18181818181818182
+    },
+    "flat_skills": {
+      "f1": 0.34146341463414637,
+      "g": 33,
+      "h": 7,
+      "p": 8,
+      "precision": 0.875,
+      "recall": 0.21212121212121213
+    },
+    "pure": {
+      "f1": 0.3076923076923077,
+      "g": 33,
+      "h": 6,
+      "p": 6,
+      "precision": 1.0,
+      "recall": 0.18181818181818182
+    },
+    "rule_tree": {
+      "f1": 0.2564102564102564,
+      "g": 33,
+      "h": 5,
+      "p": 6,
+      "precision": 0.8333333333333334,
+      "recall": 0.15151515151515152
+    }
+  },
+  "source_sha256": {
+    "pilot.json": "ce1e58b5998e46cd5295ddd8a399434c8082bb104f4cb8db3ebc5f542694e1c5",
+    "plan.json": "e8e37cab2cf496d9d0f5054fc7ae79fd943394d875578aa224d43a9649cc1ffe",
+    "generation.json": "8b528c1ae71b351489a40529d53213f75b0881aee1a3289e08af0c81b46e273e",
+    "checks.json": "f07457dc5c783bae68c88362640e3615bcf17a35d94046853a81bac8547c3f51",
+    "review_blind.json": "23136e730b4bca170c4323452ae7cc50b057bfdcc4ddf61bfbb3ad25b425d354",
+    "independent.json": "4ecedd2460e32199768b255be35f10987c19b8fe474c583179efdd93d702c2d2",
+    "independent_scored.json": "6501de3bd48a39c8e36b2f0f6cd87ee29dc4a9059cee55d2f0a54988d67c7ba6",
+    "judge/1/scored.json": "d304695b7a4809d922c7a4a9a86918adc86d0eb0d9f971ef0d4b23f354e37908",
+    "independent_result.json": "bad2bb064bf03c00c176c57f2568bf908f61de23fab16c074a5da142a029a171",
+    "result.json": "f2442e3e71dbbab53d660ead21d5a2d4dfe53092c6ffcad9a2b31eb5a3a5007d",
+    "B1/result.json": "df4ff9ad3c478b81af54011c6ec637cebc360d4e7708ae3718b13193aafed68e",
+    "B1/bundle": "8b474a57fcc3c3cfba965d07e7637ec15239bca6e0c8fe8ba0f4ae66fc034dc9",
+    "selection.json": "09b020f0026e162704c6bc7aa1bc3f80e9f0077df733e981d3024d2a2432cb38",
+    "gemini_direct20.py": "7eafec926163a088da8192b8a938dfcfb687167d0d184cd966b79766df327d80",
+    "score_gemini_direct20.py": "2a2de263a8ba240c855910a051e3bd5d7f78e3f480410b1573192e8154b40f1d",
+    "knowledge_use_20261212/analysis.py": "ffe24c30f07bf294ad8510d80ce2c5c4f826e78ad0318aca266a54ab7fb77310"
+  },
+  "per_question_columns": [
+    "id",
+    "g",
+    "pure_published",
+    "pure_failed",
+    "pure_machine_hits",
+    "pure_independent_hits",
+    "flat_skills_published",
+    "flat_skills_failed",
+    "flat_skills_machine_hits",
+    "flat_skills_independent_hits",
+    "rule_tree_published",
+    "rule_tree_failed",
+    "rule_tree_machine_hits",
+    "rule_tree_independent_hits"
+  ],
+  "per_question": [
+    ["cl_147_68666", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["cl_163_85244", 2, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+    ["cl_106_27510", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["cl_257_181702", 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+    ["cl_248_173046", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["cl_261_186252", 3, 2, 0, 2, 2, 1, 0, 1, 1, 1, 0, 1, 1],
+    ["cl_169_91675", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["cl_224_148434", 6, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2, 1],
+    ["cl_240_164050", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["cl_183_105745", 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+    ["cl_116_37467", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["trainphysics_5474", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["trainphysics_3441", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["trainphysics_7959", 5, 1, 0, 1, 1, 2, 0, 2, 2, 1, 0, 1, 1],
+    ["trainphysics_4747", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["trainphysics_11662", 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["trainphysics_12118", 3, 2, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 2],
+    ["trainphysics_1549", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+    ["trainphysics_275", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ["trainphysics_2893", 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1]
+  ],
+  "ordered_delivery_ids": {
+    "flat_skills_cl_147_68666": ["procedure_62f7e92cc319a4043cd514f3", "procedure_9a0cad290c0cd7211e1f2a8c", "procedure_f900926683588b757732736e", "procedure_5cf109b3357ebeea3c2b5142", "procedure_6f855ea9be80e51494f9f86f", "procedure_cdf7f9e006b4f64ad934b385"],
+    "rule_tree_cl_147_68666": ["exp_4f2ac38b7cbd8024", "exp_17bdcfe678cc70bc", "exp_7a33ea4f572fe417", "exp_44e495fe10d6ecb4", "exp_192827f4134bc343", "exp_d9c138b46a7df2dc"],
+    "flat_skills_cl_106_27510": ["procedure_bd4f48c7b5bc2db10eea0a45", "procedure_3a432b08c70f8c1f18a7781c", "procedure_112cf1292ca30d01459a58bc", "procedure_c4c7a20e9a689b3d9290012f", "procedure_4939b65f02bea283f2e043b6", "procedure_faf5aebab61ae6ece083037e"],
+    "rule_tree_cl_106_27510": ["exp_bbb20825fde972be", "exp_ea5dc95f5b5ff227", "exp_f0b03855eacee0e3", "exp_3c2edf331abd475e", "exp_56fcde2f8997d008", "exp_248ad8dc8e15dd64"],
+    "rule_tree_cl_257_181702": ["exp_bdbed1c309753da9", "exp_a20be669fe8be747", "exp_44a283d31105147b", "exp_845116b3a1b6f936", "exp_c0dfe841921ef38c", "exp_0c9abeea01d1d5a6"],
+    "flat_skills_cl_257_181702": ["procedure_d965c0033f71fad319f8e1cf", "procedure_2603105b69fc16be19782f65", "procedure_71eb9ae637bc187abbf78890", "procedure_d5f764a38bccfbb672d74e21", "procedure_1b55901b290d08f38fe5b725", "procedure_cef1ba755f93f796a7eb29f2"],
+    "flat_skills_cl_248_173046": ["procedure_943bfe5dd4c2fa18b83dde1b", "procedure_9a20697c436689eefaf2e1ef", "procedure_42541a56d9ef31c8f6d3d22f", "procedure_56e2027ca6f1e53dbc513ea2", "procedure_1f30265de964eb8397330974", "procedure_35085af5929f61c455614515"],
+    "rule_tree_cl_248_173046": ["exp_1a213bda42cfcc7a", "exp_429599da797666eb", "exp_cc71212c8e654767", "exp_6c646bc21c7ef671", "exp_28ada47f4451f2d9", "exp_a2c1119532df0b93"],
+    "rule_tree_cl_261_186252": ["exp_f5927bb96897cf84", "exp_957400179edcb50b", "exp_98b6784b09997e19", "exp_06711d460c34d9b2", "exp_f2bfdc621f52e924", "exp_c9d4b6825466ff91"],
+    "flat_skills_cl_261_186252": ["procedure_99d3b7e29a5158ec066154c3", "procedure_5e81e82c6ad50385694bbe49", "procedure_33b993532a9dbf890a7afd4f", "procedure_336a7105e64e7f3e74bb1173", "procedure_b734d9df65e031187683de20", "procedure_69c7afe7cdd879101cc034ad"],
+    "flat_skills_cl_169_91675": ["procedure_01e72c3851eabb4ab70c4310", "procedure_8b414619c8427a8d520f783d", "procedure_ad7ffa58595562b6c1d22975", "procedure_c952f2a6aebfb13837cc450a", "procedure_63934da71bfc0b20e9749e69", "procedure_43c9c24cfb7a94af44612ccf"],
+    "rule_tree_cl_169_91675": ["exp_cc71212c8e654767", "exp_845116b3a1b6f936", "exp_6563a429aaa9cdb0", "exp_0894586a3a91c460", "exp_0c9abeea01d1d5a6", "exp_d2da1ac02699af0a"],
+    "rule_tree_cl_224_148434": ["exp_bd46bfa00a63d439", "exp_810b1fd81c34ec4c", "exp_845116b3a1b6f936", "exp_cc71212c8e654767", "exp_f76978e427f35089", "exp_6504233d18e69c6e"],
+    "flat_skills_cl_224_148434": ["procedure_cce1471576676c02bb0b1516", "procedure_bb19569152b6f177d282ff9e", "procedure_5cf109b3357ebeea3c2b5142", "procedure_d17fc2367d3fae359c5c8b2c", "procedure_f09d1db73e592bc3be5df0c9", "procedure_081d0d880a36bce66e476fb1"],
+    "flat_skills_cl_240_164050": ["procedure_a34b17d817c6c3e0335770f7", "procedure_e10c2aa65f771a582f0eae38", "procedure_6f1257414083721c404348e5", "procedure_e1d2af034d1dc59a74df63d0", "procedure_8b94e99874d24864a7337fef", "procedure_32c1d05fc0d1c6df800e683d"],
+    "rule_tree_cl_240_164050": ["exp_2654f5a2e0f8d3fb", "exp_50f446ed8f5b0754", "exp_d3ea4bce8908969d", "exp_0a1db1dac3288cb5", "exp_a8e9e5ee580000a7", "exp_275dd51f17af2b1e"],
+    "rule_tree_cl_183_105745": ["exp_4361f6bdb13859ef", "exp_1ac2d4b2dc689395", "exp_a20be669fe8be747", "exp_f88ead808bef9e13", "exp_afbc74c933f75cb7", "exp_e4d9c6ddae88283e"],
+    "flat_skills_cl_183_105745": ["procedure_349491393d0755d6d9279a2a", "procedure_0c720c72426716c2cc63f011", "procedure_e4ec97174f758cc595c16677", "procedure_21240d743ad8c713df55cf90", "procedure_6889a1ca7fd1cd0749259993", "procedure_09ccf8ea98fe068dda1e9399"],
+    "flat_skills_cl_116_37467": ["procedure_08c490082c2dbb41a01b9210", "procedure_8bfb9c9d1c8a9575d3038b67", "procedure_51238f75b3dfa24df794a1bb", "procedure_319c9508b495963e19e10a47", "procedure_b4cd65466fb735979718649a", "procedure_aae351483c2682eef9905dce"],
+    "rule_tree_cl_116_37467": ["exp_fca1b4329be2cfb8", "exp_40282a2b61f3e6ff", "exp_a9403760aec56cd9", "exp_336590a0ac0cee9f", "exp_10ce0c6d537330a3", "exp_f8c7f9cd16db6ba2"],
+    "rule_tree_trainphysics_5474": ["exp_d74ddc877d09d143", "exp_26d83ca23e08d567", "exp_91bd482cf2f9aa33", "exp_dc74d642732582f1", "exp_38cc3f7a1ecac81e", "exp_ade03b55125ed173"],
+    "flat_skills_trainphysics_5474": ["procedure_73fd1acf042324cb82e37cf1", "procedure_94a2bc76f1f9c234eb5fd7ca", "procedure_c9313494e15b3bea38020a8e", "procedure_fcb89d0c6392a90427f92b8a", "procedure_4c4be13160f5c75470496389", "procedure_13db7a918de4f3822ad230e2"],
+    "flat_skills_trainphysics_3441": ["procedure_f95181b245e234f1de16544d", "procedure_4fbbad92fe5cd0f89feae692", "procedure_4cad3c0d82814b827236464c", "procedure_c8b1dfcb1a514fd082a17ec4", "procedure_3c8e08838b48c6e01cb2b638", "procedure_a3b67541c0ec0bf443f90fc5"],
+    "rule_tree_trainphysics_3441": ["exp_e83be91b040e7257", "exp_59198dd10bf0097e", "exp_dff98fe8659fc77d", "exp_8e7d3b366148d5c1", "exp_bafc62679db1eaf9", "exp_bfa9c9161692b2c7"],
+    "rule_tree_trainphysics_7959": ["exp_44a283d31105147b", "exp_8ababec9aee55f07", "exp_2751cd253bcb4b0a", "exp_bdbed1c309753da9", "exp_5356d8594d0e979a", "exp_2651fe8114a79749"],
+    "flat_skills_trainphysics_7959": ["procedure_b3363f94c7819579a1908c61", "procedure_69bed6478ea81d6449b1cfd0", "procedure_41c66e0a42672c15411f481c", "procedure_e3a54a425af45c3f246f5226", "procedure_200509f1f0787d336b6a2fd3", "procedure_41251f1669671661863fb577"],
+    "flat_skills_trainphysics_4747": ["procedure_60c180c342bcf6bb2c362fec", "procedure_f3c707e89435911c671dc6ba", "procedure_67e0ac2f238df78d44eed119", "procedure_b0213bdafe13f1cd39869f1e", "procedure_d636e1961e4f8556cc41a527", "procedure_13db7a918de4f3822ad230e2"],
+    "rule_tree_trainphysics_4747": ["exp_0156486120b7fcf0", "exp_0c53adb5724580ef", "exp_9345dbb0afff5c4a", "exp_e4f7ac37e326b653", "exp_df32a368ae23c970", "exp_cc71212c8e654767"],
+    "rule_tree_trainphysics_11662": ["exp_97ccab7d3fa6aa9f", "exp_889295d8d886fe8f", "exp_7d2cefd781d2f200", "exp_2c03547c0315890b", "exp_ba4d439fe8d377d6", "exp_172cd922b599932f"],
+    "flat_skills_trainphysics_11662": ["procedure_f900926683588b757732736e", "procedure_e5913c487ba2621153244c5f", "procedure_74f49649e035028fe4d2902b", "procedure_0918aaa0847103b1c98fa97f", "procedure_b7a21803746cc714be055557", "procedure_3c8e08838b48c6e01cb2b638"],
+    "flat_skills_trainphysics_12118": ["procedure_ac31241f389512c8c33a08dc", "procedure_5e24e5cca1bba35a1faa752b", "procedure_c29760fe5bda4d729e6c0ffc", "procedure_0a6becbcc1c9e2843b2710ea", "procedure_e3045837e3e6867f10b2960a", "procedure_d7c09db0e4eda94a5ca2e77a"],
+    "rule_tree_trainphysics_12118": ["exp_9cd02d9dd7bb5ddd", "exp_4afa491e7ccc43c8", "exp_c536236e8da3a89e", "exp_5041e5b45e07c635", "exp_61489847239244dd", "exp_6f84c112f7ea15c7"],
+    "rule_tree_trainphysics_1549": ["exp_622ef18e131f67d4", "exp_e5061acf4f7b7cb7", "exp_daf9711b7fa6a503", "exp_b0e9e1c239d20744", "exp_3a8df992c1a0ff79", "exp_f544bfe4be30268b"],
+    "flat_skills_trainphysics_1549": ["procedure_548cdf733b2e23fa75a12d08", "procedure_454a1d027068368ac18230cc", "procedure_aab134667d4e99067470f6c4", "procedure_30007ce1cbc91b59ab0a3faa", "procedure_e3cc3895b9a78078c5f1f38d", "procedure_0a6becbcc1c9e2843b2710ea"],
+    "flat_skills_trainphysics_275": ["procedure_f857895d97b053e04a0885e7", "procedure_9bb040535941b3682cdf388c", "procedure_80915d935400cda301f529bf", "procedure_b9718a72a97a488821725766", "procedure_123ea2410ef1ca51640139dd", "procedure_7b1a02b0d4f15791b66999e4"],
+    "rule_tree_trainphysics_275": ["exp_703fef6678a572c8", "exp_4e94b036f08783e1", "exp_15227eba5a8d298b", "exp_4e3ad66b2364621d", "exp_b32cf6f597404831", "exp_e4d9c6ddae88283e"],
+    "rule_tree_trainphysics_2893": ["exp_8d5aa6f429039501", "exp_ec4d406110180ce5", "exp_cc914b8118fdbaab", "exp_58a253af28dfc1c2", "exp_9fc2939324ab8d46", "exp_5ab2bdd0a380d33a"],
+    "flat_skills_trainphysics_2893": ["procedure_5ddf0106eac873cb24bb86bc", "procedure_f287dd37b15cb4a13f623d5b", "procedure_2ce7305777834e8b378b7bbf", "procedure_42cdaad59b7037bf8a12d6ab", "procedure_dd91671423c19a3cdcf52734", "procedure_a594b61ca5877c9d31f4fc40"]
+  }
+}
