@@ -167,20 +167,20 @@ def reuse_wire(kind, real):
         rel = folder.relative_to(new)
         check(vr.digest(body) == key, "request digest")
         # Preserve stochastic replicas, source identity, arm, stage and plain/tools pairing.
-        # A true empty slot permits its matching no-material control in the same replicate.
+        # An empty slot takes its paired no-material draw, including every downstream stage.
         scope = rel.parts
-        alternatives = [old / rel]
+        donor = old / rel
+        required_control = False
         if len(scope) >= 4 and scope[0] == "samples":
             sid = scope[2]
             if not read(new / "routing.json")[sid]["applied"]:
                 substitutes = {"rule": "none"} if kind == "native" else {"rule_contract": "empty_contract"}
                 if scope[3] in substitutes:
-                    alternatives.append(old.joinpath(*scope[:3], substitutes[scope[3]], *scope[4:]))
+                    donor = old.joinpath(*scope[:3], substitutes[scope[3]], *scope[4:])
+                    required_control = True
         dest = folder / "items" / key
-        for donor in alternatives:
-            item = donor / "items" / key
-            if not (item / "result.json").exists():
-                continue
+        item = donor / "items" / key
+        if (item / "result.json").is_file():
             check(read(item / "request.json") == body, item)
             saved = read(item / "result.json")
             check(saved["source_key"] == key and saved["raw_sha256"] == vr.sha(item / "raw.json")
@@ -188,7 +188,8 @@ def reuse_wire(kind, real):
             for name in ["request.json", "raw.json", "result.json"]:
                 evidence_link(item / name, dest / name)
             save(dest / "reuse.json", dict(original=str(item), raw=saved["raw_sha256"], request=saved["request_sha256"]))
-            break
+        else:
+            check(not required_control, f"Missing exact paired no-material request: {item}")
         return real(folder, job, client, service, tokenizer, validator, stop)
     return one
 
