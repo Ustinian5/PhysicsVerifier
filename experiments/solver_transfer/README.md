@@ -39,6 +39,10 @@ node14 个人结果根为 `solver_published33_1211/`。阶段依次为 bank、ex
 
 9 题各自收到从该题完整参考首审中提炼的全部候选规则，120B 共 13 条。表中两类树规则均按此方式直接投放。专家规则比纯组多答对 2 次（按题配对双侧 p=0.75），120B 规则持平。两种规则均比各自旧版多答对 2 次。旧版和新版也采用各自的作者提示，两版差值包含这些差异。部分 RAG 包含原题答案。
 
+按相同种子对照纯组与 120B 规则组。4 次由错变对来自球壳 2 次、倒杆和潮汐各 1 次。4 次由对变错分别在活塞、导线、倒杆和高尔夫。彗星三次首答原已全对。球壳规则写出了两体绕共同质心运动时的受力公式，两份原本假定球壳固定的答卷都改用了正确的约化质量。活塞规则则要求分别对两腔使用可逆绝热关系，题目只给定外筒绝热和最终热平衡。规则组的三份答卷都沿用了这条缺少依据的关系，纯组答对的那次也丢分。导线题的一份作答仍答对了无导线一侧的零场，却把有导线一侧的场强算成正确值的一半。[实投规则](../../results/solver_original_reference_1211/plan.json) · [纯组等原始答卷](../../results/solver_original_1210/blind.json) · [规则组原始答卷](../../results/solver_original_reference_1211/blind.json)
+
+另有 11 对作答在两组都判错，其中 6 对集中在散射和弹簧。散射题三份纯组答卷均选了内转向点，加规则后三份均改选正确外根，但三份仍漏掉感生偶极势能中的 ½，最终表达式全错。弹簧题的 120B 首审正文写出了正确的停点范围，同次首审提炼的规则却把初始位置也列为再次停下的位置。两份答卷据此给错下界，另一份只报上界。同题完整首审组的三份答卷都给出了正确范围。[同一次首审的审核正文](../../results/solver_original_1210/plan.json) · [规则来源](../../results/solver_original_reference_1211/sources.json) · [按题配对结果](original_reference_result.json)
+
 [判分约定](original_rubric.md) · [逐题统计](original_reference_result.json) · [来源核验和计分](../../scripts/run_original_reference_rules.py)
 
 [旧版 895 叶库及无官方材料专家规则的同题结果](archive/original_without_official_reference.md)
