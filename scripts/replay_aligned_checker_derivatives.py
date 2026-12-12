@@ -108,27 +108,45 @@ def previous_bm25f(task, out):
             yield
 
 
+def wait_for_release(task, root, progress):
+    def ready():
+        return all((aligned(task, arm) / "alignment_result.json").is_file() for arm in run.ARMS)
+    queue.wait_for(ready, root / "STOP", progress, "waiting_for_" + task + "_groups")
+
+
 def bm25f(folder, gpu, progress):
     original = bm.replay.OUT / "cohort.json"
     ids = vr.read(original)
-    q, s = view("final"), view("step")
-    def cohort():
-        result = []
-        for source in (q, s):
-            source_rows = {r["id"]: r for r in vr.read(source / "inputs.json")}
-            selected = ids[source.name]
-            require(len(set(selected)) == len(selected) == 50, "BM25F cohort changed")
-            result.append((source, [source_rows[sid] for sid in selected]))
-        return result
     new = ROOT / "bm25f"
-    with (complete_packets(), patch.multiple(bm.replay, BASE=s.parent, OUT=new, inputs=cohort),
-          patch.object(bm.st, "OUT", q)):
-        bm.replay.run()
-        require(vr.read(new / "cohort.json") == ids, "Native BM25F cohorts changed")
-        for task, src in (("step", s), ("final", q)):
+    save(new / "cohort.json", ids)
+    for task in ("step", "final"):
+        wait_for_release(task, new, progress)
+        src = view(task)
+        selected = ids[src.name]
+        require(len(set(selected)) == len(selected) == 50, "BM25F cohort changed")
+        rows = {r["id"]: r for r in vr.read(src / "inputs.json")}
+        cohort = [(src, [rows[sid] for sid in selected])]
+        # The historical replay runs both cohorts in one invocation. Keep its
+        # packets and search algorithm, and attest only the completed cohort.
+        def receipt(path, value):
+            if path == new / "cohort.json":
+                require(value == {src.name: selected}, "Native BM25F cohort changed")
+            elif path == new / "cpu_complete.json":
+                require(value == dict(pairs=300, script_sha256=vr.sha(Path(bm.replay.__file__))),
+                        "Unexpected historical receipt")
+                for sid in selected:
+                    for arm in run.ARMS:
+                        require((new / src.name / sid / arm / "receipt.json").is_file(), "Missing native packet")
+                save(new / ("cpu_" + task + ".json"), dict(value, pairs=150))
+            else:
+                save(path, value)
+        bank = src if task == "final" else run.materials.OUT
+        with (complete_packets(), patch.multiple(bm.replay, BASE=src.parent, OUT=new, inputs=lambda:cohort),
+              patch.object(bm.st, "OUT", bank), patch.object(run.final, "immutable", receipt)):
+            bm.replay.run()
             out = new / (task + "_checks")
             out.mkdir(parents=True, exist_ok=True)
-            stamp = vr.digest([vr.sha(original), vr.sha(src / "plan.json"), vr.sha(new / "cpu_complete.json"),
+            stamp = vr.digest([vr.sha(original), vr.sha(src / "plan.json"), vr.sha(new / ("cpu_" + task + ".json")),
                                vr.sha(Path(__file__)), task])
             if not (out / "complete.json").exists():
                 def idle():
@@ -154,11 +172,12 @@ def bm25f(folder, gpu, progress):
                     req = vr.read(dest / "request.json")["request"]
                     require(req["messages"] == pkt["messages"] and len(raw["prompt_token_ids"]) ==
                             raw["usage"]["prompt_tokens"] <= 131072 - req["max_tokens"], "BM25F delivery drift")
-        save(new / "release.json", dict(original_cohort=vr.sha(original),
+    save(new / "release.json", dict(original_cohort=vr.sha(original),
              step=vr.sha(new / "step_checks/complete.json"), final=vr.sha(new / "final_checks/metrics.json")))
 
 
-def dual(_folder, _gpu, _progress):
+def dual(_folder, _gpu, progress):
+    wait_for_release("step", ROOT / "two_readers", progress)
     original = readers.ROOT
     report = vr.read(original / "shared_readout.json")
     pub_file = original / "shared_publication.json"
@@ -204,6 +223,10 @@ def dual(_folder, _gpu, _progress):
     before = vr.read(original / "shared_step_scores.json")["scores"]
     require(all(step_scores[n][a] == before[n][a] for n in groups for a in ("pure", "two_blind")),
             "Previously frozen reader score changed")
+    dest = ROOT / "two_readers"
+    save(dest / "step_scores.json", dict(scores=step_scores, original=report["publication"],
+         underlying=[vr.sha(aligned("step", a) / "alignment_result.json") for a in run.ARMS]))
+    wait_for_release("final", dest, progress)
     final_scores, output = {}, {}
     for cohort, rows in (("english_64",old["final"]), ("bilingual_467",old_full)):
         published = {}
@@ -220,7 +243,6 @@ def dual(_folder, _gpu, _progress):
         require(all(final_scores[cohort][a] == original_scores[a] for a in ("pure", "two_blind")),
                 "Original final readers changed")
         output[cohort] = published
-    dest = ROOT / "two_readers"
     save(dest / "publication.json", dict(step=step_groups, final=output))
     save(dest / "release.json", dict(step=step_scores, final=final_scores, publication=vr.sha(dest / "publication.json"),
             original=report["publication"], issue_new_requests=0, underlying=[vr.sha(aligned(t, a) / "alignment_result.json")
@@ -237,8 +259,5 @@ if __name__ == "__main__":
     root = ROOT / args.method
     sig = vr.digest([args.method, args.gpu, vr.sha(Path(__file__)), vr.sha(run.materials.OUT / "family.json")])
     def action(folder):
-        ready = lambda: all((aligned(t, a) / "alignment_result.json").exists()
-                            for t in ("step", "final") for a in run.ARMS)
-        queue.wait_for(ready, root / "STOP", root / "progress.json", "waiting_for_aligned_groups")
         (bm25f if args.method == "bm25f" else dual)(folder, args.gpu, root / "progress.json")
     h.runtime.detached(root, args.attempt, sig, action, args.confirm)
