@@ -9,6 +9,7 @@ import numpy as np
 from scripts import queue_aligned_historical_checks as queue
 from scripts import timed_retrieval_cohort as registry
 from scripts import run_final_exam_reference as source
+from scripts.audit_final_answer_metrics import measure
 
 h, run, vr, require = queue.h, queue.run, queue.vr, queue.require
 OUT = run.materials.OUT
@@ -119,21 +120,30 @@ def summarize(task, families):
                 records[group], scores[group] = current,new["scores"][group]
         else:
             labels = vr.read(h.OLD_FINAL/"labels_private.json")
+            truth = {sid: labels[sid]["verdict"] for sid in families}
             for group in ("pure",arm):
                 current = {}
+                predictions = {}
                 for sid in families:
                     raw = vr.read(out/"formal"/group/vr.digest(sid)[:24]/"result.json")
-                    is_positive = labels[sid]["verdict"] == "incorrect"
-                    called = raw["status"] == "complete" and raw["value"]["verdict"] == "incorrect"
-                    current[sid] = [int(is_positive and called),int(called),int(is_positive)]
+                    predictions[sid] = raw
+                    is_positive = truth[sid] == "incorrect"
+                    verdict = raw["value"]["verdict"] if raw["status"] == "complete" else None
+                    called = verdict == "incorrect"
+                    valid = verdict in ("correct", "incorrect")
+                    current[sid] = [int(is_positive and called), int(called), int(is_positive),
+                                    int(is_positive and valid)]
                 require(group not in records or records[group]==current, "Pure final predictions drift")
                 records[group], scores[group] = current,vr.read(report)["groups"][group]
-    views = ("locatable","all_published") if task=="step" else ("whole_cohort_view",)
+                require(measure(truth, predictions) == scores[group], "Original final metrics changed")
+    views = ("locatable","all_published") if task=="step" else ("original_binary_view","whole_cohort_view")
     comparisons = {}
     for view in views:
         totals = {}
         for group, row in records.items():
-            totals[group] = family_totals({k:[v[0],v[3] if view=="all_published" else v[1],v[2]]
+            predicted = 3 if view == "all_published" else 1
+            positive = 3 if view == "original_binary_view" else 2
+            totals[group] = family_totals({k:[v[0],v[predicted],v[positive]]
                                            for k,v in row.items()},families)
             expected = scores[group] if view=="locatable" else scores[group][view]
             require(abs(f1(totals[group].sum(0))-expected["f1"])<1e-12,"F1 differs from historical scorer")
@@ -143,8 +153,19 @@ def summarize(task, families):
             floor = max(floor,min(1.0,tests[k]["two_sided_p"]*(len(tests)-i)))
             tests[k]["holm_p"] = floor
         comparisons[view] = tests
-    run.save(OUT/(task+"_comparison.json"),dict(questions=len(families),independent_clusters=len(set(families.values())),
-             scores=scores,comparisons=comparisons,groups=links,families=vr.sha(OUT/"evaluation_families.json")))
+    result = dict(questions=len(families), independent_clusters=len(set(families.values())),
+                  scores=scores, comparisons=comparisons, groups=links, families=vr.sha(OUT/"evaluation_families.json"))
+    if task == "final":
+        previous = OUT / "final_comparison.json"
+        if previous.is_file():
+            old = vr.read(previous)
+            require(dict(result, comparisons={"whole_cohort_view": comparisons["whole_cohort_view"]}) == old,
+                    "Previously published comparison changed")
+            result["previous_release"] = vr.sha(previous)
+        result["primary"] = "original_binary_view"
+        run.save(OUT / "final_binary_comparison.json", result)
+    else:
+        run.save(OUT / "step_comparison.json", result)
 
 
 if __name__ == "__main__":
@@ -153,7 +174,7 @@ if __name__ == "__main__":
     p.add_argument("--attempt",type=int,default=1)
     p.add_argument("--confirm",action="store_true")
     args=p.parse_args()
-    root=OUT/("comparison_"+args.stage)
+    root=OUT/("comparison_final_binary" if args.stage == "final" else "comparison_"+args.stage)
     signature=vr.digest([args.stage,vr.sha(Path(__file__)),vr.sha(OUT/"family.json")])
     def work(_folder):
         spec=freeze()
