@@ -35,6 +35,7 @@ def view(task):
     h.paired.link_frozen(dest / "inputs.json", old / "inputs.json")
     if task == "step":
         h.paired.link_frozen(dest / "queries", aligned(task, run.ARMS[0]) / "queries")
+        h.paired.link_frozen(dest.parent / "step_judge_lines",h.BASE / "step_judge_lines")
     else:
         h.paired.link_frozen(dest / "formal/queries", old / "formal/queries")
         h.paired.link_frozen(dest / "labels_private.json", old / "labels_private.json")
@@ -65,6 +66,23 @@ def previous_bm25f(task, out):
     if task == "step":
         transport = run.step.base.runtime.transport
         real = transport.chat_response
+        native_check = bm.fmt.step.check_published
+        prior_cache = archive/"judge_cache/judgments"
+        for saved in sorted(prior_cache.glob("*/result.json")):
+            key = saved.parent.name
+            official = h.BASE/"step_judge_lines/judgments"/key
+            cached = out/"judge_cache/judgments"/key
+            if not cached.exists():
+                h.paired.link_frozen(cached, official if (official/"result.json").exists() else saved.parent)
+
+        def check(root,row,phase,arm,memory,plan,tok,client):
+            try:
+                return native_check(root,row,phase,arm,memory,plan,tok,client)
+            except ValueError:
+                path = run.step.base.path_for(root,phase,arm,row)
+                if not path.exists() or phase!="formal":
+                    raise
+                return queue.retain_failed_check(path,plan)
         def send(client, **kwargs):
             rel = Path(kwargs["request_path"]).relative_to(out)
             if rel.parts[:1] != ("formal",):
@@ -72,7 +90,7 @@ def previous_bm25f(task, out):
             with (patch.object(transport, "chat_response", real), patch.object(h.replay, "ARM", rel.parts[1]),
                   h.replay.recorded_transport(out, archive, strict=False)):
                 return transport.chat_response(client, **kwargs)
-        with patch.object(transport, "chat_response", send):
+        with patch.object(transport, "chat_response", send), patch.object(bm.fmt.step,"check_published",check):
             yield
     else:
         native = run.final.request_once
