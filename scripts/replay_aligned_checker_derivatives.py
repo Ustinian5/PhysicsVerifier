@@ -188,8 +188,7 @@ def dual(_folder, _gpu, progress):
     base_rows, records = readers.audit.old.originals()
     archive, _ = readers.audit.legacy()
     _, old_decisions = archive.amended_decisions(h.OLD_STEP, base_rows)
-    decisions = {(b["id"], k):old_decisions[k] for b in vr.read(h.OLD_STEP / "step_judge_first_pass/publication.json")["bindings"]
-                 for k in b["keys"]}
+    decisions = {}
     for meta in readers.replay.FRESH.glob("gpu*/blind/records/*.json"):
         receipt = vr.read(meta)
         where, sid = Path(receipt["path"]), receipt["detail"]["id"]
@@ -206,19 +205,39 @@ def dual(_folder, _gpu, progress):
                 val = dict(location_status="content_failure", span=None, effective_decision=dict(
                     disposition="unclear", root_ids=[], source_quote="", rationale="Unusable first round."))
             decisions[sid, key] = val
-    step_groups = {sid: {k:r[k] for k in ("pure","two_blind")} for sid,r in old["step"].items()}
+    bindings = vr.read(h.OLD_STEP / "step_judge_first_pass/publication.json")["bindings"]
+    for item in bindings:
+        for key in item["keys"]:
+            loc = (item["id"], key)
+            if item["arm"] == "pure":
+                decisions[loc] = old_decisions[key]
+            else:
+                decisions.setdefault(loc, old_decisions[key])
+    # The historical seed samples row positions in the order in which the two
+    # registered stages were assembled, before JSON serialization sorted IDs.
+    step_groups = {}
+    for stage in merge.EXTERNAL:
+        directory = merge.OUT / stage
+        published = "publication.json" if (directory / "results.json").exists() else "second_reader.json"
+        source = vr.read(directory / ("results.json" if published == "publication.json" else "second_reader_replay.json"))
+        require(vr.sha(directory / published) == source["publication"], "Changed protected reader order")
+        for sid in vr.read(directory / published):
+            require(sid not in step_groups and sid in old["step"], "Different original reader population")
+            step_groups[sid] = {k:old["step"][sid][k] for k in ("pure","two_blind")}
+    require(step_groups.keys() == old["step"].keys(), "Incomplete registered reader stages")
     for arm in run.ARMS:
         root = aligned("step", arm)
         publication, vals = archive.amended_decisions(root, base_rows)
         for item in publication["bindings"]:
             for key in item["keys"]:
-                decisions[item["id"], key] = vals[key]
+                decisions.setdefault((item["id"], key), vals[key])
         for sid, result in step_groups.items():
             where = run.step.base.path_for(root, "formal", arm, {"id":sid})
-            result[arm] = result["two_blind"] or vr.read(where)["diagnostics"]
+            result[arm] = result["two_blind"] or readers.replay.distinct(
+                [], vr.read(where)["diagnostics"], base_rows[sid]["prediction"])
     rep = vr.read(original / "shared_replication_publication.json")["step"]
     require(len(step_groups) == 99 and len(rep) == 51 and set(rep) <= step_groups.keys(), "Step cohort drift")
-    groups = {"full":step_groups, "replication":{k:step_groups[k] for k in rep}}
+    groups = {"full":step_groups, "replication":{k:v for k,v in step_groups.items() if k in rep}}
     step_scores = {k:readers.replay.step_scores(g, decisions, base_rows, records, False)[0] for k,g in groups.items()}
     before = vr.read(original / "shared_step_scores.json")["scores"]
     require(all(step_scores[n][a] == before[n][a] for n in groups for a in ("pure", "two_blind")),
