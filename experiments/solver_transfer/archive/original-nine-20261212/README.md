@@ -4,7 +4,7 @@
 
 规则树、skill 和 RAG 的作者都读取建库原题、历史 30B 答卷、官方参考答案和逐项评分要点。原始 skill 按既有流程另读定位片段及首审；两种作者各自从同一次首审输出中取 RAG 的审核正文和树规则的标题、适用条件、检查关系。当前题仅向解题模型投递题面及本组对应材料。两组树规则均逐题直接投递，通过原模型实收字段和回执绑定来源。
 
-12 月 12 日复核六个材料组的 162 份实收请求，原题材料均沿用了跨题提示 “Optional notes from a past problem. Use only if applicable.”。本表测到的是模型收到本题材料、提示仍将其描述为历史笔记时的首答正确率。明确告诉模型材料来自当前题，是另一个尚未测试的条件。[冻结设置](../../original_rubric.md) · [请求组装](../../../../scripts/run_solver_transfer.py)
+12 月 12 日复核六个材料组的 162 份实收请求，原题材料均沿用了跨题提示 “Optional notes from a past problem. Use only if applicable.”。本表测到的是模型收到本题材料、提示仍将其描述为历史笔记时的首答正确率。另一版[明确同题来源的 9 题](original_explicit_result.json)复用相同的 27 份纯组，六组材料重新首答 162 次。该版共 189 份答卷和盲判均已并入当前 13 题，按题只计一次。弹簧题旧勘误只适用于[历史笔记提示](../historical-note-20261212/README.md)。[冻结设置](../../original_rubric.md) · [请求组装](../../../../scripts/run_solver_transfer.py)
 
 固定 9 题，每题三个相同种子。Qwen3-30B-A3B-Instruct-2507 新增 54 份独立首答，由 Codex 隐去组别和种子按原判分约定审查。其余五组复用 135 份已判作答。
 

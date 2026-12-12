@@ -40,8 +40,9 @@ def bind_grades(plan):
         require(not answers.keys() & submitted.keys(), "Duplicate anonymous response")
         submitted.update(answers)
     require(submitted == blind and len(blind) == 486, "Blind answer mismatch")
-    with patch.object(prior, "LOCAL", ROOT.parent):
-        scoring.grade_file(ROOT.name)
+    # This panel shares one directory for its blind packets and its answer set.
+    with patch.object(prior, "LOCAL", ROOT):
+        scoring.grade_file(".")
 
 
 def original_controls(plan):
