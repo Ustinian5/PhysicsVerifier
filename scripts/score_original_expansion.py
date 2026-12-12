@@ -183,6 +183,38 @@ def server_score(fp, attempt, mode):
     run.solver.detached(root / "score", int(attempt), sig, score, mode == "confirm", check_host=run.solver.check_host)
 
 
+def physics_sensitivity(review_hash, attempt, mode):
+    root = run.ROOT
+    run.solver.check_host()
+    folder = root / "supplement"
+    packet = root / "blind_judge/24/request.json"
+    review = packet.with_name("physics_review.json")
+    result = root / "result.json"
+    require(vr.sha(review) == review_hash and mode in ("run", "confirm"), "Review drift")
+    signature = vr.digest([review_hash, vr.sha(result), attempt, vr.sha(Path(__file__))])
+
+    def action(_folder):
+        checked = vr.read(review)
+        keys = vr.read(folder / "mapping.json")
+        plan = vr.read(folder / "plan.json")
+        marks = checked["marks"]
+        answers = run.prior.rag.first.replay(folder, plan, ARMS)
+        require(checked["request_sha256"] == vr.sha(packet)
+                and set(marks) == set(checked["evidence"]) == set(vr.read(packet)["answers"])
+                and {keys[i] for i in marks} == {k for k in answers if k.startswith("24-")}
+                and all(type(v) is bool for v in marks.values()), "Review membership drift")
+        indices = sorted(r["index"] for r in plan["rows"])
+        require(available_tally(answers, indices, plan["seeds"]) == vr.read(result)["supplemental_coverage"],
+                "Frozen result mismatch")
+        answers.update({keys[i]: mark for i, mark in marks.items()})
+        save(root / "physics_sensitivity.json", dict(
+            question=24, primary=vr.sha(result), review=review_hash,
+            supplemental_coverage=available_tally(answers, indices, plan["seeds"])))
+
+    run.solver.detached(root / "physics_score", int(attempt), signature, action,
+                        mode == "confirm", check_host=run.solver.check_host)
+
+
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:]
     if cmd == "blind":
@@ -191,6 +223,8 @@ if __name__ == "__main__":
         grade_file(*args)
     elif cmd == "close":
         close()
+    elif cmd == "physics":
+        physics_sensitivity(*args)
     elif cmd == "score":
         server_score(*args)
     else:
