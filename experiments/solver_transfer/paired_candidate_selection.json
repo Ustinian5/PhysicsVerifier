@@ -1,0 +1,266 @@
+[
+  {
+    "index": 1,
+    "target": "d3a2be65701573bd33833ac7d652c15a18920ce055abd65248b84ddc1208067b",
+    "source": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "LC 电路中电流是广义速度；专家规则直接给出能量均分，120B 同源候选只讨论求导。"
+  },
+  {
+    "index": 2,
+    "target": "f91fa3f90f053c569fe6275f71f11be2e68e46865ec0312c4b4a06ad87d895ca",
+    "source": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "在转动导线中分解径向、切向加速度；取切向分量求环路电动势。"
+  },
+  {
+    "index": 3,
+    "target": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f",
+    "source": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "rule120b": 1,
+    "treeexpert": 1,
+    "scope": "球底速度须包括平动和转动项；本题处在滑动阶段，不能直接令切向速度为零。"
+  },
+  {
+    "index": 4,
+    "target": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+    "source": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f",
+    "rule120b": 1,
+    "treeexpert": 1,
+    "scope": "蛙与荷叶的水平总动量守恒；碰撞模型的竖直分量不适用。"
+  },
+  {
+    "index": 5,
+    "target": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77",
+    "source": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "分段核算摩擦做功，并在最低点及回弹最高点置瞬时速度为零。"
+  },
+  {
+    "index": 6,
+    "target": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe",
+    "source": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "rule120b": 1,
+    "treeexpert": 1,
+    "scope": "圆柱纯滚动时接触点瞬时静止；用速度约束求转动动能，不引入恢复系数。"
+  },
+  {
+    "index": 7,
+    "target": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+    "source": "42a39fac021d9bb5be1217191e4443f8127ec7cdc75a87f7016e799b1d8892d0",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "货箱不滑的条件是所需合摩擦力小于等于静摩擦上限，法向力按斜板条件求。"
+  },
+  {
+    "index": 8,
+    "target": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9",
+    "source": "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "光和接收器的相遇时间决定顺逆向时差；历史题的直线几何不能照搬。"
+  },
+  {
+    "index": 9,
+    "target": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+    "source": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "按实际被环路包围的电流与匝数计算磁场，再联立转杆运动。"
+  },
+  {
+    "index": 10,
+    "target": "2a1e8f10fa476699e162d1005bccd32f72a20868b300222c8d7b70f7c7394ff2",
+    "source": "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987",
+    "rule120b": 1,
+    "treeexpert": 0,
+    "scope": "小孔流出的分子依穿面速度加权，与容器内部热平均不同。"
+  },
+  {
+    "index": 11,
+    "target": "3d6fcecf8f45d4307e9761765df4f469e310c445460afd8a7e8daa84ce172692",
+    "source": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "静摩擦达到极限时弹力决定释放位移；切换到滑动后改用动摩擦。"
+  },
+  {
+    "index": 12,
+    "target": "45fc85f4a9fd88bfb35616c2c605dacad4ed5611d20df59dba21f27435c62295",
+    "source": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "接触尚在时球心距受约束；顺径向写相对加速度，脱离时法向力为零。"
+  },
+  {
+    "index": 13,
+    "target": "975abc792584d6b7086364633ab86c9fb729baf32d341272bb545993beb29ab3",
+    "source": "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba",
+    "rule120b": 0,
+    "treeexpert": 1,
+    "scope": "电极的电压和电场有向积分要用同一端点顺序；压电本构另由题给。"
+  },
+  {
+    "index": 14,
+    "target": "cbf4a5104d8ebb1d62f948047ef4785b0751fb6841a191f9d5ea713f16f0fbf0",
+    "source": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "区分回旋弧和两端点之间的位移，分母取实际运动时间。"
+  },
+  {
+    "index": 15,
+    "target": "f86a77982d084c4a63832efd445efbb92b142129eb307c90ff1d286803b58547",
+    "source": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+    "rule120b": 1,
+    "treeexpert": 0,
+    "scope": "在弹簧振子的速度为零处，用静摩擦阈值判断能否静止；加入重力沿斜面分量。"
+  },
+  {
+    "index": 16,
+    "target": "caa3b1ab2efdccee2a37cf946e88c633f22f5f81018fbd85b21a9eb4c7c1b151",
+    "source": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f",
+    "rule120b": 1,
+    "treeexpert": 1,
+    "scope": "水平外冲量为零，底座随质点反向运动；本题不使用碰撞恢复条件。"
+  },
+  {
+    "index": 17,
+    "target": "768e9750727a9bfedc057e7aaf75392391945c9dd35e984785551f0a0159f066",
+    "source": "2abf373a0639adcc0685aaf5b2fb81c25fce83cefc99b7d1f1705d2b743e6ed6",
+    "rule120b": 1,
+    "treeexpert": 0,
+    "scope": "以守恒角动量消去切向速度，由有效势的径向导数求圆轨道；偶极专用势不适用。"
+  },
+  {
+    "index": 18,
+    "target": "1d51c1a11593de4db2f647149dfe5984174916f58b309108c5ddccfa3f9f22b6",
+    "source": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "rule120b": 1,
+    "treeexpert": 1,
+    "scope": "共转两点的速度差来自角速度与位置差的叉积；本题没有碰撞。"
+  },
+  {
+    "index": 19,
+    "target": "a41b4d2f2d0784a6aff8720ddb2379abb103504297eb650a95c31d410486a386",
+    "source": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "只取安培环路穿过的部分电流，分别求出两线的磁场再叠加。"
+  },
+  {
+    "index": 20,
+    "target": "797f09440aec6bc95b9b00c1c05598bb96708a63e223e2a181f414c19466af95",
+    "source": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "电荷跨过平面的净通量等于半空间的电荷变化；本题几何不是圆盘径向流。"
+  },
+  {
+    "index": 21,
+    "target": "2ed02786d974d8a51dc63a80c52687c851a2d7d034c92e2592754f6db674f0ca",
+    "source": "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b",
+    "rule120b": 1,
+    "treeexpert": 1,
+    "scope": "运动观察者量间距要取该系同时事件；电力矩另由电荷和场确定。"
+  },
+  {
+    "index": 22,
+    "target": "4b5765b7aefde35ba3f9b97117f2df98f00d085bba32d8af32f7bee127f0ff9f",
+    "source": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "地面须满足静摩擦上限；杆还须绕同一参考点核对各力的有向力矩。"
+  },
+  {
+    "index": 23,
+    "target": "4270e16e37da3176c63140c58fbe4f1e78240b4cbe9ba382480f969f9c71e11f",
+    "source": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "题中碰撞明确为弹性，用法向相对速度关系重设两块初值。"
+  },
+  {
+    "index": 24,
+    "target": "c1286c5ab205fa3cce5d386c75eaba5b71aaeeabfc8abea7a07fbc33de1a9914",
+    "source": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "双黑洞绕共同质心运动，先用各自的轨道半径确定圆轨道速度尺度。"
+  },
+  {
+    "index": 25,
+    "target": "ac32f75776c1686c1475cbcfcfe55ce453ff451bd1b1edefce04e9d2b2c71169",
+    "source": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "用中心力与圆周运动确定比较用的地球圆轨道速度；不能把圆轨道条件用在彗星上。"
+  },
+  {
+    "index": 26,
+    "target": "b03300780c21ceb7adcd5d3fefb52ba2054a322620eead56b8ca8facfdbec219",
+    "source": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "rule120b": 0,
+    "treeexpert": 1,
+    "scope": "两圆盘接触点的相对切向速度包含两项自转；法向条件另按本题说明取。"
+  },
+  {
+    "index": 27,
+    "target": "2a6a5ed60f2edc8d6dc27d4bc73f8770bd0472ecfd3b68f181ef6dc78a16fcd9",
+    "source": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06",
+    "rule120b": 1,
+    "treeexpert": 0,
+    "scope": "区分固有时与实验室时间，以快度联系两者的加速度定义。"
+  },
+  {
+    "index": 28,
+    "target": "8eff18615a69451813a4f71e3b8df1df4987f8e18c4c91ccc4c969ef62a1f176",
+    "source": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487",
+    "rule120b": 0,
+    "treeexpert": 1,
+    "scope": "分解射门初速度并用竖直抛物线检验可达高度，同时满足水平距离。"
+  },
+  {
+    "index": 29,
+    "target": "4dca59e6bdefdad5e4d1572ff9c63718ca860ab658aee42ca2668fdcf1c7656b",
+    "source": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462",
+    "rule120b": 0,
+    "treeexpert": 1,
+    "scope": "接触法向由几何确定；对每个接触分别施加静摩擦上限，再检验力及力矩平衡。"
+  },
+  {
+    "index": 30,
+    "target": "10bb8bedcb9cb29d10fad1f276e2036584d978951709c552ae2e1d6136f4af26",
+    "source": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "偶极子两端的相对速度和加速度满足刚性定长约束；场力另算。"
+  },
+  {
+    "index": 31,
+    "target": "5568436ecd091d5268de8acf1f08fc5d4c661405c0f1ee3713169b8cd96c53a2",
+    "source": "37947ede4a192928b89d2eee96a75f377c8b15707788f8b164a2b96ab8e91515",
+    "rule120b": 0,
+    "treeexpert": 1,
+    "scope": "密封期间分别约束两腔的气体；只有满足开缝条件后才可跨腔平衡。"
+  },
+  {
+    "index": 32,
+    "target": "5916176596a653cbdf87aea5605a0929c7085c99840757781e40c6f66b588ed1",
+    "source": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1",
+    "rule120b": 0,
+    "treeexpert": 0,
+    "scope": "细绳绷紧阶段用两端定长约束求相对速度和加速度。"
+  },
+  {
+    "index": 33,
+    "target": "e2ab9289e466e2fbce4198fed065ce66604fafacf470d18a0baf9fbe092e75ef",
+    "source": "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705",
+    "rule120b": 1,
+    "treeexpert": 0,
+    "scope": "同一角速度下每个运动粒子的净电力都要提供与各自半径相符的向心力。"
+  }
+]
