@@ -1,0 +1,203 @@
+{
+  "as_of": "2026-12-12",
+  "scope": "Historical single-pass checking on exposed questions. Panels overlap. Each comparison uses the pure condition of its own panel, checker and repeat. No rule-tree arm.",
+  "human_gold": false,
+  "denominator": "All published diagnoses, including unlocatable ones. Micro F1 = 2 * hits / (published + reference_roots).",
+  "checker_ids": {
+    "gemini_flash": "gemini-3.8-flash",
+    "qwen30b": "Qwen3-30B-A3B-Instruct-2507",
+    "gpt4o": "gpt-4o / gpt-4o-2024-11-20",
+    "deepseek_flash": "deepseek-v4.1-flash-1017",
+    "glm_flash": "glm-5.3-flash",
+    "oss120b": "gpt-oss-120b"
+  },
+  "dec07": {
+    "source": "expert_single_models_20261207/all_published_correction_v2",
+    "source_sha256": {
+      "summary.json": "c682f0689a57a5169531077dbbe42f91e6696882351a625d4ff4c92e6919d4f0",
+      "comparison/model_comparison.json": "dc1d38170917d25ff1d4d430a9d227310a29aae26f31e2ae9c165a838af54454",
+      "comparison/final_audit.json": "c211f3b8f7363631fdad0571aa41bc63446cde755f7769cfa393e9da923b1f4d",
+      "comparison/prompt_alignment_120b_audit.json": "1228b8f4b0ddd88d43f8b454844fdb0255246a48ec3f67e603d4784a894f9387"
+    },
+    "scored_checks": 1290,
+    "rag": {
+      "questions": 20,
+      "reference_roots": 71
+    },
+    "skill": {
+      "questions": 23,
+      "reference_roots": 74
+    },
+    "common_questions": 15,
+    "note": "Two runs per checker and material type. The panels differ in questions and prompts. Production refers to the 120B author. Use all_published in the corrected reports.",
+    "columns": [
+      "hits",
+      "published",
+      "generation_failures"
+    ],
+    "extra_columns_vs_pure": [
+      "gained_roots",
+      "lost_roots",
+      "informative_question_pairs",
+      "paired_two_sided_p"
+    ],
+    "runs": {
+      "deepseek_flash_rag_rep0": {
+        "expert": [23, 32, 2, 15, 2, 11, 0.0068359375],
+        "production": [16, 24, 6, 11, 5, 10, 0.275390625],
+        "pure": [10, 17, 6]
+      },
+      "deepseek_flash_rag_rep1": {
+        "expert": [18, 26, 6, 3, 11, 13, 0.227783203125],
+        "production": [12, 19, 4, 1, 15, 14, 0.0186767578125],
+        "pure": [26, 44, 2]
+      },
+      "deepseek_flash_skill_rep0": {
+        "expert": [18, 26, 8, 7, 5, 14, 0.8692626953125],
+        "production": [21, 23, 4, 9, 4, 8, 0.2421875],
+        "pure": [16, 18, 4]
+      },
+      "deepseek_flash_skill_rep1": {
+        "expert": [12, 17, 8, 2, 8, 11, 0.1494140625],
+        "production": [15, 23, 5, 5, 8, 11, 0.46484375],
+        "pure": [18, 24, 5]
+      },
+      "gemini_flash_rag_rep0": {
+        "expert": [16, 17, 0, 8, 3, 4, 0.125],
+        "production": [13, 15, 0, 7, 5, 6, 0.71875],
+        "pure": [11, 12, 2]
+      },
+      "gemini_flash_rag_rep1": {
+        "expert": [18, 19, 0, 5, 1, 5, 0.125],
+        "production": [11, 13, 1, 3, 6, 6, 0.1875],
+        "pure": [14, 14, 0]
+      },
+      "gemini_flash_skill_rep0": {
+        "expert": [15, 15, 2, 6, 2, 5, 0.25],
+        "production": [15, 17, 0, 8, 4, 8, 0.2890625],
+        "pure": [11, 12, 3]
+      },
+      "gemini_flash_skill_rep1": {
+        "expert": [15, 15, 1, 6, 6, 7, 0.84375],
+        "production": [14, 14, 1, 4, 5, 6, 1],
+        "pure": [15, 17, 0]
+      },
+      "glm_flash_rag_rep0": {
+        "expert": [14, 18, 9, 6, 7, 9, 0.87109375],
+        "production": [16, 20, 7, 9, 8, 10, 0.966796875],
+        "pure": [15, 18, 9]
+      },
+      "glm_flash_rag_rep1": {
+        "expert": [14, 16, 9, 9, 5, 10, 0.330078125],
+        "production": [12, 19, 9, 7, 5, 8, 0.8203125],
+        "pure": [10, 14, 11]
+      },
+      "glm_flash_skill_rep0": {
+        "expert": [12, 12, 11, 10, 4, 8, 0.296875],
+        "production": [12, 14, 9, 7, 1, 9, 0.046875],
+        "pure": [6, 7, 10]
+      },
+      "glm_flash_skill_rep1": {
+        "expert": [6, 8, 12, 5, 12, 12, 0.28173828125],
+        "production": [6, 6, 11, 4, 11, 10, 0.28125],
+        "pure": [13, 15, 9]
+      },
+      "gpt4o_rag_rep0": {
+        "expert": [15, 41, 0, 7, 5, 13, 0.82470703125],
+        "production": [15, 33, 0, 7, 5, 9, 0.5390625],
+        "pure": [13, 32, 1]
+      },
+      "gpt4o_rag_rep1": {
+        "expert": [18, 44, 0, 10, 2, 13, 0.029052734375],
+        "production": [18, 36, 0, 11, 3, 11, 0.0380859375],
+        "pure": [10, 25, 1]
+      },
+      "gpt4o_skill_rep0": {
+        "expert": [15, 30, 0, 9, 4, 10, 0.267578125],
+        "production": [13, 27, 0, 7, 4, 10, 0.40234375],
+        "pure": [10, 24, 0]
+      },
+      "gpt4o_skill_rep1": {
+        "expert": [9, 25, 1, 4, 7, 11, 0.2314453125],
+        "production": [15, 26, 0, 7, 4, 11, 0.55859375],
+        "pure": [12, 21, 0]
+      },
+      "qwen30b_rag_rep0": {
+        "expert": [5, 7, 0, 4, 3, 3, 0.5],
+        "production": [3, 6, 1, 1, 2, 4, 0.625],
+        "pure": [4, 7, 0]
+      },
+      "qwen30b_rag_rep1": {
+        "expert": [5, 6, 0, 3, 2, 3, 1],
+        "production": [5, 8, 0, 4, 3, 5, 1],
+        "pure": [4, 4, 0]
+      },
+      "qwen30b_skill_rep0": {
+        "expert": [2, 5, 2, 1, 0, 4, 1],
+        "production": [3, 4, 1, 3, 1, 3, 0.5],
+        "pure": [1, 1, 0]
+      },
+      "qwen30b_skill_rep1": {
+        "expert": [3, 5, 2, 3, 1, 4, 0.5],
+        "production": [3, 4, 1, 3, 1, 3, 0.5],
+        "pure": [1, 1, 0]
+      }
+    },
+    "stable_expert_vs_pure_columns": [
+      "gained_in_both_runs",
+      "lost_in_both_runs"
+    ],
+    "stable_expert_vs_pure": {
+      "qwen30b_rag": [2, 2],
+      "qwen30b_skill": [1, 0],
+      "gpt4o_rag": [2, 0],
+      "gpt4o_skill": [2, 0],
+      "gemini_flash_rag": [1, 0],
+      "gemini_flash_skill": [4, 2],
+      "deepseek_flash_rag": [1, 1],
+      "deepseek_flash_skill": [1, 0],
+      "glm_flash_rag": [0, 1],
+      "glm_flash_skill": [0, 0]
+    }
+  },
+  "dec08": {
+    "source": "matched_materials_20261208/reports/*_primary16k_rep*.json",
+    "replay": "aligned_local_models_1212",
+    "source_sha256": {
+      "result.json": "72310ef9adac99e6b3d25205b6b07a60ea993dbca2a398eaedce31561c383a88",
+      "contrasts.json": "5d3e528999e1f59cf34e88f021a053ce0f7207e1c83c941073c59c1f59284d71",
+      "receipts": "8919ec6fda9f5b1944e52a5dcb34d605113e0b56c0f17a7209872c158da629cf"
+    },
+    "questions": 15,
+    "reference_roots": 55,
+    "repeats": 6,
+    "checks": 1080,
+    "note": "Paired by question, six repetitions kept together. Five materials share one pure arm per model. The same_source RAG uses the source of the expert skill. Holm family covers all 30 within-model pairs.",
+    "columns": [
+      "hits",
+      "published"
+    ],
+    "extra_columns_vs_pure": [
+      "paired_two_sided_p",
+      "holm_p"
+    ],
+    "pooled": {
+      "qwen30b": {
+        "expert_rag": [20, 27, 0.25, 1],
+        "expert_rag_same_source": [14, 20, 0.5, 1],
+        "expert_skill": [33, 67, 0.03125, 0.90625],
+        "production_rag": [25, 34, 0.25, 1],
+        "production_skill": [19, 43, 0.25, 1],
+        "pure": [7, 19]
+      },
+      "oss120b": {
+        "expert_rag": [63, 114, 0.7578125, 1],
+        "expert_rag_same_source": [80, 136, 0.046875, 1],
+        "expert_skill": [68, 137, 0.96484375, 1],
+        "production_rag": [74, 139, 0.4365234375, 1],
+        "production_skill": [64, 136, 0.5225830078125, 1],
+        "pure": [65, 119]
+      }
+    }
+  }
+}
