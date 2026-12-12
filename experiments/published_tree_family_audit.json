@@ -1,0 +1,165 @@
+{
+  "review_date": "2026-12-12",
+  "parent_checker_sha256": "ee30953e2bbba32439f0376824f87306b70a55b8ef451342fc9cc47ba304fdd7",
+  "catalog_sha256": "7b5b7056cd03ac1e3d7bd8223660cf5242a41386c3ad36d7919b35d744651a98",
+  "label_sha256": "5967c2d446ede4dd215f0b6d1ff41393d43a955339bf795df8245d7f52684901",
+  "request_screen": {
+    "method": "On node14, intersect leaf IDs in each initial CHECK request with its registered reference packet. Compare source and test stems using lexical similarity and review high-risk pairs for physical setup and requested quantity. This screen cannot certify the absence of all paraphrases.",
+    "checked": {
+      "step": 99,
+      "final": 467
+    },
+    "with_delivered_ids": {
+      "step": 95,
+      "final": 461
+    },
+    "with_initial_check_request": {
+      "step": 95,
+      "final": 463
+    },
+    "without_initial_check_request": {
+      "step": {
+        "failed_not_run": 4
+      },
+      "final": {
+        "content_failure": 4
+      }
+    }
+  },
+  "confirmed_delivery": {
+    "target": "ae173fd312f8c3729cbd21f7496ea2793c2629c1862b0afea61effaefeb14276",
+    "source": "e68e85ce8987f849ca13484e4e3dcba46b08a0daf84d7070131525e55c74c470",
+    "rule_id": "exp_e5ec3984dae0da9a",
+    "server_result": "published_tree_final_1211/formal/rule_tree/1c575197ea709597065ec96d/result.json",
+    "server_request": "published_tree_final_1211/formal/rule_tree/1c575197ea709597065ec96d/check/request.json",
+    "request_sha256": "47ba971320d5e689a82e4066186aed2eecb4e4c53952e2654886ca65da3cae01",
+    "basis": "Insulating valve-piston with 12 g and 2 g, area 1 dm² = 100 cm², chamber length 11.2 dm = 112 cm, initial 0 °C, same sequence and external-work question. Gas and units differ.",
+    "gold": "incorrect",
+    "verdicts": {
+      "pure": "incorrect",
+      "full_reference_tree": "correct",
+      "label_only_tree": "correct"
+    }
+  },
+  "frozen_467": {
+    "pure": {
+      "tp": 116,
+      "fp": 6,
+      "fn": 118,
+      "tn": 227,
+      "valid": 467,
+      "f1": 0.651685393258427
+    },
+    "full_reference_tree": {
+      "tp": 117,
+      "fp": 11,
+      "fn": 116,
+      "tn": 218,
+      "valid": 462,
+      "f1": 0.6481994459833795
+    },
+    "label_only_tree": {
+      "tp": 120,
+      "fp": 9,
+      "fn": 114,
+      "tn": 219,
+      "valid": 462,
+      "f1": 0.6611570247933884
+    }
+  },
+  "excluding_confirmed_target_466": {
+    "pure": {
+      "tp": 115,
+      "fp": 6,
+      "fn": 118,
+      "tn": 227,
+      "valid": 466,
+      "f1": 0.6497175141242938
+    },
+    "full_reference_tree": {
+      "tp": 117,
+      "fp": 11,
+      "fn": 115,
+      "tn": 218,
+      "valid": 461,
+      "f1": 0.65
+    },
+    "label_only_tree": {
+      "tp": 120,
+      "fp": 9,
+      "fn": 113,
+      "tn": 219,
+      "valid": 461,
+      "f1": 0.6629834254143646
+    }
+  },
+  "fixed33": {
+    "same_question_text_as_checker_indices": {
+      "step": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "final": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "same_historical_source_between_rule_arms": [
+      5,
+      10,
+      26,
+      27
+    ],
+    "published_tree_and_rag_common_source_at_least_one": {
+      "rule120b": 5,
+      "treeexpert": 8
+    },
+    "six_vs_pure_post_hoc": {
+      "raw_p": {
+        "rule120b": 0.017578125,
+        "treeexpert": 0.1171875,
+        "rag120b": 0.2705078125,
+        "ragexpert": 0.02783203125,
+        "skill120b": 0.19384765625,
+        "skillexpert": 0.48876953125
+      },
+      "holm_p": {
+        "rule120b": 0.10546875,
+        "ragexpert": 0.13916015625,
+        "treeexpert": 0.46875,
+        "skill120b": 0.58154296875,
+        "rag120b": 0.58154296875,
+        "skillexpert": 0.58154296875
+      }
+    }
+  }
+}
