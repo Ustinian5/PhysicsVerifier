@@ -1,0 +1,86 @@
+{
+  "study": "建库原题回投给 30B 单次作答，原流程与补写支线分别报告",
+  "model": "Qwen3-30B-A3B-Instruct-2507",
+  "seeds": [
+    120811,
+    120812,
+    120813
+  ],
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 16384,
+  "materials": [
+    "pure",
+    "rag120b",
+    "ragexpert",
+    "skill120b",
+    "skillexpert",
+    "rule120b",
+    "treeexpert"
+  ],
+  "rule_source": "双方均为完整官方答案及评分可见时生成的同题首审候选",
+  "notes_wrapper": "Optional notes from a past problem. Use only if applicable.",
+  "new_expert": "gpt-6.2-astra，medium，本对话独立子代理",
+  "original_nine": [
+    "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50",
+    "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1",
+    "1413d76b3a2faa09c1ff6a8378f1b18bc605c43c86302204603be783d9bc4228",
+    "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd",
+    "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e",
+    "5cc36fc5824e96ed6e9f7dd269380d29baacf871bd4c1ce1c4b969543568c831",
+    "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635",
+    "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb",
+    "ce1e35f2b29d1f4267edfea809007b280a025106677ce21f65a7b97fa8d96a2f"
+  ],
+  "additional_original_route": [
+    "450920860ab4cd731274992815cd0f2dd80682c36e75ed486f8215dec47b4873",
+    "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1",
+    "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1",
+    "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba"
+  ],
+  "supplemental_sources": [
+    "1072df523de6cba514f412f17e4b915835a70f7fd07d352eb0d11db42ee48ff7",
+    "1c24b38b367e481f8b3b2a69776901c974f816da6b972851aa00f0c9a3760b03",
+    "1cf7f0b83a678f276e73fd3af22d4375ccbb9fa50ae54c5bf68f64c09abb3038",
+    "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f",
+    "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487",
+    "2a90654ae95f0c7a6ecbec0a45f99d3b6d4826758fb7b32857156dd6a3339165",
+    "31120a433914fcb7b4e7c8899eedb4986b531ba1ff68d4cb0f9c0ca65ada0346",
+    "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80",
+    "3ca2ba6e846501febab58d878f7499c924ef91e14270db07faa188df3ba23045",
+    "42a39fac021d9bb5be1217191e4443f8127ec7cdc75a87f7016e799b1d8892d0",
+    "42b8729a54598a38396297c795b9228ef3b6ecb6c2c0f42ea1cdab6a2365a6e4",
+    "43dab55b748eea327cfbfb15d6f50140ce0120155724b68621dd7306e51cb83f",
+    "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987",
+    "463eaa74e610d48f599315dda8fb554d692360626175051a4c123cf9fccc6dbb",
+    "70d59e7b2066fe1fd6ab6d02ee27aa0669a1929dc6f0beaa2100ec7a18ddd4be",
+    "780a195ad9f0d2b7ef04ae23de4f523bf6d7fdcbe12aa3613eea755096426d25",
+    "7fca805158a70cb7c1c704f2051090ca1c531a338e57e0003da527ee996c78a7",
+    "8da6e97c6725cfa1692c42f74ef7f0acf8ba2ac6041ef3037820c7b7e09495b3",
+    "9d89adfded273ebb5b66d3eab38d07f95be25216beaf862f9d82e3ac6106bc63",
+    "b01d3780be8a83f27ec49ce3d973251951c689aa2752c1d835308ac1afdb1282",
+    "b77ec1d9addb1bb4d18812b364306ba5cb48775624ffc63fd90a8ce67350d06b",
+    "ba643079f187b93c6fe01c9a16065ce3021ab3e3d052363884300b8cf9334824",
+    "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705",
+    "fb8286ce9cb0b741f026b30b24092fb1c2249a23aa25715f6759d70221713764"
+  ],
+  "no_verified_skill_passage": [
+    "1cf7f0b83a678f276e73fd3af22d4375ccbb9fa50ae54c5bf68f64c09abb3038",
+    "43dab55b748eea327cfbfb15d6f50140ce0120155724b68621dd7306e51cb83f",
+    "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705"
+  ],
+  "scoring": "每题三个种子首答，最终各问全部答对。独立单位为原题，按题配对双侧置换，六项对纯组比较用 Holm 校正。",
+  "coverage": "补写 24 题的无材料、RAG 和候选规则全部实测；skill 与同题纯组比较，另列材料齐全的七组共同样本。原 9 题按冻结答卷复用，保留原判以及已记录的弹簧题勘误。",
+  "receipts": {
+    "registration.json": "bef90453e0553d0002be8c6fe4ddcc256deefde74d347ebccc372dbc0897bd77",
+    "source_pool.json": "65c7c57f6bb5391cbd07b87847a44561c6a44a436b432f64d8636f7cfc86ab34",
+    "judge.json": "24688211ed42b8f73580cbf615f6e287c104677f5ec644240a646fb1892409a5",
+    "historical/plan.json": "a3641857a2c434db88064fdb65fd5b377c45bc6190c2fe9eb7a4a1591e8930ec",
+    "authored/plan.json": "884b8de2e7421796dee516ca25506cc223f485d194d94ff1a4946e2a214cda51",
+    "authoring/writer_jobs.json": "3c3c601340f081bc90235d402bb1e8f4d31392250c7465d59d1e8199e2c7c02d",
+    "authoring_supplement/registration.json": "4d790723f34c10a96ef28b83eb75c4dbeae04aabf3d327710b437e19d11cb656",
+    "authoring_supplement/writer_jobs.json": "96e6e5e190d46379a034a6790000d834fe9ca4702dde70722bb0eb977515f542",
+    "supplement_core/plan.json": "a18df07909f5a5b070171832ba9f7a46016d2d7919bb04b63ea8fc14ab7889b3"
+  }
+}

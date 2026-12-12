@@ -4,6 +4,8 @@
 
 ## 归档
 
+同一协议扩大题量后，扩展版在盲判和计分核验完成时接替小规模版。小规模版归入历史入口，保留冻结证据；重复使用的题目及答卷在扩展版中只计一次。更换材料来源或生成流程的对照单独登记。
+
 - [120B 检查阶段的材料改写、补查与归因](archive/checker-iterations-20261208/README.md)
 - [直接解题早期探索及未完成扩样](archive/solver-transfer-20261208/README.md)
 - [独立题族中断实验](archive/independent-20261207/README.md)
