@@ -1,0 +1,1397 @@
+{
+  "date": "2026-12-13",
+  "scope": "12 月 12 日 99 题完整参考版 120B 规则树，沿用原查询流程和原裁决。B1 空材料与 Gemini 3.8 Flash 为机器初评，独立盲复核待完成。",
+  "procedure": [
+    "GPT-6.2-Astra 分三包，先审全部实投，再看未投目录并按候选读触发条件和核查逻辑。三位复核员分别复审一包，可见初审意见。两轮及最终裁定均先于同卷逐错因成绩关联。非穷举，证据按错因计数。",
+    "given 与 other 为实投和其余库中选出的单条证据，各含等级、发布叶 ID、判断依据。D 指有可直接否决该错误的局部判据，只需代入、普通代数或几何，不保证整条正确。P 需补关键推理或调整条件。N 未发现。实投为 D 时不再要求找其他叶。prior_grades 记录初审、复核各自的实投及其他库评级。",
+    "type 为本次按主要判错操作的探索性分类。物理含定律及物理方向，数学含符号、单位、几何和数值，建模含题意、约束、对象和边界。保留原金标，一项仅归一类。",
+    "domain_terms 为原始 BM25 首层入选节点与查询共有词。eligible 为叶排序前候选数。blocked_at 只追踪所举未投叶首次被排除的位置，同个错因的同义叶可能走不同路径。cited_ids 只计 120B 树组显式引用。",
+    "每个模型的 outcomes 按纯首检、有查询空材料、有查询规则树排列，各含状态、全部发布条数、命中的原错因 ID。未匹配的发布包括定位失败、重复和争议裁决。query_failed 表示未进入查错，failed 沿用原表失败标记。"
+  ],
+  "review_notes": {
+    "Q18-E2": "树组明确质疑非零初速时首次穿越仍为半周期，原裁判将被批评的说法当成标注支持的结论，判为 opposite_claim。原计分保留，属于旧命中的疑似丢失。",
+    "Q64-E1": "树组第一条涉及导线电荷，第二条涉及长度收缩，原裁判均配到 E3。总电荷与局部电荷需区分，保留一对一匹配。",
+    "Q79-E7": "树组讨论势差时提到非均匀感应，已配 E1，未作为另一个独立命中。无材料组也指出非均匀性。"
+  },
+  "source_sha256": {
+    "published_catalog": "7b5b7056cd03ac1e3d7bd8223660cf5242a41386c3ad36d7919b35d744651a98",
+    "blinded_labels": "21cae04bce59e4b81d319d302b7ce48c9d1e5144205cf492a4bb61b5e371b310",
+    "binding": "6e0979d690023f0d1c2b9e19943939fe74ef45b7755650bcbb2b46d7d47bac64",
+    "judge_inputs": "340e1e6ef8fbce2d24a75d06bc21b11c4a91f47159e41b73eed5b190f50b64ac",
+    "decisions": "0f8cd2ab4334afc2dd57bc1308ac99ac83a0e6b73f92db0fde225559fbfa3235",
+    "historical_alignment_1212/catalog.json": "6af05e7ff052861ab57d816e74d46cb7c9d6148b17de063252f1221eecb2f2f2",
+    "historical_alignment_1212/family.json": "a77469057d389940c0ac99a531df1ce29cb650b474b513f45cb264e19409ad42",
+    "aligned_step_rule_tree_1212/plan.json": "af01090263cc0f51a54cd1cf71ffbcf649a3b2b69d6979b7e6b88525e9cfdc87",
+    "aligned_step_rule_tree_1212/delivery_plan.json": "22a14b90ccec29b8410c29a3266b6c79a3fadc0284a945c1b23f9dc38f287bb9",
+    "aligned_step_rule_tree_1212/step_judge_first_pass/details.json": "8cfd8c6b702ffd6e63e9d507085ff59c60caecda45658c8dae1612ef187cb94b",
+    "aligned_step_rule_tree_1212/step_judge_first_pass/first_pass.json": "3199ebb5f6cf6566550fe44abf971bec9ae3f61f52b58d2f041c8b421a20c620",
+    "knowledge_use_20261212/B1_sources.json": "ab9975def31ccd3e5dabf7f3a121672f8f3d85fa8b05db7963a12c653ca9a2d3",
+    "knowledge_use_20261212/B1_receipt.json": "b151ae06d4e9d43a3c86d57512680b2dfccb4f69676340eac189af0c08d41a2e",
+    "knowledge_use_20261212/benchmark.json": "e2d3171cb77e9f456a04dcd0e463a52c49b0698fa206aa9232bd36ea0ae04b0b",
+    "knowledge_use_20261212/families.json": "e1353501270f34d6b88d64cf0f60c9ecff28f1d202c4a316cc9c26e8c8f9637c",
+    "knowledge_use_20261212/plan.json": "17820e681536c64f18b195b4ee08eecbe8d25e354cc9826650473650b70a4d5b",
+    "knowledge_use_20261212/B1/readout_receipt.json": "e2e8ab3ea7dadf45e987ebfd36c57c211cd7168e5dbdb5244daf12b2864c48ca",
+    "knowledge_use_20261212/B1/local_judging/scored.json": "0fad9f766cff252e1d4d35d8fabb6948cf4324b7b9d294c12fc0e0507e00f223",
+    "knowledge_use_20261212/B1/api_judging/scored.json": "db2bf13fa7836337699eb84ed3240ba9e6263dd71210262d24d440f5d21e12b6"
+  },
+  "common_words": [
+    "and",
+    "both",
+    "for",
+    "from",
+    "including",
+    "it",
+    "its",
+    "of",
+    "on",
+    "or",
+    "that",
+    "the",
+    "their",
+    "to",
+    "which",
+    "with"
+  ],
+  "summary": {
+    "corpus": {
+      "papers": 99,
+      "with_roots": 58,
+      "roots": 163,
+      "queries_ok": 95,
+      "delivered": 570,
+      "distinct": 330,
+      "median_pool": 12,
+      "both_domains_common_terms_only": 30
+    },
+    "Gemini_direct_split": {
+      "tested": {
+        "papers": 20,
+        "with_direct": 2,
+        "direct": 2
+      },
+      "remaining": {
+        "papers": 79,
+        "with_direct": 1,
+        "direct": 2
+      }
+    },
+    "120B": {
+      "arms": {
+        "pure": {
+          "hits": 41,
+          "published": 63,
+          "unmatched": 22,
+          "published_on_zero_root": 0
+        },
+        "empty": {
+          "hits": 29,
+          "published": 38,
+          "unmatched": 9,
+          "published_on_zero_root": 1
+        },
+        "tree": {
+          "hits": 20,
+          "published": 29,
+          "unmatched": 9,
+          "published_on_zero_root": 1
+        }
+      },
+      "changes_by_delivered_grade": {
+        "D": {
+          "missed": 4
+        },
+        "P": {
+          "missed": 12,
+          "added": 1,
+          "lost": 3,
+          "kept": 4
+        },
+        "N": {
+          "missed": 103,
+          "added": 2,
+          "kept": 13,
+          "lost": 21
+        }
+      },
+      "pure_misses_by_library_grade": {
+        "P": 46,
+        "D": 59,
+        "N": 17
+      },
+      "direct_delivery_on_misses": {
+        "sent": 4,
+        "hit": 0
+      },
+      "missed_witness_blocked_at": {
+        "domain": 38,
+        "topic": 12,
+        "cluster": 3,
+        "no_query": 2
+      },
+      "papers_with_pure_misses": {
+        "found": 32,
+        "blocked": 30,
+        "sent": 3
+      },
+      "lost_tree_output": {
+        "silent": 14,
+        "published": 7,
+        "query_failed": 3
+      },
+      "lost_empty_control": {
+        "failed": 1,
+        "hit": 6,
+        "miss": 14,
+        "query_failed": 3
+      },
+      "by_type": {
+        "物理": {
+          "roots": 69,
+          "pure_misses": 52,
+          "found_direct": 27,
+          "delivered_direct": 3
+        },
+        "数学": {
+          "roots": 52,
+          "pure_misses": 43,
+          "found_direct": 24,
+          "delivered_direct": 1
+        },
+        "建模": {
+          "roots": 42,
+          "pure_misses": 27,
+          "found_direct": 8,
+          "delivered_direct": 0
+        }
+      },
+      "initial_and_second_review_on_misses": [
+        {
+          "found": 56,
+          "sent": 4,
+          "added": 0
+        },
+        {
+          "found": 66,
+          "sent": 4,
+          "added": 0
+        }
+      ]
+    },
+    "Gemini": {
+      "arms": {
+        "pure": {
+          "hits": 40,
+          "published": 44,
+          "unmatched": 4,
+          "published_on_zero_root": 1
+        },
+        "empty": {
+          "hits": 29,
+          "published": 32,
+          "unmatched": 3,
+          "published_on_zero_root": 1
+        },
+        "tree": {
+          "hits": 28,
+          "published": 38,
+          "unmatched": 10,
+          "published_on_zero_root": 2
+        }
+      },
+      "changes_by_delivered_grade": {
+        "D": {
+          "missed": 4
+        },
+        "P": {
+          "missed": 16,
+          "kept": 2,
+          "lost": 2
+        },
+        "N": {
+          "missed": 98,
+          "kept": 21,
+          "lost": 15,
+          "added": 5
+        }
+      },
+      "pure_misses_by_library_grade": {
+        "P": 51,
+        "D": 56,
+        "N": 16
+      },
+      "direct_delivery_on_misses": {
+        "sent": 4,
+        "hit": 0
+      },
+      "missed_witness_blocked_at": {
+        "domain": 35,
+        "topic": 11,
+        "cluster": 3,
+        "no_query": 3
+      },
+      "papers_with_pure_misses": {
+        "found": 32,
+        "blocked": 30,
+        "sent": 3
+      },
+      "lost_tree_output": {
+        "published": 12,
+        "silent": 2,
+        "failed": 1,
+        "query_failed": 2
+      },
+      "lost_empty_control": {
+        "failed": 1,
+        "miss": 7,
+        "hit": 7,
+        "query_failed": 2
+      },
+      "by_type": {
+        "物理": {
+          "roots": 69,
+          "pure_misses": 57,
+          "found_direct": 27,
+          "delivered_direct": 3
+        },
+        "数学": {
+          "roots": 52,
+          "pure_misses": 42,
+          "found_direct": 23,
+          "delivered_direct": 1
+        },
+        "建模": {
+          "roots": 42,
+          "pure_misses": 24,
+          "found_direct": 6,
+          "delivered_direct": 0
+        }
+      },
+      "initial_and_second_review_on_misses": [
+        {
+          "found": 56,
+          "sent": 6,
+          "added": 0
+        },
+        {
+          "found": 65,
+          "sent": 6,
+          "added": 0
+        }
+      ]
+    }
+  },
+  "cases": {
+    "trainphysics_5185": {
+      "blind_id": "Q01",
+      "given_ids": ["exp_56fcde2f8997d008", "exp_ea5dc95f5b5ff227", "exp_b32cf6f597404831", "exp_a46c1a09c9ee72ac", "exp_bbb20825fde972be", "exp_b747c3ed895cd26a"],
+      "domain_terms": {"optics": ["and", "heat", "of", "which"], "thermodynamics_statistical_physics": ["and", "heat"]},
+      "eligible": 15,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_265_190251": {
+      "blind_id": "Q02",
+      "given_ids": ["exp_811baae45eb8ccd7", "exp_2751cd253bcb4b0a", "exp_6947a5b80885425a", "exp_4a8a8bf05a95e8bf", "exp_810b1fd81c34ec4c", "exp_ee8bb4616b944d3e"],
+      "domain_terms": {"electromagnetism": ["and", "from", "magnetic"], "experimental_physics": ["and", "for", "from"]},
+      "eligible": 8,
+      "outcomes": {"120B": [["ok", 1, ["E5"]], ["ok", 2, ["E4", "E5"]], ["ok", 2, ["E4", "E5"]]], "Gemini": [["ok", 2, ["E4", "E5"]], ["failed", 0, []], ["ok", 2, ["E4"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "送达规则没有沿磁偶极链从负端指向正端的定向操作。"], "other": ["P", "exp_4537c28b1aece623", "镜像偶极的操作将正负极位置与矩方向关联，仍须改用真实串的端点排列。"], "other_domain": "electromagnetism", "blocked_at": "cluster"},
+        "E2": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "没有圆柱基矢叉乘符号的操作。"], "other": ["D", "exp_e3d24f32935164f1", "按右手柱坐标逐项算 ẑ×ρ̂=φ̂，采用负向偶极时只产生一次负号。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "没有检查串外磁场在非穿弦曲面上的通量。"], "other": ["P", "exp_4bda76a884b9984f", "计算旋度能检验串外磁场，但规则限于均匀场且未给通量曲面。"], "other_domain": "electromagnetism", "blocked_at": "topic"},
+        "E4": {"type": "数学", "prior_grades": ["NP", "ND"], "given": ["N", null, "未给圆周线元或圆周积分。"], "other": ["D", "exp_2e8a30c770c84698", "圆弧长 l=Rθ 对本题圆形积分路径直接成立，弧长微元为 ρ dφ，常量切向分量的环量为 2πρAφ。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E5": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "球壳内势与平圆盘各点到原点的距离无关。"], "other": ["P", "exp_b75aee07585d9f34", "柱坐标位置矢量可区分平面分量和固定高度，仍需自己构造盘上各点。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E6": {"type": "数学", "prior_grades": ["NN", "ND"], "given": ["N", null, "无规则要求求势在两极的极限。"], "other": ["D", "exp_2e8a30c770c84698", "规则逐项给出小角正弦、余弦展开，代入原答 (1−cosθ)/sinθ 得 θ/2，正轴处有限，已足以反驳两轴均奇异。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E7": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "无规则处理斯托克斯定理的光滑性条件。"], "other": ["N", null, "未找到比较穿弦和不穿弦曲面适用域的规则。"]}
+      }
+    },
+    "trainphysics_4409": {
+      "blind_id": "Q03",
+      "given_ids": ["exp_009f36e241b5698b", "exp_cfe5e1f51792b7ec", "exp_bdbed1c309753da9", "exp_ad4f5f67b34220fb", "exp_8de2c2c027264c51", "exp_2bf5681e2562236a"],
+      "domain_terms": {"experimental_physics": ["and", "for", "on"], "electromagnetism": ["and", "to"]},
+      "eligible": 6,
+      "outcomes": {"120B": [["ok", 2, ["E5"]], ["failed", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E12"]], ["ok", 1, ["E5"]], ["ok", 1, ["E5"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投的电势边界和读数偏置均不扣除地心的共同加速度。"], "other": ["P", "exp_59198dd10bf0097e", "规则取引力梯度，提示需去除均匀加速度，但没有给自由落体系势的构造。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["NP", "ND"], "given": ["N", null, "实投没有展开牛顿势前的负号。"], "other": ["D", "exp_f0ec58a6ce21a257", "规则给出太阳引力势向外严格增大。取小正 x，Φ(r−x)−Φ(r) 必为负，已足以否定原答中两项皆正的展开。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有检查单位质量引力势的量纲。"], "other": ["D", "exp_6b91274e1c39cba1", "乘以试验质量后逐项核量纲，错误的一次项是力，二次项才是能量。"], "other_domain": "experimental_physics", "blocked_at": "topic"},
+        "E5": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投未说明应比较哪两个方向的海面。"], "other": ["D", "exp_bafc62679db1eaf9", "规则给出随3cos²θ−1变化的潮高，极差须取轴向与横向。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E6": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投不含对称方向的潮势差。"], "other": ["D", "exp_bafc62679db1eaf9", "角因子在θ=0与π相等，两端相减为零。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E7": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投的电场边界不能确定地球引力势近地符号。"], "other": ["D", "exp_f0ec58a6ce21a257", "沿径向向外有dΦ/dr=+GM/r²，故近地展开是常数加gz。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E8": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投无离心势或离心力方向。"], "other": ["P", "exp_b478b1eb2306bce9", "规则给向外的离心力，还需用势梯度关系得到负二次势。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E9": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投不含轨道转动项。"], "other": ["P", "exp_3b8bed00ffa50868", "旋转流体径向积分给出ω²r²/2的二次依赖，还需换成离心势并在地心展开。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E11": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有高度量纲或潮差公式。"], "other": ["D", "exp_bafc62679db1eaf9", "将规则潮差式以g=GM地/R地²改写，地球半径须以R地²出现在含g的分子。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E12": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有海面等势或势差的能量平衡。"], "other": ["P", "exp_622ef18e131f67d4", "规则提示把各项势能变化相加，但要另定潮面为等势面并将不同位置的势差对齐。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_6732": {
+      "blind_id": "Q04",
+      "given_ids": ["exp_33fb20f450c86df7", "exp_2e73dd6ed11ea60d", "exp_83d8e926da2c524d", "exp_1c0a937a624aa40b", "exp_3a5e0d10f589e464", "exp_63320f1241455098"],
+      "domain_terms": {"mechanics": ["and", "forces", "from", "motion", "of"], "optics": ["and", "forces", "from", "of", "with"]},
+      "eligible": 16,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_11662": {
+      "blind_id": "Q05",
+      "given_ids": ["exp_97ccab7d3fa6aa9f", "exp_889295d8d886fe8f", "exp_7d2cefd781d2f200", "exp_2c03547c0315890b", "exp_ba4d439fe8d377d6", "exp_172cd922b599932f"],
+      "domain_terms": {"mechanics": ["motion", "the"], "thermodynamics_statistical_physics": ["energy", "the"]},
+      "eligible": 53,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 1, ["E2"]], ["ok", 1, ["E2"]]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["PP", "PD"], "given": ["P", "exp_97ccab7d3fa6aa9f", "射程式保留发射角，能用来检验可达性；规则设定的目标在发射点下方。"], "other": ["D", "exp_970d4cf6e4f9e567", "右行且垂直于指向右上的位移，初速度只能斜向右下。48明确要求到达上方高度h必须满足v sinθ≥√(2gh)，发射后首次到达该高度之前不涉及反弹。"], "other_domain": "mechanics", "blocked_at": "cluster"},
+        "E2": {"type": "物理", "prior_grades": ["PP", "PP"], "given": ["P", "exp_97ccab7d3fa6aa9f", "异高射程随角度的关系有助于优化，但没有给出终速与位移的夹角。"], "other": ["P", "exp_9a900f1e69371f42", "可先用两个位移约束解飞行时间和速度，仍须另求最优终速方向。"], "other_domain": "mechanics", "blocked_at": "cluster"},
+        "E3": {"type": "建模", "prior_grades": ["PP", "PD"], "given": ["P", "exp_97ccab7d3fa6aa9f", "射程式显式联系高度、水平距离与发射速度，本条的给定速度和落点高度需改写。"], "other": ["D", "exp_9a900f1e69371f42", "45明确要求用水平、竖直两项抛体位移同时约束指定落点。本题发射点已知，直接核查原答极小化时能否同时满足x=L、y=h即可判出遗漏。"], "other_domain": "mechanics", "blocked_at": "cluster"},
+        "E4": {"type": "物理", "prior_grades": ["PP", "PP"], "given": ["P", "exp_97ccab7d3fa6aa9f", "51的异高射程式可作可达性检验，但其给出的最优角关系本身有误，也没有给出上方固定落点的最小初速。"], "other": ["P", "exp_9a900f1e69371f42", "可写到指定点的抛体约束，尚须自行极小化得到原式。"], "other_domain": "mechanics", "blocked_at": "cluster"},
+        "E5": {"type": "数学", "prior_grades": ["PP", "PP"], "given": ["P", "exp_97ccab7d3fa6aa9f", "可通过反向飞行用高处发射射程检查，但反向发射角并非给定的45度。"], "other": ["P", "exp_9a900f1e69371f42", "从指定落点的两分量位移列式可验算45度速度，规则场景还含曲轨约束。"], "other_domain": "mechanics", "blocked_at": "cluster"}
+      }
+    },
+    "trainphysics_2284": {
+      "blind_id": "Q06",
+      "given_ids": ["exp_d3ea4bce8908969d", "exp_24bcccd7b2a8b921", "exp_062eff26a01f34f1", "exp_72c5d9f1d3ae64b0", "exp_661e334e2251a2aa", "exp_a8e9e5ee580000a7"],
+      "domain_terms": {"electromagnetism": ["and", "electric", "fields", "magnetic", "to"], "optics": ["and", "including", "of", "the", "with"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["failed", 0, []], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投洛伦兹力都是电荷在磁场中的受力，缺少磁荷变换。"], "other": ["N", null, "未找到导出磁荷电场力负号和SI系数的规则。"]},
+        "E2": {"type": "物理", "prior_grades": ["NN", "NN"], "given": ["N", null, "电子受力规则不能给出静止磁荷的场力。"], "other": ["N", null, "未找到静止磁荷与磁场的耦合及电场中的速度依赖规则。"]}
+      }
+    },
+    "trainphysics_3240": {
+      "blind_id": "Q07",
+      "given_ids": ["exp_2bf5681e2562236a", "exp_6563a429aaa9cdb0", "exp_00d6accd3a87d8f4", "exp_12d3ec29527553a6", "exp_5ac5e6ba0033da38", "exp_6f84c112f7ea15c7"],
+      "domain_terms": {"modern_physics": ["and", "of", "the", "their"], "experimental_physics": ["and", "on"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_258_182363": {
+      "blind_id": "Q08",
+      "given_ids": ["exp_254d2e00cc63df58", "exp_e9c1a84c854921ce", "exp_f88ead808bef9e13", "exp_6d364a704f03ce24", "exp_0c9abeea01d1d5a6", "exp_cc71212c8e654767"],
+      "domain_terms": {"optics": ["and", "its", "of", "the", "with"], "thermodynamics_statistical_physics": ["and", "the", "with"]},
+      "eligible": 8,
+      "outcomes": {"120B": [["ok", 5, ["E1", "E2", "E4"]], ["ok", 4, ["E2", "E4"]], ["ok", 3, ["E2", "E4"]]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E2"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投不含原长位置、分离点与墙的坐标关系。"], "other": ["N", null, "题中L自压缩前的位置量起，未找到对应定位规则。"]},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投不含共同运动及分离后振动的时钟。"], "other": ["P", "exp_8d6c4107b9ee6457", "分段累加能提醒检查用时，但还须先由两物体的轨迹确定首次相遇点和时刻。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "数学", "prior_grades": ["ND", "NP"], "given": ["N", null, "实投的多普勒数值检查不能验证振动相位化简。"], "other": ["P", "exp_d2da1ac02699af0a", "以全精度代值复算可以暴露不等，但原题是符号恒等式，规则针对有限有效数字运算，未给根式因子在化简中如何保留。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E4": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投无两块运动时间或压缩量的计算。"], "other": ["P", "exp_6f84c112f7ea15c7", "原解列出的0.978及另一候选1.462并不支持无说明报整数1；正确压缩量仍须重建碰撞几何。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E6": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有相遇或碰后运动操作。"], "other": ["P", "exp_d45c4946ac8595e8", "可凭碰后P的初速写出正弦轨迹，仍须计入Q的匀速及折返，求首个交点。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E7": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有两条位移曲线及交点检查。"], "other": ["P", "exp_d45c4946ac8595e8", "从P的碰后初速写出正弦段可补一条曲线，未给Q的折线及再次相遇判定。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_4746": {
+      "blind_id": "Q09",
+      "given_ids": ["exp_2e8e1e1f042fb325", "exp_9e8232c5fac99c84", "exp_6563a429aaa9cdb0", "exp_2bf5681e2562236a", "exp_15041a5bdb92990d", "exp_35561519d75fcb66"],
+      "domain_terms": {"experimental_physics": ["and", "for", "on"], "electromagnetism": ["and", "to"]},
+      "eligible": 12,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "电荷往返做功与电磁测量不判别热机循环方向。"], "other": ["D", "exp_bdb5974f8c44a4e2", "按给出的路径算有向面积，低压膨胀和高压压缩产生负净输出功，与热机矛盾。"], "other_domain": "thermodynamics_statistical_physics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_6106": {
+      "blind_id": "Q10",
+      "given_ids": ["exp_22fe4a283d9f2ff0", "exp_4357536d93770905", "exp_f62fd704ab831db3", "exp_282e1b8e9340aa87", "exp_9e989ae25e32133a", "exp_5391728ade1ca433"],
+      "domain_terms": {"electromagnetism": ["and", "from", "to"], "thermodynamics_statistical_physics": ["and", "energy"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_132_54083": {
+      "blind_id": "Q11",
+      "given_ids": ["exp_009f36e241b5698b", "exp_5391728ade1ca433", "exp_63d456dccec990dc", "exp_282e1b8e9340aa87", "exp_eb4c6ac50dcb0ac3", "exp_efb60c99b819159d"],
+      "domain_terms": {"electromagnetism": ["and", "magnetic", "to"], "thermodynamics_statistical_physics": ["and", "energy", "the", "with"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 2, ["E1", "E2"]], ["ok", 1, ["E2"]], ["ok", 1, ["E2"]]], "Gemini": [["ok", 2, ["E1", "E2"]], ["ok", 2, ["E1", "E2"]], ["ok", 2, ["E1", "E2"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["PN", "PN"], "given": ["P", "exp_5391728ade1ca433", "规则要求相减透射前后的法向动量，须将光子折射操作迁移到粒子穿板。"], "other": ["N", null, "未找到可按轨迹从板下穿到板上的事实确定入、出两端法向动量同号的未投规则。"]},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "送达规则没有相对论质能动量关系。"], "other": ["D", "exp_888bf6ddaa7f0a7c", "由规则给出的精确根式反解 E=√(p²c²+m²c⁴)，代入两段轨迹的动量即可排除经典热量。"], "other_domain": "modern_physics", "blocked_at": "domain"}
+      }
+    },
+    "cl_183_105745": {
+      "blind_id": "Q12",
+      "given_ids": ["exp_4361f6bdb13859ef", "exp_1ac2d4b2dc689395", "exp_a20be669fe8be747", "exp_f88ead808bef9e13", "exp_afbc74c933f75cb7", "exp_e4d9c6ddae88283e"],
+      "domain_terms": {"optics": ["and", "from", "its", "of", "the", "with"], "electromagnetism": ["and", "from", "to"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投686区分匀速与变速，学生已写加速度，真正漏项是接触面积随位移变。"], "other": ["P", "exp_c9bdf9747936aa71", "规则借助固定区间与平移区间的交长求重叠面积；矩形片可沿滑动方向复用求交步骤，还需把角区间改成长区间并乘片宽。"], "other_domain": "electromagnetism", "blocked_at": "topic"}
+      }
+    },
+    "cl_116_37137": {
+      "blind_id": "Q13",
+      "given_ids": ["exp_eb4c6ac50dcb0ac3", "exp_24bcccd7b2a8b921", "exp_282e1b8e9340aa87", "exp_b745d61c3602b088", "exp_5391728ade1ca433", "exp_3c2edf331abd475e"],
+      "domain_terms": {"electromagnetism": ["and", "electric", "magnetic", "to", "wave"], "thermodynamics_statistical_physics": ["and", "energy", "the", "with"]},
+      "eligible": 12,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_12091": {
+      "blind_id": "Q14",
+      "given_ids": ["exp_d217b3dfba3b8a19", "exp_42a9988d50624287", "exp_a2c1119532df0b93", "exp_2f773a9dcf5aabfb", "exp_b13874353deada2f", "exp_a8caad50f27bc5ca"],
+      "domain_terms": {"mechanics": ["from", "motion", "of"], "optics": ["from", "of", "with"]},
+      "eligible": 28,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 1, ["E1"]], ["ok", 0, []]], "Gemini": [["ok", 1, ["E2"]], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "光学和活塞规则没有区分坐标时间与固有时间的二阶导数。"], "other": ["P", "exp_9dd7108421207ef2", "区分求导所用时钟的链式法则有帮助，仍须写出惯性系坐标加速度是对t求导。"], "other_domain": "modern_physics", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投规则无法区分等时间曲面和等位置世界线。"], "other": ["N", null, "未找到用Rindler变换区分等τ直线和等ρ双曲线的规则。"]},
+        "E3": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则没有不同加速时钟的走时关系。"], "other": ["P", "exp_9dd7108421207ef2", "该条区分两个观察者的固有时间，未给出固定ρ世界线上的度规因子。"], "other_domain": "modern_physics", "blocked_at": "domain"},
+        "E4": {"type": "物理", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投规则未说明Rindler世界线的加速度。"], "other": ["N", null, "未找到从ρ导出固有加速度c²/ρ的规则。"]}
+      }
+    },
+    "trainphysics_5652": {
+      "blind_id": "Q15",
+      "given_ids": ["exp_ade03b55125ed173", "exp_f9b84ada73b7224a", "exp_ea5dc95f5b5ff227", "exp_b32cf6f597404831", "exp_55e079b00e021a11", "exp_b147130213727d21"],
+      "domain_terms": {"optics": ["and", "of", "the", "with"], "thermodynamics_statistical_physics": ["and", "the", "with"]},
+      "eligible": 13,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_116_37467": {
+      "blind_id": "Q16",
+      "given_ids": ["exp_fca1b4329be2cfb8", "exp_40282a2b61f3e6ff", "exp_a9403760aec56cd9", "exp_336590a0ac0cee9f", "exp_10ce0c6d537330a3", "exp_f8c7f9cd16db6ba2"],
+      "domain_terms": {"optics": ["forces", "of"], "mechanics": ["forces", "of"]},
+      "eligible": 8,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投冲量规则只涉及捕获时的水平动量，不检查向下喷出的初速度。"], "other": ["N", null, "未找到专门核对喷料初始竖直分量的规则。"]},
+        "E3": {"type": "物理", "prior_grades": ["D-", "D-"], "given": ["D", "exp_fca1b4329be2cfb8", "按规则求物料的水平冲量 dm(v−u)，车所受冲量取相反方向，与原解文字相反。"], "other": ["-", null, "已直达"]}
+      }
+    },
+    "cl_169_91675": {
+      "blind_id": "Q17",
+      "given_ids": ["exp_cc71212c8e654767", "exp_845116b3a1b6f936", "exp_6563a429aaa9cdb0", "exp_0894586a3a91c460", "exp_0c9abeea01d1d5a6", "exp_d2da1ac02699af0a"],
+      "domain_terms": {"experimental_physics": ["for", "on"], "optics": ["the", "with"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_12622": {
+      "blind_id": "Q18",
+      "given_ids": ["exp_03f8735db13dc77d", "exp_9ccd609765414d35", "exp_691056f69256da93", "exp_756223a0567e6278", "exp_d9fe397bbd6042ef", "exp_fbb7756b0dbbcaac"],
+      "domain_terms": {"mechanics": ["from", "motion", "of", "the"], "modern_physics": ["of", "particle", "the"]},
+      "eligible": 13,
+      "outcomes": {"120B": [["ok", 1, ["E2"]], ["ok", 0, []], ["ok", 1, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": ["exp_03f8735db13dc77d"],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "半周期规则预设线性回复力，不能证明应穿过月体。"], "other": ["D", "exp_e83be91b040e7257", "月表速度小于逃逸速度，适用外部束缚开普勒轨道；两极位置不能推出穿月直线。"], "other_domain": "mechanics", "blocked_at": "topic"},
+        "E2": {"type": "物理", "prior_grades": ["D-", "D-"], "given": ["P", "exp_03f8735db13dc77d", "极值点相隔半周期只给出充分条件。本题两极不在极值点，半周期仍是形式解，要另找更早的首次过极时刻。"], "other": ["P", "exp_b428d62f5a78d534", "可把位移加半径改写成带常数的正弦求零；规则只保留反正弦主支，须另查补角支才能找到本题首次到达。"], "other_domain": "mechanics", "blocked_at": "cluster"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "PD"], "given": ["P", "exp_03f8735db13dc77d", "按479，振幅端点才是该半周期的转向点；原答内部解给出振幅大于月半径，可查出到达南极时尚未转向。跨入外部势还需核查边界动力学。"], "other": ["P", "exp_1986c51f0c2ee735", "只能用规则中表面比能量的表达式。证明穿过南极还需核实内外势能连续及过界时速度不为零。"], "other_domain": "mechanics", "blocked_at": "topic"},
+        "E4": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "恢复力的负号没有规定南极处向外速度的坐标符号。"], "other": ["N", null, "未找到检验负半轴处径向向外与坐标正向关系的规则。"]}
+      }
+    },
+    "trainphysics_1549": {
+      "blind_id": "Q19",
+      "given_ids": ["exp_622ef18e131f67d4", "exp_e5061acf4f7b7cb7", "exp_daf9711b7fa6a503", "exp_b0e9e1c239d20744", "exp_3a8df992c1a0ff79", "exp_f544bfe4be30268b"],
+      "domain_terms": {"mechanics": ["and", "both", "forces", "of", "the"], "thermodynamics_statistical_physics": ["and", "energy", "the", "work"]},
+      "eligible": 57,
+      "outcomes": {"120B": [["ok", 5, ["E1"]], ["ok", 1, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["PP", "PD"], "given": ["P", "exp_daf9711b7fa6a503", "点积计算受力点做功有助于检查单球张力功，本条处理弹簧和外力，未处理不可伸长绳的两端。"], "other": ["D", "exp_75800a9d08bf8956", "规则明确给出瞬时功率F·v。初始两球沿x运动而绳与x成45°；张力沿绳，与每球速度的点积非零，足以否定逐球垂直的理由。"], "other_domain": "mechanics", "blocked_at": "topic"}
+      }
+    },
+    "trainphysics_793": {
+      "blind_id": "Q20",
+      "given_ids": ["exp_c4c660dc2d5529e3", "exp_3b7d2d15f295388a", "exp_fa92d7f511bfa5b3", "exp_ea7f3cdc39adb744", "exp_41a80a151e3785cd", "exp_0001a1122fbf0df8"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "heat", "the", "work"], "optics": ["and", "from", "heat", "of", "the"]},
+      "eligible": 18,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["D-", "PD"], "given": ["P", "exp_c4c660dc2d5529e3", "960要求列热机、热泵的能量账，但其热机排至中间热库，式中缺少本题热机向室外的排热项。须按原答重新指定热库。"], "other": ["D", "exp_af2171be84378b2d", "室外是同一热库，按853把该热库放出的热与吸收的热取相反符号，净放热即热泵吸热减热机向室外排热。"], "other_domain": "thermodynamics_statistical_physics", "blocked_at": "topic"}
+      }
+    },
+    "cl_147_68666": {
+      "blind_id": "Q21",
+      "given_ids": ["exp_4f2ac38b7cbd8024", "exp_17bdcfe678cc70bc", "exp_7a33ea4f572fe417", "exp_44e495fe10d6ecb4", "exp_192827f4134bc343", "exp_d9c138b46a7df2dc"],
+      "domain_terms": {"mechanics": ["and", "of", "the", "translational"], "experimental_physics": ["and", "for", "on"]},
+      "eligible": 17,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_106_27510": {
+      "blind_id": "Q22",
+      "given_ids": ["exp_bbb20825fde972be", "exp_ea5dc95f5b5ff227", "exp_f0b03855eacee0e3", "exp_3c2edf331abd475e", "exp_56fcde2f8997d008", "exp_248ad8dc8e15dd64"],
+      "domain_terms": {"optics": ["and", "heat", "of", "the"], "thermodynamics_statistical_physics": ["and", "heat", "the"]},
+      "eligible": 18,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投讨论相变质量和热平衡模型，未检查已列乘法的数值。"], "other": ["D", "exp_d2da1ac02699af0a", "按全精度算0.0052132×2260000=11781.832 J，与所报11770.632 J不符。"], "other_domain": "experimental_physics", "blocked_at": "domain"}
+      }
+    },
+    "cl_104_24810": {
+      "blind_id": "Q23",
+      "given_ids": ["exp_5f6b8a0675d0e6a9", "exp_d45c4946ac8595e8", "exp_970d4cf6e4f9e567", "exp_77095225d8cc6de5", "exp_97ccab7d3fa6aa9f", "exp_6fdbe76fee20632f"],
+      "domain_terms": {"mechanics": ["and", "from", "it", "motion", "of", "that", "the"], "electromagnetism": ["and", "from", "it", "to"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_270_195010": {
+      "blind_id": "Q24",
+      "given_ids": ["exp_bf19427802ef00cf", "exp_31adb14069781870", "exp_3996a6ae2dee6727", "exp_95522c6df2bd6dc4", "exp_22323cf42ec5d9bc", "exp_91bd482cf2f9aa33"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "the", "with", "work"], "optics": ["and", "of", "or", "the", "with"]},
+      "eligible": 19,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_11462": {
+      "blind_id": "Q25",
+      "given_ids": ["exp_1d1583f130645e01", "exp_00d6accd3a87d8f4", "exp_7b915801ca0c9b43", "exp_0a3dbf7f199bee69", "exp_65807d3951f77963", "exp_2cf4715d30f7e745"],
+      "domain_terms": {"modern_physics": ["particle"], "thermodynamics_statistical_physics": ["energy"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 1, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_248_173046": {
+      "blind_id": "Q26",
+      "given_ids": ["exp_1a213bda42cfcc7a", "exp_429599da797666eb", "exp_cc71212c8e654767", "exp_6c646bc21c7ef671", "exp_28ada47f4451f2d9", "exp_a2c1119532df0b93"],
+      "domain_terms": {"optics": ["and", "including", "its", "of", "or", "that", "the", "with"], "mechanics": ["and", "both", "of", "or", "that", "the"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 1, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投无电子磁矩与自旋的相对方向。"], "other": ["N", null, "规则1110写回旋轨道磁矩，不能给出电子自旋磁矩的方向与塞曼能。"]},
+        "E2": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投无自旋锁定轴和外场夹角。"], "other": ["N", null, "未找到依外场方向区分Ising配对破坏的规则。"]}
+      }
+    },
+    "trainphysics_2286": {
+      "blind_id": "Q27",
+      "given_ids": ["exp_bc60e245bdc77274", "exp_4465668bfdf1252a", "exp_02fd6bd1472dd31b", "exp_d09d322ec06fb809", "exp_da7899aba79381bd", "exp_b3698542e465d7de"],
+      "domain_terms": {"mechanics": ["and", "motion", "of", "that", "the"], "experimental_physics": ["and", "on", "that"]},
+      "eligible": 22,
+      "outcomes": {"120B": [["ok", 3, ["E2"]], ["ok", 1, ["E4"]], ["ok", 1, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投讨论质心动力学，未给平面速度与轴向磁场的叉积。"], "other": ["D", "exp_d9873234e9acb697", "规则直接给出(Bv_y,−Bv_x)，与原答两个分量的符号相反。"], "other_domain": "electromagnetism", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["NN", "NP"], "given": ["N", null, "实投没有对正弦加速度积分或求导回代。"], "other": ["P", "exp_5a75755654397ce5", "规则明确将含正弦位移对时间求导，与原答上一行速度式核对即可发现多余的逆频率；须舍去该叶依赖重力的竖直振动假设。"], "other_domain": "mechanics", "blocked_at": "topic"},
+        "E3": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有检查正弦项与线性时间项能否相加。"], "other": ["P", "exp_6b91274e1c39cba1", "逐项核量纲可发现sin(ωt)/ω²与t单位不同，但规则直接限定为能量项。"], "other_domain": "experimental_physics", "blocked_at": "topic"},
+        "E4": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投553要求无外力，本题两端受磁力，不能判定力矩。"], "other": ["P", "exp_d9873234e9acb697", "可算出两端磁力分量，须再代入候选质心速度并分别取矩验证相消。"], "other_domain": "electromagnetism", "blocked_at": "domain"},
+        "E5": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有受迫谐振子的回复力判据。"], "other": ["D", "exp_fbb7756b0dbbcaac", "按规则检查质心方程，不含与质心位移成正比的回复项，只有显含时间的驱动。"], "other_domain": "mechanics", "blocked_at": "topic"}
+      }
+    },
+    "cl_162_84489": {
+      "blind_id": "Q28",
+      "given_ids": [],
+      "domain_terms": {},
+      "eligible": 0,
+      "outcomes": {"120B": [["ok", 0, []], ["query_failed", 0, []], ["query_failed", 0, []]], "Gemini": [["ok", 0, []], ["query_failed", 0, []], ["query_failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_11500": {
+      "blind_id": "Q29",
+      "given_ids": ["exp_4d60832b1af4ffc6", "exp_282235369303c646", "exp_810b1fd81c34ec4c", "exp_f76978e427f35089", "exp_2bf5681e2562236a", "exp_b53ed36e0d5c696b"],
+      "domain_terms": {"mechanics": ["and", "motion", "that", "the"], "experimental_physics": ["and", "for", "that"]},
+      "eligible": 6,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投规则均不核对圆柱轴相对地面的方向。"], "other": ["N", null, "未找到适用于题给水平杆与垂直摆动平面的检查。"]}
+      }
+    },
+    "trainphysics_12537": {
+      "blind_id": "Q30",
+      "given_ids": ["exp_4e3c8b55e2981c57", "exp_eec13678ac99bb91", "exp_6c4c37fb67ea9b62", "exp_0c9abeea01d1d5a6", "exp_cc71212c8e654767", "exp_99ba4294b96e0c59"],
+      "domain_terms": {"optics": ["and", "of", "the"], "experimental_physics": ["and", "for"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["failed", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "光学和相对误差规则不涉及两体质心。"], "other": ["D", "exp_d09d322ec06fb809", "将规则给出的两个质心半径相除得 r_M/r_m=m/M，方向相反。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则不枚举椭圆同半径交点之间的两段弧。"], "other": ["P", "exp_b428d62f5a78d534", "规则要求按给定初相选择下一次三角函数过零的相位，但仍须补全椭圆余弦方程的两族根。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_129_50393": {
+      "blind_id": "Q31",
+      "given_ids": ["exp_6fdbe76fee20632f", "exp_c120002ba9486d17", "exp_1ac2d4b2dc689395", "exp_e0ca457aff5d1263", "exp_bd46bfa00a63d439", "exp_07ffd4384b847ebd"],
+      "domain_terms": {"optics": ["and", "from", "of", "the", "with"], "electromagnetism": ["and", "from", "to"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投无东北风的来向和地图方向。"], "other": ["N", null, "题干明说东北风垂直于河流，未找到辨别此风向的规则。"]}
+      }
+    },
+    "trainphysics_1911": {
+      "blind_id": "Q32",
+      "given_ids": ["exp_97ccab7d3fa6aa9f", "exp_9a900f1e69371f42", "exp_51b419c84c37288e", "exp_0bcf705280df5f86", "exp_1b8f6bbd5e431732", "exp_83594aa5aee2dc31"],
+      "domain_terms": {"mechanics": ["and", "from", "motion", "of", "the"], "optics": ["and", "from", "of", "the", "with"]},
+      "eligible": 14,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_6208": {
+      "blind_id": "Q33",
+      "given_ids": ["exp_3af2aec9456368e0", "exp_acca6ef234c54ead", "exp_d74ddc877d09d143", "exp_d2da1ac02699af0a", "exp_4e3c8b55e2981c57", "exp_6563a429aaa9cdb0"],
+      "domain_terms": {"optics": ["and", "from", "light", "of", "the", "with"], "experimental_physics": ["and", "for", "from", "on"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_12819": {
+      "blind_id": "Q34",
+      "given_ids": ["exp_d09d322ec06fb809", "exp_000c930a0ab4f375", "exp_1c0a937a624aa40b", "exp_b3698542e465d7de", "exp_1bb14162ac456d46", "exp_63411bb2ba87ea32"],
+      "domain_terms": {"optics": ["and", "of", "or", "with"], "mechanics": ["and", "of", "or"]},
+      "eligible": 19,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_1267": {
+      "blind_id": "Q35",
+      "given_ids": ["exp_95522c6df2bd6dc4", "exp_2bf5681e2562236a", "exp_56fcde2f8997d008", "exp_bf19427802ef00cf", "exp_ea5dc95f5b5ff227", "exp_b747c3ed895cd26a"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "that", "the", "work"], "experimental_physics": ["and", "for", "on", "that"]},
+      "eligible": 17,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有电池在去程充电、返程放电的状态连续关系。"], "other": ["P", "exp_2656bc76f3d9c085", "不得凭空给初值可排查返程零电量，但规则的直接对象是运动常量。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_240_164050": {
+      "blind_id": "Q36",
+      "given_ids": ["exp_2654f5a2e0f8d3fb", "exp_50f446ed8f5b0754", "exp_d3ea4bce8908969d", "exp_0a1db1dac3288cb5", "exp_a8e9e5ee580000a7", "exp_275dd51f17af2b1e"],
+      "domain_terms": {"modern_physics": ["of", "particle", "their"], "electromagnetism": ["electric", "from", "to"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 0, []], ["ok", 1, ["E1"]]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则不涉及第一次碰撞前的等待时间是否算作两次碰撞的间隔。"], "other": ["P", "exp_e241780e7ea12b24", "逐次交换等质量物体速度并计每段时间有帮助，但容器内运动与电场加速不同，仍须界定第一次碰撞。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_11824": {
+      "blind_id": "Q37",
+      "given_ids": ["exp_63411bb2ba87ea32", "exp_0c9abeea01d1d5a6", "exp_31fb11c633eafe6e", "exp_cc71212c8e654767", "exp_f0577a8fcc42a05e", "exp_a2c1119532df0b93"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["energy", "that", "the", "with"], "optics": ["of", "that", "the", "with"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_7029": {
+      "blind_id": "Q38",
+      "given_ids": ["exp_c353570a5798f409", "exp_7ac33f7ad2447f34", "exp_a3abacf672235c90", "exp_e34619dc3612bab7", "exp_61009a1ecf4cad27", "exp_1d1583f130645e01"],
+      "domain_terms": {"mechanics": ["from", "motion", "of"], "thermodynamics_statistical_physics": ["energy"]},
+      "eligible": 21,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 1, []], ["failed", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_214_137777": {
+      "blind_id": "Q39",
+      "given_ids": ["exp_cce766751cad63c7", "exp_1b9016618b005ec5", "exp_746d3f265bbbfff4", "exp_4702e070239ff998", "exp_956f114046d4a441", "exp_7b915801ca0c9b43"],
+      "domain_terms": {"electromagnetism": ["magnetic", "to"], "modern_physics": ["of", "particle", "the"]},
+      "eligible": 16,
+      "outcomes": {"120B": [["ok", 1, ["E2"]], ["ok", 1, ["E2"]], ["ok", 1, ["E2"]]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, []]]},
+      "cited_ids": ["exp_746d3f265bbbfff4"],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "回旋半径式不给同一半盒两次访问之间的加速次数。"], "other": ["D", "exp_c8a64f5c29e4c1d7", "规则明确每整周过缝两次，增加2qU，否定同一半盒的相邻轨道只加速一次。"], "other_domain": "electromagnetism", "blocked_at": "topic"},
+        "E2": {"type": "数学", "prior_grades": ["D-", "D-"], "given": ["P", "exp_746d3f265bbbfff4", "半径正比速度不足以排除相邻比恒定，还要确定速度随圈数变化的规律。原答已使用半径公式，错误发生在概括相邻比时。"], "other": ["D", "exp_95d3aa25036e0797", "规则直接写出第 j 次加速后的半径正比于√j，同一半盒相邻两次经过的半径比随 j 变化。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_7865": {
+      "blind_id": "Q40",
+      "given_ids": ["exp_bd29ebe4dc24094c", "exp_3af2aec9456368e0", "exp_c6242f1a1c0a05fb", "exp_c9d4b6825466ff91", "exp_845116b3a1b6f936", "exp_2897409b7403d1a6"],
+      "domain_terms": {"electromagnetism": ["and", "from", "static", "to"], "optics": ["and", "forces", "from", "of"]},
+      "eligible": 15,
+      "outcomes": {"120B": [["ok", 3, ["E1", "E7"]], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 2, ["E2"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投没有两球球心与碗心的接触几何。"], "other": ["N", null, "固定三边只固定球心三角形的形状，不固定它相对竖直的朝向，未找到对应规则。"]},
+        "E2": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有高度零点或球心的几何投影。"], "other": ["P", "exp_0fe9bc2c48adac27", "规则以球壳底部为高度零点定位碗口平面，再减去7cosθ才是球心高度；球心偏移须另作投影。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有内壁对球的法向力。"], "other": ["D", "exp_d1c38127201d3109", "在接触处取指向入射物一侧的局部法向，即从碗壁指入球体而非向碗外。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E4": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有两球接触处受压法向力。"], "other": ["D", "exp_d1c38127201d3109", "按规则取接触切面指入受力物体的法向，对球1即从球2指向球1。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E5": {"type": "数学", "prior_grades": ["NP", "ND"], "given": ["N", null, "实投无沿碗壁向上切向力的分解。"], "other": ["D", "exp_c8006bc4a787a44b", "规则给出局部下坡切向单位矢量，反向即上坡。碗壁切线与水平的夹角就是半径与竖直的夹角θ，上坡摩擦竖直分量为 f sinθ，沿水平指向外侧。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E6": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有球面接触摩擦的力臂。"], "other": ["D", "exp_cee1cf909ac759ed", "规则对圆周切向摩擦写出绕中心的fr力矩，直接反驳接触摩擦也过球心。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E7": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有静摩擦不等式。"], "other": ["P", "exp_cee1cf909ac759ed", "可将各接触摩擦限制为静摩擦上限以内，但哪一处先饱和仍须解两球完整平衡。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E8": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有小扰动稳定性条件。"], "other": ["P", "exp_63cb0ed04ea810ae", "比较微扰前后重心高度可以检查可滚动扰动，仍须另判双接触静摩擦允许的扰动。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_5474": {
+      "blind_id": "Q41",
+      "given_ids": ["exp_d74ddc877d09d143", "exp_26d83ca23e08d567", "exp_91bd482cf2f9aa33", "exp_dc74d642732582f1", "exp_38cc3f7a1ecac81e", "exp_ade03b55125ed173"],
+      "domain_terms": {"optics": ["and", "its", "of", "or", "propagation", "the"], "electromagnetism": ["and", "propagation", "to"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_2925": {
+      "blind_id": "Q42",
+      "given_ids": ["exp_58d36e1c70a2c812", "exp_d8676f84c533fec9", "exp_c2d6d6dee0c672c3", "exp_aaa23cf7c11a79bb", "exp_845116b3a1b6f936", "exp_39d2e37eb74ba6de"],
+      "domain_terms": {"optics": ["the", "with"], "thermodynamics_statistical_physics": ["the", "with"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E2": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "气体选择、道尔顿定律等均不定位横穿管身的转轴。"], "other": ["P", "exp_981218e543ce8ff1", "向心平衡给出压力的径向梯度；还需把该半径与横向转轴及细管长轴对应，且气体密度随位置变。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_129_50950": {
+      "blind_id": "Q43",
+      "given_ids": ["exp_71e108f32336adff", "exp_336590a0ac0cee9f", "exp_165bc58a93cc3eb1", "exp_18b69b59205fb045", "exp_5cf1825d27cca676", "exp_a86cbd4b04020c9e"],
+      "domain_terms": {"mechanics": ["and", "both", "from", "of", "or", "systems", "that", "the"], "optics": ["and", "from", "of", "or", "that", "the", "with"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 3, ["E3"]], ["ok", 3, ["E2", "E3"]], ["ok", 3, ["E1", "E3"]]], "Gemini": [["ok", 1, ["E3"]], ["failed", 0, []], ["ok", 1, ["E3"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投的望远镜规则求第一镜像距，未规定交换透镜时物体位置保持。"], "other": ["N", null, "未找到能从交换条件辨别物距和焦距归属的规则。"]},
+        "E2": {"type": "物理", "prior_grades": ["PP", "PP"], "given": ["P", "exp_71e108f32336adff", "用其首镜薄透镜公式可得焦平面出射为平行束，但还缺第二镜对不同物点的成像和总放大率。"], "other": ["P", "exp_3e2c31036f4ced47", "薄透镜公式和单镜放大率可作为中间操作，必须另作两镜级联并取焦平面极限。"], "other_domain": "optics", "blocked_at": "cluster"},
+        "E3": {"type": "数学", "prior_grades": ["PP", "PP"], "given": ["N", null, "调节望远镜筒长没有给出核对两个焦距倒数相减时算术错误的操作。"], "other": ["P", "exp_3e2c31036f4ced47", "可对单镜应用物像距及放大率，仍需在两种顺序中固定物距、组合像距再消元。"], "other_domain": "optics", "blocked_at": "cluster"}
+      }
+    },
+    "cl_230_153846": {
+      "blind_id": "Q44",
+      "given_ids": ["exp_c536236e8da3a89e", "exp_424b0483aaeeaad8", "exp_bf19427802ef00cf", "exp_95522c6df2bd6dc4", "exp_9cd02d9dd7bb5ddd", "exp_3478610763877639"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["energy", "work"], "optics": ["forces", "of"]},
+      "eligible": 17,
+      "outcomes": {"120B": [["ok", 5, ["E1", "E3", "E6", "E8"]], ["ok", 3, ["E1", "E3", "E6"]], ["ok", 4, ["E1", "E3", "E6"]]], "Gemini": [["ok", 2, ["E3", "E6"]], ["ok", 1, ["E3"]], ["ok", 1, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投活塞和绝热规则未检验曲面纯滚动能否维持。"], "other": ["P", "exp_0f43d61c07b90334", "比较所需静摩擦和上限的程序有用，须重新计算球的摩擦需求和随角度变化的法向力。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "气体边界做功无法定位球面接触点。"], "other": ["D", "exp_bc60e245bdc77274", "规则区分基面半径R和球心半径R+r；在连心线上从球心向内退r才是接触点。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "热学规则没有径向受力方向。"], "other": ["D", "exp_8d5aa6f429039501", "以内为正逐项投影，外凸面支持力为负，重力的径向分量为正。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E4": {"type": "数学", "prior_grades": ["NP", "ND"], "given": ["N", null, "热力学功与水平加速度的径向投影无关。"], "other": ["D", "exp_5c4d58772f0f598b", "16明确，相对竖直方向量角时，倾斜单位向量的水平分量为sinθ。与水平加速度作点积即a水平 sinθ，足以排除所写cosθ。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E5": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "气体能量收支未约束球的角速度平方量纲。"], "other": ["D", "exp_6b91274e1c39cba1", "把所报角速度平方代回原答转动与平动能量项，缺m使结果失去质量量纲，不能等于重力势能差。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E6": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "六条热学规则不能为移动半球写脱离条件。"], "other": ["P", "exp_4a91d098ff9d918d", "明确须另用径向动力学令支持力为零，但规则给出的数式局限在固定光滑半球。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E7": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "热学规则没有叉积方向。"], "other": ["D", "exp_e3d24f32935164f1", "取轴向与半径的右手基，对指向内的接触位矢做叉积即给出与原答相反的分量。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E8": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "活塞规则未处理移动圆心导致的加速度叠加。"], "other": ["P", "exp_b710ef922408b000", "可核对相对加速度正向，但规则的绳上直线例没有给出移动球面圆心加速度的径向投影。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_12969": {
+      "blind_id": "Q45",
+      "given_ids": ["exp_2897409b7403d1a6", "exp_845116b3a1b6f936", "exp_0a3dbf7f199bee69", "exp_b9fd9aff0542f6c1", "exp_00d6accd3a87d8f4", "exp_3af2aec9456368e0"],
+      "domain_terms": {"optics": ["forces", "of", "the"], "modern_physics": ["of", "particle", "the"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["PD", "PD"], "given": ["P", "exp_2897409b7403d1a6", "镜面不施加切向力所以平行动量守恒，可迁移到势阶，未给势阶能量可正可负的条件。"], "other": ["P", "exp_9cbe35525c5bf8f6", "势能为负时速率可以增加；仍要另核对界面切向动量及角度式的适用条件。"], "other_domain": "electromagnetism", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_2971": {
+      "blind_id": "Q46",
+      "given_ids": ["exp_746d3f265bbbfff4", "exp_2e73dd6ed11ea60d", "exp_a8e9e5ee580000a7", "exp_d3ea4bce8908969d", "exp_062eff26a01f34f1", "exp_e2ae7323b8a906f2"],
+      "domain_terms": {"electromagnetism": ["and", "magnetic", "to"], "mechanics": ["and", "motion", "of"]},
+      "eligible": 15,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["PP", "PD"], "given": ["P", "exp_746d3f265bbbfff4", "规则确定每段回旋半径，但还须施加两球心距为2r的再碰条件。"], "other": ["D", "exp_95bfd963005c5872", "规则明确给出两球碰撞时的球心间距 R₁+R₂，代入两个半径 r 即得 2r，直接排除碰后两球心同在原点的几何前提。"], "other_domain": "mechanics", "blocked_at": "topic"}
+      }
+    },
+    "trainphysics_12118": {
+      "blind_id": "Q47",
+      "given_ids": ["exp_9cd02d9dd7bb5ddd", "exp_4afa491e7ccc43c8", "exp_c536236e8da3a89e", "exp_5041e5b45e07c635", "exp_61489847239244dd", "exp_6f84c112f7ea15c7"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "with"], "experimental_physics": ["and", "on"]},
+      "eligible": 12,
+      "outcomes": {"120B": [["ok", 1, ["E2"]], ["ok", 2, ["E2"]], ["ok", 0, []]], "Gemini": [["ok", 2, ["E1", "E2"]], ["ok", 2, ["E1", "E2"]], ["ok", 2, ["E1", "E2"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "ND"], "given": ["N", null, "实投1120只比最终数与计算数，错误发生在将水平长度当斜长。"], "other": ["D", "exp_044f84427f25bfb3", "规则直接给出竖直落差与轨道长的关系。沿最大坡降方向取φ=90°，斜长为h/sinθ，且tanθ=h/L，得到斜长√(h²+L²)，排除直接用L。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有相对带面的二维滑动速度。"], "other": ["D", "exp_74e0a85af5df1a93", "以(v横,−v带)作相对速度，反向摩擦必有横向分量，横向速度不可能恒定。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "NP"], "given": ["N", null, "实投没有相对速度的方向演化。"], "other": ["P", "exp_74e0a85af5df1a93", "规则给出瞬时摩擦反向于相对速度。原答已正确使用这一点；要断定方向恒定，还须写相对速度的运动方程，利用恒带速、无其他水平力推出横向于相对速度的加速度为零。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_104_24899": {
+      "blind_id": "Q48",
+      "given_ids": ["exp_ade03b55125ed173", "exp_dc0fa38fabdd7c66", "exp_acca6ef234c54ead", "exp_31fb11c633eafe6e", "exp_bf19427802ef00cf", "exp_ef6f8f8d4693f3cb"],
+      "domain_terms": {"optics": ["and", "interaction", "of", "the", "with"], "thermodynamics_statistical_physics": ["and", "energy", "the", "with"]},
+      "eligible": 13,
+      "outcomes": {"120B": [["ok", 1, []], ["ok", 0, []], ["ok", 1, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投没有入射恒星的引力聚焦或碰撞参量。"], "other": ["P", "exp_d7ad28e4d9ebc141", "以近心角动量守恒联系远处碰撞参量与近心速度，还需用能量守恒计算引力聚焦截面。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_2991": {
+      "blind_id": "Q49",
+      "given_ids": [],
+      "domain_terms": {},
+      "eligible": 0,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["query_failed", 0, []], ["query_failed", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["query_failed", 0, []], ["query_failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "此题无实投规则。"], "other": ["D", "exp_dcde156e4f666a30", "规则明确未说明碰撞面光滑便不能保持质心切向速度；题给的是材料接触点速度相等。"], "other_domain": "mechanics", "blocked_at": "no_query"},
+        "E2": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "此题无实投规则。"], "other": ["D", "exp_d1c38127201d3109", "按规则用相对速度点乘法向判接近，取正x会使间距增大，对应分离侧。"], "other_domain": "mechanics", "blocked_at": "no_query"}
+      }
+    },
+    "cl_88_8571": {
+      "blind_id": "Q50",
+      "given_ids": ["exp_06711d460c34d9b2", "exp_0894586a3a91c460", "exp_f88ead808bef9e13", "exp_957400179edcb50b", "exp_6563a429aaa9cdb0", "exp_d2da1ac02699af0a"],
+      "domain_terms": {"optics": ["and", "its", "of", "the", "with"], "experimental_physics": ["and", "for", "on"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, []], ["ok", 1, ["E1"]], ["ok", 1, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "光程和数值精度规则均不检查碰撞后速度的先后次序。"], "other": ["D", "exp_09f69d17e5b4625e", "对两次相继弹碰用动量和动能守恒，第一小块停下时大块仍向前，必能再追上。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_123_44459": {
+      "blind_id": "Q51",
+      "given_ids": ["exp_1aee52319d86eec6", "exp_957400179edcb50b", "exp_0001a1122fbf0df8", "exp_f56c3e4e73e2eef5", "exp_c6ac5bce3b084cfa", "exp_9ab17e086e180a31"],
+      "domain_terms": {"optics": ["and", "forces", "from", "its", "of", "the"], "mechanics": ["and", "forces", "from", "of", "the"]},
+      "eligible": 26,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则没有地球自转周期的数量级换算。"], "other": ["D", "exp_3642ed0157166620", "规则用24小时为例给出角速率约7×10⁻⁵，直接定位原答10⁻⁶的指数差错。"], "other_domain": "mechanics", "blocked_at": "topic"},
+        "E2": {"type": "物理", "prior_grades": ["NP", "ND"], "given": ["N", null, "所投旋转系平衡条件不适用于自由落体。"], "other": ["D", "exp_06900339a5164ce1", "下落球受指向地心的引力，符合外力作用线经过固定原点的条件。规则给出角动量守恒及 mvh 力臂形式，故 r初v切初=r末v切末，半径变小而切速不可能不变。"], "other_domain": "mechanics", "blocked_at": "topic"}
+      }
+    },
+    "trainphysics_5430": {
+      "blind_id": "Q52",
+      "given_ids": ["exp_9cd02d9dd7bb5ddd", "exp_c536236e8da3a89e", "exp_48d14c2b51c52024", "exp_cc71212c8e654767", "exp_657a47c1720c8c51", "exp_08969d8a2bdf637a"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "that", "the", "with", "work"], "optics": ["and", "including", "of", "that", "the", "with"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 2, ["E2"]], ["ok", 3, ["E1", "E3"]], ["ok", 1, ["E2"]]], "Gemini": [["ok", 2, ["E1", "E2"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投只列气体体积功、辐射收支等，未给滑动摩擦的机械能平衡。"], "other": ["D", "exp_a4b57e9c7a6a4359", "140直接给出动摩擦功为负，两段均有W摩=−μNs；两端动能为零，原答所列端点能量账中摩擦耗散项应减少机械能。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "热学收支不决定机械振子的最后转向位置。"], "other": ["P", "exp_f40a54b8fd0131ba", "按半程能量账能求下一个转折点，判定停在哪一点还须检查静摩擦阈值及最后一次运动的初态。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则无法判断末次卸载后从B出发的运动与前几次是否相同。"], "other": ["D", "exp_f40a54b8fd0131ba", "从相同的B点静止、用相同空载质量和摩擦功解下一转向点，仍是正常循环的A点。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_12527": {
+      "blind_id": "Q53",
+      "given_ids": ["exp_0ee0af31954e055c", "exp_22a7d64d22e7d5c4", "exp_d8676f84c533fec9", "exp_c2d6d6dee0c672c3", "exp_63411bb2ba87ea32", "exp_bf19427802ef00cf"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "the", "with"], "optics": ["and", "of", "the", "with"]},
+      "eligible": 17,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_261_186252": {
+      "blind_id": "Q54",
+      "given_ids": ["exp_f5927bb96897cf84", "exp_957400179edcb50b", "exp_98b6784b09997e19", "exp_06711d460c34d9b2", "exp_f2bfdc621f52e924", "exp_c9d4b6825466ff91"],
+      "domain_terms": {"electromagnetism": ["static", "to"], "optics": ["the"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 2, ["E1", "E2"]], ["ok", 2, ["E1", "E2"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则不含取水自由面至高位储罐的重力势能。"], "other": ["P", "exp_2c03547c0315890b", "给出重力势能的高度符号，仍须从题设识别上下游自由液面的位置关系。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则不含连续流动的动能和压头。"], "other": ["P", "exp_632aa3b37fa550b5", "规则要求用伯努利并核对窄管流量，仍须加入旋转叶片的作用。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则不检查全流道最低压强。"], "other": ["P", "exp_981218e543ce8ff1", "旋转水的压强向外增加提示外围测点不能代替中心，仍须核对通流和供水管压力。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_260_184532": {
+      "blind_id": "Q55",
+      "given_ids": ["exp_d74ddc877d09d143", "exp_ade03b55125ed173", "exp_63411bb2ba87ea32", "exp_f7ba39acd0c7ddef", "exp_1d1583f130645e01", "exp_845116b3a1b6f936"],
+      "domain_terms": {"optics": ["and", "of", "with"], "thermodynamics_statistical_physics": ["and", "with"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "行波相位没有检查有限区间上的正弦最大值。"], "other": ["P", "exp_c6b965cdd9cd6eec", "规则要求比较有限区间的内点与端点极值，转用于正弦模形时可查其是否达到1，但原条目求梁的弯矩极值。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则没有电极法向或板面尺寸。"], "other": ["P", "exp_998e6b18021f3e87", "矩形电容器条目以两个板内方向求面积，需将抽出介质的重叠长度改为本题整板长度b。"], "other_domain": "electromagnetism", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_5612": {
+      "blind_id": "Q56",
+      "given_ids": ["exp_91bd482cf2f9aa33", "exp_957400179edcb50b", "exp_6c4c37fb67ea9b62", "exp_ad4f5f67b34220fb", "exp_600785f2e0ec8df0", "exp_e96a616be8831b0d"],
+      "domain_terms": {"experimental_physics": ["and", "for", "from"], "optics": ["and", "from", "of", "the"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_778": {
+      "blind_id": "Q57",
+      "given_ids": ["exp_3996a6ae2dee6727", "exp_ef6f8f8d4693f3cb", "exp_3478610763877639", "exp_65807d3951f77963", "exp_bf19427802ef00cf", "exp_95522c6df2bd6dc4"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "heat", "that", "the", "with", "work"], "mechanics": ["and", "of", "rotational", "that", "the", "translational"]},
+      "eligible": 14,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_131_53041": {
+      "blind_id": "Q58",
+      "given_ids": ["exp_9cd02d9dd7bb5ddd", "exp_b147130213727d21", "exp_c536236e8da3a89e", "exp_cc71212c8e654767", "exp_424b0483aaeeaad8", "exp_69ad387d6601cf48"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "the", "with", "work"], "optics": ["and", "of", "the", "which", "with"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_7354": {
+      "blind_id": "Q59",
+      "given_ids": ["exp_d74ddc877d09d143", "exp_91bd482cf2f9aa33", "exp_44c961a8e3f30f2f", "exp_acca6ef234c54ead", "exp_06a7520daac3938e", "exp_a7e8f4892b77158b"],
+      "domain_terms": {"optics": ["including", "the", "with"], "modern_physics": ["including", "the"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, []], ["failed", 0, []], ["ok", 1, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "光学和态密度规则不区分隐式代数关系与微分方程。"], "other": ["N", null, "未找到按是否含导数区分这两类方程的规则。"]}
+      }
+    },
+    "cl_93_13749": {
+      "blind_id": "Q60",
+      "given_ids": ["exp_c536236e8da3a89e", "exp_9dbabb5d1345f4e8", "exp_23fe3887e1384807", "exp_1141e1963f1fbebb", "exp_76e19908eeca182f", "exp_bf19427802ef00cf"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "the", "thermodynamics", "with", "work"], "optics": ["and", "its", "of", "the", "thermodynamics", "with"]},
+      "eligible": 19,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_580": {
+      "blind_id": "Q61",
+      "given_ids": ["exp_452fd363626185b5", "exp_ca9d255268c13e13", "exp_d37b616150f0dc21", "exp_f15e9a5cfebadaff", "exp_c441f4b1c28ee304", "exp_97c8a0f59614caba"],
+      "domain_terms": {"optics": ["of"], "modern_physics": ["of"]},
+      "eligible": 15,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投没有驱动与响应的相位象限。"], "other": ["N", null, "行波及RL电路相位规则均未处理过共振时实部变负的反正切分支。"]}
+      }
+    },
+    "cl_163_85856": {
+      "blind_id": "Q62",
+      "given_ids": ["exp_2d1c7bdbb8dce669", "exp_0156486120b7fcf0", "exp_0c53adb5724580ef", "exp_29c2fc894f8ffdd9", "exp_e4f7ac37e326b653", "exp_6504233d18e69c6e"],
+      "domain_terms": {"experimental_physics": ["for", "on"], "electromagnetism": ["to"]},
+      "eligible": 12,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 0, []]], "Gemini": [["ok", 2, ["E1", "E2"]], ["ok", 1, ["E1"]], ["ok", 2, ["E1", "E2"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "磁压力规则的B²/2μ₀不能给出随位置转向的表面切力合力。"], "other": ["P", "exp_f56c3e4e73e2eef5", "规则以分量积分求流体合力；还须把平板压强改成球面切应力的竖直分量。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "螺旋粒子投影的角是速度与磁场夹角，并非球面切矢的极角。"], "other": ["P", "exp_c8006bc4a787a44b", "写出切向单位矢并点乘坐标轴可复核分量，但规则原用于固定斜面重力。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_7036": {
+      "blind_id": "Q63",
+      "given_ids": ["exp_91bd482cf2f9aa33", "exp_e88fad304912601c", "exp_40185dfbcba60e67", "exp_2a71198bd1b6c37f", "exp_5fc3020ec6ee0c8e", "exp_d8676f84c533fec9"],
+      "domain_terms": {"optics": ["and", "its", "of", "that", "the", "with"], "thermodynamics_statistical_physics": ["and", "that", "the", "with"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_175_98235": {
+      "blind_id": "Q64",
+      "given_ids": ["exp_d3ea4bce8908969d", "exp_bdbed1c309753da9", "exp_9d3ef470a7cb5eb3", "exp_232b789f9e42c171", "exp_f88ead808bef9e13", "exp_062eff26a01f34f1"],
+      "domain_terms": {"electromagnetism": ["and", "electric", "to"], "optics": ["and", "its", "of", "the"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 6, ["E1", "E2", "E3"]], ["ok", 2, ["E2", "E3"]], ["ok", 2, ["E3"]]], "Gemini": [["ok", 1, ["E2"]], ["ok", 1, ["E2"]], ["ok", 2, ["E2", "E3"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则没有跨惯性系变换总电荷的方法。"], "other": ["P", "exp_e52afbd62cbfbf27", "粒子总数不变还须另用电荷在参考系变换下不变，才能断定总电荷不变。"], "other_domain": "modern_physics", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "均匀场、线电荷对称性等不规定变换后的粒子线密度。"], "other": ["D", "exp_e52afbd62cbfbf27", "先用1/a=γ_u n₀恢复载流粒子的固有线密度，再用n′=γ_u′ n₀，直接排除倒乘γ。"], "other_domain": "modern_physics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有平行于运动的尺缩规则。"], "other": ["D", "exp_ce43564a80852662", "水平边在环系固有长L，观察者系求电荷时须积分到L/γ_v。"], "other_domain": "modern_physics", "blocked_at": "domain"},
+        "E4": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "光谱速度数量级检查不涉及洛伦兹因子的根式。"], "other": ["D", "exp_e52afbd62cbfbf27", "规则明确γ的根式含v²/c²；代入合成速度时分母c²不能消失。"], "other_domain": "modern_physics", "blocked_at": "domain"},
+        "E5": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则不检查力矩模的非负性。"], "other": ["P", "exp_6767ad0ed5cde31d", "规则说明明确要求非负大小时加绝对值，但原条件为正弦信号直流分量。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_1106": {
+      "blind_id": "Q65",
+      "given_ids": ["exp_b32cf6f597404831", "exp_56fcde2f8997d008", "exp_845116b3a1b6f936", "exp_0c9abeea01d1d5a6", "exp_bd46bfa00a63d439", "exp_4e3ad66b2364621d"],
+      "domain_terms": {"optics": ["and", "distinct", "heat", "of", "the", "with"], "thermodynamics_statistical_physics": ["and", "heat", "the", "with"]},
+      "eligible": 13,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, []], ["ok", 0, []], ["ok", 1, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_105_26129": {
+      "blind_id": "Q66",
+      "given_ids": ["exp_7150a42707154a29", "exp_0b2ed4928771247c", "exp_76bf5c072ce584e6", "exp_10f8267b831c0186", "exp_e2dce3777ba892b8", "exp_e9ae47ee829c8525"],
+      "domain_terms": {"optics": ["and", "forces", "its", "of", "the", "with"], "mechanics": ["and", "forces", "of", "the"]},
+      "eligible": 34,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["PD", "PD"], "given": ["P", "exp_7150a42707154a29", "逐体列水平方向牛顿方程有帮助，但该规则由外横向力触发，未指定碗底接触法向。"], "other": ["D", "exp_80dbbb7c3d227c03", "规则具体写出凹面内物体的水平受力 N sinα 及容器的反作用方程；最低点 α=0，水平地面无摩擦，木块水平合力为零。"], "other_domain": "mechanics", "blocked_at": "topic"}
+      }
+    },
+    "trainphysics_3441": {
+      "blind_id": "Q67",
+      "given_ids": ["exp_e83be91b040e7257", "exp_59198dd10bf0097e", "exp_dff98fe8659fc77d", "exp_8e7d3b366148d5c1", "exp_bafc62679db1eaf9", "exp_bfa9c9161692b2c7"],
+      "domain_terms": {"mechanics": ["of", "that", "the"], "experimental_physics": ["for", "that"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投385判断束缚轨道形状，未建立半长轴与周期的定量关系。"], "other": ["D", "exp_588e61d7b57940ea", "开普勒三次幂关系配合原答中已用的年和天文单位，2533的三分之二次幂约为186，和179不符。"], "other_domain": "mechanics", "blocked_at": "cluster"}
+      }
+    },
+    "cl_172_95214": {
+      "blind_id": "Q68",
+      "given_ids": ["exp_e5061acf4f7b7cb7", "exp_1d1583f130645e01", "exp_daf9711b7fa6a503", "exp_4b9bc408687bfea1", "exp_622ef18e131f67d4", "exp_1bb357f6658ca7c2"],
+      "domain_terms": {"mechanics": ["and", "motion"], "thermodynamics_statistical_physics": ["and", "energy"]},
+      "eligible": 53,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_3055": {
+      "blind_id": "Q69",
+      "given_ids": ["exp_bb7394729e795dfb", "exp_e0409e268b32a751", "exp_91622303f986e203", "exp_b0c7e40f91153564", "exp_c120002ba9486d17", "exp_6fdbe76fee20632f"],
+      "domain_terms": {"experimental_physics": ["and", "for", "that"], "electromagnetism": ["and", "to"]},
+      "eligible": 17,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "ND"], "given": ["N", null, "放电电流和单位换算均未检查太阳总发射量到地球截获量的比例。"], "other": ["D", "exp_6504233d18e69c6e", "1137明确给出各向同性源打到目标的数量N总Ω/(4π)。在题设的太阳到地球传播中，这一立体角份额同样直接适用于朝各方向发出的中微子，原答遗漏截获因子。"], "other_domain": "experimental_physics", "blocked_at": "topic"}
+      }
+    },
+    "trainphysics_7664": {
+      "blind_id": "Q70",
+      "given_ids": ["exp_622ef18e131f67d4", "exp_37b536028c4d6369", "exp_2794ca5e68cd66e7", "exp_91c9fa8ed17eadac", "exp_4b9bc408687bfea1", "exp_2c03547c0315890b"],
+      "domain_terms": {"mechanics": ["and", "motion", "of", "the"], "thermodynamics_statistical_physics": ["and", "energy", "the"]},
+      "eligible": 48,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_11906": {
+      "blind_id": "Q71",
+      "given_ids": ["exp_2c5c62303eb1b292", "exp_b0c7e40f91153564", "exp_eec13678ac99bb91", "exp_4f000f300b63ee19", "exp_6c4c37fb67ea9b62", "exp_b910452b44bbf6cc"],
+      "domain_terms": {"electromagnetism": ["from", "static"], "experimental_physics": ["for", "from"]},
+      "eligible": 8,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_127_48223": {
+      "blind_id": "Q72",
+      "given_ids": ["exp_f7bbddd3f2e46e8b", "exp_91bc39ff9fdd2052", "exp_54809040d4c2142e", "exp_74e0a85af5df1a93", "exp_889295d8d886fe8f", "exp_6e101882a70af152"],
+      "domain_terms": {"mechanics": ["both", "fields", "the"], "electromagnetism": ["fields", "magnetic"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "力矩和单段导线磁力均未检查闭合回路两个去回段的电流方向。"], "other": ["P", "exp_e0ca457aff5d1263", "在无穷远的连接点写流入等于流出可检查去回方向，但规则针对电容网络节点。"], "other_domain": "electromagnetism", "blocked_at": "topic"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "直导线标量场强1/r没有指明两线之间的环向符号。"], "other": ["D", "exp_7ff7472ebd6d259a", "分别对两线用右手定则取环向，两同向电流在其间的场相反。"], "other_domain": "electromagnetism", "blocked_at": "topic"}
+      }
+    },
+    "trainphysics_12582": {
+      "blind_id": "Q73",
+      "given_ids": ["exp_eb4c6ac50dcb0ac3", "exp_acca6ef234c54ead", "exp_ade03b55125ed173", "exp_4f000f300b63ee19", "exp_2c5c62303eb1b292", "exp_f62fd704ab831db3"],
+      "domain_terms": {"electromagnetism": ["and", "electric", "magnetic", "wave"], "optics": ["and", "light", "of", "the"]},
+      "eligible": 8,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_275": {
+      "blind_id": "Q74",
+      "given_ids": ["exp_703fef6678a572c8", "exp_4e94b036f08783e1", "exp_15227eba5a8d298b", "exp_4e3ad66b2364621d", "exp_b32cf6f597404831", "exp_e4d9c6ddae88283e"],
+      "domain_terms": {"optics": ["of", "with"], "thermodynamics_statistical_physics": ["with"]},
+      "eligible": 13,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_7959": {
+      "blind_id": "Q75",
+      "given_ids": ["exp_44a283d31105147b", "exp_8ababec9aee55f07", "exp_2751cd253bcb4b0a", "exp_bdbed1c309753da9", "exp_5356d8594d0e979a", "exp_2651fe8114a79749"],
+      "domain_terms": {"electromagnetism": ["electric", "static"], "modern_physics": ["particle"]},
+      "eligible": 16,
+      "outcomes": {"120B": [["ok", 4, ["E2", "E3"]], ["ok", 3, ["E1", "E3"]], ["ok", 2, ["E2", "E3"]]], "Gemini": [["ok", 1, ["E3"]], ["ok", 1, ["E3"]], ["ok", 1, ["E3"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["PP", "PP"], "given": ["P", "exp_44a283d31105147b", "给出电力qE的方向和加到力平衡的操作，但要另加压力梯度力。"], "other": ["P", "exp_981218e543ce8ff1", "规则明确压力梯度力取负号，与题给电力一起可列平衡，其限制在径向旋转流。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["NN", "NP"], "given": ["N", null, "送达的球壳电势等规则不含球体切片面积。"], "other": ["P", "exp_cccc70e0fd1a6601", "规则给出球体积 4πR³/3，可对候选切片面积从 −R 到 R 积分检查归一化；规则没有给出沿轴切片或重建面积的操作。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "均匀电场和壳内势规则都不计算等温平衡气体的平均压力。"], "other": ["P", "exp_0ee0af31954e055c", "从局域p=nkT出发可作体积分，仍须从端点及平衡分布给出严格下界。"], "other_domain": "thermodynamics_statistical_physics", "blocked_at": "domain"},
+        "E4": {"type": "数学", "prior_grades": ["NP", "NN"], "given": ["N", null, "实投规则没有核对两端的给定气压。"], "other": ["N", null, "题干两端压强可直接比较；规则402的自引力静力平衡以已知密度分布为输入，不能提供判断题给两端大小的步骤。"]},
+        "E5": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则不含等温气体粒子数与压力。"], "other": ["D", "exp_0ee0af31954e055c", "对局域p=nkT作体积平均得到NkT/V，撤场前后固定N、V、T，撤场均匀压力即为该值。"], "other_domain": "thermodynamics_statistical_physics", "blocked_at": "domain"}
+      }
+    },
+    "cl_97_17636": {
+      "blind_id": "Q76",
+      "given_ids": ["exp_622ef18e131f67d4", "exp_2c03547c0315890b", "exp_0a3dbf7f199bee69", "exp_fa7c77d41ba5c263", "exp_4b9bc408687bfea1", "exp_37b536028c4d6369"],
+      "domain_terms": {"mechanics": ["and", "both", "from", "of", "that", "the"], "modern_physics": ["and", "of", "particle", "that", "the"]},
+      "eligible": 53,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_7365": {
+      "blind_id": "Q77",
+      "given_ids": ["exp_661e334e2251a2aa", "exp_4f000f300b63ee19", "exp_9845750b06457ac1", "exp_1de1bb13656e3391", "exp_0f27e592b1704dd4", "exp_65eb306e3afc17d0"],
+      "domain_terms": {"electromagnetism": ["and", "electric", "magnetic", "to"], "optics": ["and", "the", "with"]},
+      "eligible": 15,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_997": {
+      "blind_id": "Q78",
+      "given_ids": ["exp_1d1583f130645e01", "exp_a7d1ac6602eb5894", "exp_7c6771c218d56fa7", "exp_6a48d7cf7876643b", "exp_22fe4a283d9f2ff0", "exp_5f6b8a0675d0e6a9"],
+      "domain_terms": {"electromagnetism": ["from", "to"], "thermodynamics_statistical_physics": ["energy", "the"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "cl_260_185285": {
+      "blind_id": "Q79",
+      "given_ids": ["exp_b3939f33fef9851a", "exp_2751cd253bcb4b0a", "exp_bd29ebe4dc24094c", "exp_7eefccb6b4893346", "exp_281a06d52c2081d2", "exp_613e27e420a897d3"],
+      "domain_terms": {"electromagnetism": ["it", "to"], "mechanics": ["it", "the"]},
+      "eligible": 21,
+      "outcomes": {"120B": [["ok", 2, ["E1", "E5"]], ["ok", 3, ["E1", "E5"]], ["ok", 2, ["E1", "E5"]]], "Gemini": [["ok", 2, ["E1", "E5"]], ["ok", 2, ["E5"]], ["ok", 2, ["E5"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["PN", "PN"], "given": ["P", "exp_b3939f33fef9851a", "规则指出偏心电荷使球壳内表面非均匀，仍须处理第二个壳，才能判断势差的L依赖。"], "other": ["N", null, "未找到可从偏心双壳直接推出势差位置依赖的其他规则。"]},
+        "E2": {"type": "数学", "prior_grades": ["PN", "D-"], "given": ["D", "exp_613e27e420a897d3", "只核原答假定的径向场。将规则给出的两端势 kQ/r 按末减初相减就能判定积分号错，不用电功表述或把所设场视为真实场。"], "other": ["-", null, "已直达"]},
+        "E3": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则没有区分空腔内表面电荷与整个内壳净电荷。"], "other": ["P", "exp_3bdc83578db94028", "孤立导体净电荷守恒解释未接线时为何为零，规则原设为悬浮板，不能据此决定接线后的内壳电荷。"], "other_domain": "electromagnetism", "blocked_at": "topic"},
+        "E4": {"type": "物理", "prior_grades": ["PN", "PN"], "given": ["P", "exp_b3939f33fef9851a", "等势导体要合并点电荷和感应电荷的势，仍需处理点电荷在内壳外侧的几何。"], "other": ["N", null, "未找到在本双壳几何中直接给出近壳有限极限的未投规则。"]},
+        "E5": {"type": "物理", "prior_grades": ["PP", "PP"], "given": ["P", "exp_b3939f33fef9851a", "内表面电荷非均匀和等势提供边界条件，缺少解出双壳间转移量的操作。"], "other": ["P", "exp_2e10e84383ca5693", "联通后的等势与总电荷守恒是所需条件，但还须算出偏心电荷的势。"], "other_domain": "electromagnetism", "blocked_at": "cluster"},
+        "E6": {"type": "物理", "prior_grades": ["PP", "PP"], "given": ["P", "exp_2751cd253bcb4b0a", "壳内势kq/R有均匀面电荷前提，原解越过此前提；规则未算出非均匀壳的内势。"], "other": ["P", "exp_98b6784b09997e19", "提醒导体表面电荷会不均匀，仍须对到场点的不同距离加权求势。"], "other_domain": "electromagnetism", "blocked_at": "cluster"},
+        "E7": {"type": "物理", "prior_grades": ["D-", "D-"], "given": ["D", "exp_b3939f33fef9851a", "仅采用明确反驳空腔偏心电荷必有均匀感应电荷的判据及等势要求。后文的具体电势公式不能用于这两个球壳。"], "other": ["-", null, "已直达"]},
+        "E8": {"type": "物理", "prior_grades": ["NP", "ND"], "given": ["N", null, "实投规则没有孤立外壳的净电荷守恒操作。"], "other": ["D", "exp_3bdc83578db94028", "浮置中性导体的净电荷保持零，异号感应电荷只在其表面重新分布；断路条件与本题外壳相同，这一净电荷判据不需要板间电容公式。"], "other_domain": "electromagnetism", "blocked_at": "topic"}
+      }
+    },
+    "cl_116_37539": {
+      "blind_id": "Q80",
+      "given_ids": ["exp_daf9711b7fa6a503", "exp_2c03547c0315890b", "exp_2e73dd6ed11ea60d", "exp_37b536028c4d6369", "exp_f544bfe4be30268b", "exp_4b9bc408687bfea1"],
+      "domain_terms": {"optics": ["and", "from", "its", "of", "that", "the", "with"], "mechanics": ["and", "from", "of", "that", "the"]},
+      "eligible": 49,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "所投规则不检验有效势求导方程消分母时的质量因子。"], "other": ["P", "exp_6b91274e1c39cba1", "逐项量纲检查可暴露三个项不齐次，但需把能量项的规则推广到求导再乘mr⁴后的式子。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "能量守恒步骤没有逐项核对GMm的质量量纲。"], "other": ["D", "exp_6b91274e1c39cba1", "题给势能−GMm/r必须有能量量纲，乘回r便知GMm仍含一个质量量纲。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则均不给史瓦西半径的定义。"], "other": ["D", "exp_72b8e796d8c44eae", "规则写出中心引力加速度−r_S c²/(2r²)，与原答里的−GM/r²对照得r_S=2GM/c²。"], "other_domain": "mechanics", "blocked_at": "topic"},
+        "E4": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "所投规则没有检验该组合参数的量纲。"], "other": ["P", "exp_6b91274e1c39cba1", "核对有效势中角动量及引力项的能量量纲有帮助，仍须转到原答另定义的α。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E5": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "送达规则不检查新定义常量在换元后是否保持相等。"], "other": ["D", "exp_312fe39051b8fd03", "将α的定义反代得到ℓ²/(GMm)=αmc²，原解等式不成立。"], "other_domain": "modern_physics", "blocked_at": "domain"}
+      }
+    },
+    "cl_210_133157": {
+      "blind_id": "Q81",
+      "given_ids": ["exp_db240834e1fbc8f3", "exp_ade03b55125ed173", "exp_99ba4294b96e0c59", "exp_6fdbe76fee20632f", "exp_4f000f300b63ee19", "exp_0c331c47ba6b94b7"],
+      "domain_terms": {"electromagnetism": ["from", "static"], "optics": ["from", "of", "the", "with"]},
+      "eligible": 11,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 1, ["E1"]], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, []], ["ok", 1, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投无接触处相对速度或滑动摩擦方向。"], "other": ["D", "exp_74e0a85af5df1a93", "原答已写弹簧向左拉使木块减速，块落后于板，反相对速度的滑动摩擦应向右。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有胡克定律和恢复力方向。"], "other": ["D", "exp_fbb7756b0dbbcaac", "规则的弹簧回复力为−kx，x<0时向右，平衡摩擦为kx向左。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有接触点立即相对滑动的判据。"], "other": ["D", "exp_74e0a85af5df1a93", "按规则计算初始相对速度0−u非零，应立即施加滑动摩擦。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_3099": {
+      "blind_id": "Q82",
+      "given_ids": ["exp_d3ea4bce8908969d", "exp_667f942ad507ad6e", "exp_a8e9e5ee580000a7", "exp_062eff26a01f34f1", "exp_32adbe941d6ab1cd", "exp_ff50181e0ef61ac4"],
+      "domain_terms": {"electromagnetism": ["electric", "magnetic", "to"], "optics": ["of", "with"]},
+      "eligible": 12,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_12072": {
+      "blind_id": "Q83",
+      "given_ids": ["exp_bc0a5aebf70ad165", "exp_3e2568bb718e3838", "exp_2751cd253bcb4b0a", "exp_0ab39c9fca2bbe6b", "exp_63d456dccec990dc", "exp_6504233d18e69c6e"],
+      "domain_terms": {"electromagnetism": ["electric"], "experimental_physics": ["for", "on"]},
+      "eligible": 12,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_5763": {
+      "blind_id": "Q84",
+      "given_ids": ["exp_7880440c28a422a5", "exp_6b45fd0ea06aadaf", "exp_10461ff85d407d33", "exp_7b915801ca0c9b43", "exp_7a1d388f0fd6fdce", "exp_0a3dbf7f199bee69"],
+      "domain_terms": {"mechanics": ["and", "it", "of", "that", "the"], "modern_physics": ["and", "of", "particle", "that", "the"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_5578": {
+      "blind_id": "Q85",
+      "given_ids": ["exp_22323cf42ec5d9bc", "exp_41a80a151e3785cd", "exp_2cf4715d30f7e745", "exp_cc71212c8e654767", "exp_c4c660dc2d5529e3", "exp_e4d9c6ddae88283e"],
+      "domain_terms": {"optics": ["from", "interaction", "of", "that", "the", "with"], "thermodynamics_statistical_physics": ["energy", "that", "the", "with", "work"]},
+      "eligible": 13,
+      "outcomes": {"120B": [["ok", 2, ["E1", "E2"]], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 2, ["E1"]], ["ok", 1, ["E2"]], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投未给金属球的静电感应或感应能。"], "other": ["D", "exp_c26aadd79b938d60", "规则明确有限电荷的能量还含qΦ感应/2，单用原球势的qΦ原不能给出精确功。"], "other_domain": "electromagnetism", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["NN", "NP"], "given": ["N", null, "实投不含增量电荷间相互作用能。"], "other": ["P", "exp_c92eda284a2b2fcd", "规则给出每个无序相互作用对只计一次的操作。还须从原答所设球面势导出电荷增量的配对项 k q_i q_j/R，才可用此操作判定换序不改变总和。"], "other_domain": "electromagnetism", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_3879": {
+      "blind_id": "Q86",
+      "given_ids": ["exp_c536236e8da3a89e", "exp_424b0483aaeeaad8", "exp_254d2e00cc63df58", "exp_9cd02d9dd7bb5ddd", "exp_590f1bbd329ad0da", "exp_0fcf4736062ef7b4"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "with"], "experimental_physics": ["and", "for", "on"]},
+      "eligible": 14,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "热学和线性拟合规则均不检查杆底的平移约束。"], "other": ["P", "exp_0fe86786ec4621a9", "列水平外力可知光滑支承不提供水平约束，须再用杆的几何说明质心水平不动而底端可滑。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_2893": {
+      "blind_id": "Q87",
+      "given_ids": ["exp_8d5aa6f429039501", "exp_ec4d406110180ce5", "exp_cc914b8118fdbaab", "exp_58a253af28dfc1c2", "exp_9fc2939324ab8d46", "exp_5ab2bdd0a380d33a"],
+      "domain_terms": {"mechanics": ["and", "both", "forces", "motion", "of", "the"], "optics": ["and", "forces", "of", "the", "with"]},
+      "eligible": 20,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "物理", "prior_grades": ["D-", "D-"], "given": ["D", "exp_8d5aa6f429039501", "A2在A3另一侧，对A1的斥力投影沿外向，在向心方程中应减去。"], "other": ["-", null, "已直达"]},
+        "E2": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "径向受力规则未检查两个负荷质比的不等式。"], "other": ["N", null, "电荷符号规则只检查库仑力符号，未找到检查负数比值与大小反向的规则。"]}
+      }
+    },
+    "cl_257_181702": {
+      "blind_id": "Q88",
+      "given_ids": ["exp_bdbed1c309753da9", "exp_a20be669fe8be747", "exp_44a283d31105147b", "exp_845116b3a1b6f936", "exp_c0dfe841921ef38c", "exp_0c9abeea01d1d5a6"],
+      "domain_terms": {"electromagnetism": ["electric"], "optics": ["of"]},
+      "eligible": 8,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["failed", 0, []], ["ok", 1, []], ["ok", 1, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_4747": {
+      "blind_id": "Q89",
+      "given_ids": ["exp_0156486120b7fcf0", "exp_0c53adb5724580ef", "exp_9345dbb0afff5c4a", "exp_e4f7ac37e326b653", "exp_df32a368ae23c970", "exp_cc71212c8e654767"],
+      "domain_terms": {"electromagnetism": ["to"], "optics": ["of", "the"]},
+      "eligible": 15,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_11941": {
+      "blind_id": "Q90",
+      "given_ids": ["exp_4afa491e7ccc43c8", "exp_3af2aec9456368e0", "exp_c536236e8da3a89e", "exp_2f773a9dcf5aabfb", "exp_845116b3a1b6f936", "exp_5041e5b45e07c635"],
+      "domain_terms": {"thermodynamics_statistical_physics": ["and", "energy", "with"], "optics": ["and", "from", "with"]},
+      "eligible": 9,
+      "outcomes": {"120B": [["ok", 1, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E3"]], ["ok", 1, ["E3"]], ["ok", 1, ["E4"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投内容不能检查飞船打到有限半径太阳所需的最小减速。"], "other": ["P", "exp_4013860065b77db6", "活力公式可算掠日椭圆在远日点的非零速率，但规则没有给出最省燃料的近日点选择。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投规则不能联系地表和远地的速度。"], "other": ["P", "exp_0bb04b87290df84e", "规则只给出恰好逃逸且无穷远动能为零的条件；要推出本题发射速度还要保留非零剩余动能。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "反向折射的符号与两个惯性系间飞船速度的矢量相加无关。"], "other": ["D", "exp_c353570a5798f409", "逆行时日心速度为地球公转速度加地心速度，日心为零必须取地心速度−v₀。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E4": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "六条实投规则没有万有引力圆轨道条件。"], "other": ["D", "exp_33fb20f450c86df7", "切向速度大小为圆轨道速度就满足圆周引力平衡，改变绕行方向仍是圆轨道。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E5": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投不涉及运动中两个天体的瞬时间距。"], "other": ["D", "exp_c272475c9021e362", "用两条向径的夹角作余弦定理，地球公转使夹角变化，间距一般不等于半径差。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E6": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投不检查地球半径与日地距离的双尺度极限。"], "other": ["N", null, "未找到针对一个小尺度的强不等式不能推广到另一尺度的检查。"]},
+        "E7": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投没有乘法数值核算。"], "other": ["D", "exp_d2da1ac02699af0a", "按完整精度重算2×9.81×6.4得125.568，原答125.248不是该乘积。"], "other_domain": "experimental_physics", "blocked_at": "domain"},
+        "E8": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "光学和热学规则未检查逃逸时引力的方向。"], "other": ["D", "exp_72b8e796d8c44eae", "外向飞行时引力加速度始终向内，不论是否逃逸均使径向飞船减速。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "trainphysics_3860": {
+      "blind_id": "Q91",
+      "given_ids": [],
+      "domain_terms": {},
+      "eligible": 0,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["query_failed", 0, []], ["query_failed", 0, []]], "Gemini": [["failed", 0, []], ["query_failed", 0, []], ["query_failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "该题未收到规则。"], "other": ["D", "exp_d2da1ac02699af0a", "按规则完整精度运算，6.76除以11.552再乘10⁻¹⁷为5.85×10⁻¹⁸。"], "other_domain": "experimental_physics", "blocked_at": "no_query"}
+      }
+    },
+    "cl_224_148434": {
+      "blind_id": "Q92",
+      "given_ids": ["exp_bd46bfa00a63d439", "exp_810b1fd81c34ec4c", "exp_845116b3a1b6f936", "exp_cc71212c8e654767", "exp_f76978e427f35089", "exp_6504233d18e69c6e"],
+      "domain_terms": {"experimental_physics": ["and", "for", "from"], "optics": ["and", "from", "of", "the"]},
+      "eligible": 7,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "光路、照片尺度等规则不判杆的静力学端点。"], "other": ["P", "exp_a4fe84eeed7566fa", "梯子取矩可检查竖直姿态的力矩，但仍需核实零支持力时允许的接触和静摩擦边界。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E2": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "折射投影未给墙面对杆的支持力方向。"], "other": ["D", "exp_a4fe84eeed7566fa", "规则明确光滑墙对杆顶的力水平；对倾斜杆通常不垂直。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E3": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投未给杆倾角与杆顶高度的关系。"], "other": ["D", "exp_a4fe84eeed7566fa", "将规则中相对水平的梯角换成90°−θ，杆顶高度为ℓcosθ，θ减小时更竖直。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E4": {"type": "物理", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投未检验重力在地面坐标系的方向。"], "other": ["D", "exp_a4fe84eeed7566fa", "梯子取矩规则明确重力竖直，倾角改变的是力臂，水平分力始终为零。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E5": {"type": "物理", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投不能区分力矩平衡与扰动稳定性。"], "other": ["P", "exp_d38152a8767fb491", "静力平衡不足以断定稳定，须检验邻近构型；规则的光滑势能极小判据未计静摩擦和单侧接触。"], "other_domain": "mechanics", "blocked_at": "domain"},
+        "E6": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "折射与测量规则未检验杆底至墙距离能否减小。"], "other": ["P", "exp_a4fe84eeed7566fa", "给出的水平力臂有助于检查底端到墙距离；判断单侧接触的允许运动还需要几何约束。"], "other_domain": "mechanics", "blocked_at": "domain"}
+      }
+    },
+    "cl_262_187319": {
+      "blind_id": "Q93",
+      "given_ids": ["exp_3e2568bb718e3838", "exp_810b1fd81c34ec4c", "exp_0ab39c9fca2bbe6b", "exp_bc0a5aebf70ad165", "exp_85cdb7dcf9101474", "exp_df32a368ae23c970"],
+      "domain_terms": {"experimental_physics": ["and", "for", "from", "on"], "electromagnetism": ["and", "from", "to"]},
+      "eligible": 14,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_1899": {
+      "blind_id": "Q94",
+      "given_ids": ["exp_a2c1119532df0b93", "exp_63411bb2ba87ea32", "exp_b32cf6f597404831", "exp_cc71212c8e654767", "exp_0c9abeea01d1d5a6", "exp_56fcde2f8997d008"],
+      "domain_terms": {"optics": ["and", "of", "the", "with"], "thermodynamics_statistical_physics": ["and", "the", "with"]},
+      "eligible": 14,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_4314": {
+      "blind_id": "Q95",
+      "given_ids": ["exp_0402f5c37d12aaaa", "exp_eb4c6ac50dcb0ac3", "exp_38a11bd96e7a3cb5", "exp_42a9988d50624287", "exp_b13874353deada2f", "exp_1c8bfda960a99dfb"],
+      "domain_terms": {"mechanics": ["both", "from", "of", "that", "the"], "electromagnetism": ["from", "wave"]},
+      "eligible": 29,
+      "outcomes": {"120B": [["ok", 1, ["E1"]], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["NN", "NP"], "given": ["N", null, "波导截止和活塞压强均未给自由纵振杆的端部条件。"], "other": ["P", "exp_cc362153c43a754a", "390在细索实例中明确检验端部应力σ(R)=0，提供应力边界的实例；转到释放后的弹性杆，还须依据两端均无外加轴力，把此条件施于两个振动端点。"], "other_domain": "mechanics", "blocked_at": "topic"}
+      }
+    },
+    "cl_143_64748": {
+      "blind_id": "Q96",
+      "given_ids": ["exp_2654f5a2e0f8d3fb", "exp_009f36e241b5698b", "exp_c0dfe841921ef38c", "exp_6504233d18e69c6e", "exp_6360f5800a1c62e6", "exp_ad4f5f67b34220fb"],
+      "domain_terms": {"experimental_physics": ["and", "for", "on"], "electromagnetism": ["and", "to"]},
+      "eligible": 6,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {}
+    },
+    "trainphysics_4317": {
+      "blind_id": "Q97",
+      "given_ids": ["exp_16a744b9ce58f7b6", "exp_452fd363626185b5", "exp_53b32e183b254d2a", "exp_f15e9a5cfebadaff", "exp_2595b66d2ef3ce7e", "exp_e66ef137b43fe1e9"],
+      "domain_terms": {"experimental_physics": ["and", "for", "on"], "modern_physics": ["and", "the"]},
+      "eligible": 20,
+      "outcomes": {"120B": [["ok", 2, ["E1"]], ["ok", 1, ["E1"]], ["ok", 0, []]], "Gemini": [["ok", 1, ["E1"]], ["ok", 1, ["E1"]], ["ok", 1, ["E1"]]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "建模", "prior_grades": ["ND", "ND"], "given": ["N", null, "量子不确定度与相对论规则未检验移动活塞改变总体积。"], "other": ["D", "exp_3478610763877639", "底部活塞移动使两室总体积改变，故不能据固定总体积写出上室为2V−V₀。"], "other_domain": "thermodynamics_statistical_physics", "blocked_at": "domain"},
+        "E2": {"type": "数学", "prior_grades": ["NP", "NP"], "given": ["N", null, "实投规则未检查无量纲方程中带量纲的体积负幂。"], "other": ["P", "exp_7589c18c0f1a600f", "无量纲化需保留长度标度的检查可转用到遗漏体积标度，但其触发和方程针对薄层边界。"], "other_domain": "electromagnetism", "blocked_at": "domain"},
+        "E3": {"type": "数学", "prior_grades": ["NN", "NN"], "given": ["N", null, "实投不区分有理幂关系与超越方程。"], "other": ["N", null, "未找到通过消除有理幂识别代数方程的规则。"]}
+      }
+    },
+    "cl_163_85244": {
+      "blind_id": "Q98",
+      "given_ids": [],
+      "domain_terms": {},
+      "eligible": 0,
+      "outcomes": {"120B": [["ok", 1, ["E2"]], ["query_failed", 0, []], ["query_failed", 0, []]], "Gemini": [["ok", 1, ["E2"]], ["query_failed", 0, []], ["query_failed", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "本题未送达规则。"], "other": ["D", "exp_0ab39c9fca2bbe6b", "球对称均匀电荷在小位移处的线性场系数为ρ/(3ε₀)，乘ρ即得力密度，不能再多一个R。"], "other_domain": "electromagnetism", "blocked_at": "no_query"},
+        "E2": {"type": "数学", "prior_grades": ["NN", "NP"], "given": ["N", null, "本题未送达规则。"], "other": ["P", "exp_10ce0c6d537330a3", "规则给出扫过体积等于横截面积乘位移以及密度乘体积的操作；用在过中心平面的电子云上，还需识别一阶有效面积为球的大圆面积。"], "other_domain": "mechanics", "blocked_at": "no_query"}
+      }
+    },
+    "cl_113_34159": {
+      "blind_id": "Q99",
+      "given_ids": ["exp_40185dfbcba60e67", "exp_5fc3020ec6ee0c8e", "exp_aaa23cf7c11a79bb", "exp_c2d6d6dee0c672c3", "exp_39d2e37eb74ba6de", "exp_e1e2b720c5b78466"],
+      "domain_terms": {"mechanics": ["and", "of", "that", "translational"], "thermodynamics_statistical_physics": ["and", "energy", "that"]},
+      "eligible": 10,
+      "outcomes": {"120B": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]], "Gemini": [["ok", 0, []], ["ok", 0, []], ["ok", 0, []]]},
+      "cited_ids": [],
+      "roots": {
+        "E1": {"type": "数学", "prior_grades": ["ND", "ND"], "given": ["N", null, "实投气体热力学规则没有给面积体积比及微分方程系数的单位。"], "other": ["D", "exp_07bbc11f69e5ab78", "对规则中的逸出公式除以N得(A/V)√(kT/2πm)为频率，即A/V为逆长度；抽出√T后的系数还含K⁻¹ᐟ²。"], "other_domain": "thermodynamics_statistical_physics", "blocked_at": "topic"}
+      }
+    }
+  }
+}
