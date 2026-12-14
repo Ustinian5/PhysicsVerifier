@@ -5,6 +5,7 @@ import pytest
 
 from rule_framework import verifier_english as english
 from rule_framework.verified_resume import atomic, read
+from scripts import audit_expert_direct33 as audit
 from scripts import expert_direct33 as direct
 from scripts import queue_expert_direct33 as queue
 
@@ -62,6 +63,17 @@ def test_denominators_and_pairing():
     assert result["gained"] == ["a/E2"] and result["lost"] == ["a/E1"]
     with pytest.raises(ValueError):
         direct.score_panel(dict(pure=[a], treeexpert=[dict(b, id="b")]), [0])
+
+
+def test_blind_audit_requires_exact_coverage():
+    x, y = "a" * 64, "b" * 64
+    a, b = {x[:10]: 1}, {y[:10]: 2}
+    assert audit.combine([b, a], {x, y}) == {x: 1, y: 2}
+    for bad in ([a], [a, b, a], [a, b, {"unregistered": 3}]):
+        with pytest.raises(ValueError):
+            audit.combine(bad, {x, y})
+    with pytest.raises(ValueError):
+        audit.combine([a], {x, x[:10] + "c" * 54})
 
 
 def test_queue_skips_busy_card_and_occupied_port(tmp_path, monkeypatch):

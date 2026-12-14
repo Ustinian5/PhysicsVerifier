@@ -1,0 +1,1353 @@
+{
+  "date": "2026-12-14",
+  "experiment": "expert_direct33_20261214",
+  "checker": "GPT-OSS-120B medium",
+  "solution": "Qwen3-30B-A3B-Instruct-2507",
+  "author": "GPT-6.2-Astra, full-reference first-review candidates",
+  "selection": "expert_direct33_review.json",
+  "design": "固定 33 个开发题族，109 个标注错因。两组各新查一次。纯组 STEP_DIRECT，专家组仅追加跨题首审规则原文，当前题标注仅用于选材和事后判分。每组均保留全部题。无自动检索、查后复核和引文修补。",
+  "protocol": {
+    "checks": 66,
+    "history_reused_checks": 0,
+    "unique_diagnoses": 77,
+    "author_candidates": 227,
+    "historical_sources": 141,
+    "deliveries": {
+      "distribution": {
+        "3": 19,
+        "4": 7,
+        "5": 5,
+        "6": 2
+      },
+      "deliveries": 122,
+      "grades": {
+        "D": 41,
+        "L": 81
+      },
+      "distinct_rules": 75,
+      "roots": 94,
+      "direct_roots": 46,
+      "papers_with_direct": 21
+    },
+    "model_temperature": 0,
+    "top_p": 1,
+    "max_tokens": 16384,
+    "fixed_harmony_date": "2026-11-03",
+    "runtime_node": "node13",
+    "gpu": 1,
+    "replayed": true,
+    "released": true
+  },
+  "metric": "同卷错因与诊断一一匹配。主表的 P、R、F1 在 scores 下各组的 all_published，均为比例。外层 precision、recall、f1 为可定位口径。差值按专家减纯组，单位为百分点。先按题族配对，按错因汇总。区间为按题族重抽样的 95% 区间。",
+  "panels": "all 为主要比较。with_direct 和 partial_only 为检查前划分的 21 卷和 12 卷，按各自全部错因计分。by_root_scope 另按逐错因配对作描述，D 有直接判据，L 仅局部关系，U 无明确覆盖。命中变化无法单独证明使用规则。",
+  "primary_judge": "GPT-OSS-120B medium 独立会话逐条隐组盲裁。两组均通过冻结验收。",
+  "human_gold": false,
+  "primary": {
+    "panels": {
+      "all": {
+        "scores": {
+          "pure": {
+            "all_published": {
+              "f1": 0.31788079470198677,
+              "precision": 0.5714285714285714,
+              "recall": 0.22018348623853212
+            },
+            "f1": 0.3310344827586207,
+            "failed": 0,
+            "gt": 109,
+            "hits": 24,
+            "locatable": 36,
+            "precision": 0.6666666666666666,
+            "published": 42,
+            "questions": 33,
+            "recall": 0.22018348623853212,
+            "unclear": 1,
+            "unlocatable": 6,
+            "unresolved_overlap": 1
+          },
+          "treeexpert": {
+            "all_published": {
+              "f1": 0.3055555555555556,
+              "precision": 0.6285714285714286,
+              "recall": 0.2018348623853211
+            },
+            "f1": 0.3188405797101449,
+            "failed": 0,
+            "gt": 109,
+            "hits": 22,
+            "locatable": 29,
+            "precision": 0.7586206896551724,
+            "published": 35,
+            "questions": 33,
+            "recall": 0.2018348623853211,
+            "unclear": 0,
+            "unlocatable": 6,
+            "unresolved_overlap": 0
+          }
+        },
+        "paired_all_published": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -1.2325239146431173,
+          "exact_permutation": true,
+          "informative_pairs": 15,
+          "paired_bootstrap_ci95_pp": [
+            -11.653965873313455,
+            7.511921400634536
+          ],
+          "paired_two_sided_p": 0.81097412109375,
+          "permutation_draws": 32768,
+          "seed": 20261126
+        },
+        "paired_locatable": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -1.219390304847579,
+          "exact_permutation": true,
+          "informative_pairs": 13,
+          "paired_bootstrap_ci95_pp": [
+            -11.681365118735933,
+            7.655912682202143
+          ],
+          "paired_two_sided_p": 0.80224609375,
+          "permutation_draws": 8192,
+          "seed": 20261126
+        },
+        "gained": 5,
+        "lost": 7
+      },
+      "partial_only": {
+        "scores": {
+          "pure": {
+            "all_published": {
+              "f1": 0.35,
+              "precision": 0.7,
+              "recall": 0.23333333333333334
+            },
+            "f1": 0.35,
+            "failed": 0,
+            "gt": 30,
+            "hits": 7,
+            "locatable": 10,
+            "precision": 0.7,
+            "published": 10,
+            "questions": 12,
+            "recall": 0.23333333333333334,
+            "unclear": 0,
+            "unlocatable": 0,
+            "unresolved_overlap": 0
+          },
+          "treeexpert": {
+            "all_published": {
+              "f1": 0.2222222222222222,
+              "precision": 0.6666666666666666,
+              "recall": 0.13333333333333333
+            },
+            "f1": 0.22857142857142856,
+            "failed": 0,
+            "gt": 30,
+            "hits": 4,
+            "locatable": 5,
+            "precision": 0.8,
+            "published": 6,
+            "questions": 12,
+            "recall": 0.13333333333333333,
+            "unclear": 0,
+            "unlocatable": 1,
+            "unresolved_overlap": 0
+          }
+        },
+        "paired_all_published": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -12.777777777777779,
+          "exact_permutation": true,
+          "informative_pairs": 6,
+          "paired_bootstrap_ci95_pp": [
+            -36.80555555555556,
+            2.564102564102562
+          ],
+          "paired_two_sided_p": 0.46875,
+          "permutation_draws": 64,
+          "seed": 20261126
+        },
+        "paired_locatable": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": -12.142857142857142,
+          "exact_permutation": true,
+          "informative_pairs": 5,
+          "paired_bootstrap_ci95_pp": [
+            -36.22959284028323,
+            3.2408910533910507
+          ],
+          "paired_two_sided_p": 0.5,
+          "permutation_draws": 32,
+          "seed": 20261126
+        },
+        "gained": 1,
+        "lost": 4
+      },
+      "with_direct": {
+        "scores": {
+          "pure": {
+            "all_published": {
+              "f1": 0.3063063063063063,
+              "precision": 0.53125,
+              "recall": 0.21518987341772153
+            },
+            "f1": 0.3238095238095238,
+            "failed": 0,
+            "gt": 79,
+            "hits": 17,
+            "locatable": 26,
+            "precision": 0.6538461538461539,
+            "published": 32,
+            "questions": 21,
+            "recall": 0.21518987341772153,
+            "unclear": 1,
+            "unlocatable": 6,
+            "unresolved_overlap": 1
+          },
+          "treeexpert": {
+            "all_published": {
+              "f1": 0.3333333333333333,
+              "precision": 0.6206896551724138,
+              "recall": 0.22784810126582278
+            },
+            "f1": 0.34951456310679613,
+            "failed": 0,
+            "gt": 79,
+            "hits": 18,
+            "locatable": 24,
+            "precision": 0.75,
+            "published": 29,
+            "questions": 21,
+            "recall": 0.22784810126582278,
+            "unclear": 0,
+            "unlocatable": 5,
+            "unresolved_overlap": 0
+          }
+        },
+        "paired_all_published": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 2.7027027027027053,
+          "exact_permutation": true,
+          "informative_pairs": 9,
+          "paired_bootstrap_ci95_pp": [
+            -7.861789854964889,
+            12.262271005178302
+          ],
+          "paired_two_sided_p": 0.6640625,
+          "permutation_draws": 512,
+          "seed": 20261126
+        },
+        "paired_locatable": {
+          "bootstrap_draws": 10000,
+          "delta_f1_pp": 2.5705039297272307,
+          "exact_permutation": true,
+          "informative_pairs": 8,
+          "paired_bootstrap_ci95_pp": [
+            -8.105438265012733,
+            12.50885795790044
+          ],
+          "paired_two_sided_p": 0.671875,
+          "permutation_draws": 256,
+          "seed": 20261126
+        },
+        "gained": 4,
+        "lost": 3
+      }
+    },
+    "by_root_scope": {
+      "D": {
+        "gt": 46,
+        "pure": 10,
+        "treeexpert": 10,
+        "retained": 7,
+        "gained": 3,
+        "lost": 3
+      },
+      "L": {
+        "gt": 48,
+        "pure": 13,
+        "treeexpert": 11,
+        "retained": 9,
+        "gained": 2,
+        "lost": 4
+      },
+      "U": {
+        "gt": 15,
+        "pure": 1,
+        "treeexpert": 1,
+        "retained": 1,
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "supplemental_audit": "发现纠正方向误判后，三名对话内 Codex 子智能体按题分包，隐组独立核查全部 77 条，均不读初裁。每题内按哈希排序，同题多条诊断共用题面、带行号的原答与标注，各条独立作答。沿用同一裁判指令和匹配、计分代码。事后复核，保留原裁。两套结果共享同一次检查。",
+  "audit": {
+    "panels": {
+      "all": {
+        "scores": {
+          "pure": {
+            "gt": 109,
+            "hits": 16,
+            "published": 42,
+            "locatable": 42,
+            "failed": 0,
+            "unclear": 0,
+            "questions": 33,
+            "unlocatable": 0,
+            "unresolved_overlap": 2,
+            "precision": 0.38095238095238093,
+            "recall": 0.14678899082568808,
+            "f1": 0.2119205298013245,
+            "all_published": {
+              "precision": 0.38095238095238093,
+              "recall": 0.14678899082568808,
+              "f1": 0.2119205298013245
+            }
+          },
+          "treeexpert": {
+            "gt": 109,
+            "hits": 13,
+            "published": 35,
+            "locatable": 34,
+            "failed": 0,
+            "unclear": 0,
+            "questions": 33,
+            "unlocatable": 1,
+            "unresolved_overlap": 2,
+            "precision": 0.38235294117647056,
+            "recall": 0.11926605504587157,
+            "f1": 0.18181818181818182,
+            "all_published": {
+              "precision": 0.37142857142857144,
+              "recall": 0.11926605504587157,
+              "f1": 0.18055555555555555
+            }
+          }
+        },
+        "paired_all_published": {
+          "delta_f1_pp": -3.136497424576895,
+          "paired_bootstrap_ci95_pp": [
+            -10.365469988972468,
+            3.199913812597575
+          ],
+          "bootstrap_draws": 10000,
+          "paired_two_sided_p": 0.414794921875,
+          "permutation_draws": 65536,
+          "exact_permutation": true,
+          "informative_pairs": 16,
+          "seed": 20261126
+        },
+        "paired_locatable": {
+          "delta_f1_pp": -3.0102347983142685,
+          "paired_bootstrap_ci95_pp": [
+            -10.17251450806289,
+            3.3578987472996804
+          ],
+          "bootstrap_draws": 10000,
+          "paired_two_sided_p": 0.43084716796875,
+          "permutation_draws": 32768,
+          "exact_permutation": true,
+          "informative_pairs": 15,
+          "seed": 20261126
+        },
+        "gained": 2,
+        "lost": 5
+      },
+      "with_direct": {
+        "scores": {
+          "pure": {
+            "gt": 79,
+            "hits": 12,
+            "published": 32,
+            "locatable": 32,
+            "failed": 0,
+            "unclear": 0,
+            "questions": 21,
+            "unlocatable": 0,
+            "unresolved_overlap": 2,
+            "precision": 0.375,
+            "recall": 0.1518987341772152,
+            "f1": 0.21621621621621623,
+            "all_published": {
+              "precision": 0.375,
+              "recall": 0.1518987341772152,
+              "f1": 0.21621621621621623
+            }
+          },
+          "treeexpert": {
+            "gt": 79,
+            "hits": 11,
+            "published": 29,
+            "locatable": 28,
+            "failed": 0,
+            "unclear": 0,
+            "questions": 21,
+            "unlocatable": 1,
+            "unresolved_overlap": 1,
+            "precision": 0.39285714285714285,
+            "recall": 0.13924050632911392,
+            "f1": 0.205607476635514,
+            "all_published": {
+              "precision": 0.3793103448275862,
+              "recall": 0.13924050632911392,
+              "f1": 0.2037037037037037
+            }
+          }
+        },
+        "paired_all_published": {
+          "delta_f1_pp": -1.2512512512512508,
+          "paired_bootstrap_ci95_pp": [
+            -9.45939825837926,
+            6.368833554412171
+          ],
+          "bootstrap_draws": 10000,
+          "paired_two_sided_p": 0.85546875,
+          "permutation_draws": 1024,
+          "exact_permutation": true,
+          "informative_pairs": 10,
+          "seed": 20261126
+        },
+        "paired_locatable": {
+          "delta_f1_pp": -1.0608739580702178,
+          "paired_bootstrap_ci95_pp": [
+            -9.2692432704307,
+            6.619418724836836
+          ],
+          "bootstrap_draws": 10000,
+          "paired_two_sided_p": 0.9140625,
+          "permutation_draws": 512,
+          "exact_permutation": true,
+          "informative_pairs": 9,
+          "seed": 20261126
+        },
+        "gained": 2,
+        "lost": 3
+      },
+      "partial_only": {
+        "scores": {
+          "pure": {
+            "gt": 30,
+            "hits": 4,
+            "published": 10,
+            "locatable": 10,
+            "failed": 0,
+            "unclear": 0,
+            "questions": 12,
+            "unlocatable": 0,
+            "unresolved_overlap": 0,
+            "precision": 0.4,
+            "recall": 0.13333333333333333,
+            "f1": 0.2,
+            "all_published": {
+              "precision": 0.4,
+              "recall": 0.13333333333333333,
+              "f1": 0.2
+            }
+          },
+          "treeexpert": {
+            "gt": 30,
+            "hits": 2,
+            "published": 6,
+            "locatable": 6,
+            "failed": 0,
+            "unclear": 0,
+            "questions": 12,
+            "unlocatable": 0,
+            "unresolved_overlap": 1,
+            "precision": 0.3333333333333333,
+            "recall": 0.06666666666666667,
+            "f1": 0.1111111111111111,
+            "all_published": {
+              "precision": 0.3333333333333333,
+              "recall": 0.06666666666666667,
+              "f1": 0.1111111111111111
+            }
+          }
+        },
+        "paired_all_published": {
+          "delta_f1_pp": -8.88888888888889,
+          "paired_bootstrap_ci95_pp": [
+            -25.0,
+            1.2820512820512828
+          ],
+          "bootstrap_draws": 10000,
+          "paired_two_sided_p": 0.46875,
+          "permutation_draws": 64,
+          "exact_permutation": true,
+          "informative_pairs": 6,
+          "seed": 20261126
+        },
+        "paired_locatable": {
+          "delta_f1_pp": -8.88888888888889,
+          "paired_bootstrap_ci95_pp": [
+            -25.0,
+            1.2820512820512828
+          ],
+          "bootstrap_draws": 10000,
+          "paired_two_sided_p": 0.46875,
+          "permutation_draws": 64,
+          "exact_permutation": true,
+          "informative_pairs": 6,
+          "seed": 20261126
+        },
+        "gained": 0,
+        "lost": 2
+      }
+    },
+    "by_root_scope": {
+      "D": {
+        "gt": 46,
+        "pure": 8,
+        "treeexpert": 6,
+        "retained": 5,
+        "gained": 1,
+        "lost": 3
+      },
+      "L": {
+        "gt": 48,
+        "pure": 7,
+        "treeexpert": 6,
+        "retained": 5,
+        "gained": 1,
+        "lost": 2
+      },
+      "U": {
+        "gt": 15,
+        "pure": 1,
+        "treeexpert": 1,
+        "retained": 1,
+        "gained": 0,
+        "lost": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "i": 1,
+      "id": "d3a2be65701573bd33833ac7d652c15a18920ce055abd65248b84ddc1208067b",
+      "rule_count": 4,
+      "scope": {
+        "E1": "D",
+        "E2": "D",
+        "E3": "D"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "id": "f91fa3f90f053c569fe6275f71f11be2e68e46865ec0312c4b4a06ad87d895ca",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L",
+        "E2": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      }
+    },
+    {
+      "i": 3,
+      "id": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L",
+        "E2": "L"
+      },
+      "pure": {
+        "published": 2,
+        "primary_hits": [
+          "E1",
+          "E2"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 4,
+      "id": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L",
+        "E2": "L",
+        "E3": "L"
+      },
+      "pure": {
+        "published": 2,
+        "primary_hits": [
+          "E3"
+        ],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 5,
+      "id": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77",
+      "rule_count": 5,
+      "scope": {
+        "E1": "D",
+        "E2": "L",
+        "E3": "L",
+        "E4": "L"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 6,
+      "id": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe",
+      "rule_count": 5,
+      "scope": {
+        "E1": "D",
+        "E2": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 7,
+      "id": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "rule_count": 3,
+      "scope": {
+        "E2": "L",
+        "E3": "L",
+        "E4": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 8,
+      "id": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9",
+      "rule_count": 4,
+      "scope": {
+        "E1": "L",
+        "E2": "U",
+        "E3": "L",
+        "E4": "L",
+        "E5": "U"
+      },
+      "pure": {
+        "published": 2,
+        "primary_hits": [
+          "E3"
+        ],
+        "audit_hits": [
+          "E3"
+        ]
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E3"
+        ],
+        "audit_hits": [
+          "E3"
+        ]
+      }
+    },
+    {
+      "i": 9,
+      "id": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "rule_count": 4,
+      "scope": {
+        "E2": "L",
+        "E3": "U",
+        "E4": "U",
+        "E5": "L",
+        "E6": "D",
+        "E7": "L"
+      },
+      "pure": {
+        "published": 6,
+        "primary_hits": [
+          "E4",
+          "E5"
+        ],
+        "audit_hits": [
+          "E4"
+        ]
+      },
+      "treeexpert": {
+        "published": 5,
+        "primary_hits": [
+          "E4",
+          "E5",
+          "E7"
+        ],
+        "audit_hits": [
+          "E4"
+        ]
+      }
+    },
+    {
+      "i": 10,
+      "id": "cl_113_34159",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 11,
+      "id": "cl_210_133157",
+      "rule_count": 4,
+      "scope": {
+        "E1": "L",
+        "E2": "L",
+        "E3": "L"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 12,
+      "id": "cl_230_153846",
+      "rule_count": 5,
+      "scope": {
+        "E1": "L",
+        "E2": "D",
+        "E3": "D",
+        "E4": "D",
+        "E5": "U",
+        "E6": "L",
+        "E7": "D",
+        "E8": "L"
+      },
+      "pure": {
+        "published": 4,
+        "primary_hits": [
+          "E1",
+          "E3",
+          "E6"
+        ],
+        "audit_hits": [
+          "E1",
+          "E3",
+          "E6"
+        ]
+      },
+      "treeexpert": {
+        "published": 4,
+        "primary_hits": [
+          "E1",
+          "E3",
+          "E6"
+        ],
+        "audit_hits": [
+          "E1",
+          "E3",
+          "E6"
+        ]
+      }
+    },
+    {
+      "i": 13,
+      "id": "cl_260_184532",
+      "rule_count": 3,
+      "scope": {
+        "E1": "U",
+        "E2": "L"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 14,
+      "id": "trainphysics_2971",
+      "rule_count": 4,
+      "scope": {
+        "E1": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 15,
+      "id": "trainphysics_5430",
+      "rule_count": 5,
+      "scope": {
+        "E1": "D",
+        "E2": "L",
+        "E3": "D"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": [
+          "E2"
+        ]
+      },
+      "treeexpert": {
+        "published": 2,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": [
+          "E2"
+        ]
+      }
+    },
+    {
+      "i": 16,
+      "id": "cl_105_26129",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 17,
+      "id": "cl_116_37539",
+      "rule_count": 4,
+      "scope": {
+        "E1": "D",
+        "E2": "L",
+        "E3": "U",
+        "E4": "L",
+        "E5": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 18,
+      "id": "cl_123_44459",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D",
+        "E2": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 19,
+      "id": "cl_127_48223",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L",
+        "E2": "D"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 20,
+      "id": "cl_163_85244",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D",
+        "E2": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": [
+          "E2"
+        ]
+      }
+    },
+    {
+      "i": 21,
+      "id": "cl_175_98235",
+      "rule_count": 3,
+      "scope": {
+        "E1": "U",
+        "E2": "D",
+        "E3": "D",
+        "E4": "L",
+        "E5": "U"
+      },
+      "pure": {
+        "published": 4,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": [
+          "E2"
+        ]
+      },
+      "treeexpert": {
+        "published": 5,
+        "primary_hits": [
+          "E2",
+          "E3"
+        ],
+        "audit_hits": [
+          "E2"
+        ]
+      }
+    },
+    {
+      "i": 22,
+      "id": "cl_224_148434",
+      "rule_count": 4,
+      "scope": {
+        "E1": "D",
+        "E2": "D",
+        "E3": "D",
+        "E4": "D",
+        "E5": "U",
+        "E6": "D"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 23,
+      "id": "cl_258_182363",
+      "rule_count": 6,
+      "scope": {
+        "E1": "D",
+        "E2": "D",
+        "E3": "U",
+        "E4": "D",
+        "E6": "D",
+        "E7": "D"
+      },
+      "pure": {
+        "published": 5,
+        "primary_hits": [
+          "E2",
+          "E4"
+        ],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 5,
+        "primary_hits": [
+          "E2",
+          "E4"
+        ],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 24,
+      "id": "cl_104_24899",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 25,
+      "id": "trainphysics_3441",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 26,
+      "id": "trainphysics_2991",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D",
+        "E2": "D"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      }
+    },
+    {
+      "i": 27,
+      "id": "trainphysics_12091",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D",
+        "E2": "D",
+        "E3": "D",
+        "E4": "D"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 28,
+      "id": "trainphysics_11662",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L",
+        "E2": "L",
+        "E3": "L",
+        "E4": "L",
+        "E5": "L"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 29,
+      "id": "trainphysics_7865",
+      "rule_count": 6,
+      "scope": {
+        "E1": "D",
+        "E2": "L",
+        "E3": "D",
+        "E4": "D",
+        "E5": "D",
+        "E6": "D",
+        "E7": "D",
+        "E8": "U"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 30,
+      "id": "trainphysics_2286",
+      "rule_count": 5,
+      "scope": {
+        "E1": "D",
+        "E2": "L",
+        "E3": "L",
+        "E4": "D",
+        "E5": "U"
+      },
+      "pure": {
+        "published": 2,
+        "primary_hits": [
+          "E2"
+        ],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 3,
+        "primary_hits": [
+          "E1",
+          "E2",
+          "E4"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      }
+    },
+    {
+      "i": 31,
+      "id": "trainphysics_4317",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D",
+        "E2": "L",
+        "E3": "U"
+      },
+      "pure": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      },
+      "treeexpert": {
+        "published": 1,
+        "primary_hits": [
+          "E1"
+        ],
+        "audit_hits": [
+          "E1"
+        ]
+      }
+    },
+    {
+      "i": 32,
+      "id": "trainphysics_1549",
+      "rule_count": 3,
+      "scope": {
+        "E1": "D"
+      },
+      "pure": {
+        "published": 3,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    },
+    {
+      "i": 33,
+      "id": "trainphysics_2893",
+      "rule_count": 3,
+      "scope": {
+        "E1": "L",
+        "E2": "U"
+      },
+      "pure": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      },
+      "treeexpert": {
+        "published": 0,
+        "primary_hits": [],
+        "audit_hits": []
+      }
+    }
+  ],
+  "sha256": {
+    "inputs.json": "3584cd0994c5563d7caa949610f76d5237623fad2192c084daac845da716a4a4",
+    "bank.json": "945f1437ac0487381ce06d444ec74b71abd4cd55b3cec0913f0cd8acc4337d14",
+    "freeze.json": "d7db7594ab99ab6101bf0ea9eb6a034431134bd1fd6a82f9df027217863bfe9e",
+    "published_checks.json": "23b5c7a4afee4ae0709db25a2bd48f52f9260f1012784d680009d4e816bf45d7",
+    "blind_judge/protocol.json": "2237e09282c6d2939fbc5c8d1c502df24ff0ca861b4b5beb22ecf6a60acb040a",
+    "scoring/publication.json": "f2ac5a506a14be6c5fb6f6740eea2b7c55496e69d00368b19efcaa3224897caa",
+    "scoring/first_pass.json": "21d0af552e22eaf7c3efe25f5a6c5468051da0a3d42eb851ddc351e497fa1a0c",
+    "scoring/details.json": "627c9dad9d02512738238f0e23efdd3c717e9fc8ecacf0f1bfc66467015f80d2",
+    "readout.json": "752f2a85e50a8726432aa9c5080343a0453140bff68d877ecdf2be937353a39b",
+    "attempts/1/replay.json": "8504cc18c8c4c3a62fbfee1b85c0864e089536ee97ce2ca89d1fc1fd41de4e68",
+    "attempts/1/release.json": "19240bd72a9006ae1bb60e055d5e848dcfb2ed30d7af512e5d1a098fb6d00f70",
+    "offline_verification/readout.json": "e4523fecf111364f22a6e43876d1a9d0b52f86662fb9b3cbd35f79426f5b2f3c",
+    "offline_verification/details.json": "3a05b6bb991ec584008fa2952c357bc59599d1e101f42c81f746fad3752cca58",
+    "offline_verification/attempts/1/receipt.json": "ade8ee04d9d3a7888b2402c914480c89ad8a360cc77fa9f97b131d797eeca941",
+    "offline_verification/1/decisions.json": "9f7c2e339ead007334f7bc2cc0cea411add5024a61db0544228adc91a2950f88",
+    "offline_verification/2/decisions.json": "78da34a0b6ae5a656ddacadd3ea797fe371636a4667cefa3320aa75cbcfde766",
+    "offline_verification/3/decisions.json": "be5774414224d001a141c97d4f5f0a5448d54e374daae7ae94c2df40e254e2de",
+    "experiments/expert_direct33_review.json": "375ca0a39171ed073744b262bd86f9a3c297c07dc35c17c9ff533590efcedd3f",
+    "scripts/expert_direct33.py": "0185d726535f341920e0dd2ca4f7af56d5bdf5e514a8ea6a2274f7322959d38c",
+    "scripts/audit_expert_direct33.py": "0e995a17d6d11239191c4fc9cb958307521df23a56daac1713515dda894ec6b5"
+  }
+}
