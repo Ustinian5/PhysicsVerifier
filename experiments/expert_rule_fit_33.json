@@ -53,6 +53,77 @@
       33
     ]
   },
+  "reuse_audit": {
+    "scope": "按原题和专家规则原文去重。summary 和 rows 仅记两套解题配对。另核对完整参考版的两批检查实投，以及旧小试中同名或近名的材料。范围限本地原件、存档及已核实的周报，未核实仅存服务器的文件。",
+    "solver_pool": {
+      "rules": 148,
+      "sources": 96,
+      "supported_questions": [
+        3,
+        6,
+        7,
+        8,
+        11,
+        12,
+        14,
+        16,
+        17,
+        19,
+        21,
+        22,
+        26,
+        27,
+        29,
+        32
+      ],
+      "distinct_supported_roots": 29,
+      "max_roots_if_one_existing_rule_per_question": 28,
+      "limit": "含可独立使用的局部关系。第 29 题两条原文支持的错因不同，每题只投一条时不能把两条的支持范围相加。未选择新配对。"
+    },
+    "other_checker_trials": {
+      "source": "experiments/expert_application_full_reference_results.json 中的 rules_application 与 final_impact。已按该文件核对候选、选材和两份实投记录的哈希。",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        20,
+        22,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        33
+      ],
+      "subset": [
+        1,
+        2,
+        3,
+        6,
+        20,
+        25,
+        27,
+        28
+      ],
+      "empty_question": 28,
+      "unique_deliveries": 15,
+      "distinct_texts": 13,
+      "distinct_question_rule_pairs_in_four_trials": 56,
+      "overlap": "8 题均沿用 16 题中的同来源、同原文或同空位。两批检查共用的 22 条候选中仅 3 条在 148 条库内。实际投递中第 27 题与解题配对相同，第 2 题的加速度方向检查无法核查电荷代质量或磁通量判断。其余 13 题投的原文不在该库。",
+      "boundary": "另库第 5 题的恒力偏移可提示回弹时漏计重力，仍须单独判断摩擦和脱离条件。第 33 题的径向合力约束未给出两电荷相斥时的单力方向。保留线索，不将另库并入 148 条。"
+    },
+    "historical_materials": {
+      "skill": "33 题的 46 次投递对应 17 条不同的专家 skill 正文。experiments/skill_causality/fit.md 核对的 45 个错因属于这批。该文件卷号从 0 开始。",
+      "ruleexpert": "早期 51 条对应独立蒸馏的专家判据。23 题适用性复核中有 16 题与本批重合，8 题直接、8 题有条件。不能按 treeexpert 计。",
+      "rag": "complete_cohort 的 20 条配对绑定错因与历史来源，未绑定具体规则。可追溯首审，不能视为规则已配好。",
+      "other": "早期解题版缺少完整官方参考材料。experiments/rule_tree_coverage_99.json 中命中本批 20 题的直接关系来自 120B 规则，专家承担复核。"
+    }
+  },
   "source_sha256": {
     "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/append-v1/bundle.json": "f290ad39d8eec8793baafd3730166d224b3831d54c6ed19763aa38d4140aea3e",
     "results/solver_fixed33_1208/audit.json": "32f8e22bd2fd0441d05aef302ccd930778d3ceb18622f280fe9bf91b9d92cfe4",
@@ -61,7 +132,13 @@
     "results/solver_published33_1211/plan.json": "00c4d960e19b289f9b6c95a27c92237238851587ecea3f57e35e2438c85a9b8b",
     "results/solver_paired_candidates_1212/plan.json": "77992227af33691fddee39361632f577ef2186537557137640c9d50319697fdd",
     "results/solver_published33_1211/final_bank.json": "46a9ac1f0bcc7ce3219130f5bcd78ae12bd1055bd0db39d1f21b1067f4babe4d",
-    "results/qwen30b_step_verifier/english_blind_verifier/full_reference_units/construction/inputs.json": "6e01f87d9d9f9bce753a04ed719378876627e3f53e4d3b4a28387663ccf6a6f7"
+    "results/qwen30b_step_verifier/english_blind_verifier/full_reference_units/construction/inputs.json": "6e01f87d9d9f9bce753a04ed719378876627e3f53e4d3b4a28387663ccf6a6f7",
+    "results/qwen30b_step_verifier/english_blind_verifier/gold_principle_trial/applicability_review.json": "25d73bfc8892c02c62557edb147e978eb145f3117a78a780c1b239576af582cf",
+    "results/solver_fixed33_1208/archive/material_audit.json": "130a833839c1b678bf5eea95074835beac786af762243a9ae81543737bc99ac3",
+    "results/qwen30b_step_verifier/english_blind_verifier/single_pass_expert_rag/complete_cohort/pairs.json": "64aee38de7ce2c390fe0eb185ed7232b4bf645777f8387978356c161bf6263e5",
+    "experiments/expert_application_full_reference_results.json": "e23033e913c958549183eb9d7161a9de94f8867f7cbe09fb648cc873b089afde",
+    "experiments/rule_tree_coverage_99.json": "1f23414a224bd42a3535d13bfe0f951db9175381a05046dd317a2a272c5f5ebb",
+    "experiments/skill_causality/fit.md": "a89ee1052d2f9d8a6620c47077bc1595e1edfe2167547aec25bd68afed215c83"
   },
   "rows": [
     {
