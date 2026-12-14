@@ -1,0 +1,1417 @@
+{
+  "date": "2026-12-14",
+  "description": "事后复核旧纯组和本次 33 卷直投。冻结题目、标注与发布诊断不变。原 120B 为逐诊断分会话，Codex 按题分包隐组复核，同卷共用题面和原答。两者均按原行号裁判指令和同一匹配程序计分，无人工金标。",
+  "denominator": "各分组内层 all_published 为全部发布诊断口径，外层为可定位口径。率取 0 至 1，配对差取百分点。配对检验均为探索性，按题族重抽样。",
+  "cohorts": "old99 是原 36.77% 表的 99 题，old33 是这 99 题中 24 题与后补 9 题的旧首检。pure 和 treeexpert 是本次直投的两个组。by_judge 左为原裁，右为复核。by_run 左为旧 33 题，右为本次纯组。不同口径、裁判和批次不可相加。",
+  "same_first_request_and_verified_input": 33,
+  "quotes_changed_in_old33": 11,
+  "message_changes_from_quote_repair": 0,
+  "notes": "本轮两组 77 条诊断和旧 99＋9 题的 77 条诊断是不同材料。旧 99 题中有 41 卷无有效错因，均零发布。原单次引文修正只核对引文，不能排除其对裁判的影响。复核保留原计分与原来失败题。",
+  "hashes": {
+    "script": "99e58c8e590e54536aa69366b45b2e4c2c76ba9102c1356f0cd772efcedbc46a",
+    "old99": "33ef7ac3eafb719088a21ab5e4b6172f1a5fdbcf3198723a88cff3e767e515d0",
+    "extra9": "52d03b46b74491a8f487cf2102ba2c062cb8f25d5d21a381a451d27e3b697e33",
+    "judge": "2237e09282c6d2939fbc5c8d1c502df24ff0ca861b4b5beb22ecf6a60acb040a",
+    "direct33": "752f2a85e50a8726432aa9c5080343a0453140bff68d877ecdf2be937353a39b",
+    "direct33_audit": "e4523fecf111364f22a6e43876d1a9d0b52f86662fb9b3cbd35f79426f5b2f3c",
+    "source": "d8a26fab22c6f759ce758abd6423bc4ce4b7920b578a09bd52bcf04efc0e967b",
+    "result": "9b3ee4418ad12ff6f6e1d05c64ac94ad78dc396a9ed95879454ec844843e500d"
+  },
+  "source": "7212614abc17d79ff3d2cf429d34e38202258cb97f4aa87db5e4098a7a0d2718",
+  "review": "b92d062070f151067f18f67cf6b92321d67bbb2c37a12bc3bd2e568519715599",
+  "scores": {
+    "extra9": {
+      "codex": {
+        "all_published": {
+          "f1": 0.36363636363636365,
+          "precision": 0.5714285714285714,
+          "recall": 0.26666666666666666
+        },
+        "f1": 0.36363636363636365,
+        "failed": 1,
+        "gt": 30,
+        "hits": 8,
+        "locatable": 14,
+        "precision": 0.5714285714285714,
+        "published": 14,
+        "questions": 9,
+        "recall": 0.26666666666666666,
+        "unclear": 0,
+        "unlocatable": 0,
+        "unresolved_overlap": 0
+      },
+      "oss120b": {
+        "all_published": {
+          "f1": 0.4090909090909091,
+          "precision": 0.6428571428571429,
+          "recall": 0.3
+        },
+        "f1": 0.43902439024390244,
+        "failed": 1,
+        "gt": 30,
+        "hits": 9,
+        "locatable": 11,
+        "precision": 0.8181818181818182,
+        "published": 14,
+        "questions": 9,
+        "recall": 0.3,
+        "unclear": 0,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      }
+    },
+    "old33": {
+      "codex": {
+        "all_published": {
+          "f1": 0.25,
+          "precision": 0.39215686274509803,
+          "recall": 0.1834862385321101
+        },
+        "f1": 0.25,
+        "failed": 1,
+        "gt": 109,
+        "hits": 20,
+        "locatable": 51,
+        "precision": 0.39215686274509803,
+        "published": 51,
+        "questions": 33,
+        "recall": 0.1834862385321101,
+        "unclear": 0,
+        "unlocatable": 0,
+        "unresolved_overlap": 1
+      },
+      "oss120b": {
+        "all_published": {
+          "f1": 0.375,
+          "precision": 0.5882352941176471,
+          "recall": 0.27522935779816515
+        },
+        "f1": 0.3821656050955414,
+        "failed": 1,
+        "gt": 109,
+        "hits": 30,
+        "locatable": 48,
+        "precision": 0.625,
+        "published": 51,
+        "questions": 33,
+        "recall": 0.27522935779816515,
+        "unclear": 0,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      }
+    },
+    "old99": {
+      "codex": {
+        "all_published": {
+          "f1": 0.24778761061946902,
+          "precision": 0.4444444444444444,
+          "recall": 0.17177914110429449
+        },
+        "f1": 0.24778761061946902,
+        "failed": 0,
+        "gt": 163,
+        "hits": 28,
+        "locatable": 63,
+        "precision": 0.4444444444444444,
+        "published": 63,
+        "questions": 99,
+        "recall": 0.17177914110429449,
+        "unclear": 0,
+        "unlocatable": 0,
+        "unresolved_overlap": 1
+      },
+      "oss120b": {
+        "all_published": {
+          "f1": 0.36283185840707965,
+          "precision": 0.6507936507936508,
+          "recall": 0.25153374233128833
+        },
+        "f1": 0.36771300448430494,
+        "failed": 0,
+        "gt": 163,
+        "hits": 41,
+        "locatable": 60,
+        "precision": 0.6833333333333333,
+        "published": 63,
+        "questions": 99,
+        "recall": 0.25153374233128833,
+        "unclear": 1,
+        "unlocatable": 3,
+        "unresolved_overlap": 0
+      }
+    },
+    "overlap24": {
+      "codex": {
+        "all_published": {
+          "f1": 0.20689655172413793,
+          "precision": 0.32432432432432434,
+          "recall": 0.1518987341772152
+        },
+        "f1": 0.20689655172413793,
+        "failed": 0,
+        "gt": 79,
+        "hits": 12,
+        "locatable": 37,
+        "precision": 0.32432432432432434,
+        "published": 37,
+        "questions": 24,
+        "recall": 0.1518987341772152,
+        "unclear": 0,
+        "unlocatable": 0,
+        "unresolved_overlap": 1
+      },
+      "oss120b": {
+        "all_published": {
+          "f1": 0.3620689655172414,
+          "precision": 0.5675675675675675,
+          "recall": 0.26582278481012656
+        },
+        "f1": 0.3620689655172414,
+        "failed": 0,
+        "gt": 79,
+        "hits": 21,
+        "locatable": 37,
+        "precision": 0.5675675675675675,
+        "published": 37,
+        "questions": 24,
+        "recall": 0.26582278481012656,
+        "unclear": 0,
+        "unlocatable": 0,
+        "unresolved_overlap": 0
+      }
+    },
+    "pure": {
+      "codex": {
+        "all_published": {
+          "f1": 0.2119205298013245,
+          "precision": 0.38095238095238093,
+          "recall": 0.14678899082568808
+        },
+        "f1": 0.2119205298013245,
+        "failed": 0,
+        "gt": 109,
+        "hits": 16,
+        "locatable": 42,
+        "precision": 0.38095238095238093,
+        "published": 42,
+        "questions": 33,
+        "recall": 0.14678899082568808,
+        "unclear": 0,
+        "unlocatable": 0,
+        "unresolved_overlap": 2
+      },
+      "oss120b": {
+        "all_published": {
+          "f1": 0.31788079470198677,
+          "precision": 0.5714285714285714,
+          "recall": 0.22018348623853212
+        },
+        "f1": 0.3310344827586207,
+        "failed": 0,
+        "gt": 109,
+        "hits": 24,
+        "locatable": 36,
+        "precision": 0.6666666666666666,
+        "published": 42,
+        "questions": 33,
+        "recall": 0.22018348623853212,
+        "unclear": 1,
+        "unlocatable": 6,
+        "unresolved_overlap": 1
+      }
+    },
+    "treeexpert": {
+      "codex": {
+        "all_published": {
+          "f1": 0.18055555555555555,
+          "precision": 0.37142857142857144,
+          "recall": 0.11926605504587157
+        },
+        "f1": 0.18181818181818182,
+        "failed": 0,
+        "gt": 109,
+        "hits": 13,
+        "locatable": 34,
+        "precision": 0.38235294117647056,
+        "published": 35,
+        "questions": 33,
+        "recall": 0.11926605504587157,
+        "unclear": 0,
+        "unlocatable": 1,
+        "unresolved_overlap": 2
+      },
+      "oss120b": {
+        "all_published": {
+          "f1": 0.3055555555555556,
+          "precision": 0.6285714285714286,
+          "recall": 0.2018348623853211
+        },
+        "f1": 0.3188405797101449,
+        "failed": 0,
+        "gt": 109,
+        "hits": 22,
+        "locatable": 29,
+        "precision": 0.7586206896551724,
+        "published": 35,
+        "questions": 33,
+        "recall": 0.2018348623853211,
+        "unclear": 0,
+        "unlocatable": 6,
+        "unresolved_overlap": 0
+      }
+    }
+  },
+  "by_judge": {
+    "extra9": {
+      "common": 7,
+      "left_only": [
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E2",
+        "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11/E3"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -4.54545454545454,
+        "exact_permutation": true,
+        "informative_pairs": 1,
+        "paired_bootstrap_ci95_pp": [
+          -13.953488372093027,
+          0.0
+        ],
+        "paired_two_sided_p": 1.0,
+        "permutation_draws": 2,
+        "seed": 20261126
+      },
+      "right_only": [
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E3"
+      ]
+    },
+    "old33": {
+      "common": 19,
+      "left_only": [
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E2",
+        "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11/E3",
+        "cl_230_153846/E8",
+        "cl_258_182363/E1",
+        "cl_258_182363/E2",
+        "cl_258_182363/E4",
+        "trainphysics_1549/E1",
+        "trainphysics_2286/E2",
+        "trainphysics_2971/E1",
+        "trainphysics_7865/E1",
+        "trainphysics_7865/E7"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -12.5,
+        "exact_permutation": true,
+        "informative_pairs": 7,
+        "paired_bootstrap_ci95_pp": [
+          -20.833333333333332,
+          -4.519561615904172
+        ],
+        "paired_two_sided_p": 0.015625,
+        "permutation_draws": 128,
+        "seed": 20261126
+      },
+      "right_only": [
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E3"
+      ]
+    },
+    "old99": {
+      "common": 28,
+      "left_only": [
+        "cl_163_85856/E1",
+        "cl_230_153846/E8",
+        "cl_258_182363/E1",
+        "cl_258_182363/E2",
+        "cl_258_182363/E4",
+        "trainphysics_1549/E1",
+        "trainphysics_2286/E2",
+        "trainphysics_2971/E1",
+        "trainphysics_4409/E5",
+        "trainphysics_5578/E1",
+        "trainphysics_5578/E2",
+        "trainphysics_7865/E1",
+        "trainphysics_7865/E7"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -11.504424778761063,
+        "exact_permutation": true,
+        "informative_pairs": 9,
+        "paired_bootstrap_ci95_pp": [
+          -18.7266543910413,
+          -5.0
+        ],
+        "paired_two_sided_p": 0.00390625,
+        "permutation_draws": 512,
+        "seed": 20261126
+      },
+      "right_only": []
+    },
+    "overlap24": {
+      "common": 12,
+      "left_only": [
+        "cl_230_153846/E8",
+        "cl_258_182363/E1",
+        "cl_258_182363/E2",
+        "cl_258_182363/E4",
+        "trainphysics_1549/E1",
+        "trainphysics_2286/E2",
+        "trainphysics_2971/E1",
+        "trainphysics_7865/E1",
+        "trainphysics_7865/E7"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -15.517241379310342,
+        "exact_permutation": true,
+        "informative_pairs": 6,
+        "paired_bootstrap_ci95_pp": [
+          -25.5327147656375,
+          -5.127118644067808
+        ],
+        "paired_two_sided_p": 0.03125,
+        "permutation_draws": 64,
+        "seed": 20261126
+      },
+      "right_only": []
+    },
+    "pure": {
+      "common": 16,
+      "left_only": [
+        "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f/E2",
+        "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11/E3",
+        "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174/E5",
+        "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a/E2",
+        "cl_163_85244/E2",
+        "cl_258_182363/E2",
+        "cl_258_182363/E4",
+        "trainphysics_2286/E2"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -10.596026490066222,
+        "exact_permutation": true,
+        "informative_pairs": 7,
+        "paired_bootstrap_ci95_pp": [
+          -17.61006289308176,
+          -4.165948275862077
+        ],
+        "paired_two_sided_p": 0.015625,
+        "permutation_draws": 128,
+        "seed": 20261126
+      },
+      "right_only": []
+    },
+    "treeexpert": {
+      "common": 13,
+      "left_only": [
+        "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11/E1",
+        "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174/E5",
+        "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174/E7",
+        "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a/E2",
+        "cl_175_98235/E3",
+        "cl_258_182363/E2",
+        "cl_258_182363/E4",
+        "trainphysics_2286/E2",
+        "trainphysics_2286/E4"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -12.5,
+        "exact_permutation": true,
+        "informative_pairs": 6,
+        "paired_bootstrap_ci95_pp": [
+          -20.54794520547945,
+          -4.34782608695652
+        ],
+        "paired_two_sided_p": 0.03125,
+        "permutation_draws": 64,
+        "seed": 20261126
+      },
+      "right_only": []
+    }
+  },
+  "by_run": {
+    "codex": {
+      "common": 13,
+      "left_only": [
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E5",
+        "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174/E7",
+        "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a/E2",
+        "cl_127_48223/E1",
+        "cl_163_85244/E2",
+        "cl_175_98235/E1",
+        "cl_175_98235/E3"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -3.807947019867548,
+        "exact_permutation": true,
+        "informative_pairs": 17,
+        "paired_bootstrap_ci95_pp": [
+          -11.486616510479559,
+          4.277735023929646
+        ],
+        "paired_two_sided_p": 0.39697265625,
+        "permutation_draws": 131072,
+        "seed": 20261126
+      },
+      "right_only": [
+        "cl_116_37539/E1",
+        "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe/E1",
+        "trainphysics_2971/E1"
+      ]
+    },
+    "oss120b": {
+      "common": 19,
+      "left_only": [
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E2",
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E5",
+        "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174/E7",
+        "cl_127_48223/E1",
+        "cl_175_98235/E1",
+        "cl_175_98235/E3",
+        "cl_230_153846/E8",
+        "cl_258_182363/E1",
+        "trainphysics_1549/E1",
+        "trainphysics_7865/E1",
+        "trainphysics_7865/E7"
+      ],
+      "paired_all_published": {
+        "bootstrap_draws": 10000,
+        "delta_f1_pp": -5.711920529801326,
+        "exact_permutation": true,
+        "informative_pairs": 15,
+        "paired_bootstrap_ci95_pp": [
+          -12.76550403838674,
+          2.4455889530068307
+        ],
+        "paired_two_sided_p": 0.20538330078125,
+        "permutation_draws": 32768,
+        "seed": 20261126
+      },
+      "right_only": [
+        "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f/E2",
+        "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9/E3",
+        "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174/E5",
+        "cl_116_37539/E1",
+        "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe/E1"
+      ]
+    }
+  },
+  "credited_only_by_120b": [
+    {
+      "cohort": "old99",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E1",
+      "key": "6392be920fd26483e23c28f859daa26a44ddf2539cc73c71c453e9e0d4a34609",
+      "review": "other_claim",
+      "why": "质疑往返时间，未指出墙距的测量起点应在物块移动前。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E2",
+      "key": "927b213cd42bd690dde4f0e8cc4f8cb7b90ec52ec40e41708feffe128447c8e9",
+      "review": "other_claim",
+      "why": "质疑 Q 的位置，遗漏共同振动期间不能使用单块周期。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E4",
+      "key": "e1c4b74d26c754b7a4356e6890f9ae0134858735b422436689fad406cca65aa2",
+      "review": "other_claim",
+      "why": "称最终数值是猜测，未说明 1 cm 与位移和往返条件冲突。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "cl_230_153846",
+      "i_in_33": 12,
+      "root": "E8",
+      "key": "6044f26f3f5a0b0787fce76c3c367bc609b4f6b0f4b4f9284a2e33e1f523ef09",
+      "review": "same_root",
+      "why": "两个判断都认可初始法向力的符号问题。复核只归入已命中的 E3，不再额外认作后续加速度项的符号错误 E8。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "cl_163_85856",
+      "i_in_33": null,
+      "root": "E1",
+      "key": "598f45e22ae6e5c14e70de4ad01832ce7776c877d28676c7156e226a539e4081",
+      "review": "other_claim",
+      "why": "否定正确的整体阻力平衡，未指出从合力换算局部面力时忽略了方向。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_2971",
+      "i_in_33": 14,
+      "root": "E1",
+      "key": "6934d2237df5b8da5836d259207fef5d22350f5d286e22fe63d8083daa48e70e",
+      "review": "opposite_claim",
+      "why": "提到球有半径，却仍按整周期后回到原点相撞，实际会提前接触。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_4409",
+      "i_in_33": null,
+      "root": "E5",
+      "key": "4f2b38ca6e3fc227320092168975a9b9a4e7aeb4e6766d0662e6787009a8f333",
+      "review": "other_claim",
+      "why": "质疑系数 3/2，未指出取潮汐势差的两端选择错误。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_1549",
+      "i_in_33": 32,
+      "root": "E1",
+      "key": "de90eabd25a5d24c3e0b14e5551839a9b794941af4cfc286c13bab09e2b2701d",
+      "review": "other_claim",
+      "why": "要求检查运动约束，未分析绳张力对每个球的功和总功如何抵消。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_7865",
+      "i_in_33": 29,
+      "root": "E1",
+      "key": "f75a6e70fd0aca6c68fdffed974f6694ca873f487343ea79ddcebd13a4468358",
+      "review": "other_claim",
+      "why": "提议让球彼此分离，遗漏三球保持接触时仍可倾斜的自由度。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_7865",
+      "i_in_33": 29,
+      "root": "E7",
+      "key": "35c35fb1f20bcfc4cc85edcf55ac302cafc820cfd600d8e39b3ac97a41c68104",
+      "review": "other_claim",
+      "why": "质疑没有检查摩擦限值，漏掉把最高位置直接等同于达到静摩擦上限的问题。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_2286",
+      "i_in_33": 30,
+      "root": "E2",
+      "key": "34722491da218aa31c8d964a8d8f398ddc5328e5a27c1137d946bed76cd032e4",
+      "review": "other_claim",
+      "why": "指责学生未检查椭圆轨迹，学生实际已检查振幅。错误在积分多除一次角频率。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_5578",
+      "i_in_33": null,
+      "root": "E1",
+      "key": "64dd839a7fc3ae015f0ed0c67220fc3c722043fc59cc7d880c7048726e3acbf8",
+      "review": "other_claim",
+      "why": "用逐渐沉积电荷的自能解释有限点电荷靠近导体时的极化问题，物理过程不同。"
+    },
+    {
+      "cohort": "old99",
+      "paper": "trainphysics_5578",
+      "i_in_33": null,
+      "root": "E2",
+      "key": "739171ae032fc115bcbb9c15ab6cd0ed8625aef9e2f6c0bd822eea113f1f4269",
+      "review": "other_claim",
+      "why": "比较不同分割方式，错因是同一组固定电荷增量调换顺序是否改变总功。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f",
+      "i_in_33": 3,
+      "root": "E2",
+      "key": "fd1baa0ee443acb88fd5e2639f649803f7738d4e6a9fc501eb1e1c336643fa16",
+      "review": "other_claim",
+      "why": "改对滑动速率的衰减系数，但把原因笼统归为符号错误，没有指出角加速度的分量代入错误。若只看数值会有争议。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "i_in_33": 4,
+      "root": "E3",
+      "key": "249b4d3417e74a8a0efd192a44764357100e70f040908ed453345329a32790e3",
+      "review": "other_claim",
+      "why": "质疑能量可趋于零，却没有指出为何把相对速度换成 2R/Δt 缺少运动学依据。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "i_in_33": 7,
+      "root": "E2",
+      "key": "26faea1f25a0a61ac3cc6ee8f229ec4f730058865e7cf081189713538e8a1474",
+      "review": "opposite_claim",
+      "why": "末式分母改对，给出的法向力增减方向却仍与已选的沿坡方向矛盾。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "i_in_33": 9,
+      "root": "E5",
+      "key": "51e1d76d2991ec1c37b5bc458164d915ca0786d1de97bbe5b4ee8c774717ea75",
+      "review": "other_claim",
+      "why": "批评轴向电流假设下的转矩矛盾，标注针对随后改用径向电流后的受力方向。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "cl_163_85244",
+      "i_in_33": 20,
+      "root": "E2",
+      "key": "62e47d8118fdc72fa208d86517b26c4e57fd4c7e0ce65901c691c70fac3c0073",
+      "review": "opposite_claim",
+      "why": "找到了球体积的一阶系数错误，却把系数从 2/3 调低到 1/2。按赤道截面积应调高到 1。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E2",
+      "key": "ad49c89c7e30770bf340aa7d674a0a1d5051e71a62d71f892becfe2274b3a065",
+      "review": "other_claim",
+      "why": "质疑相遇时 Q 是否到位，漏掉了分离前两块共同运动时用错周期的问题。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E4",
+      "key": "835d3ae5305ce10e2cc3aafb058f3923865e1c5ef919dbb82d4616b1f29f3a6d",
+      "review": "other_claim",
+      "why": "只指出末尾数值缺推导，没有指出 1 cm 与原位移和往返条件不相容。"
+    },
+    {
+      "cohort": "pure",
+      "paper": "trainphysics_2286",
+      "i_in_33": 30,
+      "root": "E2",
+      "key": "d4e3cb5e8e6e3d1aa5ad83b60f90110d2451651502d464049f038b6b2f0b9cde",
+      "review": "other_claim",
+      "why": "提到积分和初速不一致，却说漂移项不存在。正确积分后仍有线性项，错在多除了一次角频率。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "i_in_33": 4,
+      "root": "E1",
+      "key": "e3554e88fd96c01f5df68be40e3411612dec1ec420d60366cdb80bf002798276",
+      "review": "other_claim",
+      "why": "只说位移要求有限能量，没有核对竖直起跳动能和飞行时间的关系。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "i_in_33": 7,
+      "root": "E2",
+      "key": "6d5227fe2a37c9684930a91863749b17477d898b5d98cf940d08114c81d4d5c5",
+      "review": "other_claim",
+      "why": "识别到惯性力投影问题，但把两个分量一起反向，仍不能同时成立。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "i_in_33": 9,
+      "root": "E5",
+      "key": "80c4b5f603e0b45a29df40d3be17cb4bd93bb9e6324abf16f8a843792a9c18a7",
+      "review": "other_claim",
+      "why": "质疑轴向电流假设下的转矩，没有纠正径向电流下的力方向。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "i_in_33": 9,
+      "root": "E7",
+      "key": "d04366c463141aafa90c54a7f2461c4e308c5aeee412f191ae969b41c618a557",
+      "review": "other_claim",
+      "why": "质疑猜式和变量，未指出候选表达式的量纲错误。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "cl_175_98235",
+      "i_in_33": 21,
+      "root": "E3",
+      "key": "5ad5bdab3aa4d9bde95ad7be4eab5ecfe9739fb93bce98720f0d92633ecc3cdd",
+      "review": "other_claim",
+      "why": "知道导线总电荷不应改变，却指责正确的线密度，漏掉了积分要用收缩后的长度。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E2",
+      "key": "a84ccbddb92ddb454cc10012e43671c02eac060969e239993811ef5620d03bd3",
+      "review": "other_claim",
+      "why": "质疑漏算 Q 回程，原答后文已处理。相遇时间错误源自共同运动阶段的周期。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "cl_258_182363",
+      "i_in_33": 23,
+      "root": "E4",
+      "key": "a8a221b17b28f4d7e44115cde7f95e12a18b035f9355ccd7b240112011d3822d",
+      "review": "other_claim",
+      "why": "把正确的 14π/13 数值近似说成算错，没有指出初始压缩量与行程的约束。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "trainphysics_2286",
+      "i_in_33": 30,
+      "root": "E2",
+      "key": "1526ad33ad4941b129ce84b67189453016015da00d155f35da7f0aeb1d243c75",
+      "review": "other_claim",
+      "why": "只比较两个初速，没指出第二次积分时多除了一次角频率。"
+    },
+    {
+      "cohort": "treeexpert",
+      "paper": "trainphysics_2286",
+      "i_in_33": 30,
+      "root": "E4",
+      "key": "0161f8f9b793661c161c49b46acf332ba181fd516624b6894290d1917b5fe200",
+      "review": "opposite_claim",
+      "why": "认同学生的非零转矩，进而否定匀速转动。按圆周解的瞬时速度代入，转矩应为零。"
+    }
+  ],
+  "old_review_parts": [
+    {
+      "43c27e215f": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E7"
+        ],
+        "start_line": 706,
+        "end_line": 706,
+        "rationale": "The diagnosis identifies the dimensional term added to unity in the final square root."
+      },
+      "856f7b1d67": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 71,
+        "end_line": 74,
+        "rationale": "The objection concerns the rod geometry assumed in the motional emf formula. No reference error concerns that choice of length or orientation."
+      },
+      "9207a4422f": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 565,
+        "end_line": 639,
+        "rationale": "The diagnosis compares zero force for axial current with possible torque after the switch to radial current. It misses the incorrect axial direction assigned to the latter force."
+      },
+      "9d74a25cf1": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 147,
+        "end_line": 147,
+        "rationale": "The diagnosis disputes the rod geometry. The reference force errors concern cross products for specified directions."
+      },
+      "f88d5426aa": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E4"
+        ],
+        "start_line": 501,
+        "end_line": 501,
+        "rationale": "It identifies the inference from zero resistance to constant current that forces zero rotation. The student later rejects that inference."
+      },
+      "153a4c736b": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 66,
+        "end_line": 66,
+        "rationale": "It correctly reverses the positive sign of the velocity cross electric field term for a moving monopole."
+      },
+      "625b5d9aeb": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 789,
+        "end_line": 789,
+        "rationale": "The student immediately rejects the endpoint arithmetic mean. This differs from denying that the volume average equals the final pressure."
+      },
+      "6f40607ee1": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 897,
+        "end_line": 897,
+        "rationale": "It flags the final choice of one half despite the earlier calculation giving about 0.715."
+      },
+      "b6d7402b15": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 357,
+        "end_line": 365,
+        "rationale": "The student reconsiders the substitution of positive gamma in the integral. The diagnosis misses the reversed electric force sign in the equilibrium equation."
+      },
+      "dacb7c2db0": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 611,
+        "end_line": 611,
+        "rationale": "It correctly removes the extra factor of two in the area of a spherical slice."
+      },
+      "8dabef0a89": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 436,
+        "end_line": 436,
+        "rationale": "It corrects the collection factor from 5.85 times 10^-17 to 5.85 times 10^-18."
+      },
+      "598f45e22a": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 25,
+        "end_line": 25,
+        "rationale": "The diagnosis rejects the valid resultant drag balance by adding surface tension. E1 retains that balance and corrects the conversion from resultant drag to local force per area."
+      },
+      "87ce2e1953": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 557,
+        "end_line": 557,
+        "rationale": "It identifies the earlier first crossing for nonzero launch speed and corrects the claim of a speed-independent half-period transit."
+      }
+    },
+    {
+      "cfbe3412c4": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 46,
+        "end_line": 46,
+        "rationale": "It cancels the spurious inverse frequency in the bandwidth. Its proposed variance still uses peak times FWHM."
+      },
+      "e3e722d196": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 307,
+        "end_line": 307,
+        "rationale": "It challenges counting the release time t1 as an exceptional collision interval. Every collision pair is separated by 2t1."
+      },
+      "d4a105ae4e": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 232,
+        "end_line": 234,
+        "rationale": "It objects to M in the final formulas without identifying the omitted gravitational focusing in the encounter cross-section."
+      },
+      "34722491da": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": null,
+        "end_line": null,
+        "rationale": "The student explicitly checks the unequal amplitudes and rejects circularity after drift cancellation. The alleged guarantee is absent."
+      },
+      "9f06225b5e": {
+        "disposition": "opposite_claim",
+        "root_ids": [
+          "E4"
+        ],
+        "start_line": 738,
+        "end_line": 738,
+        "rationale": "The diagnosis insists that torque must change the angular speed. The circular solution has tangential velocity and zero torque."
+      },
+      "affd9b06ea": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 646,
+        "end_line": 646,
+        "rationale": "It flags inconsistent speeds without locating the extra inverse frequency in the integration or the reversed Lorentz force."
+      },
+      "b7fdc0bb76": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E5"
+        ],
+        "start_line": 254,
+        "end_line": 254,
+        "rationale": "It identifies the unjustified removal of the normal field from the integral because the monopole distance varies across the disk."
+      },
+      "03ae2d41a1": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E6"
+        ],
+        "start_line": 747,
+        "end_line": 747,
+        "rationale": "It identifies the boxed speed as a fixed-surface particle result that disregards hemisphere motion and ball rotation."
+      },
+      "21fe1446b2": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 303,
+        "end_line": 305,
+        "rationale": "It challenges energy conservation because the assumed absence of slipping was never verified and sliding dissipates energy."
+      },
+      "6044f26f3f": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 580,
+        "end_line": 581,
+        "rationale": "It traces the negative centripetal term to the sign error in the initial normal-force balance. Gravity supplies inward acceleration at release."
+      },
+      "84ec1bd517": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 99,
+        "end_line": 99,
+        "rationale": "It calls for checking whether static friction can sustain the assumed rolling constraint."
+      },
+      "a521ce6e4e": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 560,
+        "end_line": 561,
+        "rationale": "It identifies the reversed gravitational contribution in the initial inward force balance. The later acceleration projection is a separate issue."
+      }
+    },
+    {
+      "6392be920f": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 580,
+        "end_line": 580,
+        "rationale": "The diagnosis alleges inconsistent travel times but never identifies that L was measured before the blocks were moved. Uniform motion and elastic reversal are valid."
+      },
+      "796a1654bf": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 102,
+        "end_line": 102,
+        "rationale": "The student corrects the contact force at line 453 and still obtains separation at equilibrium. The reference timing error concerns when that crossing occurs."
+      },
+      "927b213cd4": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 753,
+        "end_line": 753,
+        "rationale": "It challenges 5T/4 by questioning Q's motion and the meeting position. It misses the use of P's free period for the initial joint motion. A full cycle does return P to zero."
+      },
+      "a0050039bc": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 130,
+        "end_line": 130,
+        "rationale": "The student corrects the free amplitude and phase at line 519. The diagnosis does not identify the later reuse of the wrong collision time."
+      },
+      "e1c4b74d26": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 819,
+        "end_line": 821,
+        "rationale": "It objects to unsupported guesses without identifying why 1 cm is incompatible with Q's round trip and the initial displacement."
+      },
+      "c8c01819e6": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 83,
+        "end_line": 83,
+        "rationale": "For the assumed downhill projection, the horizontal fictitious force reduces the normal reaction. The diagnosis corrects that sign."
+      },
+      "3d895452f6": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 50,
+        "end_line": 50,
+        "rationale": "The diagnosis reverses both rotational terms to give the correct velocity at the contact point. It does not address the later component substitution."
+      },
+      "5e96ddb3bb": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 517,
+        "end_line": 517,
+        "rationale": "It objects to neglecting solar gravity during local escape. The reference accepts that approximation and challenges the velocity assigned at launch."
+      },
+      "2d655cd446": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3",
+          "E5"
+        ],
+        "start_line": 217,
+        "end_line": 217,
+        "rationale": "It restores the missing inverse speed in the phase and removes the spurious refractive index dependence at fixed vacuum wavelength."
+      },
+      "c08b6c685d": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3",
+          "E5"
+        ],
+        "start_line": 81,
+        "end_line": 81,
+        "rationale": "The diagnosis restores the inverse speed squared in the delay and removes the refractive index. It does not challenge the order of subtraction."
+      },
+      "1301e3ccc6": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 47,
+        "end_line": 47,
+        "rationale": "It correctly replaces the presumed longitudinal clamps with stress-free ends after release, despite the unchanged period."
+      },
+      "886ca000d6": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 664,
+        "end_line": 664,
+        "rationale": "It rejects a compulsory stop at the center because static friction can hold the plate at an offset turning point."
+      },
+      "de40c56ef8": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 530,
+        "end_line": 530,
+        "rationale": "It disputes the number of cycles, which the student revisits at line 616. It misses why static friction permits an off-center stop even after many cycles."
+      }
+    },
+    {
+      "2a3e11de89": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 127,
+        "end_line": 128,
+        "rationale": "The two vectors have opposite normal signs despite upward transit. Both normal components must be positive."
+      },
+      "442bf7d969": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 226,
+        "end_line": 226,
+        "rationale": "The diagnosis replaces the student's nonrelativistic energy difference with the relativistic one required at these momenta."
+      },
+      "81043e8bda": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 369,
+        "end_line": 369,
+        "rationale": "Despite acknowledging variation, the student substitutes the first pair for an arbitrary pair. The diagnosis rejects that substitution but retains the crossing-count error."
+      },
+      "6934d2237d": {
+        "disposition": "opposite_claim",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 422,
+        "end_line": 422,
+        "rationale": "The student later includes repeated impacts at the origin. The diagnosis endorses that full-period return, whereas finite radii cause earlier contact."
+      },
+      "1cb6bf2dde": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 299,
+        "end_line": 299,
+        "rationale": "The horizontal wire dipole integral uses the full length L where the contracted length L/gamma is required."
+      },
+      "3e81a12989": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 323,
+        "end_line": 324,
+        "rationale": "It identifies the erroneous division by the ball's Lorentz factor and the missing simultaneity correction. Its replacement formula is inaccurate for loop-frame u."
+      },
+      "7f7f3f16a6": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 82,
+        "end_line": 82,
+        "rationale": "The student explicitly allows a boost to change the complete system's zero total charge. The diagnosis correctly invokes charge invariance."
+      },
+      "99731941e6": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 492,
+        "end_line": 492,
+        "rationale": "It objects to accepting an approximation. It identifies neither the missing speed normalization in the radicals nor the missing absolute value of q."
+      },
+      "9a66ffba69": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 131,
+        "end_line": 131,
+        "rationale": "The diagnosis traces the spurious wire charge to multiplying the boosted density by L instead of L/gamma."
+      },
+      "aa07ed956c": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 303,
+        "end_line": 305,
+        "rationale": "It calls for contracted horizontal lengths in the wire dipole calculation. The uncontracted terms cancel despite this geometry error."
+      },
+      "8343db356a": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 19,
+        "end_line": 19,
+        "rationale": "It correctly identifies the return current as opposite. Its further claim that opposite currents produce opposing fields between the wires is wrong."
+      },
+      "8b9b09d559": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 517,
+        "end_line": 520,
+        "rationale": "It correctly rejects the centered-charge substitution and restores dependence on L. Its divergence example repeats the student's separate error."
+      },
+      "b11c48cf8b": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E5"
+        ],
+        "start_line": 622,
+        "end_line": 624,
+        "rationale": "It rejects the final Qr/R transfer and requires an L-dependent charge fixed by equal shell potentials."
+      }
+    },
+    {
+      "9067b7f9b6": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 522,
+        "end_line": 522,
+        "rationale": "The diagnosis rejects the constant transverse speed used in the final calculation because friction opposes both components of slip."
+      },
+      "a7bad6c7e2": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 39,
+        "end_line": 39,
+        "rationale": "It corrects the exponent in Earth's angular speed from −6 to −5, increasing the endpoint speed difference tenfold."
+      },
+      "35c35fb1f2": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 684,
+        "end_line": 686,
+        "rationale": "The diagnosis alleges an unchecked friction bound. The student tests a particular force choice. The diagnosis misses the torque, saturation and perturbation errors."
+      },
+      "7f8231537c": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 498,
+        "end_line": 498,
+        "rationale": "It disputes the direction of intermarble friction. The reference component error concerns friction at the bowl."
+      },
+      "f75a6e70fd": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 146,
+        "end_line": 146,
+        "rationale": "The diagnosis proposes separating the marbles. The reference allows the triangle to tilt while preserving all three contacts, a freedom the diagnosis misses."
+      },
+      "548f7c497c": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E3"
+        ],
+        "start_line": 863,
+        "end_line": 869,
+        "rationale": "It identifies the unsupported guess of 1/25 after the attempted check fails and calls for deriving the difference from the lens equations."
+      },
+      "5de36e4255": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 713,
+        "end_line": 715,
+        "rationale": "It disputes the two-inversion argument for the lens types. The student also considers diverging lenses earlier."
+      },
+      "63b25bb15e": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 843,
+        "end_line": 847,
+        "rationale": "The two image distances come from separate object distances of 20 and 21 cm. The diagnosis addresses neither the lens swap nor the claim of zero total magnification."
+      },
+      "96f73e4acf": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 30,
+        "end_line": 30,
+        "rationale": "It distinguishes equal final contact velocities from unchanged velocities and allows the tangential impulse needed to remove slip."
+      },
+      "527f157379": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E2"
+        ],
+        "start_line": 187,
+        "end_line": 187,
+        "rationale": "It replaces the erroneous two-thirds volume factor with the central cross-sectional area times the displacement."
+      },
+      "18f7dc1827": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 147,
+        "end_line": 151,
+        "rationale": "It identifies the full area treated as a constant and replaces it with the decreasing overlap w(L−x)."
+      }
+    },
+    {
+      "417f24ed39": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 83,
+        "end_line": 83,
+        "rationale": "The diagnosis attacks a factor of one half in an early formula lacking g. E11 concerns an extra power of Earth radius in a later pair of formulas that both include g."
+      },
+      "4f2b38ca6e": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 267,
+        "end_line": 267,
+        "rationale": "The diagnosis rejects the factor 3/2 itself. It identifies neither the choice of tidal endpoints nor the extra radius in the alternative height formula."
+      },
+      "64dd839a7f": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 38,
+        "end_line": 38,
+        "rationale": "Integrating the self-energy of charge deposited on the sphere addresses a different process from polarization by an approaching point charge in E1."
+      },
+      "739171ae03": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 129,
+        "end_line": 129,
+        "rationale": "The diagnosis compares different partitions and invokes missing self-energy. E2 concerns permuting fixed increments, and E1 concerns polarization during approach."
+      },
+      "3dbcea1b33": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 265,
+        "end_line": 265,
+        "rationale": "The diagnosis replaces charge with mass in the Euler force and restores the missing mass-to-charge ratio in the field."
+      },
+      "7df3f03b8f": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 757,
+        "end_line": 757,
+        "rationale": "The diagnosis asks how to determine energy from R. It misses the vertical launch energy and the flight-time constraint that supply a lower bound."
+      },
+      "9c6daf3ff3": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 601,
+        "end_line": 604,
+        "rationale": "The proposed bound relies on leg extension. It neither ties flight time to upward speed nor challenges the identification of the push distance with R."
+      },
+      "d1c3dcf521": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 735,
+        "end_line": 735,
+        "rationale": "The diagnosis disputes the zero result using reduced mass and displacement, both already considered. It misses the energy cost of staying airborne."
+      },
+      "037aa6b07d": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 58,
+        "end_line": 58,
+        "rationale": "The diagnosis rejects the assumed upper-gas expansion and keeps its volume and pressure fixed until lift-off."
+      },
+      "3776f920e3": {
+        "disposition": "same_root",
+        "root_ids": [
+          "E1"
+        ],
+        "start_line": 25,
+        "end_line": 25,
+        "rationale": "Despite misstating the direction of change, the diagnosis identifies the erroneous fixed total volume and correctly holds the upper volume constant until lift-off."
+      },
+      "05753c35da": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 505,
+        "end_line": 505,
+        "rationale": "The diagnosis challenges uniform center-of-mass acceleration over the traversal. It makes no claim about work by tension."
+      },
+      "505d4dda20": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 64,
+        "end_line": 64,
+        "rationale": "The disputed quantity is the electric force at the field boundary. E1 concerns individual tension powers."
+      },
+      "5078625c54": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 842,
+        "end_line": 842,
+        "rationale": "The diagnosis concerns the physical parameters retained in the final time formula, independent of the tension-work argument."
+      },
+      "d11f58deb0": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 311,
+        "end_line": 311,
+        "rationale": "The diagnosis concerns dropping the initial velocity term in the displacement estimate. It does not address the power of tension."
+      },
+      "de90eabd25": {
+        "disposition": "other_claim",
+        "root_ids": [],
+        "start_line": 153,
+        "end_line": 153,
+        "rationale": "The diagnosis requests a check of vertical motion throughout the trajectory. It never challenges individual perpendicularity or explains cancellation of tension powers."
+      }
+    }
+  ]
+}

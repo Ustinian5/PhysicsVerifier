@@ -5,6 +5,7 @@
 | 问题 | 结果与依据 |
 |---|---|
 | 完整参考三库是否提高 120B 首检 | [99 题步骤](aligned_step_checker_result.json) · [467 份终答](aligned_final_checker_result.json) · [人工选材、BM25F、双读者](aligned_checker_derivatives.json) |
+| 旧 99 题与固定 33 题为何分数不同 | [裁判与分母](../docs/效果测评.md#纯组首检的裁判复核) · [同卷分歧与复核记录](direct_judge_comparison.json) · [原件复算](../scripts/replay_direct_judges.py) |
 | 120B 规则树中的判据是否送到检查器 | [99 题逐错因覆盖审查](rule_tree_coverage_99.json) · [按原命中复算](../scripts/summarize_rule_tree_coverage.py) · [判据与限制](../docs/项目进展.md#规则树能帮到哪些错因) |
 | 更换检查器后，历史经验是否有用 | [Gemini 首检直投 120B 库 20 题](gemini_direct20_result.json) · [五模型两轮及两模型同卷六轮](cross_model_checker_results.json) · [同卷复算](../scripts/replay_matched_local_checkers.py) |
 | 专家材料能否帮助核查具体错步 | [33 题直投首检与独立复核](expert_direct33_results.json) · [逐条选材](expert_direct33_review.json) · [33 题解题配对与原答错因](expert_rule_fit_33.json) · [完整参考规则](expert_application_full_reference_results.json) · [原句对照](skill_causality/mechanism.md) · [量纲](dimension_execution/README.md) · [无材料多轮覆盖](pure_union/README.md) |

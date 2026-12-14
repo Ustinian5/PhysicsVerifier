@@ -8,6 +8,7 @@ from rule_framework.verified_resume import atomic, read
 from scripts import audit_expert_direct33 as audit
 from scripts import expert_direct33 as direct
 from scripts import queue_expert_direct33 as queue
+from scripts import replay_direct_judges as replay
 
 
 def packet(n):
@@ -74,6 +75,17 @@ def test_blind_audit_requires_exact_coverage():
             audit.combine(bad, {x, y})
     with pytest.raises(ValueError):
         audit.combine([a], {x, x[:10] + "c" * 54})
+
+
+def test_judge_gap_fixes_publication_denominator_and_counts_distinct_roots():
+    left = dict(id="a", gt=2, published=3, locatable=2, hits=2,
+                matches=[dict(root_id="a/E1"), dict(root_id="a/E2")])
+    right = dict(left, locatable=3, hits=1, matches=[dict(root_id="a/E2")])
+    result = replay.compare([left], [right])
+    assert result["common"] == 1 and result["left_only"] == ["a/E1"] and not result["right_only"]
+    assert result["paired_all_published"]["delta_f1_pp"] == pytest.approx(-40)
+    with pytest.raises(ValueError):
+        replay.compare([left], [dict(right, gt=3)])
 
 
 def test_queue_skips_busy_card_and_occupied_port(tmp_path, monkeypatch):
