@@ -13,7 +13,7 @@
 
 Gemini 直投的[输入和生成](../scripts/gemini_direct20.py)与[盲裁和计分](../scripts/score_gemini_direct20.py)依赖 node14 冻结的 `knowledge_use_20261212` 和 `matched_materials_20261208` 运行环境。原始记录在 `english_blind_verifier/gemini_direct20_20261213`。保留查询历史的 B1 组另列，仅供比较。
 
-33 题的[检查指导设计](../scripts/expert_guidance33.py)尚未实测。沿用[纯组 P 和原规则 R](../scripts/expert_direct33.py)的单次首检提示，L 在一条规则后标出原句，G 再附具体核验动作。主看 G 相对 P 的整卷步骤 F1，再与 R、L 比较。写验法时隐藏原答，定位时隐藏验法。每卷按最早合格原句、原规则顺序取一处，无合格位置沿用 R。[离线测试](../tests/test_expert_guidance33.py)只使用虚构输入。
+[33 题单次首检四组结果](expert_guidance33_results.json)复用上方纯组 P、原规则 R 和两套原裁决。L 在原规则后标出一句原文，G 再给出验法。无匹配卷沿用 R。四组同卷，不按独立批次相加。[角色与输入](../scripts/expert_guidance33.py) · [盲化分包](../scripts/prepare_guidance33.py) · [执行](../scripts/run_guidance33.py) · [Codex 盲裁](../scripts/audit_guidance33.py) · [复算与共同成功卷](../scripts/report_guidance33.py)
 
 ## 归档
 

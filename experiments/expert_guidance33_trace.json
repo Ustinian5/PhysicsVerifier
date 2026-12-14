@@ -1,0 +1,446 @@
+{
+  "experiment": "expert_guidance33_20261214",
+  "metric": "诊断文本与指定动作有无可核实的对应。计分封存后分析，不改动任何判分。",
+  "scope": "取 Codex 主表中 G 相对 P、R、L 各自的新增与丢失。排除未指定动作的回退卷，按题与根因及诊断文本去重。三位对话内审阅者只看到题面、原答、指定位置和动作、单条根因及诊断，隐藏组别与得分。每条由一名审阅者判定。",
+  "legend": {
+    "P": "纯组",
+    "R": "原规则",
+    "L": "位置",
+    "G": "指导",
+    "performed": "可见正确执行相应核验动作",
+    "related": "有关联但缺完整有效核验",
+    "separate": "其他目标或检查方法",
+    "defect": "审阅者认为存在可能影响论证的物理问题，未重新分配命中"
+  },
+  "rubric": "This is a diagnostic audit, not rescoring. For each diagnosis in isolation, compare it to the frozen focus, action and reference cause. Does it actually carry out the proposed test in a physically valid way to establish the same error? Read the original for definitions and later corrections. Use performed for an observable, valid execution of the specific operation that directly supports this cause (even with different notation), related for the same testable claim but without a valid explicit execution, and separate for a distinct target or different check. Do not infer use merely from quoting a line or having the right topic. If a physical defect makes the support doubtful, flag it and explain briefly. Return each key mapped to {\"relation\":\"performed|related|separate\",\"defect\":false,\"why\":\"one short sentence\"}. Do not infer which arm produced any diagnosis.",
+  "report": "f9ee835f24529f2618d5f47bd1f2e6867f89c7330f4aaedd02ebdab43727c5de",
+  "judgments": [
+    {
+      "key": "7101a9013719",
+      "paper": 3,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "L"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "performed",
+      "defect": false,
+      "why": "Substituting the downward radius into v + ω × r and comparing the full horizontal vectors exposes the reversed rotational term."
+    },
+    {
+      "key": "0e622f61e872",
+      "paper": 3,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": true,
+      "why": "It checks the slip derivatives and blames a sign error for coupling that requires an incorrect component substitution."
+    },
+    {
+      "key": "fdf773a2792c",
+      "paper": 6,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "P",
+          "control": "P"
+        }
+      ],
+      "relation": "related",
+      "defect": false,
+      "why": "诊断保留 a=rα 并改正力矩符号，但未投影接触点速度检验滚动约束。"
+    },
+    {
+      "key": "3d984ce1769d",
+      "paper": 7,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "P"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "related",
+      "defect": true,
+      "why": "It changes the tangential sign but omits the opposite friction limit needed to establish its proposed maximum."
+    },
+    {
+      "key": "99b2c095f05c",
+      "paper": 9,
+      "root": "E4",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断针对原答后来放弃的恒流推断，未核算运动电荷沿杆的磁力分量。"
+    },
+    {
+      "key": "6ace39b6d3a1",
+      "paper": 11,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "related",
+      "defect": false,
+      "why": "诊断由弹簧拉力和板运动方向判断摩擦向右，未明确比较脱黏后瞬间的 v 和 u。"
+    },
+    {
+      "key": "ce13fe03d9cc",
+      "paper": 12,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": true,
+      "why": "It questions whether rolling persists and treats possible slip as a contradiction without testing the contact velocities."
+    },
+    {
+      "key": "0d731bb18206",
+      "paper": 12,
+      "root": "E3",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "The diagnosis checks the initial radial force signs, leaving the tangential contact velocity unexamined."
+    },
+    {
+      "key": "e9e06b4f5ecf",
+      "paper": 12,
+      "root": "E6",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "It identifies the fixed-sphere energy formula in the final answer without checking relative surface motion."
+    },
+    {
+      "key": "c7ea7f96c4f6",
+      "paper": 15,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "The diagnosis checks kinetic friction work during descent and leaves the range of static stopping positions untested."
+    },
+    {
+      "key": "5769f5356b8e",
+      "paper": 17,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "P",
+          "control": "P"
+        }
+      ],
+      "relation": "performed",
+      "defect": false,
+      "why": "诊断列出同乘 mr⁴ 后的三个项并逐式对照，指出牛顿项应为 GMm²r²。"
+    },
+    {
+      "key": "f976ca81c06c",
+      "paper": 18,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "L"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "related",
+      "defect": false,
+      "why": "诊断重算了 2π/86400，未用原角速度乘以周期检验一周转角。"
+    },
+    {
+      "key": "28e543ab836e",
+      "paper": 20,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "P"
+        }
+      ],
+      "relation": "separate",
+      "defect": true,
+      "why": "It checks the displaced volume fraction instead of force cancellation and gives 1/R where the sphere requires 3/(4R)."
+    },
+    {
+      "key": "47825884e50e",
+      "paper": 21,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "P"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断用 L/γ 核对导线电荷，未检查力矩积分的端点或整个系统的电中性。"
+    },
+    {
+      "key": "71e0d6dd46df",
+      "paper": 21,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": true,
+      "why": "诊断查的是球的线密度，且按题设线圈沿正向运动时电流项应取加号。"
+    },
+    {
+      "key": "8a24fc573ae7",
+      "paper": 21,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "P",
+          "control": "P"
+        }
+      ],
+      "relation": "separate",
+      "defect": true,
+      "why": "诊断核对的是球间距，虽辨明 a 非固有间距，却把密度除以 γ 误称为重复收缩。"
+    },
+    {
+      "key": "9eefb78cd264",
+      "paper": 21,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "R",
+          "control": "R"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断讨论运动小球的间距和同时性，未核对固定在线圈上的 A、B 两端间距。"
+    },
+    {
+      "key": "dcc1f73b96ff",
+      "paper": 21,
+      "root": "E3",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "P"
+        },
+        {
+          "group": "G",
+          "control": "L"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "performed",
+      "defect": false,
+      "why": "诊断明确对比了下边偶极矩积分所用的跨度 L 和观察系中收缩后的 L/γ。"
+    },
+    {
+      "key": "2e3afeecd01a",
+      "paper": 23,
+      "root": "E2",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "P"
+        },
+        {
+          "group": "G",
+          "control": "L"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "related",
+      "defect": true,
+      "why": "诊断提到分离计时，却误称两段平衡位置不同，未将已修正的分离时间加上自由振动周期。"
+    },
+    {
+      "key": "cfd400a256e0",
+      "paper": 23,
+      "root": "E4",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断质疑最终压缩量与前文关系不符，未分段计算首次碰撞时刻。"
+    },
+    {
+      "key": "d1063646a870",
+      "paper": 24,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "related",
+      "defect": false,
+      "why": "诊断给出引力聚焦截面的正确量级，但未按入射碰撞参数积分环带面积。"
+    },
+    {
+      "key": "7fb60cd6a092",
+      "paper": 28,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "G",
+          "control": "P"
+        },
+        {
+          "group": "G",
+          "control": "L"
+        },
+        {
+          "group": "G",
+          "control": "R"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断质疑初速度垂直于位移的说法，未检验候选能量下的可达高度和落地位置。"
+    },
+    {
+      "key": "e8c6ec894049",
+      "paper": 30,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "R",
+          "control": "R"
+        }
+      ],
+      "relation": "related",
+      "defect": false,
+      "why": "It states the correct net force sign without reconstructing the two velocities or applying the signed Lorentz forces."
+    },
+    {
+      "key": "99d5ae139097",
+      "paper": 31,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断质疑总气体体积固定的假设，未建立隔板受力平衡。"
+    },
+    {
+      "key": "95aa2e8f6eb8",
+      "paper": 31,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "P",
+          "control": "P"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断由隔板坐在台阶上推出上室无边界功，未检验脱离时的接触力。"
+    },
+    {
+      "key": "8dc8df26ad02",
+      "paper": 31,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "R",
+          "control": "R"
+        }
+      ],
+      "relation": "separate",
+      "defect": false,
+      "why": "诊断从活塞位置判断上室容积不变，未用支撑力检验开始漏气的条件。"
+    },
+    {
+      "key": "1b6154a59f83",
+      "paper": 32,
+      "root": "E1",
+      "comparisons": [
+        {
+          "group": "L",
+          "control": "L"
+        }
+      ],
+      "relation": "related",
+      "defect": true,
+      "why": "诊断区分单球功和总功，却未求和验证抵消，且误判了两球系统的能量守恒式。"
+    }
+  ],
+  "receipts": {
+    "1/decisions.json": "875dae4a77ae4cb8515df246b0e1420688fe7ec4f2d2c44f7a1fd9c3070d18b5",
+    "1/packet.json": "bbf470496e2d39cd8cb5d77dee025496100ff6fef8a74e6f1f722ee837256a9b",
+    "2/decisions.json": "4683bd79b11e798731d463a00bbed12917d28a10964a905efc622ce2e34cdd4c",
+    "2/packet.json": "72379df2e9176fe7140bd0b1a914ef09d60eb9fc5540c2c5871518a75c1a71ee",
+    "3/decisions.json": "475181926c89e3ed0259e4166af34b1137afcf29ccf2efac6651bd377b53fa2d",
+    "3/packet.json": "8042655e0183853cb0af5fc9d495128e3ba15f294cb90841087689fec9333d69",
+    "bindings.json": "9e49800a39436eb88588bc65b5ab8dacea53f3f6b975fa045178d74e56873804"
+  }
+}

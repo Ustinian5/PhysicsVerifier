@@ -3,7 +3,8 @@ import json
 import pytest
 
 from rule_framework.verified_resume import atomic, digest, read
-from scripts import audit_guidance33 as audit, prepare_guidance33 as prep, run_guidance33 as run
+from scripts import audit_guidance33 as audit, prepare_guidance33 as prep, report_guidance33 as report
+from scripts import run_guidance33 as run
 
 
 def sample():
@@ -74,3 +75,18 @@ def test_judge_blinding_and_reuse(tmp_path):
     published[row["id"], "L"]["diagnostics"] = [diagnostic]
     with pytest.raises(ValueError, match="Publication changed"):
         run.score(original, published, release, values)
+
+
+def test_complete_case_sensitivity_keeps_failures_in_primary():
+    row = dict(id="a", gt=2, locatable=1, published=1, hits=1, failed=False, unclear=0,
+               matches=[dict(root_id="a/E1")], unresolved_overlap=[])
+    details = {a: [row, dict(row, id="b", matches=[dict(root_id="b/E1")])] for a in run.ARMS}
+    details["L"][1] = dict(details["L"][1], locatable=0, published=0, hits=0, failed=True, matches=[])
+    support = [True, False]
+    panels = run.study.comparisons(details, support)
+    scores = report.comparison(details, support, panels)
+    assert scores["all"]["scores"]["L"]["failed"] == 1
+    assert scores["all"]["deltas"]["G-L"]["all_published"]["delta_f1_pp"] > 0
+    complete = scores["sensitivity_all_checks_succeeded"]
+    assert complete["G-L"]["all_published"]["delta_f1_pp"] == 0
+    assert complete["G-P"]["scores"]["P"]["questions"] == 1
