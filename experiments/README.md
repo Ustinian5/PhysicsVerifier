@@ -12,6 +12,8 @@
 
 Gemini 直投的[输入和生成](../scripts/gemini_direct20.py)与[盲裁和计分](../scripts/score_gemini_direct20.py)依赖 node14 冻结的 `knowledge_use_20261212` 和 `matched_materials_20261208` 运行环境。原始记录在 `english_blind_verifier/gemini_direct20_20261213`。保留查询历史的 B1 组另列，仅供比较。
 
+33 题的[检查指导设计](../scripts/expert_guidance33.py)尚未实测。沿用[纯组 P 和原规则 R](../scripts/expert_direct33.py)的单次首检提示，L 在一条规则后标出原句，G 再附具体核验动作。主看 G 相对 P 的整卷步骤 F1，再与 R、L 比较。写验法时隐藏原答，定位时隐藏验法。每卷按最早合格原句、原规则顺序取一处，无合格位置沿用 R。[离线测试](../tests/test_expert_guidance33.py)只使用虚构输入。
+
 ## 归档
 
 同一协议扩大题量后，扩展版在盲判和计分核验完成时接替小规模版。小规模版归入历史入口，保留冻结证据；重复使用的题目及答卷在扩展版中只计一次。更换材料来源或生成流程的对照单独登记。
