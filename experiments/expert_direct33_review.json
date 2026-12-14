@@ -1,0 +1,2196 @@
+{
+  "date": "2026-12-14",
+  "scope": "固定 33 份原答的查错预配。主线按原题、原答与已登记错因选材，不按检查表现选材。只测理想预配，不代表自动检索或新题泛化。",
+  "review": "原库 148 条由三位独立审阅者按题分包通读，逐条复核两版旧配对。主线复核，加入同提示的 19 条存档及 36 个新历史来源的独立首审，再按实际可借用的检查关系选取 3 至 6 条。作者只看各自历史题，建库可见官方答案与细则。历史来源按物理问题筛选，规则没有为目标题改写。",
+  "grades": {
+    "D": "原文条件成立，有直接检查关系。",
+    "L": "可单独代入、查单位或反证的部分关系。使用边界写在理由中，有时需结合原答的已知条件或同组其他原文。不假定整条规则适用。"
+  },
+  "fields": "n 是 bank.json 中 treeexpert 的一基序号。original 为旧解题配对，selected 按候选 ID 排序，excluded 记原配排除及复审剔除，uncovered 为未识别到检查关系的错因。投放只含不指示错因的 ID、标题和原文。多个规则可以核查同一错因。",
+  "bundle": "f290ad39d8eec8793baafd3730166d224b3831d54c6ed19763aa38d4140aea3e",
+  "bank": "945f1437ac0487381ce06d444ec74b71abd4cd55b3cec0913f0cd8acc4337d14",
+  "candidates": 227,
+  "historical_sources": 141,
+  "new_authors": 36,
+  "new_candidates": 60,
+  "summary": {
+    "distribution": {
+      "3": 19,
+      "4": 7,
+      "5": 5,
+      "6": 2
+    },
+    "deliveries": 122,
+    "grades": {
+      "D": 41,
+      "L": 81
+    },
+    "distinct_rules": 75,
+    "roots": 94,
+    "direct_roots": 46,
+    "papers_with_direct": 21
+  },
+  "materials": {
+    "5": {
+      "candidate": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50.0",
+      "text": "Check powers of ten in scientific-notation products\nWhen multiplying quantities written as a coefficient times a power of ten, especially in energy or speed calculations.\nMultiply the coefficients and add the exponents separately: (A × 10^m)(B × 10^n) = AB × 10^(m+n). Here 20 + (−12) = 8, so a result with a 10^9 factor violates the exponent check. Recompute downstream square roots and components if the product is wrong.",
+      "request": "d4a91f9391844a9ed1642516ba68159a2dd08129809d8978839d7ab639390af6",
+      "response": "5d5ab86d211b7102fe0619482c4325f9f9537681d5526e547e735ddca83765d9"
+    },
+    "10": {
+      "candidate": "0c8b088c44aad35afdba90ec93a7b24894d38dc8f28b46067c54d182cdc30766.0",
+      "text": "Use the center-of-mass path radius\nA sphere of radius r rolls on a fixed spherical surface of radius R, and its center follows a concentric circular path.\nDetermine whether the sphere is on the exterior or interior of the fixed surface before assigning the path radius. For the exterior configuration in this problem, the center is R+r from the surface’s center, so use ρ=R+r in v=ρθ̇, the height change ρ(1−cosθ), and tangential acceleration ρθ̈. A use of R−r in this configuration violates the geometry.",
+      "request": "f37d96846438a7216a92159486e2b735b082920eacd2cf58822c3c816ea635c0",
+      "response": "b800a7db2874e4bf738b3cc98c40c90a02a3b60960b56a259b2f4a5cb5b31cd5"
+    },
+    "18": {
+      "candidate": "187e087a3c2a3a7db100e4918995372ec159c9d4e85e0e1c280dfdf66f57bc94.0",
+      "text": "Internal friction does not add energy to an isolated system\nUse this when friction or another dissipative process occurs inside a system with no external heat or work transfer.\nThe system's total energy remains constant. Dissipation converts mechanical energy into internal energy; do not add dissipated work as a new energy input. A balance that increases total energy solely because of internal friction violates energy conservation.",
+      "request": "cf576c67d0cffb51f6f8bdb9629b904266dcacf9762682d1bc3a5f810e609860",
+      "response": "0f70b01b443c2bb1f2d374fa1a435d0b896c36bcc086dbc720b12c6f680abbb6"
+    },
+    "22": {
+      "candidate": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd.0",
+      "text": "Count only current crossing the Ampèrian surface\nWhen applying Ampère's law to a loop near a conducting sheet or other current-carrying surface.\nUse I_enc as the signed current crossing a surface bounded by the loop. Current tangent to that surface contributes no crossing current; changing the spanning surface cannot change the net enclosed current. Treat a nonzero integral as a field magnitude only when symmetry also establishes the field's direction and constancy along the loop.",
+      "request": "f066aff0def6a02e4ef8449cc768b52aa77a8f34d7fb5d6f991c23e3bbc365d6",
+      "response": "731a16cb9a92091ff6cdefe889a30dc376f3563d79d2498fee2160bb0e4fdc27"
+    },
+    "28": {
+      "candidate": "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7.0",
+      "text": "Limit interception opportunities to the pre-catch path\nWhen a moving receiver meets a moving object before the object's path reaches the receiver's starting position.\nFind the meeting position from equal arrival times. For a receiver at distance L running toward an object moving from the origin, x_r = vL/(v + v_r). Only object-path points reached by the object before x_r can intercept it. A condition optimized over the entire interval to L is inconsistent if x_r < L.",
+      "request": "31e9688dc5d54edec678e7fafb21ce58d02784688ec2041e3ac19688a1a7ffca",
+      "response": "25ad15d75c519a8a4f65031070408918eb8ff5fac0c7f42844171f7d9f289ae8"
+    },
+    "29": {
+      "candidate": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3.0",
+      "text": "Use displacement for elastic energy and velocity for kinetic energy\nAn elastic mode is described by a displacement coordinate q and a stiffness k.\nCompute strain from the displacement field. For a linearly stretched rod, U = kq²/2 with q the end-to-end extension, whereas T = M_eff q̇²/2. A proposed strain proportional to q̇/L has units of inverse time and cannot be substituted for strain in U.",
+      "request": "e29c7f460b926474bf536547bd83df8e88bbd92a32357ee12eadedfb61a1506a",
+      "response": "870964a77e191ddbeee23729d320a43b7f50173daba28b3df4284495a8c5f9ba"
+    },
+    "30": {
+      "candidate": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3.1",
+      "text": "Check the normalization before identifying modal inertia\nA vibration formula equates a mass divided by a squared mode parameter to an effective mass.\nThe mode parameter in that ratio must be dimensionless. If the dynamics gives M_eff = k/ω², verify from the parameter definition that θ² = m′ω²/k before substituting m′/θ². Treating θ as ω leaves an extra factor with units of time squared; if the definition is missing, make the identification conditional.",
+      "request": "e29c7f460b926474bf536547bd83df8e88bbd92a32357ee12eadedfb61a1506a",
+      "response": "870964a77e191ddbeee23729d320a43b7f50173daba28b3df4284495a8c5f9ba"
+    },
+    "34": {
+      "candidate": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487.1",
+      "text": "Check the coordinate direction before testing reachability\nA particle moves upward under gravity toward a fixed target, with position measured downward.\nFor upward launch speed u, the position law must give Y′(0) = −u and Y″ = +g. Flag a sign mismatch. The smallest reachable coordinate is Y(0) − u²/(2g); for a target above the launch point, this minimum must be at or above the target in physical height, hence numerically no greater than the target coordinate.",
+      "request": "e9968ad06a76d1970d315e229a43f74d50bfeac8935839ce331ceec06b83807a",
+      "response": "9568a54dfebeda81023623f1cea1781fb6cbca47ce042699d4cc1ab0208d85a7"
+    },
+    "35": {
+      "candidate": "2837079ff905467f9f162df955bb7757b6e1e50279c4bc8b3e5618a42249cf26.0",
+      "text": "Check acceleration-vector directions before resolving components\nFor motion on a circular path when resolving radial and tangential acceleration into Cartesian components.\nThe radial (centripetal) component must point toward the center, opposite the outward radius vector; the tangential component must follow the chosen direction of angular acceleration. For a rod leaning right from vertical with increasing angle clockwise, inward acceleration points up-left and the increasing-angle tangent points down-right. Verify the vectors against these geometric directions before using them in Newton's second law.",
+      "request": "ad86980b00886378b60cfcbe444e4a0b2448b37921d94f72bc5d07be0939b9dc",
+      "response": "98725b1ec112766b4e30379f7010bc85e9c9907803401328e287f1762365653b"
+    },
+    "36": {
+      "candidate": "296ebd3a4b53195ffd7aea88de36c7f2950a0e9103ec72c1a9acd0883c6eb782.0",
+      "text": "Determine spring deformation from endpoint separation\nA spring is initially at its natural length and one end moves relative to the other.\nCompare the new endpoint separation with the natural length. A smaller separation means compression; a larger one means extension. Flag a reversed label even if the restoring-force sign is correct.",
+      "request": "ba55159e7c6eed1f811ac809c2b841160e2d8a271aa87c9cc3b5fe0022343561",
+      "response": "bee39f85bf99bf798e9df461153d8b788efda7518809bc5cf5106da94bae1aaa"
+    },
+    "39": {
+      "candidate": "2a90654ae95f0c7a6ecbec0a45f99d3b6d4826758fb7b32857156dd6a3339165.1",
+      "text": "Build a cycle period from the durations of its segments\nA complete oscillation contains successive segments with different effective dynamics, each lasting a known fraction of its own period.\nAdd segment durations, not their frequencies or effective parameters. Here the cycle comprises two T_1/4 segments and two T_2/4 segments, so T_3 = (T_1+T_2)/2. A proposed full-cycle period should reduce to this sum under the stated segment sequence.",
+      "request": "481a685b773a2e3ead6c7ffc52ffdce88d2f96632238f843c79a6ba840fdf576",
+      "response": "3df01143f45245b7471db1d14b2a091d77c78fae25fb68742f4909ac9eb26fff"
+    },
+    "44": {
+      "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0",
+      "text": "Check each signed moment about the same point\nForces are summed to obtain a planar torque with counterclockwise positive.\nMeasure (r_x, r_y) from the chosen point to each force and compute r_x F_y − r_y F_x. Flag any term whose sign disagrees with this expression, even if its magnitude is correct.",
+      "request": "a65c3196eec3fdce45af1c80ec2a8b529349b655305159650045289cc40ae6d3",
+      "response": "c34a18882bdbf70b9414a8a888bbfdfb0964d8017251ec7cb54cbb8e5de63a19"
+    },
+    "45": {
+      "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.1",
+      "text": "Use the perpendicular distance to the force line\nA rigid-body torque calculation contains an unknown position along a known line of action.\nMoving the application point along the force line must leave its torque unchanged because the displacement is parallel to the force. Flag any claimed dependence on that position or any claim that it must be matched to another force's position to compute the torque.",
+      "request": "a65c3196eec3fdce45af1c80ec2a8b529349b655305159650045289cc40ae6d3",
+      "response": "c34a18882bdbf70b9414a8a888bbfdfb0964d8017251ec7cb54cbb8e5de63a19"
+    },
+    "46": {
+      "candidate": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462.0",
+      "text": "Do not infer missing contact geometry\nWhen solving a contact problem involving curved bodies whose radii or contact locations are not specified in the text.\nDerive contact constraints from the stated geometry and figure. If unknown dimensions remain, do not assign them values by symmetry or by choosing one possible configuration; check whether the equations actually determine them. A solution that obtains a unique radius or contact point without an additional constraint violates this check.",
+      "request": "058a8326639efd32f228b11627c57ea478f9953ee7aa07326640777623b7eb26",
+      "response": "cae808d1573c35ba5f99b0cd25baddbfef1bb0094ff8b1ff5db42b3ab578a762"
+    },
+    "47": {
+      "candidate": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462.1",
+      "text": "Derive a threshold result from equilibrium\nWhen a requested minimum or limiting length is set by impending slip.\nUse force and moment equilibrium together with the limiting friction relation; at impending slip, the resultant contact force makes angle arctan(μ) with the surface normal. The final geometric length must follow from those relations. A guessed formula, or a contact-point distance substituted for total rod length without justification, fails this check.",
+      "request": "058a8326639efd32f228b11627c57ea478f9953ee7aa07326640777623b7eb26",
+      "response": "cae808d1573c35ba5f99b0cd25baddbfef1bb0094ff8b1ff5db42b3ab578a762"
+    },
+    "48": {
+      "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.0",
+      "text": "Subtract exponents separately for each base\nA rate is obtained by dividing a power law by an energy derivative containing a powered product.\nExpand (GM)^a as G^a M^a before dividing. For each base, the surviving exponent must be its numerator exponent minus its denominator exponent. Here the M exponent must be 4/3 − 2/3 = 2/3; cubing must therefore give M².",
+      "request": "1e597a70e91131e437db688dfaa3a78bda902b720a69452103240219b029342e",
+      "response": "acf93d44a796db77dc144978cae2ab18dc56f57e083df46bedacce7057aa9e2b"
+    },
+    "49": {
+      "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.1",
+      "text": "Check dimensions before and after orbital-variable substitutions\nAn orbital power or frequency-rate formula is rewritten using Kepler's law or proposed as a replacement for a derived formula.\nUse [G] = L³M⁻¹T⁻², [r] = L and [Ω] = T⁻¹. Check the entire substitution r³ = GM/Ω², then require [𝒫] = ML²T⁻³ and [dΩ/dt] = T⁻². Any residual length or mass factor, or wrong time exponent, disproves the proposed expression even if its numerical coefficient looks familiar.",
+      "request": "1e597a70e91131e437db688dfaa3a78bda902b720a69452103240219b029342e",
+      "response": "acf93d44a796db77dc144978cae2ab18dc56f57e083df46bedacce7057aa9e2b"
+    },
+    "55": {
+      "candidate": "3ca2ba6e846501febab58d878f7499c924ef91e14270db07faa188df3ba23045.1",
+      "text": "Optimize cross-section over admissible times\nThe swept boundary at a fixed location depends on competing changes such as expansion and translation.\nForm the slice extent (for a sphere, ρ²=r(t)²−(y−y_c(t))²), restrict to times when the slice lies within the sphere, and maximize over that interval. A claim that the initial or final time is maximal requires checking the derivative and interval endpoints.",
+      "request": "3137a71228e1129c445c7e2fd787c63ac85cb0867ba2d7a7a580b9e82810f59c",
+      "response": "bb44393ce9f0a2cd73493433dba9d15236147c15031d816cf11a3ff8418935e8"
+    },
+    "56": {
+      "candidate": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5.0",
+      "text": "Do not infer a trajectory from endpoint distance alone\nA particle moves through multiple curved segments, and its path may change as its speed or energy changes.\nAn endpoint separation fixes a chord, not generally the radius or number of arcs in the trajectory. Derive the geometry of each segment and verify that the whole path reaches the endpoint without crossing an absorbing boundary; assuming one semicircle from the initial point is a violation unless the setup establishes it.",
+      "request": "afa10a84c52c6cc9d92f9ed4d1677cbdf341987354322b36423623a0e578bad6",
+      "response": "791318bfbb4b4d5d7a82a9ed5ebce808d43e54b9f776b44eb5ad2872118a7dcd"
+    },
+    "58": {
+      "candidate": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e.0",
+      "text": "Retain the full set of initially static positions\nStatic friction holds a spring-block system at an unspecified initial position, and a later observable is requested over all such positions.\nUse |kx₀| ≤ μ_s N, not kx₀ = μ_s N. Keep x₀ in the later observable until its extrema are evaluated over the admissible interval. If the observable is monotone in x₀, check both maximum compression and maximum stretch; using only the configuration that maximizes the starting-force threshold does not establish the range.",
+      "request": "5ac56a5f646be4b6864fbe7cb3c9c6be598c53df1d62ae667214448a431c6266",
+      "response": "fc23ce29eddc655b0ba3debdbd276a73f373093fd8364b666db21daf816779a1"
+    },
+    "59": {
+      "candidate": "42a39fac021d9bb5be1217191e4443f8127ec7cdc75a87f7016e799b1d8892d0.0",
+      "text": "Check available traction at every candidate speed\nA tire-driven vehicle must sustain constant speed against resistance with a speed-dependent normal load.\nCompute the required driving force from horizontal equilibrium and impose F_required ≤ μ_S N before optimizing power. Reject any endpoint or stationary speed that violates this inequality, even if N ≥ 0.",
+      "request": "7b5a9c03a0d0fb91fc8cde269e959e8713f582e7c0c6d9f677dd8faffddb419f",
+      "response": "69b436a357928f5ff0e48a73ed61ffbe7b4fed9369c43277c4f240278162e326"
+    },
+    "66": {
+      "candidate": "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b.1",
+      "text": "Measure distance at equal time in the observer's frame\nWhen finding the separation between moving objects in a Lorentz-transformed frame.\nA frame-measured distance is |x'₁(t') − x'₂(t')| at the same t'. Transforming two events that are simultaneous in another frame generally gives different t' values; do not infer a maximum distance by multiplying by γ without establishing the simultaneity and worldlines. A claimed maximum must be checked over common-time events in the target frame.",
+      "request": "f5b94d62cdd4ad44cd2927102b69da6e4275ea6d7301942cedd642c08b051684",
+      "response": "ddd6fa094d3b18ab7dd6fedb10ec36dde6e97e66935dc0db82f4de05b94b5ab8"
+    },
+    "72": {
+      "candidate": "5cc36fc5824e96ed6e9f7dd269380d29baacf871bd4c1ce1c4b969543568c831.1",
+      "text": "Select the turning point reachable from the initial orbit\nThe radial energy equation has multiple distinct candidate turning radii for a particle incident from infinity.\nFollow decreasing r from infinity while E − U_eff(r) remains nonnegative. The first simple zero is the scattering turning point; reject an inner root separated from infinity by a region with E − U_eff < 0. For a force that vanishes continuously, verify also that the chosen radius tends to the impact parameter.",
+      "request": "4ab80e3a9ab6b2b292a32424fb954c84ec0d56193c5166f82bbdddf6041785fc",
+      "response": "82666e57e10e7e11f2d13c4e272e8a55143b10f6186fa6eaa5c2fee97baed75f"
+    },
+    "73": {
+      "candidate": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0",
+      "text": "Resolve rigid-body acceleration from the position vector\nA point on a rigid body rotates about a fixed pivot, and tangential and radial acceleration components are being projected onto fixed axes.\nWrite the point's position vector in fixed coordinates and differentiate twice, or use a_t = α × r and a_r = −ω²r. For a rod at angle θ from vertical falling right, a_x = (ℓ/2)(α cos θ − ω² sin θ) and a_y = −(ℓ/2)(α sin θ + ω² cos θ). Compare component signs and trigonometric factors with the proposed projections; a reversed tangential horizontal component is a violation.",
+      "request": "2e389c13d4352bec8ba4c8d8a85196c3b6fa98a79209c631d27cf0f0a04aa8f0",
+      "response": "8577e9041c9bf83699fe563a03edbd7dfededc49e72ebb40d940a95b99537a7f"
+    },
+    "78": {
+      "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+      "text": "Verify equilibrium bounds from constraints\nWhen finding an angular range for a static system with frictional contacts.\nFor each candidate angle, force and torque balance must be compatible with nonnegative normal reactions and the static-friction bounds |f| ≤ μN at each frictional contact. Geometry may rule out configurations, but intersection alone does not establish equilibrium. Bounds based only on a guess or geometric feasibility violate this check.",
+      "request": "19688735b67fb2e6faf2c3f62f920efd43a74f5b977e68947eca96e760f32049",
+      "response": "17c0ad4acbb2c0cf2bd1ab6df18d11a44f6a1f8fc441fb5372b6370af5492d7e"
+    },
+    "79": {
+      "candidate": "6cae52a06bc3962b5ea6709993689e30e25ece88a83dad483975a55f5868ce6d.0",
+      "text": "Distinguish uniform center-of-mass motion from rest\nA solution uses zero net external force to infer the motion of a constant-mass system's center of mass.\nIn an inertial frame, zero net external force implies zero center-of-mass acceleration. Flag an inference of fixed position unless the initial center-of-mass velocity is zero in that frame or the center-of-mass rest frame is chosen.",
+      "request": "4f466c720a49c21c8917c6668431fee436c30c2b382dd65954c13ee403b329c7",
+      "response": "12cc5805e7dcf3490d8e5da88565375c9a618f5c0a51825b775b8435b9ca1c02"
+    },
+    "82": {
+      "candidate": "70872c571d4d7355c00bc93b024642e2cafc251f32c6eb236b6f3e407effe116.0",
+      "text": "Check projected friction work against the path endpoints\nA block slides along a path with monotonic horizontal motion and constant kinetic friction coefficient, and the normal force is modeled as mg cos(alpha), where alpha is the local tangent angle to the horizontal.\nUse the nonnegative path element and verify that cos(alpha) ds = |dx|, so the signed friction work is −mu_k mg times the horizontal distance between the endpoints. Check that any angular limits agree with the endpoint geometry and that the sign of ds is consistent with the traversal. Flag an approximate endpoint distance presented as exact, especially when the approximation in the force law does not require approximating the geometry.",
+      "request": "bc6c42e72d612f2662706fda70dbc13ab5501b2982b9fa40965dddecf820923d",
+      "response": "78b45c785c2eb21d90e4b4871c75bc9c12ea10e58feb70d9784c8de3012677a3"
+    },
+    "83": {
+      "candidate": "70872c571d4d7355c00bc93b024642e2cafc251f32c6eb236b6f3e407effe116.1",
+      "text": "Check scale comparisons with a dimensionless ratio\nA small parameter is used to compare two terms or to decide whether a result such as a squared speed can be nonnegative.\nDivide the terms being compared, express the dimensionless ratio in terms of the small parameter, and take its limiting behavior. Solve any nonnegativity inequality explicitly. Flag a claimed ordering or threshold interpretation that contradicts the ratio or the solved inequality.",
+      "request": "bc6c42e72d612f2662706fda70dbc13ab5501b2982b9fa40965dddecf820923d",
+      "response": "78b45c785c2eb21d90e4b4871c75bc9c12ea10e58feb70d9784c8de3012677a3"
+    },
+    "85": {
+      "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.0",
+      "text": "Check the normal axis and the restitution branch\nAn oblique impact has a specified face orientation and a positive coefficient of restitution.\nConstruct a normal perpendicular to the actual face and project both relative velocities on that same axis. Their signed components must satisfy u_out,n = −e u_in,n. Flag a reflected face orientation or same-sign approach and separation components, even if the magnitude ratio is correct.",
+      "request": "a35940a74c9e3fa7465afb9bf6f6edfd64c14296648b0897ddafe0b8ca86bcd7",
+      "response": "99ee029a7d7accf20f398d5d6b36ce9095698f82a26e1d9f8fda14a7f4833b41"
+    },
+    "86": {
+      "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+      "text": "Apply no slip to the surface point along the tangent\nA rotating rigid body leaves a moving surface without tangential slip.\nDraw r from the center to the contact point and compute u_P = V_center + ω × r − V_surface. Require u_P · t = 0 for each contact tangent. Flag a reversed radius, omission of the rotational term, or setting the entire vector to zero when restitution predicts normal separation.",
+      "request": "a35940a74c9e3fa7465afb9bf6f6edfd64c14296648b0897ddafe0b8ca86bcd7",
+      "response": "99ee029a7d7accf20f398d5d6b36ce9095698f82a26e1d9f8fda14a7f4833b41"
+    },
+    "96": {
+      "candidate": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06.1",
+      "text": "Keep both radial powers in a Bohr orbit balance\nA particle of fixed angular momentum L moves in a circular orbit under an attractive inverse-square force C/r².\nSubstituting v = L/(mr) gives L²/(mr³) = C/r². Multiply both sides by r³ and check that r = L²/(mC). A cube root of this expression has dimensions of length to the one-third power and cannot be the radius.",
+      "request": "1a19b7a2e04d938a85292cbd354bc63150fd6aa8c4d2ec4abc18c5725020c558",
+      "response": "b4f31794911f5bbfd80b317abe005ea9632fa943c2cddded4c9b00f400ae9cd1"
+    },
+    "100": {
+      "candidate": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+      "text": "A zero length rate does not imply zero tension\nA taut, fixed-length string connects masses with relative velocity perpendicular to the string at an instant.\nFor separation vector r of fixed magnitude l, differentiate r·r = l^2 twice: r·a_rel = -|v_rel|^2 when r·v_rel = 0. Thus the required radial relative acceleration has magnitude v_rel^2/l, and the string may need nonzero tension even though the instantaneous radial relative velocity is zero. Treat a zero first derivative of length as insufficient evidence that tension is zero.",
+      "request": "e2cfd0c6e60d9e34e3738cd8729701aa5858d6fde893bc5834e369383fab196b",
+      "response": "39072053d5227ff59663e66663448458e56b9a26755b0c319bbc93c29c9fd6d3"
+    },
+    "105": {
+      "candidate": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1.0",
+      "text": "Account for the full path when tracking frictional energy loss\nUse this when finding energy or a turning point after multiple legs of motion with kinetic friction.\nThe work done by kinetic friction is −μmg times the total distance traveled, not merely the net displacement or the final leg's distance. List each segment between release and the requested event and sum their lengths; omitting any segment undercounts the energy loss.",
+      "request": "93718bdbbabb7aab5ee999561862f10d5559c7846102feb4dd1db8b472b30ad1",
+      "response": "7071bfc0b7aad493b1b896e0c1e330e3aec6ba34e2d525e48f6232da8a3a51c3"
+    },
+    "111": {
+      "candidate": "9f766eae2ebcdf5ccd7e6f5f7373f75a94489ea64ed6afacfb3d3eb6ee3a1f6d.1",
+      "text": "Check the dimensions of a linear density\nA mass per unit length is expressed using a volumetric density and functions of length ratios.\nMass per unit length has dimensions M/L. Logarithms and other dimensionless functions of length ratios cannot convert M/L³ to M/L; an expression using volumetric density must supply a net factor with dimensions L².",
+      "request": "773b5dddfc02372c0ef9359a2b1d84ce24fe935ff09215bfa8241b7d7302e69c",
+      "response": "76f9fe8ddb87c8b96fa134d44ecc1ee53102cb00a450455228ac6f8cfa785516"
+    },
+    "115": {
+      "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0",
+      "text": "Match the model and time origin to the requested event\nA problem asks for motion beginning at a particular transition, such as lift-off, rebound, or release.\nSet t=0 at the specified event and impose the constraints that apply in that phase. If a block is no longer constrained after lift-off, do not continue using a fixed-anchor model. Check that the resulting initial conditions and motion describe the requested phase.",
+      "request": "0c063e8668eae33e8308232eb26cb3218caefe5a1e2566c7a24edcc871ab1aa0",
+      "response": "bc8516e941d166917e06d3359ab42a2286d44c49222c82d80b5b1744114576e3"
+    },
+    "120": {
+      "candidate": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0",
+      "text": "Check friction against relative slip\nTwo surfaces slide against each other, and kinetic friction is the only horizontal force on each body.\nOn a common axis, compute u = v_A − v_B. During slip, friction on A must oppose u, and friction on B must point the other way. Check that u(a_A − a_B) < 0: a positive product means the assigned accelerations increase the slip speed rather than reduce it.",
+      "request": "14a038eeb38b2ec07c89550182b47ec1ab570d427529f21d0764e3972a3a1914",
+      "response": "83ca22989f504d5a01f5051dfe1baaddd855229141ee1b98845f86b6179b67c2"
+    },
+    "123": {
+      "candidate": "b77ec1d9addb1bb4d18812b364306ba5cb48775624ffc63fd90a8ce67350d06b.0",
+      "text": "Apply elasticity to the constrained collision speed\nWhen a colliding object is attached to a body with constraints or coupled degrees of freedom, rather than being a freely moving particle.\nUse the coefficient-of-restitution relation for the relative velocities along the impact direction, together with the body's impulse-momentum or angular impulse relation. Do not assume equal masses exchange velocities unless both bodies are free to move in the collision direction. Check that the resulting contact impulse satisfies both relations.",
+      "request": "4ce8fdf3516f333f8d45223fdd5d4b986e5a6bba44b7cb792fa08cc3012322cd",
+      "response": "0769c61dfe72f7b569e4e3780bb2f6f785c18594181fe43e4d4e69edda0c856e"
+    },
+    "124": {
+      "candidate": "ba643079f187b93c6fe01c9a16065ce3021ab3e3d052363884300b8cf9334824.0",
+      "text": "Map loop dimensions to their stated directions\nWhen computing magnetic flux through a rectangular loop in a spatially varying field.\nIdentify which side lies along the coordinate where the field varies and integrate across that side; multiply by the perpendicular side length. Here the field varies with x, so integrate over the x-length b and multiply by transverse width a. Treating a as the x-length or inventing an unspecified side violates the stated geometry.",
+      "request": "f6a0f973b802e03441ce77e885427d1f41298a58964cbe63955fc6d05a5fc6bd",
+      "response": "d54d7c8c583dde2fc99806c56cc6a5f88d4c6f5cb185370791db6b9a998dace9"
+    },
+    "125": {
+      "candidate": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06.0",
+      "text": "Identify the clock before differentiating velocity\nA constant-proper-acceleration worldline is given in terms of proper time, but velocity or acceleration is required at a coordinate time.\nLabel the parameter in each hyperbolic function. For motion from rest, ατ/c is rapidity and αt/c is its hyperbolic sine. Check that dv/dt includes dτ/dt = 1/γ; a lab acceleration of α/γ² instead of α/γ³ signals the missing factor.",
+      "request": "3c2e20a9b4269c2c96042c01dd5d0c4c23b9f207286069f29d01d3c01bcd31e3",
+      "response": "aa0ce5b9d8b6f33bde59c41462fc0c419bf57d422e7f90843fb2f3c731201d30"
+    },
+    "134": {
+      "candidate": "d6b97985ffbaf7c1577e68e55b537e52ee5faa394c731fa6bffb8ad75469b2cd.1",
+      "text": "Model transit time through an accelerating gap\nWhen a charged particle traverses a gap with a specified electric field and its speed changes during transit.\nUse F = qU/d = ma and the appropriate kinematics, such as t = (v_f - v_i)/a for constant acceleration. Do not generally use d divided by the entry or exit speed as the transit time; that is only justified if speed is effectively constant at the stated value.",
+      "request": "81e0ff65302af94cfc09da3225366eaa46cd192907e6bd4aa733133af0db1811",
+      "response": "f7b4f2ada78763700910bb2b3dfeb35e1c4b64ee410ed7a408ab310dbce88848"
+    },
+    "135": {
+      "candidate": "e3519196d821dab587b75f979655eddebad58dc486b447dc82dffeeeb1bf1a26.0",
+      "text": "Do not substitute a different acceleration\nA problem explicitly defines an acceleration in a particular time coordinate or reference frame.\nKeep the requested quantity distinct from proper acceleration (four-acceleration magnitude). A result for a hovering observer is not the coordinate second derivative \\(d^2r/dt^2\\) unless the problem establishes that these are the same quantity.",
+      "request": "99ccece6aa6a083f9a816ce9edf78b9da0a5985ad80c195161b194f5e1007c9e",
+      "response": "4580912eec9bb4d20ba592415bab1eba28847ca59f420fdf050e4874e866ac95"
+    },
+    "140": {
+      "candidate": "eee275c4077fef5b4578d0b54ae6c847bd68444aec3fbe9725aa5d6fc0b8b1eb.1",
+      "text": "Find closest approach from relative advance\nTwo rigidly equipped bodies approach with a known initial gap and possibly changing velocities.\nTrack the specified endpoints. Subtract the integrated closing speed from their initial gap until closing ceases; rigid offsets affect the initial gap, not its change. Reject a traversal time based on initial speed or a fixed fraction of the gap unless the resulting displacement follows from the velocity history.",
+      "request": "143790acae87ad9f033b22c502b680a84bb116f436ef1170392aed0ed7cf5032",
+      "response": "d2ac0d7bb4fa6ba7958fd270782bb4168c92045d2547009f919e2bfe86eb14b5"
+    },
+    "142": {
+      "candidate": "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705.0",
+      "text": "A nonzero constant force does not rule out circular motion\nA particle moves under multiple forces, including a constant force and a velocity-dependent force such as the magnetic Lorentz force.\nCircular motion requires the total force at each instant to equal the inward centripetal vector, not that every force component vanish separately. Resolve and sum all forces before ruling out circular motion; declaring it impossible solely because a constant force remains is a violation.",
+      "request": "15fa52422629a0aa11531d635841a1979b627775c37ffb039cdaba2ddd182546",
+      "response": "95a8b018ba974db3dbd6b0a4461b91e9751177048dd096f70392a4ec7e9fae72"
+    },
+    "147": {
+      "candidate": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572.0",
+      "text": "Apply equipartition to the actual kinetic form\nA constrained system is described by generalized velocities and a classical quadratic kinetic energy.\nAt fixed configuration, identify the independent velocities in K = q̇ᵀMq̇/2. For n independent velocities and positive-definite M, ⟨K⟩ = nkT/2 and ⟨q̇q̇ᵀ⟩ = kT M⁻¹. Flag a counted mode absent from K or a discarded cross term whose covariance has not been shown to vanish.",
+      "request": "3fd0909c59b7b8f79eed415532c8e6afa917ca8d81ff2094f0660a2ef3025109",
+      "response": "5e348ceb302aee656eac575acc28e3cef2fe8982d1360d50b7e680a336ae8fe8"
+    },
+    "148": {
+      "candidate": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572.1",
+      "text": "Use virtual work to identify the force conjugate to separation\nEqual and opposite collinear forces act at two endpoints whose separation is h.\nSum the work at the two endpoints using their signed displacements. For outward forces of magnitude F, δW = F(dx₂ − dx₁) = F dh. Flag any additional factor of two introduced solely because there are two endpoints.",
+      "request": "3fd0909c59b7b8f79eed415532c8e6afa917ca8d81ff2094f0660a2ef3025109",
+      "response": "5e348ceb302aee656eac575acc28e3cef2fe8982d1360d50b7e680a336ae8fe8"
+    },
+    "149": {
+      "candidate": "093bdeb24d88b3b458bcce8aecfd80d6d526f521706c14642a7800d95005eb27.0",
+      "text": "Radial acceleration at fixed radius\nA particle with instantaneous speed v is constrained to a stationary circular path of radius r in an inertial frame.\nProject all forces on the outward radius and require their sum to equal −mv²/r, including when the speed is changing. Flag cancellation to zero based solely on the constancy of r whenever v can be nonzero.",
+      "request": "f70c04c5150ecd9b058b5469467aae4e72d38114e7b673eedf1e32c28a194026",
+      "response": "b2b59367f0fb23f2f0dec58c023c3f39ed40176ce347d1a58f19a8946826807e"
+    },
+    "156": {
+      "candidate": "8d9b54675e596796005fb0227a2d1eb7e973f6aed4aaa71ffc03243e00a43831.0",
+      "text": "Cross-check an energy moment against the partition function\nA canonical calculation evaluates both an unnormalized energy moment and its normalizing integral for a temperature-independent Hamiltonian and measure.\nWith β = 1/(k_B T), the moment divided by Z must equal −∂ ln Z/∂β. For Z proportional to β^(−s) this is s k_B T. If the ratio differs, recheck the coefficients in both integrals, including repeated factors with fractional powers.",
+      "request": "9312a1282fcfaef74325810cb6fe82a8bacaa92f5584c6c12ee0ca4817547555",
+      "response": "a0da5895a38a82443ad326a3ea69403a1e4f7accd4cb2bfba0587502ee63263e"
+    },
+    "159": {
+      "candidate": "979b1be8327978040975c3cbe49d5e6adee7c7320661a88224bc13d318092ea9.1",
+      "text": "Select friction at each contact from relative motion\nOne support slides under a body while another contact sticks, and the onset of body motion is sought under Coulomb friction.\nDetermine tangential relative velocity at each contact. Use kinetic friction of magnitude μ_k N at the sliding contact, opposite relative slip, and solve for the static friction required at the sticking contact. Its magnitude reaches μ_s N at impending slip. Flag a static-friction assignment based solely on the body's zero ground velocity when the support is sliding beneath it.",
+      "request": "0684178e399f25d700df2bfdc73dc07e9f2c456ba22e8eb023e7378e3c958bef",
+      "response": "5cad72df0a4135bd676ee74b925bd55a8ef33d8007c54e57f78478e7b89ccc59"
+    },
+    "161": {
+      "candidate": "a44ef95e5a0c2c99d91098a82ddbaa0f0746474be731d32b4ef369c42292e4c7.1",
+      "text": "Use one rotation convention for moments and rolling\nA rigid body rolls against a stationary or translating surface under multiple applied forces.\nChoose a positive rotation sense, sum all signed moments about the center including static contact friction with a lever arm, and impose equality of tangential contact velocities using that same sense. Differentiate the tangential relation for straight, fixed-orientation surfaces. Flag any missing moment or sign choice inconsistent with the contact-point velocity.",
+      "request": "c4a9b2cfd8c686495319fe4bdbbf52ac6b5e76ab3f0eb481d15c7745d699c94e",
+      "response": "4968c1fe824c8ff5267d691c03a23947069c9342eb66f6d4d2c1e3e856881c7b"
+    },
+    "164": {
+      "candidate": "c215d4009eb90a872195952a40e0da5f66254ed081a253ad0a39062f3b41af03.0",
+      "text": "Locate equilibrium under the total force\nA mass attached to a linear restoring element oscillates along a coordinate with a constant external force component.\nFor m q″ = −k(q−q_ref) + F_const, evaluate q_eq = q_ref + F_const/k and apply initial conditions to q−q_eq. Substitute the proposed solution into the full equation; an uncancelled constant or an incorrect initial acceleration identifies the omitted load.",
+      "request": "e1542aa0df70721c6f190e73c6c8eb6d56e359fdad3acdc14e2c8a5831be9bea",
+      "response": "49b1ae4127c3bdd5293d0ae38f2e6fa54b8d646faddb9d9beebab2d17880934f"
+    },
+    "165": {
+      "candidate": "c215d4009eb90a872195952a40e0da5f66254ed081a253ad0a39062f3b41af03.1",
+      "text": "Restart oscillatory motion at an impact\nAn oscillator can reach an obstacle before the last requested event, and a collision law is given.\nSolve all contact coordinates simultaneously for the earliest admissible impact. Keep roots of the initial velocity law only before impact, apply the impulse law to the incoming state, and check the outgoing instant and subsequent velocity zeros using that state. Extending a trajectory with the incoming velocity through a velocity-changing collision is invalid.",
+      "request": "e1542aa0df70721c6f190e73c6c8eb6d56e359fdad3acdc14e2c8a5831be9bea",
+      "response": "49b1ae4127c3bdd5293d0ae38f2e6fa54b8d646faddb9d9beebab2d17880934f"
+    },
+    "167": {
+      "candidate": "d6538d39775eda107d7945dd67faa34187df29c9f9332e03bc8aaf9fcc5bdc1e.1",
+      "text": "Radial acceleration for a moving string endpoint\nTwo moving particles remain a fixed distance L apart on a taut straight segment and a constraint force is sought.\nWith n pointing from A to B, impose (a_B-a_A)·n = -|v_B-v_A|²/L. Project Newton’s law for both endpoints using all applied forces. Flag a centripetal-force balance using the acceleration of B alone when A also has a radial acceleration.",
+      "request": "43b9c5e268f5ad3d316cf64179aeefc3cce9077021a52f28bd4c86be5698bc68",
+      "response": "091ac330cec4f4d750a67326527203475de00c37f84b74d347b5e7fe28620e0b"
+    },
+    "168": {
+      "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0",
+      "text": "Extract a proportionality coefficient from its defining equation\nA problem defines Y = kX and a physical law expresses Y in terms of X and other fixed parameters.\nCompute Y/X for nonzero X, retaining every parameter that survives cancellation. Substitute the proposed k into the original equation and check its units against [Y]/[X]. A bare numerical prefactor fails if substitution loses a required geometric factor.",
+      "request": "c35e6375abbda3f77e96539a8b29e9717c33bc486cce5deab2000aeeb411cceb",
+      "response": "4ca87fd82cfe5cfedf88f3976b31f2a38fa6e4e71921974cf1ffe0f7229e9858"
+    },
+    "169": {
+      "candidate": "93f2d9117918bf0cb74619443c1fb4993e8bff707ca8cdf9b785c474ee40a455.0",
+      "text": "Recover a full turn from the computed angular speed\nA rigid body completes one revolution in a known period and a numerical angular speed is used.\nExpress the period in the same time unit as the reciprocal time in the angular speed. Multiply the reported angular speed in radian measure by the period. Flag a result inconsistent with 2 pi radians within rounding.",
+      "request": "1a390cf1a5807658bdd31e28d27ac0abbca8db1ce96c7ac4ef33f846924ada60",
+      "response": "ac4f5a432d9a680e7c1b20ea1cc842aa9c8f285cf5ee0da23fd6af8ee5b349e7"
+    },
+    "182": {
+      "candidate": "b7d4c38be62b17b05e59e2991fd8ad3eed9cde91d41e39655795bcba33c857b3.0",
+      "text": "Use the full rigid-body velocity in magnetic forces\nA charge attached to a rigid body moves through a magnetic field while the body can both translate and rotate.\nForm v = V_CM + omega cross (r - r_CM) in the field's frame. Evaluate each term in q v cross B before summing forces and moments. Flag an omitted term if it contributes to the force or torque along an allowed degree of freedom, even if it vanishes at the initial instant.",
+      "request": "8d6c1bf9d0435225621031197d894229954b8616c38e7c91ff197ac5178d8455",
+      "response": "6f47836bdbb0049d224166111dfe272df02b474c48779d7678b2f2694a458588"
+    },
+    "186": {
+      "candidate": "8909f6e21d4712f6ef715bb92b9882a981cbc6402c614c5c11b8e6c55b6fa442.0",
+      "text": "Assign each projectile constraint to the correct flight\nA projectile can rebound at an intermediate surface before clearing an obstacle, preserving speed but changing direction.\nSplit the trajectory at impact. For launch and impact at equal heights under gravity, the launch and impact speeds agree. Use the obstacle distance measured from the rebound point and a fresh outgoing angle for the clearance test. Flag a calculation that forces clearance on the incoming arc and thereby drops a permitted rebound.",
+      "request": "0dbf4bfa2d34b792fbae56abf63fcae8eca6e8ce4b3f6cff2d662358f182fec8",
+      "response": "48a50f4a41c207a197837af018f8c76cdcc1b56dba343c525c961911df9352e1"
+    },
+    "192": {
+      "candidate": "835a6074a6b335bdbf24e457fc19a358419b0b115d3b54014f3bfcdb4c41e4a8.1",
+      "text": "Use same-frame endpoint separations\nInitial positions in an inertial frame are assigned to the ends of an object moving longitudinally at speed v.\nTheir simultaneous coordinate separation must be the proper length divided by gamma(v). Compare the positions used in the crossing equation with this separation and flag use of the rest length at nonzero speed.",
+      "request": "e5de2b8f83551de15c33e6017c4931546790704ca17236f7db7b7f214d357bfa",
+      "response": "e3d45dd543658eb2b6b463e0826ea31478e1dfd48927bc00bd7f7ea24ba2b35f"
+    },
+    "193": {
+      "candidate": "c708399a0e8d5852e86efd6bc3d3cc37c74b1a05481700e1bd31c6e0fd59ae6c.0",
+      "text": "Use tangent coordinates for planar magnetic flux\nA field varies with distance normal to a planar loop and flux is integrated over the loop.\nIdentify two directions tangent to the loop and evaluate the normal field component on the actual surface. For a horizontal loop at fixed height, flag integration over height as one of its two in-plane dimensions.",
+      "request": "b97e2fdfe304c44d80f540287f75afff2fa3b0032cb188801e343aaf53f625e7",
+      "response": "0047a4f72f1da5e67febbd02414bb48ac7bd9bd3a8b82b479406fdcf3488b002"
+    },
+    "195": {
+      "candidate": "6a5d17a9bd4983523f5ecc598bb0b3ed47c85813d75807bdb2afc2dbaa0e6832.0",
+      "text": "Identify the electrodes before assigning a signed patch charge\nA conducting patch rests in electrical contact with one plate of an ideal parallel-plate capacitor.\nGroup the patch with its host as an equipotential. The imposed voltage spans the gap between the host and opposing electrode. For a uniform vacuum gap and exposed patch area A, use q = epsilon_0 A (phi_host - phi_opposite)/d. Flag a nonzero voltage across the contact or a charge sign incompatible with the stated voltage convention.",
+      "request": "1b4ed5ec9ae8b3e18094e41c69a96ecbfbe8d6267cd9324a3c05efc5072be47a",
+      "response": "a8f12c5cb1ff19544263170148f761ffe7a07b108679053e5f09d549f6592921"
+    },
+    "199": {
+      "candidate": "b9d8cc4a9c598f0d99a50f4ff73f03743b4425e2cdcecad2856774cbac4c1fc1.1",
+      "text": "Select the cylinder field separately at the observation point\nThe magnetic field of a physical gap is obtained by superposing fields from infinitely long, uniformly current-filled circular cylinders.\nCompare the observation distance from each auxiliary axis with its radius. Inside, the field magnitude is mu0 |J| r/2. Flag use of the exterior inverse-distance field there. In the common interior of two cylinders with equal and opposite densities, the observation-position terms must cancel.",
+      "request": "ecc1e9bb8ac82041cc61a8db93bf38d6a0047be55e6d86d3cb008b663e560b5f",
+      "response": "38a5161855bbf2a67f60da088f9c6311bba6f20635efa4840901e6f79b82826f"
+    },
+    "201": {
+      "candidate": "5172c00b1474273503a188281039374b66b64fa5022f0c4478d8b03c8cd7ef02.0",
+      "text": "Sum all radial forces before solving for the contact load\nA contact force constrains a body to a circular path while another interaction has a radial component.\nProject each actual force onto the inward radius and set the sum equal to m v^2/R. If an external force of magnitude f points outward and the contact acts inward, the contact magnitude must be m v^2/R + f. Equating the contact alone to m v^2/R fails this balance whenever f is nonzero.",
+      "request": "d5f84c31aacf91803d37a2becd576cf00e4ee45b49fb8b49e9fc9c676ec3e620",
+      "response": "debabcb57f566e0d5b30b0ab2e9f2d5fc876eb37260f95bff0c88e0b9c4f9c47"
+    },
+    "202": {
+      "candidate": "5172c00b1474273503a188281039374b66b64fa5022f0c4478d8b03c8cd7ef02.1",
+      "text": "Check the radial sign of the reaction force\nA solution reports a contact force on the support using a radial unit vector.\nWrite each member of the contact pair in the same radial basis. The vector on the support must be the negative of the vector on the moving body. For an outward unit vector and positive magnitude N, an outward reaction requires coefficient +N. A negative coefficient conflicts with that direction.",
+      "request": "d5f84c31aacf91803d37a2becd576cf00e4ee45b49fb8b49e9fc9c676ec3e620",
+      "response": "debabcb57f566e0d5b30b0ab2e9f2d5fc876eb37260f95bff0c88e0b9c4f9c47"
+    },
+    "205": {
+      "candidate": "6091948b1f4bd7ecc31a43bbeeac07aac2da7d42905338f1a30781e34df85352.0",
+      "text": "Orient an interior contact normal\nAn object touches the inside of a smooth or rough circular wall through ordinary compressive contact.\nDraw the force on the object from the wall into the cavity along the common normal. Its projection on the outward radial unit vector must be -N with N nonnegative. An outward push on the inner object reverses the contact force.",
+      "request": "a03dd094c961542e340625f3b77db4fd10b068cd5a28e0b4f5760edc185fcc32",
+      "response": "efb8809a04f8fe53093b94bcc4f6b0f17f7fab2478f6a33209f678796020894e"
+    },
+    "206": {
+      "candidate": "6091948b1f4bd7ecc31a43bbeeac07aac2da7d42905338f1a30781e34df85352.1",
+      "text": "Verify the angular basis at its reference position\nA solution resolves forces or torques with radial and tangential unit vectors defined by an angle from a specified axis.\nSubstitute zero angle into the proposed radial vector and compare it with the physical reference ray. Differentiate that vector with respect to the angle to obtain the increasing-angle tangent. Check the sign of their cross product against the chosen positive axis.",
+      "request": "a03dd094c961542e340625f3b77db4fd10b068cd5a28e0b4f5760edc185fcc32",
+      "response": "efb8809a04f8fe53093b94bcc4f6b0f17f7fab2478f6a33209f678796020894e"
+    },
+    "207": {
+      "candidate": "72fe4069e922b0d7a9f7d984a0db052fa61018c4e62af84c220f360516aece5a.0",
+      "text": "Compose fixed-speed projectile envelopes\nUniform gravity, freely chosen launch directions and instantaneous speed resets at freely chosen positions; the objective is maximum horizontal range.\nBound each vertical displacement by v_i^2/(2g) - g*x_i^2/(2*v_i^2). At fixed total horizontal displacement, the upper envelope requires x_i proportional to v_i^2. Compare the asserted optimum to the envelope's ground intercept and verify the equality trajectory remains airborne until the finish. A feasible intercept beyond the claimed range disproves optimality.",
+      "request": "436c8476b1ae5b72b73eefba31a2eeb11fdc5703bc81761cd8f4bbd40ca396e5",
+      "response": "26070562c873c6c5fceab1a343d79b455f5082da84bdc1ba3bbaaa73eeca7626"
+    },
+    "210": {
+      "candidate": "90c9b462fee9815fb9ae8795c84f4da7f573cc5f53ac5b8d61354c1a30ada82d.0",
+      "text": "Identify the volume swept by the external piston\nA closed multichamber gas system has a moving external piston and movable internal partitions.\nSum all chamber volume changes to obtain the signed volume swept by the external piston. Use the chamber equations of state and equilibrium constraints to relate these changes. Flag a fixed total volume despite piston motion, or substitution of a single chamber change without verifying that it equals the total.",
+      "request": "eb176fb4cc2a3fb29ae2b3f6728876c9b60280003f7ec2822763b947110a9b5e",
+      "response": "fe0c248c1be9abebfc3525e78036a434cca035665acb40ef520837c204deb683"
+    },
+    "212": {
+      "candidate": "0441f109db46e2bbcfb891e8d297cd713393a39b6148a9d1f2c3f900d821cd25.0",
+      "text": "Verify the meaning of an orbital symbol before substituting the separation\nA circular-orbit solution substitutes the center-to-center separation for a second orbital quantity.\nFor the relative circular orbit, the semimajor axis equals the separation, while angular frequency obeys omega^2 D^3 = GM in the fixed-central-mass approximation. Check the second symbol's definition and dimensions. Flag a categorical identification with D when only the letter used for the quantity supports it.",
+      "request": "26828a7afe4dec5388ef399d1d688cac93787a28fc7eb1f5bac9110a6a425d7a",
+      "response": "aa9a30b8137d43bb4beb998b211b2d38f14895451fe7234a0beb0dc0b0fecef7"
+    },
+    "213": {
+      "candidate": "64a5b03cf92a362eeacaefe4a5fb234c3b4209fa8ffad822a9d92909b37f40b4.0",
+      "text": "Project torque onto the specified axis\nA solution translates conservation of one component of angular momentum into a force condition.\nAt nonzero cylindrical radius s, compute the axial torque as s times the net azimuthal force. Check which force component the solution sets to zero. A force along the trajectory can have zero axial torque, and a force perpendicular to the trajectory can have nonzero axial torque.",
+      "request": "07f866ac9f63e10e3eb7c75d820223597aa92db72f04fe4bb5e2bb137940787f",
+      "response": "5e6d982529297ca8d7076c35e3a15981abba413e905eca80383e1018a6576541"
+    },
+    "214": {
+      "candidate": "5fb8cfad7f8dba1342477ff1dabeb94b0fae6567383012d7ba1ae79d870e12d5.0",
+      "text": "Orient the wire field before computing the force\nA straight wire produces a magnetic field at a neighboring current element.\nPoint the wire tangent along the source current and take its cross product with the outward radial unit vector to get the field direction. Apply the current-element cross product to this field. For parallel conductors with opposite currents the transverse force must point away from the source wire.",
+      "request": "88b539a73a9da0f143f0d3ff6b03617eaa511badbc3817d3e964c1524d898a5f",
+      "response": "6a9097dfeb8141d970d42618e224fc85cad23e71cf0ca47388d58f6432ddbfc4"
+    },
+    "219": {
+      "candidate": "60afb098b2aeb2d58dc347ae9d1cf8ed54806e7e71713458fa1cc60db293b4f7.1",
+      "text": "Use the circular chord for transverse displacement\nA helical orbit has nonzero transverse radius and its endpoints have a prescribed transverse separation.\nEvaluate the difference of the two transverse positions. Its magnitude must equal 2*r*abs(sin(omega*t/2)). For coincident projections require omega*t to be a multiple of 2*pi. A calculation assigning the orbital radius to the displacement at every phase fails even at t = 0.",
+      "request": "482e433b9397a57332bb683a7ab451af40dcf5e8eaee94c4a133bc969da0fb56",
+      "response": "6d26af9bff18ec1a5d73694b50dfac892b832a2e1578e826868685f479ab2904"
+    },
+    "220": {
+      "candidate": "4ad4181b8f27fb60b03e4acf061c09512f1ab216b5a39b6b1dca31f7be31af19.0",
+      "text": "Normalize scattering angles by the incident annulus\nAn axially symmetric beam has a single impact parameter for each deflection angle.\nEquate 2π b |db| to (dσ/dΩ) 2π sin θ |dθ|. For b = K cot(θ/2), the half-angle derivative and sin θ = 2 sin(θ/2) cos(θ/2) each contribute a factor of one half. Flag any coefficient other than K²/4 multiplying csc⁴(θ/2).",
+      "request": "7e10a17c550e12e799fd939e121c7754e80048d15a3d14dc2739e2f2dd1f525e",
+      "response": "320596e35367af6229a91c6492c862683cfe60df9dc46d1c83db695907ad3520"
+    },
+    "221": {
+      "candidate": "4ad4181b8f27fb60b03e4acf061c09512f1ab216b5a39b6b1dca31f7be31af19.1",
+      "text": "Use incident energy consistently in a central-force orbit\nA classical nonrelativistic scattering orbit is described by an asymptotic speed v∞, impact parameter b, and central potential vanishing at infinity.\nInsert E = m v∞²/2 and L = m v∞ b in E = m ṙ²/2 + L²/(2mr²) + V(r). The local kinetic energy must be E − V(r), and the scaled radial-speed square must be 1 − b²/r² − V(r)/E. Flag a constant local kinetic energy for varying V or a different potential coefficient.",
+      "request": "7e10a17c550e12e799fd939e121c7754e80048d15a3d14dc2739e2f2dd1f525e",
+      "response": "320596e35367af6229a91c6492c862683cfe60df9dc46d1c83db695907ad3520"
+    },
+    "223": {
+      "candidate": "5123a9340c21fafdfce4652322b6d64a42aee7e7a05c6e07f13bdf63525f4872.1",
+      "text": "Compute the reception interval from the change in signal path\nA distant stationary observer infers transverse motion from signals emitted at different positions, with signals traveling at constant speed c.\nStart with reception time equal to emission time plus distance divided by c. Subtract or differentiate to obtain dt_rec = dt_emit + dR/c, using a negative dR for approach. Divide projected displacement by dt_rec. If a derivation is required, check that it establishes this interval or an equivalent relation before using the apparent speed.",
+      "request": "af0bebae694de58eeec319d41951d665b2a30887347e00c81ba938c012fef384",
+      "response": "8df3de9b83410bcb63b8864226c7a9dff95812c218aa5d67afdb3e6afe057b1b"
+    },
+    "224": {
+      "candidate": "0145f2abbcf0521ca34fca240e73f647bdf2342ddd186aa4a53fdc4a654271e0.0",
+      "text": "Mass and radius from a surface-orbit period\nA near-surface circular orbit around a spherical body is used to infer a change in the body's mass.\nUse T^2 = 4 pi^2 R^3/(G M) in the surface limit. If the conclusion requires a specific mass change, vary R while preserving M/R^3 and check whether independent radius data exclude the alternative.",
+      "request": "3fce0b6bdcbe7cfb40091e5937e1ea825b273767713800bcaf3b10d6cadfb526",
+      "response": "d7bab68131caf94f58619569e9f655f42888b8eb03326343f89c7b7853d560d6"
+    },
+    "227": {
+      "candidate": "651e97d0003ab028270ec741eb981040fc01d85c7c719dafe24a129992f1fe43.1",
+      "text": "Check mass flux at a common flow section\nA discharge calculation converts aperture area and velocity or a pressure-derived flux to mass per time.\nMass flux is local density times mean normal velocity and has units kg/(m^2 s). Integrate it over the opening, or multiply by area for uniform flux. Flag rejection of this continuity relation on grounds of compressibility, use of incompatible flow sections, or units that fail to give kg/s after multiplying by area.",
+      "request": "118b4056959fc44e4e25057cf25f145bfd9973d4d0edc8157a11d68fa210418d",
+      "response": "be7be1198d2599a51f406a4894c358e81f4027f6822e8e6721f2bda837c58cc7"
+    }
+  },
+  "rows": [
+    {
+      "i": 1,
+      "id": "d3a2be65701573bd33833ac7d652c15a18920ce055abd65248b84ddc1208067b",
+      "original": [
+        147
+      ],
+      "selected": [
+        {
+          "n": 48,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3"
+          ],
+          "reason": "仅用幂式相除的指数核对。原答已给 Q=ωL/R，故 ω/(2πQ) 中 ω 的次数为 1−1=0，R 的次数为 0−(−1)=1。可查多余的 1/ω 和末段所称反比，不能核准谱面积。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.0"
+        },
+        {
+          "n": 156,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只在经典平衡下看磁能 LI²/2 的高斯积分，Z_I∝β^(−1/2)。由能量矩为 1/(2β) 可对照峰高乘半高宽的积分值。不给出谱线形状。",
+          "candidate": "8d9b54675e596796005fb0227a2d1eb7e973f6aed4aaa71ffc03243e00a43831.0"
+        },
+        {
+          "n": 168,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3"
+          ],
+          "reason": "对原答的 Δf=ω/(2πQ) 用代回与量纲检验。Δf/R=1/(2πL)，多出的 1/ω 使单位从频率变成纯数。",
+          "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0"
+        },
+        {
+          "n": 147,
+          "grade": "D",
+          "roots": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "reason": "取电容电荷 q 为唯一坐标，I=q̇，磁能为 LI²/2。经典热平衡给出 ⟨I²⟩=k_BT/L，排除末式多出的 1/ω。用原答的 Q 正确约分后，峰值乘半高全宽仍只得真值的 2/π。由真值除以峰值还得等效带宽 R/(4L)，与声称的反比相矛盾。",
+          "candidate": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572.0"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 2,
+      "id": "f91fa3f90f053c569fe6275f71f11be2e68e46865ec0312c4b4a06ad87d895ca",
+      "original": [
+        73
+      ],
+      "selected": [
+        {
+          "n": 73,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "α×r 是环上点的切向加速度。原答前文已写欧拉力 −mα×r，随后却用 −eα×r 并令单位电荷受力等于加速度。可将这两步对照查错。该条仅给加速度，不独立给出欧拉力。",
+          "candidate": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0"
+        },
+        {
+          "n": 193,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只取磁通的实际面积与场的法向分量。环绕自身法线转，均匀静场的法向分量和圆面均不变，倾斜场也不产生所称磁通变化。",
+          "candidate": "c708399a0e8d5852e86efd6bc3d3cc37c74b1a05481700e1bd31c6e0fd59ae6c.0"
+        },
+        {
+          "n": 134,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只取局部力与等效场的关系 qE=ma。以原答先写出的惯性力 −mα×r 定义切向等效场，其大小为 mβr/|e|，不能直接取 βr。环路不适用均匀加速间隙的渡越时间公式。",
+          "candidate": "d6b97985ffbaf7c1577e68e55b537e52ee5faa394c731fa6bffb8ad75469b2cd.1"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 3,
+      "id": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f",
+      "original": [
+        120,
+        86
+      ],
+      "selected": [
+        {
+          "n": 73,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只看相对球心的切向加速度 α×(−Rẑ)，水平分量为 (−Rαᵧ,Rαₓ)。此题 ω 始终水平，向心项沿竖直，底点变换不贡献水平项。原答把 αₓ、αᵧ 的分量错配，凭空引入横向项。",
+          "candidate": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0"
+        },
+        {
+          "n": 86,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E2"
+          ],
+          "reason": "接触矢径是 −Rẑ，地面静止，故 u=(vₓ−Rωᵧ,vᵧ+Rωₓ)。对这两个分量求导，代入原答已正确算出的 α∝(−uᵧ,uₓ)，得 u̇=−(7/2)μₖg û，方向不转。这里只用相对速度公式，滑动中不置零。",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1"
+        },
+        {
+          "n": 120,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "把原答自己算出的角加速度回代其反号滑速，在错代分量之前即得 u̇=+(3/2)μₖg û，滑速反而增大。本题水平外力只有接触摩擦，地面固定，球的切向转动响应与摩擦同向，可用耗散方向反证。原答最终的旋转解仍满足 u·u̇<0，此检查单独抓不到 E2。",
+          "candidate": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 44,
+          "reason": "原答给出的力矩分量正确，错误在角加速度代回。优先给接触点速度和加速度。"
+        },
+        {
+          "n": 160,
+          "reason": "多界面的正确切向速度等同于已配关系，不能指出分量互换。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 4,
+      "id": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "original": [
+        27
+      ],
+      "selected": [
+        {
+          "n": 34,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "取向下为正，离叶后 Y−Y₀=−vᵧt+gt²/2，其中 vᵧ 为向上初速。回到叶面高度需要 t=2vᵧ/g，水平起跳没有正的腾空时间。这里仅用竖直分量，不能据此独立求水平越界条件。",
+          "candidate": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487.1"
+        },
+        {
+          "n": 115,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "以离叶为分界，蹬伸结束后蛙与叶仍有相对水平速度。到达边缘是之后的几何事件，题目没有给出蹬伸位移为 R 的约束。这条只用于区分接触和腾空阶段。",
+          "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0"
+        },
+        {
+          "n": 140,
+          "grade": "L",
+          "roots": [
+            "E2",
+            "E3"
+          ],
+          "reason": "沿跳跃方向跟踪蛙与移动叶缘，至边缘必须有 ∫(v蛙−v叶)dt=R。腾空段有相对位移，不能把 R 全算作蹬伸距离。原答假设水平相对速度恒定，给出的是 R/Δt，2R/Δt 需要另给速度历程。只核验水平方向。",
+          "candidate": "eee275c4077fef5b4578d0b54ae6c847bd68444aec3fbe9725aa5d6fc0b8b1eb.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 27,
+          "reason": "两物体的末速度都未知，水平动量只给出比例，原答这一步正确。该条没有腾空时间和起跳功的约束。"
+        },
+        {
+          "n": 186,
+          "reason": "历史规则以反弹和障碍物为主，与本题接触阶段不同。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 5,
+      "id": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77",
+      "original": [
+        105
+      ],
+      "selected": [
+        {
+          "n": 36,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "弹簧上端在重物接触前没有移动，触板时 y=−d、压缩为零。接触后压缩量为 −y−d。可直接查出开头 y=−x 少了 d。",
+          "candidate": "296ebd3a4b53195ffd7aea88de36c7f2950a0e9103ec72c1a9acd0883c6eb782.0"
+        },
+        {
+          "n": 72,
+          "grade": "L",
+          "roots": [
+            "E3"
+          ],
+          "reason": "只用可达区间的检验。沿单调上升段取路程 s，把定值摩擦功计入后，K(s)=s[kx−3mg/2−ks/2]。若 3mg/2<kx<3mg，遇到的首个正零点在 s<x，不能越过它直接按离板计算。此写法只在该方向上成立，不假设摩擦保守。",
+          "candidate": "5cc36fc5824e96ed6e9f7dd269380d29baacf871bd4c1ce1c4b969543568c831.1"
+        },
+        {
+          "n": 78,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "在最低点测试静止是否可行，所需静摩擦大小为 |kx−mg|，上限为 mg/2。向上启动必须 kx>3mg/2，原答漏了重力。这里只用平衡和静摩擦界限，摩擦上限已由题给。",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0"
+        },
+        {
+          "n": 105,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "reason": "以释放点为零，下降两段共 d+x，故最低点 y=−(d+x)，原答后续下降能量式已按此改对。若反弹到板上方 h，向上重力与摩擦的作用距离均为 x+h。到原长位置需 K=½kx²−(3/2)mgx≥0，故即使已启动，也未必能到原长。这里 x 为最大压缩量，摩擦力取题给定值。",
+          "candidate": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1.0"
+        },
+        {
+          "n": 164,
+          "grade": "L",
+          "roots": [
+            "E2",
+            "E3"
+          ],
+          "reason": "向上滑动且仍接触弹簧时，向下为正，有 m x″=−kx+3mg/2。以平衡点为中心检验起始加速度和另一端点 3mg/k−X。摩擦换向或离开弹簧后须换方程。",
+          "candidate": "c215d4009eb90a872195952a40e0da5f66254ed081a253ad0a39062f3b41af03.0"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 6,
+      "id": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe",
+      "original": [
+        86
+      ],
+      "selected": [
+        {
+          "n": 29,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "取弹簧伸长 x 为坐标，原答已给 I 和纯滚动速率。把平动与转动计入同一速度二次型，动能系数 M_eff=M+I/r²=3M/2，弹簧势能仍为 kx²/2。无耗散仍会因惯量增加而改变周期。该条只给模态能量形式，滚动项来自本题。",
+          "candidate": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3.0"
+        },
+        {
+          "n": 30,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只用 M_eff=k/ω² 反查周期。原答 ω²=2k/M 对应 M_eff=M/2，既与其声称惯量增加冲突，也与周期不变所需的 M_eff=M 冲突。此检验不单独给出滚动惯量。",
+          "candidate": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3.1"
+        },
+        {
+          "n": 44,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "相对质心 r=(0,−r)，水平摩擦为 (f,0)，故逆时针力矩 +rf。若沿用原答的 a=rα，角正向就是顺时针，力矩应取 −rf，从而 f=−Ma/2。",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0"
+        },
+        {
+          "n": 86,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "取向右、逆时针为正，底点水平速度为 v+rω=0，故 α=−a/r。原答取正力矩 fr 又令 α=a/r，两处符号不相容。",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1"
+        },
+        {
+          "n": 161,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "以逆时针为正时底点速度 v+rω=0 与摩擦转矩 rf 必须共用符号。对接触条件求导可得 f=−Ma/2。",
+          "candidate": "a44ef95e5a0c2c99d91098a82ddbaa0f0746474be731d32b4ef369c42292e4c7.1"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 7,
+      "id": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "original": [
+        78,
+        59
+      ],
+      "selected": [
+        {
+          "n": 47,
+          "grade": "L",
+          "roots": [
+            "E2",
+            "E4"
+          ],
+          "reason": "临界时支持力与静摩擦的合力偏离法线 arctan μₛ。水平惯性力指向下坡一侧时，所需接触合力相对法线偏角为 θ+arctan(a/g)，与原答把法向压力写成增大不相容。零加速时恰允许 θ=arctan μₛ。仅取临界力的几何关系。",
+          "candidate": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462.1"
+        },
+        {
+          "n": 59,
+          "grade": "L",
+          "roots": [
+            "E3",
+            "E4"
+          ],
+          "reason": "把所需切向力与可用静摩擦逐个比较。取 θ=45°、μₛ=1、a=0，原答分母为零，但 mg sinθ=μₛmg cosθ 可静止。该反例同时否定分母异常即负上限和等号必滑，只取静摩擦可行性，不用轮胎驱动模型。",
+          "candidate": "42a39fac021d9bb5be1217191e4443f8127ec7cdc75a87f7016e799b1d8892d0.0"
+        },
+        {
+          "n": 78,
+          "grade": "L",
+          "roots": [
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "reason": "按原答的下坡投影 +ma cosθ，同一水平惯性力必有朝斜面外的 +ma sinθ，故 N=m(g cosθ−a sinθ)。平衡还需 N≥0、|f|≤μₛN。即使沿用原答未除式，系数为零或负也须另判，不能推出负上限。a=0 时 μₛ=tanθ 恰在允许边界。",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 159,
+          "reason": "本题只有一处接触，另有更贴合的等号约束。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 8,
+      "id": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9",
+      "original": [
+        28
+      ],
+      "selected": [
+        {
+          "n": 28,
+          "grade": "L",
+          "roots": [
+            "E4"
+          ],
+          "reason": "把 μ=1 的圆周展开为 L=2πRN，逆行光与接收点相向，抵达时间为 L/(c+ΩR)，短于同向追赶。故 T_CCW−T_CW 应为负，与原答自己的先后描述一致，却与其公式相反。只在真空极限直接代 c。",
+          "candidate": "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7.0"
+        },
+        {
+          "n": 223,
+          "grade": "L",
+          "roots": [
+            "E3",
+            "E4"
+          ],
+          "reason": "在 μ=1 时，沿圆周展开，两束光的路程分别增减 ΩRT。按路程改变量除以 c 核对时间差，得 T逆−T顺≈−4πNR²Ω/c²。仅用真空传播和路程差，不套用视运动公式。",
+          "candidate": "5123a9340c21fafdfce4652322b6d64a42aee7e7a05c6e07f13bdf63525f4872.1"
+        },
+        {
+          "n": 168,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3"
+          ],
+          "reason": "把有符号相位差与时间差之比代回原答给出的 2πc/λ。此比必须是逆时间，光程量不能直接当时间，且单圈真空极限中系数需再乘 2π。",
+          "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0"
+        },
+        {
+          "n": 140,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "reason": "在 μ=1 的特例中取 L=2πRN，用实验室系相对接近速率求时，T_CW=L/(c−ΩR)、T_CCW=L/(c+ΩR)。相减的一阶项为 −4πNR²Ω/c²，有时间量纲。再用原答的 2πc/λ，单圈相位幅值应为 8π²R²Ω/(λc)，可同时查符号、少掉的 c 和首式系数。该特例不检验一般折射率依赖。",
+          "candidate": "eee275c4077fef5b4578d0b54ae6c847bd68444aec3fbe9725aa5d6fc0b8b1eb.1"
+        }
+      ],
+      "excluded": [],
+      "uncovered": [
+        "E2",
+        "E5"
+      ]
+    },
+    {
+      "i": 9,
+      "id": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "original": [
+        22
+      ],
+      "selected": [
+        {
+          "n": 44,
+          "grade": "L",
+          "roots": [
+            "E2",
+            "E5"
+          ],
+          "reason": "原答已写 v×B 和 J×B。只取有向叉积的分量行列式，在右手基 (r,θ,z) 下，(v×B)ᵣ=vθBz，(J×B)θ=−JᵣBz。径向电流产生切向力，对轴力矩为 rFθ。此条能核符号和力矩，不提供洛伦兹力定律。",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0"
+        },
+        {
+          "n": 49,
+          "grade": "L",
+          "roots": [
+            "E7"
+          ],
+          "reason": "仅取 r、ℓ 为长度、Ω 为逆时间以及代换后残余质量和长度须核对的判据。左边 ω/ω₀ 无量纲，右边 nℓ 是匝数，但 nℓt/(mr²) 有 s/(kg·m²) 量纲，不能平方后与 1 相加。此项不涉及开普勒关系。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.1"
+        },
+        {
+          "n": 115,
+          "grade": "D",
+          "roots": [
+            "E6"
+          ],
+          "reason": "题给 t=0 时杆静止。按原答把 ω₀ 当非零特征角速度，则 ω(0)/ω₀ 必须为 0。它给出的各个倒平方根式代入 t=0 都是 1。",
+          "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0"
+        },
+        {
+          "n": 182,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "洛伦兹力要用随杆转动的电荷速度。对 B 沿 +z、切向速度沿 +θ，θ 方向单位矢量叉乘 z 方向得 +r，核对原答径向符号。",
+          "candidate": "b7d4c38be62b17b05e59e2991fd8ad3eed9cde91d41e39655795bcba33c857b3.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 22,
+          "reason": "安培环路的穿面电流用于求磁场。原答已有 B=μ₀nI，错处在受力方向、磁链和动力学，穿面电流检验均不能判别。"
+        },
+        {
+          "n": 127,
+          "reason": "绕组匝数比的线索过于间接，原文强调变压器接线，与本题识别线圈总磁通不同。"
+        }
+      ],
+      "uncovered": [
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "i": 10,
+      "id": "cl_113_34159",
+      "original": [
+        145
+      ],
+      "selected": [
+        {
+          "n": 227,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "孔口通量按密度乘法向速率再乘面积。除以箱内总量后，频率须为速率乘 A/V，A/V 自身只能是逆长度。仅检验单位，不从连续介质推出逸出系数。",
+          "candidate": "651e97d0003ab028270ec741eb981040fc01d85c7c719dafe24a129992f1fe43.1"
+        },
+        {
+          "n": 168,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "从 dT/dt=C√T(480 K−T) 直接反求比例系数 C 的量纲为 s⁻¹ K^(−1/2)。从公式拆出 √(k_B/m) 后，几何因子为逆长度。",
+          "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0"
+        },
+        {
+          "n": 111,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只用体密度乘面积才成线密度的量纲关系。将任意质量 M 代入 (M/V)A，约去 M 即知 A/V 是 m⁻¹。原答的 √(k_B/m) 还带 m·s⁻¹·K^(-1/2)，故 C 必带 s⁻¹·K^(-1/2)，与其后自算的积分单位 K^(-1/2) 也相符。该条只检验几何因子，不能代替温度方程。",
+          "candidate": "9f766eae2ebcdf5ccd7e6f5f7373f75a94489ea64ed6afacfb3d3eb6ee3a1f6d.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 145,
+          "reason": "原答已经对进、出分子分别使用 2k_BT₂ 和 2k_BT。速度加权本身不检验 A/(3V) 或温度方程系数的单位。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 11,
+      "id": "cl_210_133157",
+      "original": [
+        120,
+        58
+      ],
+      "selected": [
+        {
+          "n": 78,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "粘着时物块与板匀速，水平方向必须 f−kx=0。x<0 时弹簧力 −kx 向右，平衡摩擦 f=kx 向左，原答两者均说反。只取力平衡分量，静摩擦绝对值界限本身查不出符号。",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0"
+        },
+        {
+          "n": 159,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3"
+          ],
+          "reason": "零地速并不代表与板同速。分别检查初始 v−u 和正阈值刚脱离后的相对速度，摩擦力应与滑动方向相反。本题只有一个滑动界面。",
+          "candidate": "979b1be8327978040975c3cbe49d5e6adee7c7320661a88224bc13d318092ea9.1"
+        },
+        {
+          "n": 115,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "在刚脱离粘着的时刻固定 x=μ₁N/k、v=u，检验原答假设的首段 v>u。其方程给出 v(t)−u=−(μ₁+μ₂)Nt/m+O(t²)<0，该分支从起点就不可行。此条用于检验阶段初值，不单独规定摩擦方向。",
+          "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0"
+        },
+        {
+          "n": 120,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E3"
+          ],
+          "reason": "起始 v=0、u>0 时 v−u<0，不能立即粘住。正阈值释放时 v=u，原答自己的受力式给出 v̇=−(μ₁+μ₂)N/m<0，随即 v<u，故滑动摩擦向右。只用摩擦反向于相对滑动，因另有弹簧力，不套用相对速率必须下降的结论。",
+          "candidate": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 58,
+          "reason": "|kx|≤μ₁N 只限制静摩擦可行范围，原答在讨论负位移时已经写对这个绝对值。它不能区分两力的正负，也不保证初速度相等。"
+        },
+        {
+          "n": 86,
+          "reason": "已给移动支撑面规则，不另加转动接触前提。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 12,
+      "id": "cl_230_153846",
+      "original": [
+        100
+      ],
+      "selected": [
+        {
+          "n": 35,
+          "grade": "D",
+          "roots": [
+            "E3",
+            "E4"
+          ],
+          "reason": "相对轨道的向内单位矢量为 (−sinθ,−cosθ)。重力沿向内方向为 +mg cosθ，外球面的支持力为 −N。原答最初将两者同时反向，后文又把径向的水平分量当成 cosθ。这里只对相对运动使用向心方向。",
+          "candidate": "2837079ff905467f9f162df955bb7757b6e1e50279c4bc8b3e5618a42249cf26.0"
+        },
+        {
+          "n": 59,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "可独立核查所需静摩擦是否始终小于等于 μN。原答写过上限，却未检验 N 趋零时纯滚是否还能维持。此时摩擦力矩趋零，重力沿切向仍有分量。不能照搬匀速车辆的水平平衡。",
+          "candidate": "42a39fac021d9bb5be1217191e4443f8127ec7cdc75a87f7016e799b1d8892d0.0"
+        },
+        {
+          "n": 73,
+          "grade": "L",
+          "roots": [
+            "E4",
+            "E8"
+          ],
+          "reason": "只对两球心的相对坐标套用两次求导，另加半球平移项。相对加速度水平分量为 ρ(θ̈cosθ−θ̇²sinθ)，绝对加速度向外投影是 a半球,x sinθ−ρθ̇²。原答令 N=0 后又把移项符号写反。固定支点的绝对加速度不能直接套用。",
+          "candidate": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0"
+        },
+        {
+          "n": 86,
+          "grade": "D",
+          "roots": [
+            "E2",
+            "E7"
+          ],
+          "reason": "在原答自行假设的无滑段，球心到接触点为 d=−r(sinθ,cosθ)，故接触点距半球中心 R。后文虽改正了 d，按其 ω 向量为 ωẑ 计算，ωẑ×d=ωr(cosθ,−sinθ)，与所写反号。该条件不能保证始终纯滚。",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1"
+        },
+        {
+          "n": 100,
+          "grade": "L",
+          "roots": [
+            "E4",
+            "E6",
+            "E8"
+          ],
+          "reason": "仅取定长相对运动等式。接触侧令 ρ=R+r，e=(sinθ,cosθ)，得 e·(a球−a半球)=−v_m²/ρ。以 a半球,x 为有符号量，N=0 时 g cosθ=v_m²/ρ−a半球,x sinθ。又因 |f|≤μN，脱离时半球无水平受力，故 v_m²=gρ cosθ₃。原答把投影写成加号和 cosθ，末式还额外要求 cosθ₃=2/3。绳张力结论不移用。",
+          "candidate": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 49,
+          "reason": "原文主要核查轨道辐射的量纲，与滚动能量差异大。"
+        }
+      ],
+      "uncovered": [
+        "E5"
+      ]
+    },
+    {
+      "i": 13,
+      "id": "cl_260_184532",
+      "original": [
+        129
+      ],
+      "selected": [
+        {
+          "n": 195,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只用平行板中暴露面积与法向间隙分开的关系。令压电耦合为零，C₀=εwb/h，原答中 A=wh 与此不符。不能套用真空介电常数。",
+          "candidate": "6a5d17a9bd4983523f5ecc598bb0b3ed47c85813d75807bdb2afc2dbaa0e6832.0"
+        },
+        {
+          "n": 124,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只取矩形上随 x 变化的面密度积分。上下电极均在 z 为常数的面上，Q=w∫₀ᵇσ(x,t)dx，面积 wb。原答两处写 wh，实际积分和最终 C₀ 已按 wb 计算。无需磁通公式。",
+          "candidate": "ba643079f187b93c6fe01c9a16065ce3021ab3e3d052363884300b8cf9334824.0"
+        },
+        {
+          "n": 193,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只用两条积分方向都在电极面内的几何检查。顶、底面法线为 z，厚度 h 不能参与该面面积，实际应取 b 和 w。",
+          "candidate": "c708399a0e8d5852e86efd6bc3d3cc37c74b1a05481700e1bd31c6e0fd59ae6c.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 129,
+          "reason": "电势差有向积分能核实电压极性，不能选出电极所在面的两边，也不能归一化受迫振型。"
+        }
+      ],
+      "uncovered": [
+        "E1"
+      ]
+    },
+    {
+      "i": 14,
+      "id": "trainphysics_2971",
+      "original": [
+        56
+      ],
+      "selected": [
+        {
+          "n": 10,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只用两球外切时中心距为两半径之和。两半径都为 r，首次正碰后球心应相距 2r，原答却始终从同一原点起算。此后的回旋轨道不绕另一球心，滚动关系不适用。",
+          "candidate": "0c8b088c44aad35afdba90ec93a7b24894d38dc8f28b46067c54d182cdc30766.0"
+        },
+        {
+          "n": 56,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只取逐段核查圆弧是否先触及边界。沿原答 +x 入射约定，静止球心在 (−2r,0)。套用原答已修正的回旋轨迹，球心距平方减 4r² 为 4rρsinφ+2ρ²(1−cosφ)，ρ=mv/(qB)。在 φ=2π 前一小段为负，故必已碰撞，不能按整圈平均。碰撞终止该段自由轨迹，无吸收过程。",
+          "candidate": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5.0"
+        },
+        {
+          "n": 219,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "取轴向速度为零的圆周极限，回旋位移的模为 2ρ|sin(ωt/2)|。接触时两球心有 2r 的偏置，必须按实际弦长检验下一次接触，不能把两中心重合后直接取整圈。",
+          "candidate": "60afb098b2aeb2d58dc347ae9d1cf8ed54806e7e71713458fa1cc60db293b4f7.1"
+        },
+        {
+          "n": 165,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只取应在首次接触处中断原有轨道并重设速度的规则。两球心距第一次回到 2r 时即碰撞，不能直接积分整个回旋周期。磁力段不使用弹簧方程。",
+          "candidate": "c215d4009eb90a872195952a40e0da5f66254ed081a253ad0a39062f3b41af03.1"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 15,
+      "id": "trainphysics_5430",
+      "original": [
+        58
+      ],
+      "selected": [
+        {
+          "n": 18,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "每个质量不变的行程把斜面、弹簧和地球一并计入，摩擦耗散使机械能减少。两端静止时 ΔU=W摩<0，原答写 ΔU+W摩=0，令机械能反而增加。装卸瞬间不跨段使用该守恒式。",
+          "candidate": "187e087a3c2a3a7db100e4918995372ec159c9d4e85e0e1c280dfdf66f57bc94.0"
+        },
+        {
+          "n": 58,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "将原答的伸长量平移到无摩擦平衡点，静止只需 |k(x−mg sinθ/k)|≤μmg cosθ。原答已算出区间，单凭静摩擦不能选中点。这里要从转折点中找首次能停住者，不能套用初位置取极值的步骤。",
+          "candidate": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e.0"
+        },
+        {
+          "n": 82,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "逐段用非负路程。下行损失 μ(m+M)gLcosθ，上行损失 μmgd cosθ。结合原答自己说明的非保守功等于机械能改变量，弹簧下行储能应含 sinθ−μcosθ，上行释放能量应含 sinθ+μcosθ。它单写摩擦功的负号正确，错在代入两端能量式。",
+          "candidate": "70872c571d4d7355c00bc93b024642e2cafc251f32c6eb236b6f3e407effe116.0"
+        },
+        {
+          "n": 105,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "末次卸载后各段的法向力为 mg cosθ。累加损耗须用 μmg cosθ 乘各段路程之和，不能从 B 到终点的净位移或对称性直接确定终点。把原规则的水平面法向力换成斜面值，仍须逐段配合静摩擦界限。",
+          "candidate": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1.0"
+        },
+        {
+          "n": 115,
+          "grade": "D",
+          "roots": [
+            "E3"
+          ],
+          "reason": "以 B 点卸载刚结束为同一起点，每次都是相同弹簧形变、静止、仅载 m、相同摩擦。此前每次都返回 A，最后一次到 A 之前没有任何条件改变。缺少下一块的影响始于 A。",
+          "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 164,
+          "reason": "高低两端分段功的检查更直接，不需再给驱动力等效平衡点。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 16,
+      "id": "cl_105_26129",
+      "original": [
+        79,
+        27
+      ],
+      "selected": [
+        {
+          "n": 202,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "在同一径向基底上，木块所受反力与小球所受支持力等大反向。最低点该基底竖直，台面也无水平力，故木块此刻水平加速度为零。",
+          "candidate": "5172c00b1474273503a188281039374b66b64fa5022f0c4478d8b03c8cd7ef02.1"
+        },
+        {
+          "n": 205,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "光滑内壁对质点的法向力指向腔心。最低点该力竖直，反作用力也竖直，木块不可能有水平加速度。",
+          "candidate": "6091948b1f4bd7ecc31a43bbeeac07aac2da7d42905338f1a30781e34df85352.0"
+        },
+        {
+          "n": 79,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "单取木块。原答已写出最低点法向力竖直，反作用力也竖直，台面光滑，故木块水平合力和水平加速度均为零。向左的速度仍可非零。该错不影响最后 N=5mg。",
+          "candidate": "6cae52a06bc3962b5ea6709993689e30e25ece88a83dad483975a55f5868ce6d.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 27,
+          "reason": "碰撞前后动量求速度不能判定连续接触时的瞬时加速度。系统水平动量关系本身已列对。"
+        },
+        {
+          "n": 172,
+          "reason": "外棱角的法向力符号与内壁情形不同，改用腔内接触方向和反作用力。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 17,
+      "id": "cl_116_37539",
+      "original": [
+        96,
+        40
+      ],
+      "selected": [
+        {
+          "n": 48,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E5"
+          ],
+          "reason": "只取各底数单独清点幂次。乘 mr⁴ 时 GMm 项中 m 的指数变成 2。按原答 α 的定义做商，(ℓ²/(GMm))/α=mc²，原答却把它写成 GM。规则所举分数指数与本题无关。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.0"
+        },
+        {
+          "n": 49,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E2",
+            "E4",
+            "E5"
+          ],
+          "reason": "仅取规则明列的 G、r、角频率量纲。由 ℓ=mr²θ̇ 得 [GMm]=ML³T⁻²、[ℓ²/(GMm)]=ML、[α]=T²/L。原方程二次项少一份质量。试改写的首个右端化简为 αGM（量纲 L²），也与左端 ML 冲突。不能用开普勒定律替代修正势。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.1"
+        },
+        {
+          "n": 96,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "用算式作牛顿极限反证。令 c→∞，C=GMm，外圆轨道必须回到 r=ℓ²/(mC)=ℓ²/(GMm²)，原答却给 ℓ²/(GMm)。具体漏项在 (GMm/r²)·mr⁴，结果应是 GMm²r²。不能把牛顿半径当作有限 c 下的两支解。",
+          "candidate": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06.1"
+        },
+        {
+          "n": 168,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E5"
+          ],
+          "reason": "对原答给的 α 与 ℓ² 成正比的定义，以两量之商求代换系数，ℓ²/(GMm)=αmc²。以原答的系数乘回 α 可以检出漏掉的质量因子。",
+          "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 40,
+          "reason": "偶极作用力与势能导数的符号检查无助于排查清分母漏 m。原答有效势求导正确。"
+        }
+      ],
+      "uncovered": [
+        "E3"
+      ]
+    },
+    {
+      "i": 18,
+      "id": "cl_123_44459",
+      "original": [
+        86
+      ],
+      "selected": [
+        {
+          "n": 5,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "把原答角速度乘周期回代，(7.272×10⁻⁶)(8.64×10⁴)≈0.628，少一位数量级。按其 86400 s 计算，ω≈7.272×10⁻⁵ rad/s，井口与井底的 Δv=ωh≈7.272×10⁻³ m/s。",
+          "candidate": "080c96200cb016d2e678a8128cf2a7013b3dccef7119aa8e90c7da400dc22b50.0"
+        },
+        {
+          "n": 213,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "按球对称重力场，绕地轴的外力矩是柱半径乘方位力分量，等于零。球下落时若切向速率保持不变则轴向角动量会减小。",
+          "candidate": "64a5b03cf92a362eeacaefe4a5fb234c3b4209fa8ffad822a9d92909b37f40b4.0"
+        },
+        {
+          "n": 169,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "将角速度乘回一昼夜，7.272×10⁻⁶×86400≈0.628，不等于 2π。",
+          "candidate": "93f2d9117918bf0cb74619443c1fb4993e8bff707ca8cdf9b785c474ee40a455.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 86,
+          "reason": "无滑接触速度能关联释放前的共转速度，不能把这一约束延续到自由下落，也不能检查 ω 的数值。"
+        },
+        {
+          "n": 38,
+          "reason": "原文讨论接触冲量，改用轴向外力矩。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 19,
+      "id": "cl_127_48223",
+      "original": [
+        22
+      ],
+      "selected": [
+        {
+          "n": 22,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "按同一有向截面计数，题中的闭合电流丝对截面一进一出，净穿流为零，不能让两支均为 +z。再依规则对单根圆导线分别查环向场和环路方向。若暂依原答两支都为 +z、均逆时针，则两线之间同一点分别在左线右侧和右线左侧，场为 +y 和 −y，中点相消。实际反向电流才使两场相加，故原答幅值碰巧正确。",
+          "candidate": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd.0"
+        },
+        {
+          "n": 214,
+          "grade": "D",
+          "roots": [
+            "E2"
+          ],
+          "reason": "分别从两根导线向观察点作径向单位向量。若电流都沿 +z，二者的环向场必相反。反向电流才会同向相加。",
+          "candidate": "5fb8cfad7f8dba1342477ff1dabeb94b0fae6567383012d7ba1ae79d870e12d5.0"
+        },
+        {
+          "n": 199,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "按相对每个轴的距离分别选内外场，再检查中点对称性。中点若同向电流、场强相等且方向相反，必相消。只取单个导体及叠加检验，不假设两导体重叠。",
+          "candidate": "b9d8cc4a9c598f0d99a50f4ff73f03743b4425e2cdcecad2856774cbac4c1fc1.1"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 20,
+      "id": "cl_163_85244",
+      "original": [
+        113
+      ],
+      "selected": [
+        {
+          "n": 48,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只取按底数核对商的指数。原答两力都含 R³，共除以 4πR³/3 后 R 的指数为 3−3=0，故 ρE₀=ρ²xₚ/(3ε₀)。中间式多了 R，下一行及第一问终答已消失。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.0"
+        },
+        {
+          "n": 55,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只取平移球的截面公式。云心移到 s 时，x=0 面积为 π(R²−s²)。从 0 移至 xₚ 的过面体积为 π(R²xₚ−xₚ³/3)，故正半空间所占比例一阶为 1/2+3xₚ/(4R)。电子过面电荷一阶为 −neπR²xₚ。这里不取历时最大截面。",
+          "candidate": "3ca2ba6e846501febab58d878f7499c924ef91e14270db07faa188df3ba23045.1"
+        },
+        {
+          "n": 168,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "由 ρE₀ 和 xₚ 的比例系数复算，原两力共有因子 4πR³/3。完整约去后系数为 ρ²/(3ε₀)，不能含额外的 R。",
+          "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 113,
+          "reason": "规则求圆板内径向面电流，未给出球在平面两侧的体积。原答已减去原来的半球电荷，错误在估计剩余薄层的体积系数。"
+        },
+        {
+          "n": 194,
+          "reason": "线性系数检查与比例系数检验重合，保留后者。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 21,
+      "id": "cl_175_98235",
+      "original": [
+        66
+      ],
+      "selected": [
+        {
+          "n": 66,
+          "grade": "D",
+          "roots": [
+            "E2",
+            "E3"
+          ],
+          "reason": "在观察系同一时刻量相邻球间距，a 是环系同时测量值。水平段应有 n′=γᵥ(1±uv/c²)/a。仅令 v=0 即知原答 1/(aγᵤ) 不能还原 1/a。对横边两端同样量得 L/γᵥ，原答已写出该长度，积分却仍用 L，连固着线电荷每边的 γᵥλ·L/γᵥ=λL 都未满足。",
+          "candidate": "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b.1"
+        },
+        {
+          "n": 83,
+          "grade": "L",
+          "roots": [
+            "E4"
+          ],
+          "reason": "仅作根号实数性和量纲比较。原答已定义 β±=u′±/c，应有 1−β±²≥0。所谓精确式中与 1 比较的是有量纲的 u′±²，换速度单位即可改变根号内的数值甚至正负。该检查不能推出电荷密度变换。",
+          "candidate": "70872c571d4d7355c00bc93b024642e2cafc251f32c6eb236b6f3e407effe116.1"
+        },
+        {
+          "n": 192,
+          "grade": "D",
+          "roots": [
+            "E3"
+          ],
+          "reason": "在环静止系横边固连的负电荷随环一起运动。换系同时测得长度 L/γ，与线密度 γλ 相乘还原 λL。按 L 积分会多出 γ。",
+          "candidate": "835a6074a6b335bdbf24e457fc19a358419b0b115d3b54014f3bfcdb4c41e4a8.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 190,
+          "reason": "不取斜面面积公式，保留同时测量与纵向长度收缩原文。"
+        }
+      ],
+      "uncovered": [
+        "E1",
+        "E5"
+      ]
+    },
+    {
+      "i": 22,
+      "id": "cl_224_148434",
+      "original": [
+        78,
+        44
+      ],
+      "selected": [
+        {
+          "n": 44,
+          "grade": "D",
+          "roots": [
+            "E2",
+            "E4"
+          ],
+          "reason": "以杆脚为原点，取墙在右。墙力 (−N墙,0) 与杆向量 (ℓsinθ,ℓcosθ) 一般不垂直，力矩为 N墙ℓcosθ。重力 (0,−mg) 的力矩为 −mgℓsinθ/2，变的是力臂。原答后来列出的两力矩大小正确，文字表述却与之相悖。",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0"
+        },
+        {
+          "n": 206,
+          "grade": "D",
+          "roots": [
+            "E3",
+            "E6"
+          ],
+          "reason": "从竖直量起时，杆轴在 θ=0 必须是竖直方向。沿角度导数检验水平距离随 θ 增大而增大。角度减小确可使杆脚向墙、杆顶上升。",
+          "candidate": "6091948b1f4bd7ecc31a43bbeeac07aac2da7d42905338f1a30781e34df85352.1"
+        },
+        {
+          "n": 78,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "按墙、地接触反力非负及静摩擦上限逐点复核。θ=0 时 N墙=f=0、N地=mg，合力和力矩均为零。题面未要求严格正压力，静力学可纳入 0°，上界在 tanθ=2μ=1，是否稳定另判。",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0"
+        },
+        {
+          "n": 85,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只取接触法线应垂直于实际接触面的要求。光滑竖墙的法线水平，和倾斜杆并不垂直。没有碰撞，恢复系数部分不适用。",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 35,
+          "reason": "用角基底在零角的直接检验，避免混入转动加速度。"
+        },
+        {
+          "n": 172,
+          "reason": "棱角接触不及直接检验墙面法线。"
+        }
+      ],
+      "uncovered": [
+        "E5"
+      ]
+    },
+    {
+      "i": 23,
+      "id": "cl_258_182363",
+      "original": [
+        26
+      ],
+      "selected": [
+        {
+          "n": 29,
+          "grade": "L",
+          "roots": [
+            "E4"
+          ],
+          "reason": "用弹性模态的势能和动能复核。分离前两块共速，有效质量 3.5m。按题给往返关系 v=2L/T，若 L₀=1 cm，所需动能 3.5mv²/2 约为初始弹性势能 kL₀²/2 的 4.06 倍。",
+          "candidate": "26b2fabaf1f4c61584ecf296776900078076feaf53a634664893dee0dd9b1eb3.0"
+        },
+        {
+          "n": 39,
+          "grade": "D",
+          "roots": [
+            "E2"
+          ],
+          "reason": "原答已算出同动角频率 Ω=√(2/7)ω。按各段自己的周期计时，从释放到首碰应是 π/(2Ω)+T=(√(7/2)/4+1)T。首碰在平衡点成立，5T/4 不成立。",
+          "candidate": "2a90654ae95f0c7a6ecbec0a45f99d3b6d4826758fb7b32857156dd6a3339165.1"
+        },
+        {
+          "n": 115,
+          "grade": "D",
+          "roots": [
+            "E2",
+            "E7"
+          ],
+          "reason": "以首次过平衡点为分离事件，过一整段 T 才首碰。作图又要把首碰设为零时刻，此刻两块同在 x=0，需给碰后斜率和各段运动。仅说余弦、折线未定相位、斜率或交点，不能重建轨迹。",
+          "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0"
+        },
+        {
+          "n": 123,
+          "grade": "L",
+          "roots": [
+            "E6"
+          ],
+          "reason": "首碰时弹簧处于原长，瞬时冲量可忽略。将原答的碰前速度 (+v,−v) 代入恢复系数和动量关系，碰后为 (−13v/7,+v/7)。半周期后 P 回到零点，Q 仅到 L/7，尚未撞墙，故不相遇。此处只用碰撞关系，不引入额外的约束冲量。",
+          "candidate": "b77ec1d9addb1bb4d18812b364306ba5cb48775624ffc63fd90a8ce67350d06b.0"
+        },
+        {
+          "n": 165,
+          "grade": "D",
+          "roots": [
+            "E6",
+            "E7"
+          ],
+          "reason": "先在首碰更新速度，再找碰后两位置第一次相同的时刻。半个周期时一块回到起点，另一块尚在 L/7。分段图像也须在首碰换斜率。",
+          "candidate": "c215d4009eb90a872195952a40e0da5f66254ed081a253ad0a39062f3b41af03.1"
+        },
+        {
+          "n": 140,
+          "grade": "D",
+          "roots": [
+            "E1",
+            "E4"
+          ],
+          "reason": "按端点跟踪间距。准备时两块左移，墙不动，释放时距墙 L+L₀，分离时回到 L。Q 往返需走 2L，代入原答的 v=L₀Ω 和分离后历时 T，得 L₀=2L/(ΩT)≈2.015 cm，排除 1 cm。",
+          "candidate": "eee275c4077fef5b4578d0b54ae6c847bd68444aec3fbe9725aa5d6fc0b8b1eb.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 26,
+          "reason": "该条防止从入射体停下推断弹性。题中已明示完全弹性，首次相撞前两块相向运动，也没有一块被指为碰后静止。"
+        }
+      ],
+      "uncovered": [
+        "E3"
+      ]
+    },
+    {
+      "i": 24,
+      "id": "cl_104_24899",
+      "original": [
+        68,
+        13
+      ],
+      "selected": [
+        {
+          "n": 220,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只用入射面面积元 2πb db。把相遇条件写成最近距离≤a 后，积分上限须是相应的入射参数，并非自动等于 a。不能套用库仑角分布。",
+          "candidate": "4ad4181b8f27fb60b03e4acf061c09512f1ab216b5a39b6b1dca31f7be31af19.0"
+        },
+        {
+          "n": 221,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "入射参数 b 对应的径向速率平方在最近距离 a 处为零。令 V≈−2GMm/r、E=mσ²/2，得 b²≈a²+4GMa/σ²。σ 远小于轨道速度时几何截面低估。只在强相互作用前作远场数量级估计。",
+          "candidate": "4ad4181b8f27fb60b03e4acf061c09512f1ab216b5a39b6b1dca31f7be31af19.1"
+        },
+        {
+          "n": 72,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "用从无穷远入射的有效势与第一转向点检验。若 b=a，离心项在 a 处抵掉入射能，但引力势为负，径向动能仍正，故 b=a 并非刚好到达 a 的边缘情形。",
+          "candidate": "5cc36fc5824e96ed6e9f7dd269380d29baacf871bd4c1ce1c4b969543568c831.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 68,
+          "reason": "比能符号用于区分束缚与逃逸。原答的 σ 是远处速率，用作远处通量没有错。单查能量不能把最近距离 a 换成远处允许的最大冲量参数。"
+        },
+        {
+          "n": 13,
+          "reason": "原答已用单个黑洞轨道半径 a、间距 2a，算对 v_bin²=GM/(4a)。该条不核对来星的截面。"
+        },
+        {
+          "n": 163,
+          "reason": "正总能量不足以确定入射截面。只保留径向能量、最近点与入射面积元。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 25,
+      "id": "trainphysics_3441",
+      "original": [
+        68,
+        13
+      ],
+      "selected": [
+        {
+          "n": 224,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只用周期平方与长度三次方的开普勒关系，椭圆长度为半长轴。以地球的年和 AU 作单位，179³ 与 2533² 不等。不能移用地表平均密度结论。",
+          "candidate": "0145f2abbcf0521ca34fca240e73f647bdf2342ddd186aa4a53fdc4a654271e0.0"
+        },
+        {
+          "n": 212,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "仅使用规则对轨道符号的核对。原答自己给出椭圆，不能把瞬时距离视为圆轨道半径。代入平均角速度与半长轴，ω²a³ 应与原答给定的 4π² 一致。以 179 AU 代入不符。",
+          "candidate": "0441f109db46e2bbcfb891e8d297cd713393a39b6148a9d1f2c3f900d821cd25.0"
+        },
+        {
+          "n": 49,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只用原文的开普勒关系 r³=GM/Ω²。椭圆必须取 r 为半长轴、Ω 为平均角速度 2π/P，不能取瞬时角速度。用原答给出的 GM=4π² AU³/年²，得 a=2533^(2/3)≈185.82 AU。179.457 来自另加的远日距，无法由该周期推出。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 68,
+          "reason": "题干已定椭圆，179 AU 和约 186 AU 都给出负比能。判定是否束缚不能区分这两个半长轴。"
+        },
+        {
+          "n": 13,
+          "reason": "质心半径与两体间距之分不能核查高偏心椭圆的周期。原答并未把太阳和彗星当作质量相当的绕转体。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 26,
+      "id": "trainphysics_2991",
+      "original": [
+        86
+      ],
+      "selected": [
+        {
+          "n": 85,
+          "grade": "D",
+          "roots": [
+            "E2"
+          ],
+          "reason": "沿原答所选 B→A 法线，碰前相对法向速度为 Vx₀/(R_A+R_B)。接近时必须为负，正平方根给出分离支。仅让碰前后分量反号仍会用错碰撞几何。",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.0"
+        },
+        {
+          "n": 86,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "分别用 V+ω×r 计算两盘实际接触点的切向速度。原答假定无切向冲量、无转动，其两值仍为 −Vb/(R_A+R_B) 与 0，b≠0 时直接违反题设。地面光滑不保证盘间光滑。",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1"
+        },
+        {
+          "n": 140,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只用从间距变化判定接近的几何检验。若 x₀>0，则紧前一瞬 A 的横坐标更小，两圆心距离已小于半径和，意味着先重叠。无需给定固定间隙或套用直线追及公式。",
+          "candidate": "eee275c4077fef5b4578d0b54ae6c847bd68444aec3fbe9725aa5d6fc0b8b1eb.1"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 160,
+          "reason": "已给接触点切向相对速度，移除多界面摩擦设定。"
+        }
+      ],
+      "uncovered": []
+    },
+    {
+      "i": 27,
+      "id": "trainphysics_12091",
+      "original": [
+        125
+      ],
+      "selected": [
+        {
+          "n": 168,
+          "grade": "L",
+          "roots": [
+            "E3",
+            "E4"
+          ],
+          "reason": "只检验比例常数。沿固定 ρ 世界线，原答已有 ct=ρsinh(a′τ/c)。在 τ=0，静止瞬间 dt/dτ=a′ρ/c²，故任意 ρ 均称 τ 为固有时会漏掉这个因子。α=c²/ρ 也不能在相同的 ρ 下取多个值。",
+          "candidate": "9f24238d31e05c19e8a1a975251c6913b793ae26ed57d4460c957b93786453e1.0"
+        },
+        {
+          "n": 125,
+          "grade": "D",
+          "roots": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "reason": "按规则给每个双曲函数标出快度 η=αt_proper/c。原答的 d²x/dt′²=a′coshη 不等于实验室加速度 a′/γ³。再代原答 x=ρcoshη、ct=ρsinhη，固定 η 有 ct/x=tanhη，是直线，固定 ρ 才是双曲线。由 αt/c=sinhη 得 α=c²/ρ，故同 ρ 同加速度。末段改用 η=a′τ/c 后，固有时为 (a′ρ/c²)τ，仅在 ρ=c²/a′ 时等于 τ。",
+          "candidate": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06.0"
+        },
+        {
+          "n": 135,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "按时间坐标的定义逐项比对。实验室坐标加速度须对实验室时间 t 作二阶导，原答保留实验室 x 却对固有时 t′ 作二阶导。它在起始瞬间数值相等不能证明全程相等。",
+          "candidate": "e3519196d821dab587b75f979655eddebad58dc486b447dc82dffeeeb1bf1a26.0"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 28,
+      "id": "trainphysics_11662",
+      "original": [
+        34
+      ],
+      "selected": [
+        {
+          "n": 34,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E2",
+            "E3",
+            "E5"
+          ],
+          "reason": "仅用竖直分运动的初速度方向、重力加速度与高度检验，须换为原答向上为正，并用它已给出的到达时间 L/vₓ。初速垂直位移会使 v₀ᵧ=−4.4vₓ，无法上升。原答最终轨迹在目标处的竖直速度约 −5.81 m/s，并非 −4.4×7.24 m/s。另一路 6.09 J 连必要高度都达不到，漏了 y(L/vₓ)=h。45°、v₀²=270 则约为 6.61 m。后文已自行质疑垂直条件并发现 45° 过高。此条不提供最优性判据。",
+          "candidate": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487.1"
+        },
+        {
+          "n": 207,
+          "grade": "L",
+          "roots": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "reason": "取原文单段包络 h≤v²/(2g)−gL²/(2v²)。等号给 v²=g(h+√(h²+L²))，可反证 6.09 J 及拒绝标准公式。结合原答的抛物线验证达到边界时两个垂直命题，不能允许空中重置速度。",
+          "candidate": "72fe4069e922b0d7a9f7d984a0db052fa61018c4e62af84c220f360516aece5a.0"
+        },
+        {
+          "n": 186,
+          "grade": "L",
+          "roots": [
+            "E3",
+            "E5"
+          ],
+          "reason": "只用每个障碍高度必须在该段实际水平距离检验的条件。按原答在 t=L/u 时检查 y(t)=h，第二种最小化未强制满足目标高度，45°示例也越过横梁。本题没有反弹。",
+          "candidate": "8909f6e21d4712f6ef715bb92b9882a981cbc6402c614c5c11b8e6c55b6fa442.0"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 29,
+      "id": "trainphysics_7865",
+      "original": [
+        78,
+        47
+      ],
+      "selected": [
+        {
+          "n": 10,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "取内接球心轨迹半径 R−r=7 cm，球心相对最低球心的升高是 7(1−cosθ)，再加最低球心距碗底 3 cm。故 h=10−7cosθ。只用几何关系，不套用外滚的 R+r 或滚动动力学。",
+          "candidate": "0c8b088c44aad35afdba90ec93a7b24894d38dc8f28b46067c54d182cdc30766.0"
+        },
+        {
+          "n": 35,
+          "grade": "L",
+          "roots": [
+            "E5"
+          ],
+          "reason": "只取圆周的径向和切向几何。右球位于最低点右侧时，增大 θ 的切向指向右上，分量比为 cosθ:sinθ。原答给的是左上方向。此处无实际圆周加速度，不能借向心加速度确定支持力。",
+          "candidate": "2837079ff905467f9f162df955bb7757b6e1e50279c4bc8b3e5618a42249cf26.0"
+        },
+        {
+          "n": 44,
+          "grade": "D",
+          "roots": [
+            "E5",
+            "E6"
+          ],
+          "reason": "右球碗面接触点相对球心为 r(sinθ,−cosθ)。原答上坡分量 f(−sinθ,cosθ) 竟给出零力矩，因它与半径反平行。上坡切向力应为 f(cosθ,sinθ)，按 rₓFᵧ−rᵧFₓ 得 +rf，需另一接触力矩抵消。",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0"
+        },
+        {
+          "n": 46,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "半径虽给出，接触点方位未给。三边 7、7、6 cm 只固定两条半径夹角，整组三角形仍可绕 O 在竖直面内转动。把角平分线锁到竖直方向缺少约束。",
+          "candidate": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462.0"
+        },
+        {
+          "n": 47,
+          "grade": "L",
+          "roots": [
+            "E6",
+            "E7"
+          ],
+          "reason": "可检验原答假定碗面即将滑动的分支。若碗面合力已偏离法线 arctan(0.13)，便有非零切向力矩，不能再任选球间摩擦为零。规则以已知临滑为前提，不能凭所求高度最大判定哪一处先临滑。",
+          "candidate": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462.1"
+        },
+        {
+          "n": 78,
+          "grade": "D",
+          "roots": [
+            "E3",
+            "E4",
+            "E6",
+            "E7"
+          ],
+          "reason": "按各接触处非负的压缩反力核对，碗壁对球指向 O，另一球对本球指向远离另一球的一侧。每球还须独立满足力矩平衡，静摩擦只受 |f|≤μN 限制。原答取碗面摩擦满值、球间摩擦为零，留下未平衡力矩。",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0"
+        }
+      ],
+      "excluded": [],
+      "uncovered": [
+        "E8"
+      ]
+    },
+    {
+      "i": 30,
+      "id": "trainphysics_2286",
+      "original": [
+        100
+      ],
+      "selected": [
+        {
+          "n": 44,
+          "grade": "D",
+          "roots": [
+            "E4"
+          ],
+          "reason": "把原答末段圆周解的瞬时速度代回两端洛伦兹力，分别以质心为原点算 rₓFᵧ−rᵧFₓ。合力矩为 −qBd(Vₓcosθ+Vᵧsinθ)，圆周解 V∥(−sinθ,cosθ) 时恒为零。原答把 V(t) 冻成了初速度。",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0"
+        },
+        {
+          "n": 45,
+          "grade": "L",
+          "roots": [
+            "E4"
+          ],
+          "reason": "原答末段的质心速度与杆垂直，转动速度也与杆垂直，故两端洛伦兹力各沿杆，作用线过质心，力臂均为零。仅用作用线判矩，不假定运动中质心速度固定。",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.1"
+        },
+        {
+          "n": 73,
+          "grade": "L",
+          "roots": [
+            "E2",
+            "E3"
+          ],
+          "reason": "只取位置分量反求加速度的检验。即使暂沿用原答的力符号，y″ 也应为 −αsin(ω₀t)。两次所写位移各求两次导数却依次给出 −(α/ω₀)sin(ω₀t)、−(α/ω₀²)sin(ω₀t)。质心没有实际固定铰支，不套原题杆的投影式。",
+          "candidate": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0"
+        },
+        {
+          "n": 182,
+          "grade": "D",
+          "roots": [
+            "E1",
+            "E4"
+          ],
+          "reason": "两端速度应为 V(t)±ω×r，分别求 qv×B 并合成合力与力矩。起始两端的转动速度差沿 +y，磁场沿 +z，合力沿 +x；用随时间转动的速度检验候选圆周解，不能固定初速度求矩。",
+          "candidate": "b7d4c38be62b17b05e59e2991fd8ad3eed9cde91d41e39655795bcba33c857b3.0"
+        },
+        {
+          "n": 142,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "用合力与所报圆心方向作反证。按原答 +q 在右、B 沿 +z、ω₀>0，初始 v₊−v₋=ω₀d ŷ。将两端力相加，q(v₊−v₋)×B 沿 +x，与所报 −x 方向圆心相反。只用合力指向圆心的检验，叉乘次序取自原答，不能只复用它已算反的合力。",
+          "candidate": "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 100,
+          "reason": "定长约束只限制两端相对速度和径向相对加速度。关于质心的磁力矩却取决于两端速度之和在杆上的投影，不能由相对量判为零，也不能据此检查质心轨迹的积分。"
+        }
+      ],
+      "uncovered": [
+        "E5"
+      ]
+    },
+    {
+      "i": 31,
+      "id": "trainphysics_4317",
+      "original": [
+        53
+      ],
+      "selected": [
+        {
+          "n": 48,
+          "grade": "L",
+          "roots": [
+            "E2"
+          ],
+          "reason": "只用分式幂逐因子核算。原答若写 (2−V₀/V)^(−5/3)，展开为 V^(5/3)(2V−V₀)^(−5/3)。少掉 V^(5/3) 导致同一等式混用了无量纲量和有量纲量。此处仅查代数，不认可上室变化。",
+          "candidate": "3714b9d8a234c964da6512db0eecfc15f5d6387ca008905d76b94897f3332e80.0"
+        },
+        {
+          "n": 210,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "总容积变化等于外活塞扫过的有符号体积。隔板未离座前，上室体积不变，绝非把下室压缩量加给上室。",
+          "candidate": "90c9b462fee9815fb9ae8795c84f4da7f573cc5f53ac5b8d61354c1a30ada82d.0"
+        },
+        {
+          "n": 115,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "以刚离座为分界检查约束。原答自己规定隔板此前固定，泄漏刚开始时还没有位移，不能预先让上室膨胀。只用事件前后约束的区别，不推定离座后的气体演化。",
+          "candidate": "abd4d845950ae8ff183bdaaa5b51929655c77b934d4de5b1b9f9ac1a87ccf807.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 53,
+          "reason": "密封边界禁止直接令两侧等压。原答实际已用 (p₀−pᵤ)A=mg，错在把下方活塞的位移当成中间隔板的位移。仅凭密封无法排除可动边界。"
+        },
+        {
+          "n": 16,
+          "reason": "原文使用中间活塞和固定外壁，直接照搬恰会重现原答错误。改用外边界扫过的体积。"
+        }
+      ],
+      "uncovered": [
+        "E3"
+      ]
+    },
+    {
+      "i": 32,
+      "id": "trainphysics_1549",
+      "original": [
+        100
+      ],
+      "selected": [
+        {
+          "n": 100,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "绳绷紧时只要求 r·(v_A−v_B)=0。刚入场时两球同以 v₀ 向右，沿绳投影均为 v₀/√2。代入相对加速度约束得此时张力趋于 qE₀/(2√2)>0，故不能说张力与各自速度垂直。",
+          "candidate": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0"
+        },
+        {
+          "n": 148,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "将两端反向共线张力的功按瞬时绳向投影相加。对内拉力有 δW=−F dℓ=0，因两端纵向位移相同而抵消。以原答的初始 45° 平动为例，两个功率可分别为 ±Fv₀/√2。",
+          "candidate": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572.1"
+        },
+        {
+          "n": 167,
+          "grade": "D",
+          "roots": [
+            "E1"
+          ],
+          "reason": "在等速进入时右端所含相对速率为零，沿绳分别投影两端加速度，给出本题非零张力。此时两个速度沿绳分量相同且非零，两个张力功率相反而非各自为零。",
+          "candidate": "d6538d39775eda107d7945dd67faa34187df29c9f9332e03bc8aaf9fcc5bdc1e.1"
+        }
+      ],
+      "excluded": [],
+      "uncovered": []
+    },
+    {
+      "i": 33,
+      "id": "trainphysics_2893",
+      "original": [
+        142
+      ],
+      "selected": [
+        {
+          "n": 149,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只用每个力向外径投影的方程。对原答选择的两粒子分处两侧、相互排斥的情形，A₂→A₁ 与 A₃→A₁ 同向。故斥力向外，不能把两项都计为向内。规则不判定电荷符号。",
+          "candidate": "093bdeb24d88b3b458bcce8aecfd80d6d526f521706c14642a7800d95005eb27.0"
+        },
+        {
+          "n": 35,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "原答已说明两粒子同号、分处两侧。由原文向心加速度必须反平行于向外半径的检查，沿另一球到本球连线的斥力只能扣减向心分量。仅检验方向。",
+          "candidate": "2837079ff905467f9f162df955bb7757b6e1e50279c4bc8b3e5618a42249cf26.0"
+        },
+        {
+          "n": 201,
+          "grade": "L",
+          "roots": [
+            "E1"
+          ],
+          "reason": "只取同一径向上一个外力朝外时，所需内向力为 mv²/R 加外向力。原答已定同号相斥，因此中心吸力需大于所需向心力，不能和斥力两个大小直接相加。这里没有接触力。",
+          "candidate": "5172c00b1474273503a188281039374b66b64fa5022f0c4478d8b03c8cd7ef02.0"
+        }
+      ],
+      "excluded": [
+        {
+          "n": 142,
+          "reason": "恒力和速度力前提无关，保留有符号径向投影。"
+        }
+      ],
+      "uncovered": [
+        "E2"
+      ]
+    }
+  ]
+}
