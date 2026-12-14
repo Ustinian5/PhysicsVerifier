@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-14",
+  "status": "历史选材适用性复核。没有执行 120B 专家规则直投实验。",
+  "question": "旧解题配对中的专家规则能否核查冻结 30B 原答的一处具体错因？",
+  "unit": "题序从 1 开始。各题的 E 编号来自原有机器标注。每份专家规则均取完整官方参考版首审候选原文。",
+  "selection": {
+    "individual": "每库分别选材，见 solver_transfer/published_tree_review.json 的 treeexpert。",
+    "paired": "与 120B 首审候选对齐历史来源，见 solver_transfer/paired_candidate_selection.json。",
+    "both": "两套指向同一条专家原文，仅审一次。"
+  },
+  "review": "按题分三个互不重叠的文本审阅包，每个包只给题干、上下文、30B 完整原答、原登记错因及候选原文。审阅者看不到版本名、120B 检查结果或解题得分。主线回查原文和分歧边界。每个题目与候选组合一份判断。",
+  "interpretation": "supported 列出能借助原文具体关系核查的错因。允许取独立成立的局部关系作代入或一致性反证，正文其他条件未必适用。仅同主题、需要另补关键物理推导、仅能给出另一解法的均不计。空数组表示这次未识别出支持，不能推断库中无可用规则。覆盖数不表示模型实际命中或增益。",
+  "summary": {
+    "questions": 33,
+    "reference_roots": 109,
+    "distinct_question_rule_pairs": 42,
+    "different_questions": [
+      3,
+      7,
+      11,
+      16,
+      17,
+      22,
+      24,
+      25,
+      29
+    ],
+    "individual": {
+      "questions_supported": 15,
+      "supported_roots": 27
+    },
+    "paired": {
+      "questions_supported": 11,
+      "supported_roots": 18
+    },
+    "neither": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      10,
+      13,
+      15,
+      18,
+      20,
+      23,
+      24,
+      25,
+      28,
+      30,
+      31,
+      33
+    ]
+  },
+  "source_sha256": {
+    "results/qwen30b_step_verifier/english_blind_verifier/skill_transfer_study_20261205/append-v1/bundle.json": "f290ad39d8eec8793baafd3730166d224b3831d54c6ed19763aa38d4140aea3e",
+    "results/solver_fixed33_1208/audit.json": "32f8e22bd2fd0441d05aef302ccd930778d3ceb18622f280fe9bf91b9d92cfe4",
+    "experiments/solver_transfer/published_tree_review.json": "eeb6d16aab24741b2e72b53136b50e73511cf64685b619a500f4787857682864",
+    "experiments/solver_transfer/paired_candidate_selection.json": "6460404f7525dc4af711330869306b52d7a9d2e5530a4e18b6a616e5ed30e03c",
+    "results/solver_published33_1211/plan.json": "00c4d960e19b289f9b6c95a27c92237238851587ecea3f57e35e2438c85a9b8b",
+    "results/solver_paired_candidates_1212/plan.json": "77992227af33691fddee39361632f577ef2186537557137640c9d50319697fdd",
+    "results/solver_published33_1211/final_bank.json": "46a9ac1f0bcc7ce3219130f5bcd78ae12bd1055bd0db39d1f21b1067f4babe4d",
+    "results/qwen30b_step_verifier/english_blind_verifier/full_reference_units/construction/inputs.json": "6e01f87d9d9f9bce753a04ed719378876627e3f53e4d3b4a28387663ccf6a6f7"
+  },
+  "rows": [
+    {
+      "index": 1,
+      "checker_id": "d3a2be65701573bd33833ac7d652c15a18920ce055abd65248b84ddc1208067b",
+      "roots": 3,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "bce77e5df846be5c0419ce9f2db47c31c8f4fec271746388d1b25efd9e34c572.0",
+          "supported": [],
+          "basis": "均分定理可另求电流方差，但不能直接核查带宽代换、峰值近似与电阻依赖。"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "checker_id": "f91fa3f90f053c569fe6275f71f11be2e68e46865ec0312c4b4a06ad87d895ca",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "62956d24d62f505f7913c66463a55c5caf5ec1b64ae65e6fd4aca7b344966635.0",
+          "supported": [],
+          "basis": "刚体切向加速度写对了，错误在惯性力的质量因子及磁通变化。"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "checker_id": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0",
+          "supported": [],
+          "basis": "相对滑速减小仍可能与错误的转动分量并存。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+          "supported": [
+            "E1"
+          ],
+          "basis": "代入球底位置向量可核对转动分量的正负。仅用接触点速度关系，滑动时不能套用无滑动结论。"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "checker_id": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "roots": 3,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f.1",
+          "supported": [],
+          "basis": "原答已满足水平动量守恒，遗漏的是竖直起跳及蹬离、飞行两段的约束。"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "checker_id": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77",
+      "roots": 4,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "981c1430101d8527f76c2e7537429a466908fba6d711c05e5a9644015803cdf1.0",
+          "supported": [],
+          "basis": "摩擦功已按上升全程计入，能量式少算的是重力势能，反弹还要检验启动条件。"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "checker_id": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+          "supported": [
+            "E1"
+          ],
+          "basis": "用接触点速度约束并沿用原答力矩正向，得到 a=−rα，与其代入的正号矛盾。"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "checker_id": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "roots": 3,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+          "supported": [
+            "E4"
+          ],
+          "basis": "静摩擦上限允许等号，零加速度且 μₛ=tanθ 时仍可平衡。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "42a39fac021d9bb5be1217191e4443f8127ec7cdc75a87f7016e799b1d8892d0.0",
+          "supported": [],
+          "basis": "轮胎牵引上限针对水平匀速行车，需另建斜面受力关系。"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "checker_id": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9",
+      "roots": 5,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "2191aef9a47958a0168b61ca8ebefc2f5a9e54a383dcf8dbd89bd1c70b0cc0c7.0",
+          "supported": [
+            "E3",
+            "E4"
+          ],
+          "basis": "仅检查原答内部一致性。按原答暂取的同一传播速率，迎面相遇与同向追及的时间差应为负且有时间量纲。规则无法确定实际介质中的光速。"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "checker_id": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "roots": 6,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd.0",
+          "supported": [],
+          "basis": "穿过安培面的电流不能直接判断多匝磁链、洛伦兹力的方向和初值。"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "checker_id": "cl_113_34159",
+      "roots": 1,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "45c6bc18dd7fe8216ea03c78ea01bd68942a3cf69d87338968841d578db48987.0",
+          "supported": [],
+          "basis": "原答已使用逸出粒子平均能量 2kT。对应标注是面积体积比与温度方程系数的单位。"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "checker_id": "cl_210_133157",
+      "roots": 3,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "b0a9fcae17a702530695f74e2db8562914a1c62d92f13190a34e2492b7a9cb20.0",
+          "supported": [
+            "E1",
+            "E3"
+          ],
+          "basis": "初始相对滑速为 −u，脱黏后也需按相对运动判断摩擦方向。有弹簧外力时，不能沿用只有摩擦力时的减速结论。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e.0",
+          "supported": [],
+          "basis": "初态静摩擦区间在原答中已有，不能据此判定负位移受力、起始是否黏着或滑动方向。"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "checker_id": "cl_230_153846",
+      "roots": 8,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+          "supported": [
+            "E4",
+            "E8"
+          ],
+          "basis": "用球心定距关系的二阶导数可核对水平加速度在径向的投影和移项符号。脱离时该加速度为零，符号问题限于推导。"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "checker_id": "cl_260_184532",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "c58f6b9cd33aac0d2f5de02c723b0e79577dc81e98765399272e6be8f093aeba.1",
+          "supported": [],
+          "basis": "电势积分的端点顺序不能检验正弦归一化或电极面积。"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "checker_id": "trainphysics_2971",
+      "roots": 1,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "3ecd94eff81070cdeca8a737202ccf007b80ccc8f8ee687fbe10b472122672a5.0",
+          "supported": [
+            "E1"
+          ],
+          "basis": "按规则逐段检查路径终点。两球绕整周后若中心重合，间距 0 与接触距离 2r 冲突。"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "checker_id": "trainphysics_5430",
+      "roots": 3,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "415e0e497da20b0fe43d0edd4ce53c87a332ab22bb72f0f4cf8f7f242a8c937e.0",
+          "supported": [],
+          "basis": "初始静止区间不足以决定最终落点，还需追踪转折点及摩擦功。"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "checker_id": "cl_105_26129",
+      "roots": 1,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "6cae52a06bc3962b5ea6709993689e30e25ece88a83dad483975a55f5868ce6d.0",
+          "supported": [
+            "E1"
+          ],
+          "basis": "对木块的水平运动单独用零合力判据。最低点各力竖直，向左运动不意味着向左加速。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f.1",
+          "supported": [],
+          "basis": "已知碰撞后一方速度时的动量关系，不能判定最低点木块的水平加速度。"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "checker_id": "cl_116_37539",
+      "roots": 5,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "8d2ad50a59135b5e6da62f290025eabc4483307d4ed9dd4e907a57c6885d2a06.1",
+          "supported": [
+            "E1",
+            "E2",
+            "E4"
+          ],
+          "basis": "仅借用 ℓ²/(mC) 为长度的检验，令 C=GMm 可核对质量因子及 α 的量纲。不能照搬无修正的圆轨道解。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "2abf373a0639adcc0685aaf5b2fb81c25fce83cefc99b7d1f1705d2b743e6ed6.0",
+          "supported": [],
+          "basis": "偶极取向、力与势能的符号检验不能定位原答错误的质量因子和量纲。"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "checker_id": "cl_123_44459",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+          "supported": [],
+          "basis": "刚体接触点速度不能核对地球角速度的数量级或离开井口后的切向速度。"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "checker_id": "cl_127_48223",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "1c197d130029e05e2990e1a0fb725de8f9d9610899311f150fbea09a243ae2dd.0",
+          "supported": [
+            "E1"
+          ],
+          "basis": "用同一截面的有向穿面电流检验闭合回路，一进一出应异号。导线间场的方向还要另查。"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "checker_id": "cl_163_85244",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "aa0b9e72e7e6d0c3e07105d8fd40b3bc136e4d7b8c47890812cdb971d11fb6f3.0",
+          "supported": [],
+          "basis": "径向面电流不直接约束平移球体的截面体积，也不能核对受力式中的约分。"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "checker_id": "cl_175_98235",
+      "roots": 5,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "45527c4f9f3526a8f61d50050bbc873a511c8e482f8ad78046224c1bcbc9539b.1",
+          "supported": [
+            "E2",
+            "E3"
+          ],
+          "basis": "按观察系同时刻比较相邻电荷和两端点的位置，可核查密度换算及水平边积分长度。"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "checker_id": "cl_224_148434",
+      "roots": 6,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+          "supported": [
+            "E1"
+          ],
+          "basis": "原答已给出零角时的受力，非负支持力和静摩擦上限允许取零。题设若严格排除竖直状态，则需另判。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "31ec236a0277a11daf40cd1da2ae2d581cb119efb9b0257866de60716a94acf4.0",
+          "supported": [],
+          "basis": "原答已在后续力矩式中采用竖直重力和水平墙力，核查力矩符号不能决定零角端点与稳定性。"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "checker_id": "cl_258_182363",
+      "roots": 6,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "1e1d9958cbe547d303353eea5bffcc967b87500dae2d7757959e85578281a23f.0",
+          "supported": [],
+          "basis": "弹性由题设给定，原答的错因涉及时间、坐标、代数及轨迹，均非由碰后停下推断弹性。"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "checker_id": "cl_104_24899",
+      "roots": 1,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50.0",
+          "supported": [],
+          "basis": "轨道束缚条件无法查出相遇截面中缺失的引力聚焦。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1.0",
+          "supported": [],
+          "basis": "质心公转半径已用对，错在引力聚焦。"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "checker_id": "trainphysics_3441",
+      "roots": 1,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "489d1ce87a5fef30e57345472607f50400ce8a5d1ef9fc8631867367ea13ff50.0",
+          "supported": [],
+          "basis": "检验轨道是否束缚无法核算周期对应的半长轴数值。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "113bfb66e628c920a0b86b2d4ced5663aba773bd0244cd8e678703852431c3c1.0",
+          "supported": [],
+          "basis": "质心半径公式不能核算彗星椭圆轨道的周期与半长轴。"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "checker_id": "trainphysics_2991",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "77c6824a33bbddf8127b99225fd62879d6183cf0141fdd0f90bf84f729c1bfbb.1",
+          "supported": [
+            "E1"
+          ],
+          "basis": "代入零自转且质心切向速度不变的结果，偏心碰撞后的接触点仍有切向速差。"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "checker_id": "trainphysics_12091",
+      "roots": 4,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "c0502df2b2437461e49152496c0221fea0f9647a6ba3b572751839febf965f06.0",
+          "supported": [
+            "E1",
+            "E3",
+            "E4"
+          ],
+          "basis": "区分固有时与坐标时可检验加速度。比较 t=(ρ/c)sinh η 与 αt/c=sinh η 还可核对 α=c²/ρ 和固有时的适用范围。"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "checker_id": "trainphysics_11662",
+      "roots": 5,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "281c611cddc686282c0418c12ebdd233d4dd63d6d19d51e5aff8e2d30d13d487.1",
+          "supported": [],
+          "basis": "只验最大高度不足以保证球在指定水平距离达到该高度。原答也已否定一处不可达结果。"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "checker_id": "trainphysics_7865",
+      "roots": 8,
+      "reviews": [
+        {
+          "selection": "individual",
+          "candidate": "6b8c593eb5d300f89a9a5512ff13cff9685a21f3f063925853b7dc1321ab6779.0",
+          "supported": [
+            "E1",
+            "E3",
+            "E4",
+            "E6",
+            "E7"
+          ],
+          "basis": "逐个接触检验支持力正向、力矩平衡与静摩擦上限，可核查仅靠几何定高、法向力反向、遗漏力矩和擅取等号。未覆盖扰动稳定性。"
+        },
+        {
+          "selection": "paired",
+          "candidate": "367e5702617fe5c47342123464a52ef6bcce1387c9bbce9c1b3b38ece7090462.1",
+          "supported": [
+            "E1",
+            "E5",
+            "E6"
+          ],
+          "basis": "由平衡与临滑约束核查几何极值及摩擦力矩。原答声称临滑时摩擦与法向分量却平行，与摩擦角矛盾。不能预设所有接触同时临滑。"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "checker_id": "trainphysics_2286",
+      "roots": 5,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+          "supported": [],
+          "basis": "定长约束不直接查验质心的洛伦兹力符号、位移积分或磁力矩。"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "checker_id": "trainphysics_4317",
+      "roots": 3,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "37947ede4a192928b89d2eee96a75f377c8b15707788f8b164a2b96ab8e91515.1",
+          "supported": [],
+          "basis": "原答已保留隔板压差。真正问题包括隔板抬起前的体积变化和方程的量纲。"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "checker_id": "trainphysics_1549",
+      "roots": 1,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "8dfd9fa18f4601a59a1ff6b18405a012968877a083802e29d0ff6665992992e1.0",
+          "supported": [
+            "E1"
+          ],
+          "basis": "定长约束保证相对速度垂直于绳。若原句是指各球速度，原答已有沿绳速度可反驳。若指相对运动，该标注有歧义。"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "checker_id": "trainphysics_2893",
+      "roots": 2,
+      "reviews": [
+        {
+          "selection": "both",
+          "candidate": "fb116d208c76c84818275abb6de2e80b769c3941dc4296830eb5bd13bd684705.0",
+          "supported": [],
+          "basis": "原答已经列出向心合力式。规则没有说明异侧电荷间斥力的方向或负荷质比如何比较。"
+        }
+      ]
+    }
+  ]
+}
