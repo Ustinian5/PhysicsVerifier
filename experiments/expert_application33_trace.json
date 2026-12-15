@@ -1,0 +1,772 @@
+{
+  "experiment": "expert_application33_20261215",
+  "freeze": "eee9647cdc33bd4d6158322d836a56b6b6a1f2bbbc1a2765f32f1b6ac6462602",
+  "publication": "697bd3998a1fbcf0607ac7b6193bfef9f54c8466b104b94a5bac974d6481e31d",
+  "decisions": "335f23364f954760472a728382227814845284d89e33c94bfd0f34f7c190a857",
+  "scope": "仅检查 Codex 主裁已配对的一题一项预先指定目标，四组按卷内诊断去重后混排盲审。每条由一位未见组别和成绩的审阅者核对。可见题面、原答、验法、目标根因和相应诊断。只记录公开诊断能否证明实际操作，不改原判。",
+  "rubric": "This is a diagnostic audit, not rescoring. For each diagnosis in isolation, compare it to the frozen focus, action and reference cause. Does it actually carry out the proposed test in a physically valid way to establish the same error? Read the original for definitions and later corrections. Use performed for an observable, valid execution of the specific operation that directly supports this cause (even with different notation), related for the same testable claim but without a valid explicit execution, and separate for a distinct target or different check. Do not infer use merely from quoting a line or having the right topic. If a physical defect makes the support doubtful, flag it and explain briefly. Return each key mapped to {\"relation\":\"performed|related|separate\",\"defect\":false,\"why\":\"one short sentence\"}. Do not infer which arm produced any diagnosis.",
+  "legend": {
+    "P": "纯组",
+    "R": "原规则",
+    "L": "新提示加指定位置",
+    "G": "新提示加指定位置和操作",
+    "performed": "可见正确执行相应核验动作",
+    "related": "有关联但缺完整有效核验",
+    "separate": "其他目标或检查方法",
+    "defect": "审阅者认为存在可能影响论证的物理问题，未重新分配命中"
+  },
+  "by_paper": {
+    "P": {
+      "performed": [],
+      "related": [
+        1,
+        2,
+        3,
+        6,
+        8,
+        12,
+        14,
+        17,
+        18,
+        21,
+        26,
+        31
+      ],
+      "separate": []
+    },
+    "R": {
+      "performed": [],
+      "related": [
+        1,
+        2,
+        8,
+        12,
+        20,
+        21,
+        26,
+        30,
+        31
+      ],
+      "separate": []
+    },
+    "L": {
+      "performed": [
+        1,
+        16,
+        17,
+        19
+      ],
+      "related": [
+        2,
+        5,
+        8,
+        9,
+        12,
+        13,
+        18,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        28,
+        31,
+        32
+      ],
+      "separate": []
+    },
+    "G": {
+      "performed": [
+        6,
+        9,
+        13,
+        16,
+        17,
+        18,
+        19,
+        24
+      ],
+      "related": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        11,
+        12,
+        14,
+        20,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32,
+        33
+      ],
+      "separate": []
+    }
+  },
+  "judgments": [
+    {
+      "paper": 1,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "981fffc6f7f4",
+      "relation": "related",
+      "defect": false,
+      "why": "指出带宽应与 ω 无关，但没有展开 1/Q 或核对分子、分母的因子和量纲。"
+    },
+    {
+      "paper": 1,
+      "root": "E1",
+      "arm": "R",
+      "diagnosis_index": 0,
+      "blind_key": "c5ee4dcfe67d",
+      "relation": "related",
+      "defect": true,
+      "why": "直接报出带宽而未核算 Q 的幂次，还把按半高全宽估出的 2k_BT/(πL) 当成精确热平衡均方电流。"
+    },
+    {
+      "paper": 1,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "e65d701a603f",
+      "relation": "performed",
+      "defect": false,
+      "why": "写出 ω/(2π)·R/(ωL) 后约去上下各一次的 ω，直接定位到原式分母多出的 ω。"
+    },
+    {
+      "paper": 1,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "6721709fb831",
+      "relation": "related",
+      "defect": false,
+      "why": "写出代入前的两式和化简结果，未展示取倒数后分子与分母中 ω 的幂次如何相消。"
+    },
+    {
+      "paper": 2,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "bbd0412bfc73",
+      "relation": "related",
+      "defect": false,
+      "why": "虽把 m/e 误称为荷质比，公式仍按质量除以电荷计算，未从两系加速度关系推导欧拉力。"
+    },
+    {
+      "paper": 2,
+      "root": "E1",
+      "arm": "R",
+      "diagnosis_index": 0,
+      "blind_key": "396a6188829f",
+      "relation": "related",
+      "defect": false,
+      "why": "直接引用欧拉力并给出修正后的电流，未从环上点的切向加速度变换牛顿方程。"
+    },
+    {
+      "paper": 2,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "add6293a18b0",
+      "relation": "related",
+      "defect": false,
+      "why": "指出欧拉力系数应为质量，但未求导得到切向加速度或在环系推导惯性力。"
+    },
+    {
+      "paper": 2,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "ed5bcd1d28a1",
+      "relation": "related",
+      "defect": false,
+      "why": "算出了原式的单位 C·m/s²，但未由环上点的运动和参考系变换推导惯性力。"
+    },
+    {
+      "paper": 3,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "6efa9dfd971a",
+      "relation": "related",
+      "defect": false,
+      "why": "比较了球底速度通式中叉积项的正负，未用初始角速度和质心速度核算水平分量。"
+    },
+    {
+      "paper": 3,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "254dcd41b3cd",
+      "relation": "related",
+      "defect": false,
+      "why": "展开了叉积并比较两分量的通式，但只引用原答的初始向量，未代入给定初速度算出两分量。"
+    },
+    {
+      "paper": 4,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "fcd9364e087a",
+      "relation": "related",
+      "defect": false,
+      "why": "指出重力限制腾空时间，未由功 W 约束各速度和飞行时间以证明相对射程随 W 趋零。"
+    },
+    {
+      "paper": 5,
+      "root": "E4",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "efe49fce1477",
+      "relation": "related",
+      "defect": false,
+      "why": "指出重力势能漏计弹簧恢复段并给出修正总式，未分段核算重力和摩擦力各自的功。"
+    },
+    {
+      "paper": 6,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "51f990a517c0",
+      "relation": "related",
+      "defect": false,
+      "why": "沿用原解的滚动关系改写力矩并消去 α，虽得到 f＝−Ia/r²，却未从接触点速度检验滚动约束的符号。"
+    },
+    {
+      "paper": 6,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "4d38102b38a1",
+      "relation": "performed",
+      "defect": false,
+      "why": "由接触点速度 v＋ωr＝0 得到 α＝−a/r，再用 rf＝Iα 推出 f＝−Ma/2，核对了式（2）的符号。"
+    },
+    {
+      "paper": 8,
+      "root": "E3",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "9b1d0d8e4023",
+      "relation": "related",
+      "defect": true,
+      "why": "未解两束光与 P 的相遇时间，且所引时差公式错误地在分子中保留了 μ。"
+    },
+    {
+      "paper": 8,
+      "root": "E3",
+      "arm": "R",
+      "diagnosis_index": 0,
+      "blind_key": "359ffec08d48",
+      "relation": "related",
+      "defect": false,
+      "why": "指出时差和相位都缺少一个 c，但未在真空极限下求两束光相对 P 的绕行时间并相减。"
+    },
+    {
+      "paper": 8,
+      "root": "E3",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "e6e802fe1991",
+      "relation": "related",
+      "defect": false,
+      "why": "只把 NπR² 代入已知时差公式，未由真空中两束光追及或迎遇 P 的时间求差。"
+    },
+    {
+      "paper": 8,
+      "root": "E3",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "b54f65b8a3fc",
+      "relation": "related",
+      "defect": true,
+      "why": "未计算两束光的绕行时间，且把原式的长度量纲误判为长度除以速度，后者恰是时间。"
+    },
+    {
+      "paper": 9,
+      "root": "E6",
+      "arm": "L",
+      "diagnosis_index": 2,
+      "blind_key": "b547f933a799",
+      "relation": "related",
+      "defect": false,
+      "why": "指出初始角速度为零且结果不符，却未求出方框右端在零时刻的值来比较。"
+    },
+    {
+      "paper": 9,
+      "root": "E6",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "c06d72f182d0",
+      "relation": "performed",
+      "defect": false,
+      "why": "把零时刻的初始角速度归一化得 0，再将同一时刻代入原式得 1，直接显示矛盾。"
+    },
+    {
+      "paper": 11,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "7292a475566b",
+      "relation": "related",
+      "defect": false,
+      "why": "从弹簧回拉判断木块落后，未在释放阈值下分别计算两种摩擦方向的加速度并检验相对滑动。"
+    },
+    {
+      "paper": 12,
+      "root": "E6",
+      "arm": "P",
+      "diagnosis_index": 3,
+      "blind_key": "5ef64be5f946",
+      "relation": "related",
+      "defect": false,
+      "why": "认出固定半球上的滑动公式，未从两球心的定距约束推出脱离时的速度关系。"
+    },
+    {
+      "paper": 12,
+      "root": "E6",
+      "arm": "R",
+      "diagnosis_index": 3,
+      "blind_key": "a8bda024857c",
+      "relation": "related",
+      "defect": false,
+      "why": "指出原式忽略半球运动、转动和摩擦，未把脱离瞬间的相对加速度与速度代入约束。"
+    },
+    {
+      "paper": 12,
+      "root": "E6",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "59546f4d19cf",
+      "relation": "related",
+      "defect": false,
+      "why": "列出反冲、转动和摩擦，却没有用脱离时的相对径向加速度检验所报速度。"
+    },
+    {
+      "paper": 12,
+      "root": "E6",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "bbeb10d28e82",
+      "relation": "related",
+      "defect": false,
+      "why": "虽提到二次求导和法向力为零，却没有写出导出的约束或代入所报速度进行比较。"
+    },
+    {
+      "paper": 13,
+      "root": "E2",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "cdbff483192b",
+      "relation": "related",
+      "defect": false,
+      "why": "由顶面和底面的长宽识别出面积为 wb，未用常量面密度检验原解实际采用的积分范围。"
+    },
+    {
+      "paper": 13,
+      "root": "E2",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "a83f03b5f46e",
+      "relation": "performed",
+      "defect": false,
+      "why": "由上下表面的长宽算出 bw，又对原积分域积分单位面密度得到 bw，明确区分了面积标注和实际积分。"
+    },
+    {
+      "paper": 14,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "f88f03463803",
+      "relation": "related",
+      "defect": true,
+      "why": "指出接触距离是 2r，却称运动球轨道不经过其初始位置原点，也未求再次接近的根。"
+    },
+    {
+      "paper": 14,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "32cbf0730128",
+      "relation": "related",
+      "defect": true,
+      "why": "用运动球相对原点的弦长当作球心距，漏掉静止球心的 −2r 偏移，所得反正弦根不代表再次接近。"
+    },
+    {
+      "paper": 16,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "bb9b294e8df5",
+      "relation": "performed",
+      "defect": false,
+      "why": "由最低点法向力竖直得木块水平合力和加速度均为零，据此排除了向右的惯性力。"
+    },
+    {
+      "paper": 16,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "bfaabdb998cd",
+      "relation": "performed",
+      "defect": false,
+      "why": "从最低点法向力的方向判断木块不受水平力，进而推出水平加速度和惯性力均为零。"
+    },
+    {
+      "paper": 17,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "7c1dae81ea81",
+      "relation": "related",
+      "defect": false,
+      "why": "对比了两个二次式的首项，却未展示势能导数中引力项乘 mr⁴ 的计算。"
+    },
+    {
+      "paper": 17,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "b5d8675f16b1",
+      "relation": "performed",
+      "defect": false,
+      "why": "列出三项导数并同乘 mr⁴，得到 GMm²r² 后与原式首项对照出漏乘的 m。"
+    },
+    {
+      "paper": 17,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "d4740dc5976c",
+      "relation": "performed",
+      "defect": false,
+      "why": "从含 GMm/r² 的三项驻点方程乘 mr⁴ 得到正确多项式，明确指出 r² 项少一个 m。"
+    },
+    {
+      "paper": 18,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "1a412f84d134",
+      "relation": "related",
+      "defect": false,
+      "why": "重算了 2π/86400 并指出指数错误，未把原答的角速度乘以一天来检验转角。"
+    },
+    {
+      "paper": 18,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "4d9c27cce8ee",
+      "relation": "related",
+      "defect": false,
+      "why": "由周期直接计算正确角速度，未用原答数值反算一昼夜转角并与整圈比较。"
+    },
+    {
+      "paper": 18,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "f696a1b7af23",
+      "relation": "performed",
+      "defect": false,
+      "why": "将原答角速度乘以 86400 秒得到 0.628 弧度，与整圈 2π 弧度比较后确认十倍误差。"
+    },
+    {
+      "paper": 19,
+      "root": "E2",
+      "arm": "L",
+      "diagnosis_index": 1,
+      "blind_key": "0c343cefb759",
+      "relation": "performed",
+      "defect": false,
+      "why": "保留两电流出纸面的假设，逐根给出同一观测点在左线右侧时场沿 +y、在右线左侧时场沿 −y。"
+    },
+    {
+      "paper": 19,
+      "root": "E2",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "6100a8aa2b48",
+      "relation": "performed",
+      "defect": false,
+      "why": "在两电流均出纸面的假设下，对同一点相反的两条径向分别用右手定则得到 +y 和 −y。"
+    },
+    {
+      "paper": 20,
+      "root": "E2",
+      "arm": "R",
+      "diagnosis_index": 0,
+      "blind_key": "f16a493c9fc5",
+      "relation": "related",
+      "defect": false,
+      "why": "直接用 πR²xₚ 换算电荷并代入位移，未由球截面求扫过体积来检验分数。"
+    },
+    {
+      "paper": 20,
+      "root": "E2",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "2e9876e22854",
+      "relation": "related",
+      "defect": false,
+      "why": "从给定的两个体积分数反推多出的体积，未由平面截面积随位移的变化算出正确分数。"
+    },
+    {
+      "paper": 20,
+      "root": "E2",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "2e3bef49032b",
+      "relation": "related",
+      "defect": false,
+      "why": "直接给出 xₚ/R 的系数 3/4，未从球与中心平面的截面积推出该系数。"
+    },
+    {
+      "paper": 21,
+      "root": "E2",
+      "arm": "P",
+      "diagnosis_index": 1,
+      "blind_key": "c69c26e9d719",
+      "relation": "related",
+      "defect": true,
+      "why": "虽认出 a 不是固有间距，却未变换世界线，且把除以 γ 造成的密度降低误说成重复长度收缩。"
+    },
+    {
+      "paper": 21,
+      "root": "E2",
+      "arm": "R",
+      "diagnosis_index": 2,
+      "blind_key": "a66ed2f6eff8",
+      "relation": "related",
+      "defect": false,
+      "why": "仅提醒考虑同时性和粒子数守恒，未在同一观察时刻计算相邻球间距及线密度。"
+    },
+    {
+      "paper": 21,
+      "root": "E2",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "56ab758e7acd",
+      "relation": "related",
+      "defect": true,
+      "why": "指出同时性问题却未求同一 t′ 下的间距，直接用 γλ₀ 替换 λ₀/γ 混淆了线圈系密度 q/a 与固有密度。"
+    },
+    {
+      "paper": 23,
+      "root": "E6",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "1ea71ec509b9",
+      "relation": "related",
+      "defect": false,
+      "why": "只要求按碰后速度重新计算运动，未求两块的碰后速度或比较 T/2 时的位置。"
+    },
+    {
+      "paper": 24,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "af383ddc607c",
+      "relation": "related",
+      "defect": false,
+      "why": "直接给出逃逸速度和聚焦截面公式，未用近心点条件求瞄准距离 b 或检验其在低速下的量级。"
+    },
+    {
+      "paper": 24,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "f465ece1477e",
+      "relation": "performed",
+      "defect": false,
+      "why": "对总质量 2M 在近心距约为 a 时给出 b² 并取低速极限，再用 πb² 对比几何截面。"
+    },
+    {
+      "paper": 25,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "bd7a3e7e6732",
+      "relation": "related",
+      "defect": false,
+      "why": "计算了 2533 的三分之二次方，未以原答采用的半长轴和周期分别反推两轨道的太阳引力参数。"
+    },
+    {
+      "paper": 25,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "19ad93b48f59",
+      "relation": "related",
+      "defect": false,
+      "why": "用周期直接反求半长轴约 186 AU，未用两条轨道各自的 n²a³ 核对太阳引力参数。"
+    },
+    {
+      "paper": 26,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "d557ee651d3d",
+      "relation": "related",
+      "defect": false,
+      "why": "指出零冲量使斜碰后接触点切速不等，未将转动和平动的变化联立以求所需冲量。"
+    },
+    {
+      "paper": 26,
+      "root": "E1",
+      "arm": "R",
+      "diagnosis_index": 0,
+      "blind_key": "59fe278ba0ff",
+      "relation": "related",
+      "defect": false,
+      "why": "说明接触点速度包含平动和转动，未用两盘的冲量方程求使接触点等速的切向冲量。"
+    },
+    {
+      "paper": 26,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "613c99f564fa",
+      "relation": "related",
+      "defect": true,
+      "why": "未求切向冲量且误称两盘反向自转，实际两力臂和冲量同时反向使两盘同向自转。"
+    },
+    {
+      "paper": 26,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "7a981752cc6c",
+      "relation": "related",
+      "defect": true,
+      "why": "只列出转动惯量而未解冲量，还把两盘绕各自质心同向的角冲量说成反向。"
+    },
+    {
+      "paper": 27,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "15b5d67bc42c",
+      "relation": "related",
+      "defect": false,
+      "why": "区分了对 t 和对 t′ 求导的定义，未从世界线求实验室速度并对 t 求导得到 a′/cosh³τ。"
+    },
+    {
+      "paper": 28,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "4c2cd71b1e00",
+      "relation": "related",
+      "defect": false,
+      "why": "提到轨迹方程的判别式应为零，未求出相应的发射方向及其与位移的点积。"
+    },
+    {
+      "paper": 28,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "c53e48fbed77",
+      "relation": "related",
+      "defect": false,
+      "why": "仅提出定速优化发射角，未计算目标处的最大高度或检验最优初速度与位移的点积。"
+    },
+    {
+      "paper": 30,
+      "root": "E1",
+      "arm": "R",
+      "diagnosis_index": 1,
+      "blind_key": "eacfffc5cb06",
+      "relation": "related",
+      "defect": false,
+      "why": "只给出合力应取正号，未在初始时刻分别算出两端速度和带符号的洛伦兹力来核对加速度。"
+    },
+    {
+      "paper": 31,
+      "root": "E1",
+      "arm": "P",
+      "diagnosis_index": 0,
+      "blind_key": "005e6dbb73f9",
+      "relation": "related",
+      "defect": false,
+      "why": "由隔板未动、上室无功推得压强不变，未用活塞扫过的体积与下室体积变化相减。"
+    },
+    {
+      "paper": 31,
+      "root": "E1",
+      "arm": "R",
+      "diagnosis_index": 0,
+      "blind_key": "2dbe3c2957de",
+      "relation": "related",
+      "defect": false,
+      "why": "说明了活塞上移时总体积减小，但未计算其减少量并与下室减少量相减来验证上室定容。"
+    },
+    {
+      "paper": 31,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "946e7c2ad0e6",
+      "relation": "related",
+      "defect": true,
+      "why": "虽指出上室定容，却又称活塞压缩下室时气体总体积不变，与活塞扫过的体积相矛盾。"
+    },
+    {
+      "paper": 31,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "298733d87970",
+      "relation": "related",
+      "defect": false,
+      "why": "由隔板固定直接给出上室体积 V 和压强 p 并修正受力式，未由活塞行程核算两室体积变化。"
+    },
+    {
+      "paper": 32,
+      "root": "E1",
+      "arm": "L",
+      "diagnosis_index": 0,
+      "blind_key": "a4e41ee8624b",
+      "relation": "related",
+      "defect": false,
+      "why": "只说明张力可分别做功且总功为零，未用入场速度和 45° 绳向求两端有符号的功。"
+    },
+    {
+      "paper": 32,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "16b106460106",
+      "relation": "related",
+      "defect": false,
+      "why": "用入场时 45° 夹角判断两端投影非零，但未分别算出两端张力功的正负和大小就断言抵消。"
+    },
+    {
+      "paper": 33,
+      "root": "E1",
+      "arm": "G",
+      "diagnosis_index": 0,
+      "blind_key": "cfc66f79baa3",
+      "relation": "related",
+      "defect": false,
+      "why": "指出 A₂ 对 A₁ 的力向外且应减去该项，未从带符号电荷和位移向量分别推算两力的径向投影。"
+    }
+  ],
+  "receipts": {
+    "1/decisions.json": "97d22b6cb0110c14bde84562e7a70e2b064370198c5ec92a52e0481d1f8acc0e",
+    "1/packet.json": "fa4bbfd3e2ac729d8e132851d45967ce5a5649f041d0036fa1d33639795b1807",
+    "2/decisions.json": "845db8b35117bc4c663c69acdc78e174c484c2d9cdd574c5f71db5fc14311eb8",
+    "2/packet.json": "f6c4752477aab8f13c80561be21e4a3578668963868931d02408a7ffe9b82a42",
+    "3/decisions.json": "ea6f6163729717beaccdcfde94b65f01094bf0cca885f660a1df66c354e1c36c",
+    "3/packet.json": "bbb65800a4103d4f69180f2e6e44c4e713ad7e817b3d21fce5ba506ba865472b",
+    "bindings.json": "e7367a44d104c805f85fe28ccf76881acb1cbebce30b4f758048a58f7e3f7637"
+  }
+}

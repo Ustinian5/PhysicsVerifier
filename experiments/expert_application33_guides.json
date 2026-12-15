@@ -1,0 +1,832 @@
+{
+  "freeze": "eee9647cdc33bd4d6158322d836a56b6b6a1f2bbbc1a2765f32f1b6ac6462602",
+  "prompt": "Check the complete physics solution in the first user message. Verify its assumptions, equations, transitions and conclusion against the problem and supplied context. Accept equivalent methods, conventions and reasonable rounding. Distinguish a corrected tentative step from a claim the solution still uses. Report each independent root error once. A later step counts separately only if it introduces another mistake. If information is missing, report only contradictions you can establish.\n\nCheck the whole solution in one pass. Treat the reference material as examples from other problems.\nUse its principles only where the physical assumptions here allow them.\n\nAt the designated step, independently compute the quantity being used from the givens or the preceding\npremises. If a procedure is supplied, carry out its operations on this problem. Otherwise choose your\nown calculation. Compare your result with the student's actual use of the quantity under the same\ndefinitions, frame and units. A designation implies no verdict. Allow equivalent expressions and\nrespect later corrections. If the comparison exposes a surviving error, state the independent result\nand the conflicting student claim together in the diagnostic. If they agree, do not flag that step.\nInclude independent errors elsewhere in the solution, without counting consequences twice.\n\nFor each error, explain in English what fails and why. Copy the shortest continuous passage in the current student's solution that expresses the diagnosed claim, preserving its original language, spelling and mathematical notation.\n\nOutput\nReturn one JSON object: {\"diagnostics\":[{\"message\":\"error and justification\",\"evidence\":{\"quote\":\"exact passage\"},\"reference_ids\":[]}]}.\nLeave reference_ids empty. Return an empty diagnostics list when you identify no errors.",
+  "cards": [
+    {
+      "paper": 1,
+      "id": "d3a2be65701573bd33833ac7d652c15a18920ce055abd65248b84ddc1208067b",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_bfbb2a0206aa7936",
+        "quote": "\\Delta f = \\frac{\\omega}{2\\pi Q} = \\frac{R}{2\\pi \\omega L}",
+        "occurrence": 1
+      },
+      "procedure": "Take the student's definition of Q for the series circuit and insert it into the middle expression for the bandwidth. Before simplifying, tabulate the net powers of R, L and angular frequency in the numerator and denominator separately, including the division inside Q. Subtract the powers for each base and compare the resulting factors and dimensions with the last expression in the same line.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按(R,L,ω)排指数，分子ω为(0,0,1)，分母2πQ为(−1,1,1)，相减得(1,−1,0)。故带宽为R/(2πL)，单位s⁻¹。原式R/(2π ωL)无量纲，后文仍沿用。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "首次列带宽时，代入 Q=ωL/R 得 ωR/(2π·ωL)。R、L、ω 的净指数分别为 1、−1、0，故带宽为 R/(2πL)，单位为 Hz。原式多留了分母的 ω，变成无量纲。逐底数相减直接检出这一步的代换错误。"
+        }
+      }
+    },
+    {
+      "paper": 2,
+      "id": "f91fa3f90f053c569fe6275f71f11be2e68e46865ec0312c4b4a06ad87d895ca",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_59391c4f6b3e648b",
+        "quote": "\\vec{F}_{\\text{eff}} = -e (\\vec{\\alpha} \\times \\vec{r})",
+        "occurrence": 1
+      },
+      "procedure": "Track a point of the wire at radius r by writing its Cartesian position in terms of the rotation angle θ(t), with θ̈ = β. Differentiate twice and project onto the instantaneous tangent. For an electron momentarily at rest relative to that point, transform Newton’s second law from the lab to the ring frame by expressing the lab acceleration in terms of the point’s acceleration and relative acceleration. Compare the resulting inertial force, including its SI units, with the quoted F_eff.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按定轴转动规则，r⃗=r(cosθ,sinθ)，两次求导得 a⃗环=−rθ̇²e⃗ᵣ+rβe⃗θ。电子瞬时相对静止，a⃗实=a⃗环+a⃗相，故 ma相,θ=F实,θ−mβr。切向惯性力为 −m(α⃗×r⃗)，单位 kg·m/s²。原答前文曾写对质量因子，第 3 步却用电荷 e 代入，单位成为 C·m/s²，随后除以 e，未改回。动作只要求投影和换系比较。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "对 r(cosθ,sinθ) 求两次导数，导线点的切向加速度为 βr。电子瞬时相对静止时，实验室系切向加速度为 a相对+βr，故环系切向惯性力为 −mβr，单位 N。引文用 −eβr，单位 C·m/s²，随后据此除以电荷，确实把质量换成了电荷。动作从刚体加速度和牛顿定律独立核对，未给出替换方向。"
+        }
+      }
+    },
+    {
+      "paper": 3,
+      "id": "6980720f3aa44654efde6de9194b9d0c436a4cef6f0b7759650a82b61a47576f",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_6b386675ad8d87cc",
+        "quote": "\\vec{u}_0 = \\frac{R \\omega_0}{\\sqrt{2}} (\\hat{x} + \\hat{y})",
+        "occurrence": 2
+      },
+      "procedure": "At t = 0 in the ground frame, draw the radius vector r from the sphere's center to its point of contact with the xy-plane. Form the cross product of the given initial angular velocity with r in that order. Add the given center velocity and subtract the ground velocity. Compare both horizontal components with the quoted initial vector used to set the slip angle.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "取 C=Rω₀/√2。接触半径为 −Rẑ，ω₀矢量与该半径的叉积为 C(−x̂+ŷ)，球心速度为 2Cŷ，地面速度为零，故 (uₓ₀,uᵧ₀)=(−C,3C)。原答第 2 次写成 (C,C)，后来虽放弃方向恒定的假设，仍以 π/4 为初角。历史规则中的刚体接触点相对速度在滑动时仍适用，未套用切向速度为零的条件。动作只指定计算顺序，未给分量或判断。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "接触点相对速度的刚体合成式在有滑动时仍成立，无须令切向速度为零。令 C=Rω₀/√2，ω⃗₀×(−Rẑ)=C(−1,1)，与质心速度 C(0,2) 相加得 C(−1,3)。第二处引文仍用 C(1,1) 定初方向，恰将转动项反号，与后续角加速度代入无关。"
+        }
+      }
+    },
+    {
+      "paper": 4,
+      "id": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_967af94c5844d3f2",
+        "quote": "the minimum such work is when the relative velocity is minimized, but since it can be arbitrarily small, the minimum work is:\n\n\\boxed{0}",
+        "occurrence": 1
+      },
+      "procedure": "Set t = 0 at takeoff from the center. In the pond frame, bound the horizontal speeds of the frog (m) and leaf (M) and the frog’s vertical launch speed separately using the total work W as an upper bound on each component’s kinetic energy. Use gravity and the fixed leaf height to bound the time until the frog returns to leaf level. Bound the relative horizontal advance over that interval, then compare its limiting reach as W tends to zero with the radius R required by the quoted claim.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "以离叶瞬间为起点，设蛙和叶的水平速率为 u、v，蛙的竖直初速为 w≥0。分别有 u,w≤√(2W/m)，v≤√(2W/M)。由 wt−gt²/2=0 得飞行时间 2w/g，故相对水平路程至多为 (u+v)2w/g≤(4W/g)(1/m+1/√(mM))。W→0 时该上界趋零，无法达到 R>0。若照原答作纯水平跳，滞空时间也为零。中途虽有反复，末句仍取零。规则要求区分起跳与腾空阶段，动作没有给出极限或最小功。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "从中心起跳后，蛙的水平、竖直初速各不超过 √(2W/m)，叶速不超过 √(2W/M)。回到叶面所需时间至多为 2√(2W/m)/g，相对水平射程至多为 4W(1/m+1/√(mM))/g，随 W 趋零而小于 R。末句仍用任意小相对速度推出零功，漏计了维持腾空时间所需的竖直动能。"
+        }
+      }
+    },
+    {
+      "paper": 5,
+      "id": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_bf8ebe497f344623",
+        "quote": "-\\frac{1}{2}mg(x_{\\text{max}} + h) = mg h - \\frac{1}{2}k x_{\\text{max}}^2",
+        "occurrence": 1
+      },
+      "procedure": "Use the final definition of h as height above the uncompressed plate. For a rebound that reaches that height, draw the block’s path from maximum compression through the uncompressed plate level to the apex. Find the displacement and path length of each leg. Compute the work of gravity and track friction of magnitude mg/2 on each leg separately. Include the change in spring energy between the two rest points and compare the resulting energy balance term by term with the quoted equation.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "依原答最后的高度定义，记 x=x_max。若能抵达原长位置并继续上升，两段向上位移和路程分别为 x、h。重力做功依次为 −mgx、−mgh，摩擦功为 −mgx/2、−mgh/2，弹簧势能变化为 −kx²/2。两端静止给 −mg(x+h)/2=mg(x+h)−kx²/2。原式摩擦项与弹簧项均相符，重力势能增量少了 mgx。用原答 kx²=mg(d+x) 得 h=(d−2x)/3，仅适用于 h≥0。分段核算路程的规则适用，动作没有指定哪一项有误。"
+        },
+        "match": {
+          "root": "E4",
+          "specific": true,
+          "neutral": true,
+          "why": "只考察能到达原长板面的反弹，按末尾定义，板面以下、以上两段分别上升 X 和 h。摩擦功合计 −mg(X+h)/2，与引文相同。两段重力功合计 −mg(X+h)，故等式右端应为 mg(X+h)−kX²/2。动作明确逐段核对两种功，直接检出引文漏掉的重力势能 mgX，未预告缺项，也不据此判断能否起跳。"
+        }
+      }
+    },
+    {
+      "paper": 6,
+      "id": "db285498f53e70399135059d30f898981927257e5652df4a14cfe4f19afe2dfe",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_f1e94665fef087f5",
+        "quote": "f = \\frac{1}{2} M a \\quad \\text{(2)}",
+        "occurrence": 1
+      },
+      "procedure": "Adopt the solution's center attachment. Take rightward translation and counterclockwise rotation as positive, with f the signed horizontal friction force in equation (1). Compute the horizontal velocity of the roller's material point touching the table from translation and rotation. Differentiate the no-slip condition. Sum the signed moments about the cylinder center. Use the solid cylinder's moment of inertia to eliminate angular acceleration and compare the resulting relation between f and a with equation (2).",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答弹簧接在圆心、式(1)中 f 向右为正的约定，逆时针为正时接触点水平速度为 v+rω=0，所以 a+rα=0。关于圆心仅摩擦有力矩，rf=Iα，I=Mr²/2，故 f=−Ma/2。式(2)写成 +Ma/2，代回平动方程时仍沿用这个符号。历史规则要求滚动约束与力矩使用同一正向，动作只规定坐标约定，未指定摩擦方向。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "按原解弹簧接中心的设定，向右、逆时针为正时底点水平速度为 v+rω，故 a=−rα。只有摩擦力对中心有矩，rf=Iα，得 f=−Ma/2。式（2）取了正号，并代入式（1），直接暴露力矩与滚动约束的符号冲突。"
+        }
+      }
+    },
+    {
+      "paper": 7,
+      "id": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_fe3586da5371120b",
+        "quote": "mg \\sin\\theta + ma \\cos\\theta \\leq \\mu_s (mg \\cos\\theta + ma \\sin\\theta)",
+        "occurrence": 1
+      },
+      "procedure": "Adopt the orientation implied by the student's stated downhill component of the backward inertial force. In the ground frame use the crate's horizontal acceleration and zero vertical acceleration to reconstruct the total bed force. Draw mutually perpendicular uphill and outward normal axes for this same orientation. Project that force onto both axes. Write the static friction bound using those projections and compare each side with the quoted inequality for a positive acceleration.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答后向惯性力沿坡向下的约定，取前、上为正，床面对箱的合力为(ma,mg)。沿上坡(cosθ,sinθ)及外法线(−sinθ,cosθ)投影，得mg sinθ+ma cosθ≤μₛ(mg cosθ−ma sinθ)。左端相同，右端原答写加号，正加速度和非零倾角下不符。"
+        },
+        "match": {
+          "root": "E2",
+          "specific": true,
+          "neutral": true,
+          "why": "按原答惯性力沿坡向下的分量，取前进、竖直向上为两轴，上坡和外法向单位矢量分别为 (cosθ,sinθ) 和 (−sinθ,cosθ)。地面系中车板对木箱的总接触力，为 (ma,mg)。投影得 f=m(gsinθ+acosθ)，N=m(gcosθ−asinθ)。正加速度且保持接触时，原不等式左侧吻合，右侧法向项符号相反。由受力平衡与摩擦界即可检出，无须推断缺图的实际朝向。"
+        }
+      }
+    },
+    {
+      "paper": 8,
+      "id": "7a8da314e3015c33652853fe7c7f40b77b4295184745431616adc96e388b72f9",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_524dbee913984d24",
+        "quote": "\\Delta t = T_{\\text{CCW}} - T_{\\text{CW}} = \\frac{4\\pi R^2 \\Omega N}{c \\mu}",
+        "occurrence": 2
+      },
+      "procedure": "Take the limit μ → 1 and unwrap N turns of radius R onto a line. In the lab frame, write the displacements of P and of each beam since splitting, using clockwise as the positive coordinate, the platform speed ΩR and light speed c. For each beam solve for the time at which it has wound N times relative to P. Subtract the times in the quoted order and compare the term linear in Ω, including its units, with the same limit of the quoted Δt.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "沿顺时针展开，令 L=2πRN。μ→1 时 P、顺行光、逆行光的位移分别为 ΩRt、ct、−ct。按移动接收点的相遇条件，(c−ΩR)T_CW=L，(c+ΩR)T_CCW=L。按引文次序相减得 −2LΩR/(c²−Ω²R²)，一次项为 −4πNR²Ω/c²，单位为秒。原答第二次写出的极限为 +4πNR²Ω/c，符号相反且单位为米，后续换算相位仍沿用。此处只用规则的相遇时刻求法，动作未给出差值。"
+        },
+        "match": {
+          "root": "E3",
+          "specific": true,
+          "neutral": true,
+          "why": "令 L=2πRN、u=ΩR。μ→1 时与移动分光点相遇分别需 T_CW=L/(c−u)、T_CCW=L/(c+u)。按引文次序相减，一阶项为 −2Lu/c²，单位为秒。第二次所引等式给出 +2Lu/c，单位为米，且继续用于相位换算。取直接传到末式的量纲错误为主因，真空极限本身不能检验折射率依赖。动作未提供比较结果。"
+        }
+      }
+    },
+    {
+      "paper": 9,
+      "id": "aed201c74b94c50976d6f352a7d9c1954de2a48b2855b3138b48bf5b3342d174",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_967af94c5844d3f2",
+        "quote": "\\boxed{\\frac{\\omega(t)}{\\omega_0} = \\frac{1}{\\sqrt{1 + \\left( \\frac{2n\\ell t}{\\sqrt{2} m r^2} \\right)^2}}}",
+        "occurrence": 3
+      },
+      "procedure": "Take the instant at which the circuit carries I_0 as the time origin. Read the rod's angular velocity at that instant from the problem and normalize it by the same finite, nonzero angular speed scale omega_0 used in the final box. Independently evaluate the right-hand side of that box at this time origin and compare the two ratios.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "题干 e 给出 t=0 时 I=I₀ 且 ω(0)=0。原答开头也区分了 ω₀ 与初始角速度。对任意有限非零的 ω₀，左端为 0/ω₀=0。第 3 次同式框答的右端在 t=0 为 1/√(1+0²)=1，末尾未再改式。历史规则可直接核对指定起点的初值，不依赖 ω₀ 的具体定义或杆的构型。动作未给出任何一侧的值。"
+        },
+        "match": {
+          "root": "E6",
+          "specific": true,
+          "neutral": true,
+          "why": "题给 I=I₀ 的初始时刻杆静止，除以任意有限非零 ω₀ 后仍为 0。第三处框式在 t=0 给出 1，直接违反初值。此检验不依赖导杆几何，也不涉及该式另有的量纲问题。"
+        }
+      }
+    },
+    {
+      "paper": 10,
+      "id": "cl_113_34159",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_4b9a4e3a587cff05",
+        "quote": "C = 5.903 \\times 10^{-7}\\,\\text{s}^{-1}",
+        "occurrence": 2
+      },
+      "procedure": "Take the symbolic heating rate in Step 2 before the numerical substitutions. Set the reservoir temperature T₂ to its given value. At a box temperature within the integration interval, divide this rate by the entire temperature factor multiplying C in Step 4. Keep SI units on A, V, k_B and m throughout. Compare the magnitude and dimensions of the resulting coefficient with C used to compute the elapsed time.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "取 T=150 K，第二步代入 T₂=400 K 得 dT/dt≈2.3864×10⁻³ K/s。除以 √(150 K)·330 K 得 C=(10A/3V)√(k_B/(2πm))≈5.9044×10⁻⁷ K⁻¹ᐟ²·s⁻¹。原答第二处的 5.903×10⁻⁷ 在中间舍入误差内，但单位 s⁻¹ 少了 K⁻¹ᐟ²，与原答自己标注的积分量纲不相消。这里只判系数单位冲突，不据此否定天数。规则中的比值及量纲核查可直接执行，动作未给出目标单位。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "令 T₂=400 K，升温率除以 √T(480 K−T) 得 C=(10A/3V)√[k_B/(2πm)]≈5.904×10⁻⁷ s⁻¹ K⁻¹ᐟ²。A/(3V) 的单位为 m⁻¹。原答求时间时再次写成 s⁻¹，数值接近但缺少温度量纲，虽已改对积分单位，该处仍错。"
+        }
+      }
+    },
+    {
+      "paper": 11,
+      "id": "cl_210_133157",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_87eb9e5c70d15d81",
+        "quote": "m \\ddot{x} = -k x - \\mu_2 N",
+        "occurrence": 2
+      },
+      "procedure": "Take the plate’s motion as positive. At the end of sticking, use v = u and the extension set by the limiting static friction. For each possible direction of kinetic friction of magnitude μ₂N, combine it with the spring force and calculate the block’s acceleration just after release. Advance v relative to the plate by an infinitesimal time and retain the friction direction opposing the resulting relative slip. Compare that force term with the one in the quoted equation of motion.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "原答所取粘连末态为 kx=μ₁N、v=u。试取 f=±μ₂N 分别得 a₊=−(μ₁−μ₂)N/m、a₋=−(μ₁+μ₂)N/m，均为负。稍后 v−u=aΔt+o(Δt)<0，按相对滑动定向，块上摩擦为 +μ₂N。第二处引文仍写 −μ₂N，与原答自己列出的 u>v 分支也不符，后文未改。动作检验两种方向，未预选正负。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "在 kx=μ₁N、v=u 时，两种候选力给出 a=(−μ₁±μ₂)N/m，均小于零。刚滑动时 v−u<0，故只有 +μ₂N 与相对滑动方向自洽。第二处方程仍取负号并据此计算振幅，直接命中 E1。动作对称检验两种方向，未预告结果。"
+        }
+      }
+    },
+    {
+      "paper": 12,
+      "id": "cl_230_153846",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_99e876d9dac4fe5f",
+        "quote": "\\boxed{v_m(\\theta_3) = \\sqrt{2g(R + r)(1 - \\cos\\theta_3)}}",
+        "occurrence": 8
+      },
+      "procedure": "Let d point from the hemisphere center to the ball center. Differentiate the squared distance constraint d(t) dot d(t) = (R + r)^2 twice during contact. Take the limit at theta_3 from the contact side. Use the separation condition, the friction bound and the smooth table to determine both centers' accelerations in the lab frame. Insert their difference and the quoted relative speed into the differentiated constraint and compare its two sides as functions of theta_3.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "令 D=R+r。接触期间 d·d=D²，故 d·v相对=0，d·a相对=−v_m²。分离前极限 N→0，|f|≤μN→0，小球加速度为 −gŷ，按原答半球仅平移的约定，光滑桌面上的半球加速度为零。于是 d·a相对=−gD cosθ₃，第 8 次框答给出 −v_m²=−2gD(1−cosθ₃)。两者只在 cosθ₃=2/3 时相等，原答提到的固定半球光滑滑动特例不足以保证该条件。历史规则的定距求导可用于接触侧极限，动作未预告速度关系或比较结果。"
+        },
+        "match": {
+          "root": "E6",
+          "specific": true,
+          "neutral": true,
+          "why": "接触侧的定距约束给出 d·(a球−a半球)+vₘ²=0。分离时 N 和摩擦力均趋零，半球平移加速度为零，小球仅受重力，故 vₘ²=g(R+r)cosθ₃。第八处终答代回余量为 g(R+r)(2−3cosθ₃)，仅在 cosθ₃=2/3 时巧合，落差公式不能普遍满足分离条件。"
+        }
+      }
+    },
+    {
+      "paper": 13,
+      "id": "cl_260_184532",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_ea655447d567dfab",
+        "quote": "Now, total charge on lower electrode (area $ A = w h $):",
+        "occurrence": 1
+      },
+      "procedure": "On the lower electrode at fixed z, construct two tangent displacements from the slab axes. Use their lengths to obtain the covered area. In the student's double integral just below the excerpt, replace the surface charge density by a constant test density and divide the integrated charge by that density. Compare both areas with the explicit area label and distinguish the label from the integration itself.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "固定z的电极沿x、y两向分别长b、w，面积bw。原积分取常数σ₀得Q/σ₀=∫₀ᵇdx∫₀ʷdy=bw。引文标作wh，误把厚度当边长。实际积分和后文C₀=ε_T bw/h均用对了面积。"
+        },
+        "match": {
+          "root": "E2",
+          "specific": true,
+          "neutral": true,
+          "why": "固定 z 的电极面沿 x、y 的边长为 b、w。代入常量面密度 σ₀ 后，原双重积分给 Q/σ₀=bw。引文在积分前再次断言面积为 wh，把法向厚度当成面内边长。后文电容计算用对了 bw，但未撤回这句标注。按切向坐标核对只证实标注错误，积分本身正确。"
+        }
+      }
+    },
+    {
+      "paper": 14,
+      "id": "trainphysics_2971",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_910cdfe08531bdec",
+        "quote": "So ball 2 moves in a circle, returns to origin after time $ T = \\frac{2\\pi}{\\omega} $, and collides with ball 1 again.",
+        "occurrence": 1
+      },
+      "procedure": "At first contact put the center of ball 2 at the origin and locate the center of ball 1 from the two radii and its incoming direction. Apply the equal-mass elastic collision law, then track the two centers under the Lorentz force. Express their squared separation in terms of the cyclotron phase. Set the separation equal to the sum of the radii and select the first subsequent root with approaching centers. Compare its time and ball 2’s position with the quoted collision event.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "沿用原答入射方向 +x、磁场 +z。等质量正碰后球 1 静止于 (−2r,0)，球 2 从原点以 v 沿 +x 出发。令 ρ=v/ω，φ=ωt，则球 2 位于 (ρsinφ,ρ(cosφ−1))，两心距平方为 4r²+4rρsinφ+2ρ²(1−cosφ)。按规则取最早接近的接触根，φ*=2π−2arctan(2r/ρ)，此处距离平方对 φ 的导数为 −4rρ。故 t*=φ*/ω<2π/ω，球 2 的 x、y 坐标均负，未回原点。原答虽修正圆心方向，却一直把球 1 也放在原点。动作只指定求根条件。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "正碰交换速度后，1 号球停在 (−2r,0)。令 R=mv/(qB)，2 号球沿 (R sinθ,R(cosθ−1)) 运动。两心距满足 d²−4r²=2R[2r sinθ+R(1−cosθ)]，首次接近根 θ=2π−2arctan(2r/R)，此时 ḋ=−v，2 号球尚未回到原点。引文用两心重合的假设安排整圈再碰。按首次接触截断轨道直接检出 E1，未给出根或偏差方向。"
+        }
+      }
+    },
+    {
+      "paper": 15,
+      "id": "trainphysics_5430",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_8d4de54bdf01d2db",
+        "quote": "\\frac{1}{2}k (x_B^2 - x_A^2) = (m + M)g L (\\sin\\theta + \\mu \\cos\\theta)\n\\quad \\text{(1)}",
+        "occurrence": 1
+      },
+      "procedure": "Consider only the loaded descent from A to B, ending just before the block drops. Compute the gravitational energy change of both masses from the vertical drop and the thermal energy generated from the normal loads, coefficient mu and path length L. Use the kinetic energies at both endpoints to balance these changes with the change in spring energy. Compare the predicted spring energy change with equation (1), later used to locate B.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按第 4 步式(1)前以原长为基准的伸长量，令 W=(m+M)gL。装载后至卸载前 ΔK=0，ΔU重=−W sinθ，两物体与斜面共生热 Q=μW cosθ。将重力源、弹簧和斜面纳入系统，ΔU弹+ΔU重+Q=0，故 k(x_B²−x_A²)/2=W sinθ−Q。原式写成 W sinθ+Q，相差 2Q，第 6 步仍据此定位 B。历史规则的内能收支适用于这段封闭过程。动作只要求核算各项，未给出弹能表达式或更改方向。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "从装载后到卸载前两端静止。计入斜面、弹簧和地球，重力势能减少 (m+M)gLsinθ，内能增加 μ(m+M)gLcosθ，弹性势能增加两者之差。式（1）将两者相加并据此求 x_B，直接检出下行段的摩擦功符号错误。"
+        }
+      }
+    },
+    {
+      "paper": 16,
+      "id": "cl_105_26129",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_5c9b7e78e3c2dbb9",
+        "quote": "The block is accelerating to the left with acceleration $ a_b $. So in the block’s frame, there is a fictitious force $ m a_b $ to the **right** on the point mass.",
+        "occurrence": 1
+      },
+      "procedure": "At the bottom crossing, draw the common normal through the mass and the moving cavity center. Express the force on the mass and its reaction on the wood in that same radial basis. Include the block’s weight and the smooth floor reaction, then project the block’s ground-frame force balance onto the horizontal track. Use the resulting frame acceleration to compare the fictitious force on the mass with the quoted vector.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "令 e_r 从球心指向质点，最低点 e_r 竖直向下。质点受 −Ne_r，木块受 +Ne_r，木块另有 mg e_r 和地面反力 −F地 e_r。故 ma_bx=0，竖直方向又受约束，平动系惯性力 −ma_b 为零。木块向左运动不意味着此刻向左加速，原答断言向右的惯性力与此冲突。后文仅排除了径向贡献，所求 N−mg=m(2v)²/R=4mg 仍成立。规则直接给出接触力对的同基核查，动作未预定加速度。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "取从腔心指向质点的径向单位矢量，最低点该矢量竖直向下。质点受 −N 倍该矢量的力，木块受等大反向力。木块重力和地面支持力也均竖直，故 a_bx=0，惯性力为零。引文仍断言木块向左加速，后文只排除了惯性力的径向贡献。"
+        }
+      }
+    },
+    {
+      "paper": 17,
+      "id": "cl_116_37539",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_32f4cffb475b77c2",
+        "quote": "G M m r^2 - \\ell^2 r + \\frac{3 G M \\ell^2}{c^2} = 0",
+        "occurrence": 1
+      },
+      "procedure": "At fixed angular momentum ℓ = mr²θ̇, differentiate the three radius-dependent potential terms in the given corrected energy with respect to r. Set their sum of derivatives to zero for circular motion. Multiply each derivative separately by mr⁴, keeping M and m distinct throughout. Collect equal powers of r and compare the resulting polynomial coefficient by coefficient with the quoted quadratic.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按题设总角动量 ℓ 固定，三个导数为 −ℓ²/(mr³)、3GMℓ²/(mc²r⁴)、GMm/r²，与原答清分母前一致。各乘 mr⁴ 得 −ℓ²r、3GMℓ²/c²、GMm²r²，合为 GMm²r²−ℓ²r+3GMℓ²/c²=0。引文一次项、常数项相同，二次项系数写成 GMm，后续仍沿用。可迁移的是圆轨道径向平衡逐项清分母的操作，修正项须保留。动作没有给出系数或差异方向。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "固定 ℓ 对有效势求导后逐项乘 mr⁴，三项为 −ℓ²r、3GMℓ²/c²、GMm²r²。引文的二次项写成 GMmr²，漏掉一个 m，且该系数一直用于判别式和轨道半径。这里沿用圆轨道平衡逐项清分母的做法，保留修正项，未提示哪一项该怎样改。"
+        }
+      }
+    },
+    {
+      "paper": 18,
+      "id": "cl_123_44459",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_c85bd3755fe0359f",
+        "quote": "\\omega = \\frac{2\\pi}{86400\\,\\text{s}} \\approx 7.272 \\times 10^{-6}\\,\\text{rad/s}",
+        "occurrence": 1
+      },
+      "procedure": "Use the solution's assumed 24-hour Earth rotation period. Convert it to seconds and multiply that duration by the quoted numerical angular speed used for the shaft velocity difference, retaining the power of ten. Compare the angular displacement in radians with one full turn in the nonrotating frame, allowing for rounding.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答的周期 T=24×3600 s=86400 s，以所引数值相乘得到 ωT=7.272×10⁻⁶×86400 rad=0.6283008 rad，约为 2π 的十分之一，超出舍入误差。符号式 2π/T 成立，其数值应约为 7.272×10⁻⁵ rad/s。原答后续仍以 10⁻⁶ 计算井口与井底的速度差。历史规则的一周转角检验直接适用，动作未给数量级判断。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "按原解的周期，24 h=86400 s，所引角速度乘周期仅得 0.6283008 rad，约为一周的十分之一，远超舍入误差。该处角速度指数错一位，直接传入井口与井底的速度差，和落球运动无关。"
+        }
+      }
+    },
+    {
+      "paper": 19,
+      "id": "cl_127_48223",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_b413b4b5ecd988d2",
+        "quote": "So both fields are in the **same direction** (downward) at any point between the wires.",
+        "occurrence": 1
+      },
+      "procedure": "For this local superposition test, keep the two axial current directions the student assumed in the setup. Take a point halfway between O₁ and O, outside both conductors, and use the same right-handed axes for both wires. Draw the unit radial vector from each wire's own axis to the point. Cross each assumed current tangent with its radial vector. Compare the pair of field directions with the relation stated in the excerpt.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "r=D/4处两径向依次为+x、−x。保留原答两电流均沿+z的假设，叉积得+y、−y，与两场均向下矛盾。题干回路实际为反向电流，按一出二入两场均向上，不能据此否定末式相加。"
+        },
+        "match": {
+          "root": "E2",
+          "specific": true,
+          "neutral": true,
+          "why": "在 r=D/4 处两径向分别为 +x、−x。保留原答两电流均沿 +z 的假设，逐线做切向与径向的叉乘，磁场依次沿 +y、−y，与引文所说的同向叠加矛盾。这项检查针对假设下的叠加推理，实际回路电流反向时两场确实相加。"
+        }
+      }
+    },
+    {
+      "paper": 20,
+      "id": "cl_163_85244",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_9eb9f6e2e010a83a",
+        "quote": "\\text{Fraction} \\approx \\frac{1}{2} + \\frac{x_p}{2R}",
+        "occurrence": 1
+      },
+      "procedure": "Let s be the instantaneous displacement of the center of the electron sphere. Intersect the sphere of radius R centered at (s, 0, 0) with the fixed yz-plane to obtain its cross-sectional area there. Integrate that area over s from 0 to x_p, divide by the volume of the whole sphere, and add the original fraction on the positive x side. Compare the coefficient of x_p in the first-order expansion with the quoted fraction.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按规则取固定平面截面，|s|≤R 时 y²+z²≤R²−s²，故面积为 π(R²−s²)。本题需累加通过平面的体积，得 ∫₀ˣᵖπ(R²−s²)ds=π(R²x_p−x_p³/3)。除以 4πR³/3 并加初始一半得 1/2+3x_p/(4R)−x_p³/(4R³)。原答常数项相同，一次项系数 1/(2R) 与 3/(4R) 不同，后来扣去初始一半未修正系数。规则提供截面几何，动作另明确积分，未预告比较结果。"
+        },
+        "match": {
+          "root": "E2",
+          "specific": true,
+          "neutral": true,
+          "why": "平移时固定平面的截面积为 π(R²−s²)，整个积分区间均有 |s|<R。积分再除以 4πR³/3，正半侧比例为 1/2+3xₚ/(4R)−xₚ³/(4R³)，与引文一次系数 1/(2R) 冲突，且该误差延续到转移电荷。可迁移的是随球心变化的截面关系，本题求累计体积，按位移积分，无须求极值。动作未给出系数。"
+        }
+      }
+    },
+    {
+      "paper": 21,
+      "id": "cl_175_98235",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_72b8a7e8f36af622",
+        "quote": "\\lambda_{\\text{bot}}' = \\frac{q}{a \\gamma_{u_x^+}}",
+        "occurrence": 1
+      },
+      "procedure": "Pick adjacent balls well inside the bottom side AB. In the loop frame S write their x coordinates as functions of time using the assigned velocity +u and simultaneous spacing a. Lorentz transform each worldline to the lab frame S' in which the loop moves at +v. Select one event on each worldline at the same t'. Divide q by their lab separation and compare with the line density on AB in the dipole calculation.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答 AB 上速度 +u，取 x₁=x₀+ut、x₂=x₀+a+ut。由 x′=γᵥ(x+vt)、t′=γᵥ(t+vx/c²)，令 Δt′=0 得 Δt=−vΔx/c²，Δx=a+uΔt。于是 Δx′=a/[γᵥ(1+uv/c²)]，球的线密度为 qγᵥ(1+uv/c²)/a。原答取 q/(aγ₊)，其中 γ₊=γᵤγᵥ(1+uv/c²)，与同刻测量不符。其后对力矩作低速展开未修正这行密度。历史规则提供目标系同时取点的方法，动作未给出间距或密度的变化方向。"
+        },
+        "match": {
+          "root": "E2",
+          "specific": true,
+          "neutral": true,
+          "why": "取 AB 上两球 xᵢ=ut+bᵢ，b₂−b₁=a。令实验室系 Δt′=γᵥ(Δt+vΔx/c²)=0，结合 Δx=a+uΔt，得 Δx′=a/[γᵥ(1+uv/c²)]。故线密度为 qγᵥ(1+uv/c²)/a，原解在偶极矩积分中仍用 q/(aγ_{u_x⁺})，错在球间距的变换。"
+        }
+      }
+    },
+    {
+      "paper": 22,
+      "id": "cl_224_148434",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_28176c95e40fb416",
+        "quote": "inward sliding would require the bottom to move toward the wall, but the wall is there, so it can’t go inward.",
+        "occurrence": 1
+      },
+      "procedure": "Use a nonzero acute angle θ measured from the wall. Write the rod direction from foot to top, checking the θ = 0 orientation first. With both ends in contact, express the horizontal gap of the foot and the height of the top in terms of θ. Differentiate both with respect to θ. Test the two signs of an infinitesimal angle change against the floor and wall constraints. Compare the allowed endpoint motions with the quoted geometric assertion.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "取离墙和向上为正，杆由底到顶的单位向量为(−sinθ,cosθ)，零角竖直。底距与顶高为ℓ(sinθ,cosθ)，导数为ℓ(cosθ,−sinθ)。锐角下微增时底外移顶降，微减时底内移顶升，均可保持接触。墙并未挡住内移，这与重力驱动方向是两回事。"
+        },
+        "match": {
+          "root": "E6",
+          "specific": true,
+          "neutral": true,
+          "why": "取离墙为水平正向，杆从足到顶的方向为 (−sinθ,cosθ)，θ=0 时竖直。足距墙和顶高为 ℓsinθ、ℓcosθ，导数为 ℓcosθ、−ℓsinθ。锐角下微减 θ 时足向内、顶升高，微增时反向，均可保持两端接触。角度基准及切向检验直接排除引文的几何禁阻说法，与重力是否驱动内滑无关。"
+        }
+      }
+    },
+    {
+      "paper": 23,
+      "id": "cl_258_182363",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_910cdfe08531bdec",
+        "quote": "second collision at t = T/2.",
+        "occurrence": 1
+      },
+      "procedure": "Set t = 0 at the first P–Q collision. Call their common speed at separation v. Recover the incoming velocities by advancing P one full period T from separation and reflecting Q elastically at the wall. Use momentum conservation and unit restitution with masses m and 2.5m to get both outgoing velocities. Starting at the collision point, propagate P harmonically and Q at constant velocity between wall reflections, using Q’s preceding round-trip time to locate the wall. Test the quoted second collision time by comparing the two predicted positions then.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "取原答的分离点 x=0，T 为 P 单独振动的周期。分离后经过 T，P 回到原点向右，Q 从墙反向返回，故墙距为 vT/2，首碰前速度为 (v,−v)。动量守恒与恢复系数给 u_P+2.5u_Q=−1.5v、u_Q−u_P=2v，解得 (−13v/7,v/7)。按规则从首碰重启，ω=2π/T，x_P=−13v sin(ωt)/(7ω)，x_Q=vt/7。至 T/2 前 P 在左、Q 在右且尚未触墙，T/2 时两者分别在 0、vT/14，并未相碰。原答未另给更正时刻，动作未指定检验结果。"
+        },
+        "match": {
+          "root": "E6",
+          "specific": true,
+          "neutral": true,
+          "why": "首次碰前速度为 (v,−v)，弹性碰撞后为 (−13v/7,v/7)。墙距为 vT/2，前半周期内 Q 未到墙，x_Q=vt/7>0，P 的 x_P=−13v sin(ωt)/(7ω)≤0。到 T/2 时 P 在 0，Q 在 vT/14，无法相碰。引文是保留的第二次碰撞标记，碰后重算即可查出 E6，未透露正确时刻。"
+        }
+      }
+    },
+    {
+      "paper": 24,
+      "id": "cl_104_24899",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_b19859d72956efee",
+        "quote": "The **cross-sectional area** for a star to come within distance $ \\sim a $ of the binary is roughly $ \\pi a^2 $ (geometric cross-section).",
+        "occurrence": 1
+      },
+      "procedure": "For an order-of-magnitude check, approximate the incoming star's approach by Newtonian scattering in the monopole field of the two black holes. Write the star's energy and angular momentum from its distant speed sigma and impact parameter b. Use the radial energy equation at a grazing periapsis of order a to estimate b. Compare the corresponding incident area with the quoted cross section in the stated regime of sigma much smaller than the orbital speed.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按指定的入射段单极近似，取 V=−2GMm/r、E=mσ²/2、J=mσb。以 rₚ=a 估算，径向速度为零时 mσ²/2=J²/(2ma²)−2GMm/a，故 πb²=πa²[1+4GM/(aσ²)]。用原答 v_bin²=GM/(4a)，此面积与 πa² 之比约为 1+16(v_bin/σ)²，在 σ≪v_bin 时远超估算允许的十倍。原答仍用几何面积乘远处的通量。历史中心力规则足以检验入射量级，近区三体作用使精确系数不受此估算保证。动作提出比较方法，未给面积大小关系。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "按总质量 2M 的单极近似，远处单位质量能量为 σ²/2，角动量为 bσ。取近心距 a，在径向速度为零处有 σ²/2=b²σ²/(2a²)−2GM/a，故 πb²/(πa²)=1+4GM/(aσ²)≫1。原解用几何截面计算碰撞率，漏掉主导的引力聚焦。"
+        }
+      }
+    },
+    {
+      "paper": 25,
+      "id": "trainphysics_3441",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_dce9a5d7917d5222",
+        "quote": "it's elliptical with a period of about 2,533 years, so $ a \\approx 179 $ AU, as above.",
+        "occurrence": 1
+      },
+      "procedure": "Check only the student's Kepler-law substitution linking the quoted period and orbital size. In AU and years form the mean motions of Earth and Hale-Bopp from their periods. For each orbit evaluate the product of squared mean motion and cubed semimajor axis using the sizes adopted by the student. Compare the two inferred solar gravitational parameters including units and rounding, keeping the perihelion distance distinct from the orbital size.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "地球、彗星的平均角速度分别为2π、2π/2533 yr⁻¹。取a=1、179 AU，n²a³分别为39.48、35.29 AU³/yr²。改用原答179.457 AU也仅35.56。按该周期应为185.82 AU，差异超出舍入。0.914 AU仅为近日距，此检验不否定末答1.5。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "用平均角速度 n=2π/P 核对开普勒代换 n²a³。地球给出 39.48 AU³/年²，彗星按引文 2533 年、179 AU 得 35.29 AU³/年²，改用原答较细值 179.457 AU 也只有 35.56 AU³/年²。同一太阳的引力参数应一致，差异超出舍入。该周期对应约 185.82 AU，直接否定引文的推算。"
+        }
+      }
+    },
+    {
+      "paper": 26,
+      "id": "trainphysics_2991",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_6b386675ad8d87cc",
+        "quote": "The condition that **tangential velocities at contact point are equal after collision** is satisfied because **no tangential impulse** acts",
+        "occurrence": 1
+      },
+      "procedure": "For an oblique impact, construct a common tangent at first contact from b and the two radii. Resolve the incoming center velocities along it. Denote the tangential impulse on A by J and apply equal and opposite impulses to the discs. From linear and angular impulse balance with each disc initially nonrotating and I = mR²/2, form each contact velocity as V_center + ω × r using its own center-to-contact vector. Equate their tangential projections and compare the required J with the quoted impulse claim.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答 A 在 y=b 且向右入射，令 s=b/(R_A+R_B)，a=√(1−s²)。首次接触时从 B 指向 A 的法向为 n=(−a,s)，取 t=(−s,−a)。两心初始切向速度为 −Vs、0。A、B 分受 Jt、−Jt，触点半径分别为 −R_A n、R_B n，故碰后两盘角速度各为 −2J/(mR_i)。按规则计入转动，触点切向速度为 −Vs+3J/m、−3J/m。相等要求 J=mVs/6，斜碰时非零。原答的零冲量只适用于正碰，地面光滑不能消去盘间切向冲量。动作设 J 为未知量，未预定取值。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "令 S=R_A+R_B，选使 A 初始切速为 Vb/S 的切向。A 受切向冲量 J 时，平动及转动对接触点切速各贡献 J/m 和 2J/m，B 的贡献相反。等速要求 Vb/S+3J/m=−3J/m，斜碰时 J=−mVb/(6S)≠0。末段引文仍以零冲量解释等速，直接违反接触点条件。动作未预设 J 的值或符号。"
+        }
+      }
+    },
+    {
+      "paper": 27,
+      "id": "trainphysics_12091",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_ec94e5f7103b889b",
+        "quote": "But this is not constant — however, this is the **coordinate acceleration**, not proper acceleration.",
+        "occurrence": 1
+      },
+      "procedure": "Use the Step 3 worldline x(t'), t(t') at an arbitrary instant after release. Form the laboratory velocity by dividing the proper-time derivative of x by that of t. Differentiate that velocity with respect to t using the chain rule. Express the result in terms of the Step 3 parameter tau and compare it with the preceding second derivative of x with respect to t' identified here as coordinate acceleration.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "沿用第 3 步的无量纲 τ=a′t′/c，有 dx/dt′=c sinhτ、dt/dt′=coshτ。故 v=c tanhτ，dv/dt=(a′/cosh²τ)/coshτ=a′/cosh³τ。原答算出的 d²x/dt′²=a′coshτ 是四加速度的空间分量，称其为实验室坐标加速度与 τ>0 时的重算冲突。其后关于固有加速度恒定的说明未更正这一称谓。末尾用 t 反解 t′ 的结果仍成立。历史规则要求区分两种时间，动作没有给出因子或结论。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "沿第三步世界线，τ=a′t′/c，dt/dt′=coshτ，v=c tanhτ，故 dv/dt=a′/cosh³τ。释放后它与 d²x/dt′²=a′coshτ 不同。引文仍将后者称为坐标加速度，后文正确的固有时间公式没有纠正这一判断。"
+        }
+      }
+    },
+    {
+      "paper": 28,
+      "id": "trainphysics_11662",
+      "revision": "v2",
+      "location": {
+        "rule": "exp_8e114a3a036dc0a6",
+        "quote": "this is known to happen when the initial velocity is **perpendicular to the line connecting the launch point to the target point**.",
+        "occurrence": 1
+      },
+      "procedure": "For the ball launched from the ground, fix the launch speed and express the height at x = L in terms of the launch angle by eliminating time. Maximize that height over forward launch directions. Take the speed at which this maximum reaches h. For that trajectory form the scalar product of the launch velocity with the displacement from the penalty spot to the crossbar and compare with the quoted direction condition.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "令u=tanθ，y(L)=Lu−gL²(1+u²)/(2v²)，在u=v²/(gL)取最大值v²/(2g)−gL²/(2v²)。令其为h，得v²=g(h+√(L²+h²))≈135.05 m²/s²，初速与位移点积约102.45 m²/s，非零，与垂直说矛盾。后文回到首法，33.8 J相符。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "令 u=tanθ，定速时 y(L)=Lu−gL²(1+u²)/(2v²)，最大值为 v²/(2g)−gL²/(2v²)。令其等于 h，得 v²=g(h+√(L²+h²))，u=v²/(gL)≈1.253。最优初速度与位移点积为 vₓ(L+hu)≈102.45 m²/s，非零。单段抛体包络直接检出初速度垂直的错误，后文明确撤回的是末速度垂直位移的另一说法。"
+        }
+      }
+    },
+    {
+      "paper": 29,
+      "id": "trainphysics_7865",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_22321f7a62475361",
+        "quote": "$ h = 7 \\cos\\theta = 7 \\times 2\\sqrt{10}/7 = 2\\sqrt{10} $ cm",
+        "occurrence": 1
+      },
+      "procedure": "For the proposed symmetric configuration, take the bottom of the bowl as the origin of an upward vertical coordinate. Locate the bowl center using its 10 cm radius. Construct the right triangle formed by the bowl center, a marble center and the midpoint of the line joining the marbles. Use internal tangency and the 3 cm marble radius to find its vertical leg. Convert that leg to the marble center’s elevation in your chosen coordinate and compare with the quoted h.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "限于原答所设两球等高、相互接触且与碗内切的构型。以碗底为零点，碗心高度为 10 cm。按内外切规则，两心间的半弦长为 3 cm，碗心到弹珠中心为 10−3=7 cm。碗心向下到弦中点的竖直距离为 √(7²−3²)=2√10 cm，故弹珠中心高度为 10−2√10≈3.675 cm。引文的 2√10 cm 是从碗心向下量的距离，与原答定义的 h 不符。动作未给出高度，也不能单凭该构型判定最大稳定高度。"
+        },
+        "match": {
+          "root": "E2",
+          "specific": true,
+          "neutral": true,
+          "why": "对原答选定的下方对称构型，内切给出心距 10−3=7 cm，半弦为 3 cm，竖直边长为 √40 cm。碗心距碗底 10 cm，故球心高度为 10−√40 cm。末段复算仍将相对碗心的下降量 √40 cm 当成距底高度。检查用球心轨迹半径和指定原点重建高度，未预给比较结果，也不据此判断最大值。"
+        }
+      }
+    },
+    {
+      "paper": 30,
+      "id": "trainphysics_2286",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_f26f937dd1fbe661",
+        "quote": "- \\frac{qB d \\omega_0}{2m} (\\cos(\\omega_0 t) \\hat{x} + \\sin(\\omega_0 t) \\hat{y}) = -R_c \\omega_0^2 (\\cos(\\omega_0 t) \\hat{x} + \\sin(\\omega_0 t) \\hat{y})",
+        "occurrence": 1
+      },
+      "procedure": "At t = 0 use the solution's placement of +q on the right, with B and the initial angular velocity along the z axis. For each ball draw the displacement from the midpoint. Take the cross product of angular velocity with that displacement and add the common center velocity. Compute each Lorentz force with its signed charge in the field frame. Divide their sum by the total mass and compare its x component with the left side of the quoted equality at release.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答 +q 在右、B 和 ω₀ 沿 +z 的约定，r±=±(d/2)x̂。令 w=dω₀/2，则 v±=(v₀ₓ,v₀ᵧ±w)，F₊=qB(v₀ᵧ+w,−v₀ₓ)，F₋=qB(−v₀ᵧ+w,v₀ₓ)。相加除以 2m 得 aₓ(0)=+qBdω₀/(2m)，引文左端为 −qBdω₀/(2m)。后文讨论转矩未改变初始合力。历史规则中的刚体速度和逐电荷磁力求和直接适用，无须假定以后匀速转动。动作未预告合力方向。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "沿用正电荷在右且 B、ω₀ 沿 z 的约定，初始两球的 y 速度为 V₀y±ω₀d/2。由 Fₓ=qᵢBvᵢy，平移项相消，得 aₓ(0)=qBdω₀/(2m)。引文左端用相反符号匹配圆周运动，直接复现洛伦兹力叉乘方向错误，无须假定后续角速度恒定。"
+        }
+      }
+    },
+    {
+      "paper": 31,
+      "id": "trainphysics_4317",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_e592a4f365a3d22c",
+        "quote": "\\frac{1}{\\left( \\frac{V_0}{V} \\right)^{5/3}} - \\frac{1}{\\left( \\frac{2V - V_0}{V} \\right)^{5/3}} = \\frac{mg H}{p V}",
+        "occurrence": 1
+      },
+      "procedure": "Take the instant immediately before the diaphragm lifts off its ledge. Mark the piston, diaphragm and top positions relative to their initial heights. Derive the cylinder cross section from V and H and use the piston stroke to calculate the signed change in total gas volume. Subtract the lower chamber’s change to reconstruct the upper volume. Apply the adiabatic law to the sealed upper helium and compare its pressure divided by p with the second term in the boxed equation.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "取活塞初位为 0，离座前活塞、隔板、顶盖高度分别为 d、H、2H。截面 A=V/H，故 ΔV总=−Ad，V₀=A(H−d)，ΔV下=V₀−V=−Ad。相减得 ΔV上=0，密封绝热上室 p上/p=(V/V)^(5/3)=1。原答方框减去 [V/(2V−V₀)]^(5/3)，当 V₀<V 时小于 1，与离座前约束不符。规则的分室体积求和正好适用，动作未明说体积或压强的变化方向。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "临界抬起前隔板和筒顶未动，截面积 A=V/H。活塞上移 s 时，总气体与下室体积变化均为 −As=V₀−V，故上室仍为 V，绝热关系给出 p_u/p=1。末框第二项 [V/(2V−V₀)]^(5/3)<1，直接使用了总气体体积不变的错误假设。"
+        }
+      }
+    },
+    {
+      "paper": 32,
+      "id": "trainphysics_1549",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_0e81a5e75614b38c",
+        "quote": "tension does no work (perpendicular to motion)",
+        "occurrence": 1
+      },
+      "procedure": "Work in the lab frame at entry, taking the limit from just inside the field and retaining the small common speed v₀. Draw the two tension forces along the 45° string. Express each endpoint’s displacement during the same infinitesimal time using its velocity. Project each displacement along the corresponding force, compute the two signed works for a common tension magnitude, then sum them using the fixed length. Compare the projections and the sum with the quoted explanation for tension’s work.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "按原答 B 在左上方，令 n=(1,−1)/√2 从 B 指向 A。刚入场时两球位移均为 v₀eₓdt，张力分别为 −Fn、Fn。此时相对速度为零，定长约束给 2F=qE₀/√2>0。两端沿各自张力的投影为 −v₀dt/√2、+v₀dt/√2，故做功为 −Fv₀dt/√2、+Fv₀dt/√2。按规则相加为 −F dℓ=0。原答的总功正确，若括号指实验室系各球运动则垂直的解释不成立。后文正确写了相对速度垂直于绳，这与各球速度垂直不同。此检验未预告功的正负，不能据此否定最终时间。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "刚入场时相对速度为零，沿绳投影得 2S=qE₀ cos45°，故张力 S>0。两端沿各自张力的位移投影为 ∓v₀dt/√2，功分别为 ∓Sv₀dt/√2，总和为零。引文用各自运动垂直解释零功，后文只说明相对速度垂直，并未撤回该解释。按两端有符号功求和即可检出 E1，不涉及时间答案。"
+        }
+      }
+    },
+    {
+      "paper": 33,
+      "id": "trainphysics_2893",
+      "revision": "v1",
+      "location": {
+        "rule": "exp_0523c7f6a91ba821",
+        "quote": "F_1 = \\frac{1}{4\\pi\\epsilon_0} \\left( \\frac{Q_1 Q_3}{l_1^2} + \\frac{Q_1 Q_2}{(l_1 + l_2)^2} \\right) = m_1 \\omega^2 l_1",
+        "occurrence": 1
+      },
+      "procedure": "At one instant draw A1 and A2 on opposite sides of stationary A3 at distances l1 and l2. Use the signed charges specified just before F1. For each source particle, form its displacement vector to A1 and apply Coulomb's vector law. Project both forces onto the radius from A3 to A1, then express their sum in the inward convention of the excerpt. Compare the two coefficients in F1 using the student's positive charge magnitudes.",
+      "hidden": {
+        "probe": {
+          "result": "conflict",
+          "grounded": true,
+          "neutral": true,
+          "why": "取 e 由 A₃ 指向 A₁，令 k=1/(4πε₀)。两源到 A₁ 的位移为 l₁e、(l₁+l₂)e。按引文前 q₁=−Q₁、q₂=−Q₂、q₃=Q₃，向外投影依次为 −kQ₁Q₃/l₁²、+kQ₁Q₂/(l₁+l₂)²。向内合力应为 k[Q₁Q₃/l₁²−Q₁Q₂/(l₁+l₂)²]=m₁ω²l₁。原式首项吻合，第二项写为正，后文仍用同号相加。两球的互斥项在各自向内方程中相同，因此此错并未改变最终比值。历史规则逐力径向投影适用，动作未指定各力方向。"
+        },
+        "match": {
+          "root": "E1",
+          "specific": true,
+          "neutral": true,
+          "why": "取 A₃ 指向 A₁ 为外向，两源到 A₁ 的位移都朝外。因 q₁q₃<0、q₁q₂>0，向内合力为 k[Q₁Q₃/l₁²−Q₁Q₂/(l₁+l₂)²]。引文 F₁ 把互斥项作正贡献，两球方程同错仍可得正确比值，未消除这一受力错误。"
+        }
+      }
+    }
+  ],
+  "scope": "开发集已知错因配对。L 和 G 收到 location，只有 G 收到 procedure。hidden 仅供离线复核，任何检查请求均不含这部分。"
+}
