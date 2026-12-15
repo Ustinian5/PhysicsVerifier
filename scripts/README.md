@@ -1,6 +1,22 @@
 # 脚本入口
 
-本阶段验证专家 skill 对 120B 首次检查的跨题增益。题集、在线提示和独立裁判均已冻结。[小试流程及离线重建命令](../experiments/README.md) · [项目进展](../docs/项目进展.md)
+[实验清单](../experiments/README.md) · [项目进展](../docs/项目进展.md)
+
+## 评测题源与标注
+
+新标注统一使用[完整题源](../docs/效果测评.md#题源评分依据与答卷错因)。在含[登记原件](../experiments/combined_language_bench_reference_v2.json)的工作副本，从仓库根目录使用 Conda 环境 `physicsverifier`。以下命令不调用模型。
+
+```sh
+python -m scripts.prepare_bench_references build
+python -m scripts.prepare_bench_references verify
+python -m scripts.bench_annotation fixed33
+```
+
+[构建入口](prepare_bench_references.py)在 `results/combined_language_bench_reference_v2/` 写入只含原答及公开字段的 `public.json`、私有题源 `references_private.json`、名单与排除项 `registry.json` 和回执。已有版本须一致。验证时从原数据重建并校验。检查器只能读取公开字段。
+
+[标注入口](bench_annotation.py)可选 `step99`、`step108`、`fixed33`、`final467`，默认核对两次独立标注输入与检查端可见字段。加 `--paper 1` 查看该名单第 1 份私有标注请求。用 `packet` 构造独立初标、盲标、交叉复核和终审，`receipt` 对照实际请求检查评分条目、引文和依据。初标和盲标都不传旧标签、检查结果或历史裁决。角色间仅传同题同任务的前序标注。未发布新标签前，旧入口仅用于复现对应批次。
+
+## 既有实验
 
 | 共用能力 | 入口 |
 | --- | --- |

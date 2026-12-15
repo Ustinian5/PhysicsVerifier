@@ -1,0 +1,74 @@
+{
+  "version": "combined_language_bench_reference_v2",
+  "status": "source_bound_only",
+  "human_gold": false,
+  "inputs": {
+    "data/combined_language_only.json": "c1c2401fb8dd8a730dd3777f5d7103bcd4c1a2750f42b5b58911ec2b49da7b24",
+    "results/qwen30b_step_verifier/aligned_old99/evaluation/inputs.json": "ebbbe347e2afe84fa9a8ae148fb1796979461e08363daf8eb5841f7e2926a327",
+    "results/qwen30b_step_verifier/aligned_old99/final_revision_balanced/inputs.json": "aba1a7141354af824793646f16e968b680d9ab97909c47ce71e3fb8c1185d901",
+    "results/qwen30b_step_verifier/english_blind_verifier/formal/final_structured/plan.json": "3b4b9d585f91f7c7c6563d2cffc954b9538bad6b27dffdabd92cec5290866863",
+    "results/auto_position33_20261215/labels.json": "02e0dcec97d317e11a70d52cebf76c8897651471a13fa962a31a354b391c0f5a",
+    "results/qwen30b_step_verifier/step_exam_reference/source_answers.json": "29222b9f6a2ced51616d069bde2242b02fc61b8a913d92df17a68c0477455363",
+    "results/qwen30b_step_verifier/final_exam_reference/source_answers.json": "af20cbb402c2ac4311b4ebc669403a5d3ffa53a669079e9c601c43e35b96fa01",
+    "results/qwen30b_step_verifier/corrected/source_screen/split.json": "899d29698618bf87f228673a6bcd2444007f7ed49fbb5deb09ecd21f748f9f58",
+    "results/qwen30b_step_verifier/corrected/source_screen/family_components.json": "57d4296ea30bcfef3d37e4ca176e50a7d1b69fd1b7876298efb43890fe04feff",
+    "results/qwen30b_step_verifier/hipho_overlap_audit.json": "7da3aef051672584a464a52a0edebb6be08da2f7e808bcdfc4e58da6f9c6bf2d"
+  },
+  "coverage": {
+    "step99": {
+      "papers": 99,
+      "marking_entries": 138,
+      "single_entry": 72,
+      "with_units": 27,
+      "blank_labels": 3,
+      "repeated_descriptions": 1,
+      "answer_type_count_differs": 0,
+      "unit_count_differs": 1
+    },
+    "fixed33": {
+      "papers": 33,
+      "marking_entries": 47,
+      "single_entry": 24,
+      "with_units": 6,
+      "blank_labels": 1,
+      "repeated_descriptions": 0,
+      "answer_type_count_differs": 0,
+      "unit_count_differs": 0
+    },
+    "step108": {
+      "papers": 108,
+      "marking_entries": 148,
+      "single_entry": 80,
+      "with_units": 27,
+      "blank_labels": 3,
+      "repeated_descriptions": 1,
+      "answer_type_count_differs": 0,
+      "unit_count_differs": 1
+    },
+    "final467": {
+      "papers": 467,
+      "marking_entries": 632,
+      "single_entry": 344,
+      "with_units": 129,
+      "blank_labels": 0,
+      "repeated_descriptions": 9,
+      "answer_type_count_differs": 0,
+      "unit_count_differs": 19
+    },
+    "unique": {
+      "papers": 566,
+      "marking_entries": 770,
+      "single_entry": 416,
+      "with_units": 156,
+      "blank_labels": 3,
+      "repeated_descriptions": 10,
+      "answer_type_count_differs": 0,
+      "unit_count_differs": 20
+    }
+  },
+  "content_sha256": {
+    "public.json": "10277af5fdc5344fc2d5d975615c8fb0193e301a12d55657488ea4330fc664fd",
+    "references_private.json": "d7a4e2d8f154c7216dd1404a3c5cfad63436f94de43c707dbbb27786339babc3",
+    "registry.json": "777843ba0943686535fb0c616f010d77bbeaac0617f128adcc9df71a163af958"
+  }
+}
