@@ -16,6 +16,12 @@ python -m scripts.bench_annotation fixed33
 
 [标注入口](bench_annotation.py)可选 `step99`、`step108`、`fixed33`、`final467`，默认核对两次独立标注输入与检查端可见字段。加 `--paper 1` 查看该名单第 1 份私有标注请求。用 `packet` 构造独立初标、盲标、交叉复核和终审，`receipt` 对照实际请求检查评分条目、引文和依据。初标和盲标都不传旧标签、检查结果或历史裁决。角色间仅传同题同任务的前序标注。未发布新标签前，旧入口仅用于复现对应批次。
 
+### 固定 33 卷新版步骤标注
+
+[重标与版本比较](bench33_v2.py)仅处理固定 33 卷。在有 `results/combined_language_bench_reference_v2/public.json` 的工作副本上，执行 `python -m scripts.bench33_v2 restore` 可从[终审标注](../experiments/bench33_v2_annotations.json)和冻结原答还原 `results/bench33_v2_20261216/labels.json`。引文用 Python 字符下标的左闭右开区间还原，同时校验原答、完整标注和判分输入的哈希。无需再次调用强模型。
+
+持有原始回执时，用 `python -m scripts.bench33_v2 verify` 复核四轮输入、输出、两次版本对照和[汇总](../experiments/bench33_v2_results.json)。原始材料按 `initial`、`blind`、`review`、`final`、`first`、`second` 分目录存放，每卷独立编号。前两轮独立，复核读两路，终审只读复核。先 `freeze` 锁定全套标注，再 `compare` 生成两套互换次序的匿名包。所有命令只读写离线材料，同一位置已有不同内容时停止。
+
 ## 既有实验
 
 | 共用能力 | 入口 |

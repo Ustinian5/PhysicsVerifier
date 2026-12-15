@@ -6,6 +6,7 @@
 
 | 问题 | 结果与依据 |
 |---|---|
+| 完整题源能否改善固定 33 卷的错因标注 | [新版终审标注](bench33_v2_annotations.json) · [新旧匿名对照](bench33_v2_results.json) · [还原与校验](../scripts/README.md#固定-33-卷新版步骤标注) |
 | 完整参考三库是否提高 120B 首检 | [99 题步骤](aligned_step_checker_result.json) · [467 份终答](aligned_final_checker_result.json) · [人工选材、BM25F、双读者](aligned_checker_derivatives.json) |
 | 旧 99 题与固定 33 题为何分数不同 | [裁判与分母](../docs/效果测评.md#纯组首检的裁判复核) · [同卷分歧与复核记录](direct_judge_comparison.json) · [原件复算](../scripts/replay_direct_judges.py) |
 | 本地裁判与 Codex 逐条判分能否对齐 | [33 卷既有裁决与细标对照设计](../docs/效果测评.md#33-卷裁判一致性) · [297 条诊断只读复算](../scripts/summarize_position33_judges.py) |
