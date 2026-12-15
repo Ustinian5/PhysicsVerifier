@@ -15,6 +15,8 @@ Gemini 直投的[输入和生成](../scripts/gemini_direct20.py)与[盲裁和计
 
 [33 卷单次首检阶段总表](../docs/项目进展.md#多位置单次首检)汇总纯首检及修正后的单位置、多位置四组。与直投和具体验法横向比较时统一排除第 27 卷。仅凭本目录的逐卷结果即可在 Conda 环境用 [`python -m scripts.summarize_position33`](../scripts/summarize_position33.py) 复算。
 
+[120B 自动定位专家规则](../scripts/auto_position33.py)已设计，尚未推理。沿用修正后的 33 卷和 121 条次预配规则，不沿用人工位置。主比较固定规则包和首检提示，检验增加自动定位与绑定的整卷收益。另比较不看规则和读规则后选取同样多位置的效果。在含原始请求的 Conda 环境用 `python -m scripts.auto_position33` 离线核对输入及六组请求结构。
+
 [33 题单次首检四组结果](expert_guidance33_results.json)复用上方纯组 P、原规则 R 和两套原裁决。L 在原规则后标出一句原文，G 再给出验法。无匹配卷沿用 R。四组同卷，不按独立批次相加。[角色与输入](../scripts/expert_guidance33.py) · [盲化分包](../scripts/prepare_guidance33.py) · [执行](../scripts/run_guidance33.py) · [Codex 盲裁](../scripts/audit_guidance33.py) · [复算与共同成功卷](../scripts/report_guidance33.py)
 
 [按题重算的 33 卷对照](expert_application33_results.json)沿用前述 P、R。新 L、G 的提示和指定原句相同，只有 G 收到本题的具体操作。与上轮同题，不合计样本。[逐题指导与投放前试算](expert_application33_guides.json) · [可见操作复核](expert_application33_trace.json) · [提示与审查](../scripts/application33.py) · [运行](../scripts/run_application33.py) · [盲审与复算](../scripts/audit_application33.py)
