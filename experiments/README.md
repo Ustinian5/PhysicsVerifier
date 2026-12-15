@@ -17,6 +17,8 @@ Gemini 直投的[输入和生成](../scripts/gemini_direct20.py)与[盲裁和计
 
 [按题重算的 33 卷对照](expert_application33_results.json)沿用前述 P、R。新 L、G 的提示和指定原句相同，只有 G 收到本题的具体操作。与上轮同题，不合计样本。[逐题指导与投放前试算](expert_application33_guides.json) · [可见操作复核](expert_application33_trace.json) · [提示与审查](../scripts/application33.py) · [运行](../scripts/run_application33.py) · [盲审与复算](../scripts/audit_application33.py)
 
+[同位置去掉专家规则的 33 卷对照](location_no_rules33_results.json)只新增 N 组。以上方按题重算的 L 组实投为准，删去规则材料及对应编号，保留原句、出现序号和完整系统提示。L−N 表示给出规则包的额外收益。沿用 L 两套原判，不能将两次实验的题量相加。[首检与 120B 盲裁](../scripts/ablate_application33.py) · [Codex 分包与复算](../scripts/audit_rule_ablation33.py)。在保有原始证据的工作副本用 `python -m scripts.audit_rule_ablation33 replay --launch 2` 核验。
+
 ## 归档
 
 同一协议扩大题量后，扩展版在盲判和计分核验完成时接替小规模版。小规模版归入历史入口，保留冻结证据；重复使用的题目及答卷在扩展版中只计一次。更换材料来源或生成流程的对照单独登记。
