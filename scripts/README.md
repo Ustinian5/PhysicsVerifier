@@ -22,6 +22,12 @@ python -m scripts.bench_annotation fixed33
 
 持有原始回执时，用 `python -m scripts.bench33_v2 verify` 复核四轮输入、输出、两次版本对照和[汇总](../experiments/bench33_v2_results.json)。原始材料按 `initial`、`blind`、`review`、`final`、`first`、`second` 分目录存放，每卷独立编号。前两轮独立，复核读两路，终审只读复核。先 `freeze` 锁定全套标注，再 `compare` 生成两套互换次序的匿名包。所有命令只读写离线材料，同一位置已有不同内容时停止。
 
+### 固定 33 卷本地裁判
+
+[争议复核与细标](local_judge33_gold.py)从已封存的 114 项修订出 127 项终版。[盲包](local_judge33_panel.py)对同一批 297 条诊断重建双份匿名裁决，保留原始发布和空卷。[服务器配对首判](run_local_judge33.py)和[计分](score_local_judge33.py)分别在服务器独立托管，按原配置核对实收令牌。协议见[评测口径](../docs/效果测评.md#固定-33-卷本地裁判)。[单独的探索轮](run_judge33_entailment.py)通过[逐项证据核验](judge33_entailment.py)计算命中，[补判分析](judge33_fallback.py)只汇合现有裁决。
+
+持有整套原始证据的工作副本上，运行 `python -m scripts.package_local_judge33` 校验并生成 `results/local_judge33_20261216/fixed33-local-judge.zip`。复现者使用解压后的[独立程序](../experiments/local_judge33/README.md)，无需历史实验目录或强模型。发布包内只保留最终判分和简短依据，服务原始回执另存。此前的 109 项和 114 项入口只用于历史复算。
+
 ## 既有实验
 
 | 共用能力 | 入口 |
