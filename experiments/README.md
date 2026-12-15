@@ -2,6 +2,8 @@
 
 结论与口径见[实验结果总表](../docs/项目进展.md)。以下按研究问题索引原件。
 
+研究 120B 如何自动标注规则的检查位置，先看 [node14 输入、代码与复算入口](position33.md)。
+
 | 问题 | 结果与依据 |
 |---|---|
 | 完整参考三库是否提高 120B 首检 | [99 题步骤](aligned_step_checker_result.json) · [467 份终答](aligned_final_checker_result.json) · [人工选材、BM25F、双读者](aligned_checker_derivatives.json) |
