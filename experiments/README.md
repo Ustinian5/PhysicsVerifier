@@ -19,6 +19,8 @@ Gemini 直投的[输入和生成](../scripts/gemini_direct20.py)与[盲裁和计
 
 [同位置去掉专家规则的 33 卷对照](location_no_rules33_results.json)只新增 N 组。以上方按题重算的 L 组实投为准，删去规则材料及对应编号，保留原句、出现序号和完整系统提示。L−N 表示给出规则包的额外收益。沿用 L 两套原判，不能将两次实验的题量相加。[首检与 120B 盲裁](../scripts/ablate_application33.py) · [Codex 分包与复算](../scripts/audit_rule_ablation33.py)。在保有原始证据的工作副本用 `python -m scripts.audit_rule_ablation33 replay --launch 2` 核验。
 
+[多位置单次首检与修正后的单位置对照](multi_position33_results.json)是 12 月 15 日同一批 33 卷的当前口径。第 27 卷原规则 27.2 给出了所求关系，剔除后重跑该卷 L。旧 L 及其裁决只作历史记录。两个多位置组各新查 33 次，单位置其余 65 份复用，联合计分。[逐项核查](multi_position33_links.json) · [定位与提示](../scripts/multi_position33.py) · [32 卷](../scripts/run_multi_position33.py) · [第 27 卷纠正](../scripts/complete_multi_position33.py) · [隐组与合并计分](../scripts/audit_multi_position33.py)。在含原始证据的 Conda 环境用 `python -m scripts.audit_multi_position33 replay` 核验两部分及合并结果。
+
 ## 归档
 
 同一协议扩大题量后，扩展版在盲判和计分核验完成时接替小规模版。小规模版归入历史入口，保留冻结证据；重复使用的题目及答卷在扩展版中只计一次。更换材料来源或生成流程的对照单独登记。
