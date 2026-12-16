@@ -32,6 +32,12 @@ python -m scripts.bench_annotation fixed33
 
 [精简包回放核验](check_claims33_release.py)在原节点上核对权重与分词器，重放八组提交对应的原始令牌响应。核验时网络客户端由本地文件替代。精简包不需要加载历史裁决，程序在输出评分后核对原始统计。
 
+### 固定 33 卷的表达对照
+
+[首版隔离测试和自由文本分段](form33_generate.py)及[完整示例](form33_template.py)只改各自目录内的 Output 段，复用原验证器及本地部署。先执行对应模块的 prepare。服务器用 run 与另一次连接的 confirm。两次完成后用 [分包和判分入口](form33_run.py)的 prepare、blind 冻结配对输入和新裁判包。两轮盲裁独立完成后 [计分模块](form33_report.py)的 prepare 验证参照，服务器使用 score、confirm-score。判分模型输入由 [判分规则](form33_policy.py)生成，无需任何强裁输出。
+
+另用 [calibrate_form33](calibrate_form33.py) 的 prepare 固定分折和特征，服务器执行 score、confirm-score，只拟合其余折的旧强裁判分。两种统计齐备后，在原始证据工作副本中运行 `python -m scripts.package_form33`，核验各阶段回执，生成[精简判分包和完整复算包](../experiments/form33/README.md)。[服务器离线测试](check_form33_release.py)用原始 120B 令牌响应核查精简包入口。原项目的检查、检索和训练默认值均未调整。
+
 ## 既有实验
 
 | 共用能力 | 入口 |
