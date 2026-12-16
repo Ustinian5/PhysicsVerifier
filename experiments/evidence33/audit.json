@@ -1,0 +1,585 @@
+{
+  "added": 24,
+  "diagnoses": 297,
+  "expanded_oracle_not_a_judge": {
+    "judge1": {
+      "all_wrong_diagnoses": {
+        "missing_proposal": 5,
+        "on_negative": 10,
+        "on_positive": 6
+      },
+      "exact_if_selecting_diagnosis": 276,
+      "exact_if_selecting_each_pair": 278,
+      "perfect_proposal_filter": 292
+    },
+    "judge2": {
+      "all_wrong_diagnoses": {
+        "missing_proposal": 5,
+        "on_negative": 8,
+        "on_positive": 7
+      },
+      "exact_if_selecting_diagnosis": 277,
+      "exact_if_selecting_each_pair": 279,
+      "perfect_proposal_filter": 292
+    }
+  },
+  "expanded_views": [
+    "prior",
+    "locked",
+    "locked_near",
+    "open",
+    "open_near",
+    "complement",
+    "locked_path",
+    "open_path",
+    "strict_locked",
+    "strict_locked_near",
+    "strict_open",
+    "strict_open_near",
+    "calibrated_history",
+    "calibrated_paths"
+  ],
+  "inputs": {
+    "calibration": "5bfb835826908e5983f997aa3d2ff2088dcf4011b7f7a7fc10148c9b75b9b107",
+    "complement": "23e2d0bb5519aa29c23487a98f74dae662633c1fa54decbfce481931f7909c44",
+    "numbered": "cc65c9f5d0fb73705ae962f040e2ba90f4bba19aa9d846976a302950878917ed",
+    "paths": "270d3168c6c2dc4fed7fd6e7cc81fa2a1d9033855b40e3d9292d1acda1f096ed",
+    "review": "c0630f321d5becc1c7966d1f0e6a6b1863513862b85bdd78a046c0426e7795fe",
+    "strict": "e7784aa77aa70dcc483f9d872a1e0695e02fa606bae234dd0fd00cb18abeab9c"
+  },
+  "methods": {
+    "complement": {
+      "candidates": {},
+      "reviewed": {
+        "all": {
+          "extra": 43,
+          "rejected": 44,
+          "unusable": 13
+        },
+        "border": {
+          "extra": 3,
+          "unusable": 1
+        },
+        "credit": {
+          "extra": 5
+        },
+        "fill": {
+          "extra": 3,
+          "rejected": 9,
+          "unusable": 3
+        },
+        "loose": {
+          "extra": 6,
+          "rejected": 4,
+          "unusable": 2
+        },
+        "new": {
+          "extra": 5,
+          "rejected": 16,
+          "unusable": 3
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "rejected": 6
+        },
+        "new_loose": {
+          "extra": 1
+        },
+        "new_opposite": {
+          "extra": 1,
+          "rejected": 2,
+          "unusable": 1
+        },
+        "new_other": {
+          "extra": 2,
+          "rejected": 8,
+          "unusable": 2
+        },
+        "opposite": {
+          "extra": 9,
+          "rejected": 14,
+          "unusable": 1
+        },
+        "other": {
+          "extra": 17,
+          "rejected": 17,
+          "unusable": 6
+        }
+      }
+    },
+    "locked": {
+      "candidates": {
+        "negative_credit": 64,
+        "negative_not_covered": 34,
+        "negative_unusable": 17,
+        "negative_vetoed_after_present": 9,
+        "positive_credit": 107,
+        "positive_not_covered": 11,
+        "positive_unusable": 30,
+        "positive_vetoed_after_present": 16
+      },
+      "reviewed": {
+        "all": {
+          "extra": 55,
+          "rejected": 31,
+          "unusable": 14
+        },
+        "border": {
+          "extra": 3,
+          "rejected": 1
+        },
+        "credit": {
+          "extra": 4,
+          "rejected": 1
+        },
+        "fill": {
+          "extra": 4,
+          "rejected": 9,
+          "unusable": 2
+        },
+        "loose": {
+          "extra": 9,
+          "rejected": 1,
+          "unusable": 2
+        },
+        "new": {
+          "extra": 9,
+          "rejected": 11,
+          "unusable": 4
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "extra": 2,
+          "rejected": 4
+        },
+        "new_loose": {
+          "extra": 1
+        },
+        "new_opposite": {
+          "extra": 2,
+          "rejected": 1,
+          "unusable": 1
+        },
+        "new_other": {
+          "extra": 3,
+          "rejected": 6,
+          "unusable": 3
+        },
+        "opposite": {
+          "extra": 13,
+          "rejected": 6,
+          "unusable": 5
+        },
+        "other": {
+          "extra": 22,
+          "rejected": 13,
+          "unusable": 5
+        }
+      }
+    },
+    "locked_near": {
+      "candidates": {
+        "negative_credit": 46,
+        "negative_not_covered": 56,
+        "negative_unusable": 16,
+        "negative_vetoed_after_present": 6,
+        "positive_credit": 111,
+        "positive_not_covered": 17,
+        "positive_unusable": 20,
+        "positive_vetoed_after_present": 16
+      },
+      "reviewed": {
+        "all": {
+          "extra": 42,
+          "rejected": 47,
+          "unusable": 11
+        },
+        "border": {
+          "extra": 3,
+          "unusable": 1
+        },
+        "credit": {
+          "extra": 5
+        },
+        "fill": {
+          "extra": 3,
+          "rejected": 9,
+          "unusable": 3
+        },
+        "loose": {
+          "extra": 7,
+          "rejected": 3,
+          "unusable": 2
+        },
+        "new": {
+          "extra": 3,
+          "rejected": 19,
+          "unusable": 2
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "rejected": 6
+        },
+        "new_loose": {
+          "extra": 1
+        },
+        "new_opposite": {
+          "extra": 1,
+          "rejected": 2,
+          "unusable": 1
+        },
+        "new_other": {
+          "rejected": 11,
+          "unusable": 1
+        },
+        "opposite": {
+          "extra": 10,
+          "rejected": 13,
+          "unusable": 1
+        },
+        "other": {
+          "extra": 14,
+          "rejected": 22,
+          "unusable": 4
+        }
+      }
+    },
+    "locked_path": {
+      "candidates": {
+        "negative_credit": 56,
+        "negative_not_covered": 62,
+        "negative_vetoed_after_present": 6,
+        "positive_credit": 128,
+        "positive_not_covered": 18,
+        "positive_vetoed_after_present": 18
+      },
+      "reviewed": {
+        "all": {
+          "extra": 51,
+          "rejected": 49
+        },
+        "border": {
+          "extra": 4
+        },
+        "credit": {
+          "extra": 2,
+          "rejected": 3
+        },
+        "fill": {
+          "extra": 3,
+          "rejected": 12
+        },
+        "loose": {
+          "extra": 5,
+          "rejected": 7
+        },
+        "new": {
+          "extra": 7,
+          "rejected": 17
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "extra": 1,
+          "rejected": 5
+        },
+        "new_loose": {
+          "rejected": 1
+        },
+        "new_opposite": {
+          "extra": 2,
+          "rejected": 2
+        },
+        "new_other": {
+          "extra": 3,
+          "rejected": 9
+        },
+        "opposite": {
+          "extra": 15,
+          "rejected": 9
+        },
+        "other": {
+          "extra": 22,
+          "rejected": 18
+        }
+      }
+    },
+    "open": {
+      "candidates": {
+        "negative_credit": 81,
+        "negative_not_covered": 32,
+        "negative_unusable": 2,
+        "negative_vetoed_after_present": 9,
+        "positive_credit": 131,
+        "positive_not_covered": 10,
+        "positive_unusable": 4,
+        "positive_vetoed_after_present": 19
+      },
+      "reviewed": {
+        "all": {
+          "extra": 68,
+          "rejected": 30,
+          "unusable": 2
+        },
+        "border": {
+          "extra": 3,
+          "unusable": 1
+        },
+        "credit": {
+          "extra": 5
+        },
+        "fill": {
+          "extra": 10,
+          "rejected": 5
+        },
+        "loose": {
+          "extra": 9,
+          "rejected": 3
+        },
+        "new": {
+          "extra": 15,
+          "rejected": 8,
+          "unusable": 1
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "extra": 4,
+          "rejected": 2
+        },
+        "new_loose": {
+          "extra": 1
+        },
+        "new_opposite": {
+          "extra": 2,
+          "rejected": 2
+        },
+        "new_other": {
+          "extra": 7,
+          "rejected": 4,
+          "unusable": 1
+        },
+        "opposite": {
+          "extra": 12,
+          "rejected": 12
+        },
+        "other": {
+          "extra": 29,
+          "rejected": 10,
+          "unusable": 1
+        }
+      }
+    },
+    "open_near": {
+      "candidates": {
+        "negative_credit": 83,
+        "negative_not_covered": 31,
+        "negative_unusable": 2,
+        "negative_vetoed_after_present": 8,
+        "positive_credit": 132,
+        "positive_not_covered": 11,
+        "positive_unusable": 3,
+        "positive_vetoed_after_present": 18
+      },
+      "reviewed": {
+        "all": {
+          "extra": 69,
+          "rejected": 29,
+          "unusable": 2
+        },
+        "border": {
+          "extra": 4
+        },
+        "credit": {
+          "extra": 5
+        },
+        "fill": {
+          "extra": 10,
+          "rejected": 5
+        },
+        "loose": {
+          "extra": 10,
+          "rejected": 2
+        },
+        "new": {
+          "extra": 16,
+          "rejected": 7,
+          "unusable": 1
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "extra": 4,
+          "rejected": 2
+        },
+        "new_loose": {
+          "extra": 1
+        },
+        "new_opposite": {
+          "extra": 2,
+          "rejected": 2
+        },
+        "new_other": {
+          "extra": 8,
+          "rejected": 3,
+          "unusable": 1
+        },
+        "opposite": {
+          "extra": 12,
+          "rejected": 12
+        },
+        "other": {
+          "extra": 28,
+          "rejected": 10,
+          "unusable": 2
+        }
+      }
+    },
+    "open_path": {
+      "candidates": {
+        "negative_credit": 84,
+        "negative_not_covered": 31,
+        "negative_vetoed_after_present": 9,
+        "positive_credit": 133,
+        "positive_not_covered": 11,
+        "positive_vetoed_after_present": 20
+      },
+      "reviewed": {
+        "all": {
+          "extra": 70,
+          "rejected": 30
+        },
+        "border": {
+          "extra": 4
+        },
+        "credit": {
+          "extra": 5
+        },
+        "fill": {
+          "extra": 10,
+          "rejected": 5
+        },
+        "loose": {
+          "extra": 10,
+          "rejected": 2
+        },
+        "new": {
+          "extra": 15,
+          "rejected": 9
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "extra": 5,
+          "rejected": 1
+        },
+        "new_loose": {
+          "extra": 1
+        },
+        "new_opposite": {
+          "extra": 3,
+          "rejected": 1
+        },
+        "new_other": {
+          "extra": 5,
+          "rejected": 7
+        },
+        "opposite": {
+          "extra": 17,
+          "rejected": 7
+        },
+        "other": {
+          "extra": 24,
+          "rejected": 16
+        }
+      }
+    },
+    "prior": {
+      "candidates": {},
+      "reviewed": {
+        "all": {
+          "extra": 34,
+          "rejected": 66
+        },
+        "border": {
+          "extra": 3,
+          "rejected": 1
+        },
+        "credit": {
+          "extra": 4,
+          "rejected": 1
+        },
+        "fill": {
+          "extra": 2,
+          "rejected": 13
+        },
+        "loose": {
+          "extra": 5,
+          "rejected": 7
+        },
+        "new": {
+          "extra": 6,
+          "rejected": 18
+        },
+        "new_credit": {
+          "extra": 1
+        },
+        "new_fill": {
+          "rejected": 6
+        },
+        "new_loose": {
+          "rejected": 1
+        },
+        "new_opposite": {
+          "extra": 1,
+          "rejected": 3
+        },
+        "new_other": {
+          "extra": 4,
+          "rejected": 8
+        },
+        "opposite": {
+          "extra": 7,
+          "rejected": 17
+        },
+        "other": {
+          "extra": 13,
+          "rejected": 27
+        }
+      }
+    }
+  },
+  "oracle_not_a_judge": {
+    "judge1": {
+      "all_wrong_diagnoses": {
+        "missing_proposal": 5,
+        "on_negative": 14,
+        "on_positive": 11
+      },
+      "exact_if_selecting_diagnosis": 267,
+      "exact_if_selecting_each_pair": 270,
+      "perfect_proposal_filter": 292
+    },
+    "judge2": {
+      "all_wrong_diagnoses": {
+        "missing_proposal": 5,
+        "on_negative": 11,
+        "on_positive": 12
+      },
+      "exact_if_selecting_diagnosis": 269,
+      "exact_if_selecting_each_pair": 272,
+      "perfect_proposal_filter": 292
+    }
+  },
+  "reviewed": 100
+}
