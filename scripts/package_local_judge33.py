@@ -111,7 +111,7 @@ def export_inputs(folder, rows, pubs, cards, plan):
     extract(folder)
 
 
-def main():
+def build(destination, extend=None):
     rows, pubs, cards = panel.publish()
     plan = vr.read(ROOT / 'freeze.json')
     strong = panel.adjudications()
@@ -152,16 +152,24 @@ def main():
         save(folder / 'prompt_digests.json', inputs)
         save(folder / 'summary.json', summary)
         shutil.copyfile(gold.EXP / 'README.md', folder / 'README.md')
+        if extend:
+            extend(folder)
         save(folder / 'manifest.json', {p.relative_to(folder).as_posix(): vr.sha(p)
                                         for p in sorted(folder.rglob('*')) if p.is_file()})
         subprocess.run([sys.executable, '-B', 'reproduce.py', 'replay', '--statistics'], check=True, cwd=folder)
-        archive(folder, ARCHIVE)
+        if extend:
+            subprocess.run([sys.executable, '-B', 'claims.py', 'replay', '--statistics'], check=True, cwd=folder)
+        archive(folder, destination)
     gold.base.immutable(gold.EXP / 'annotations.json',
                         dict(gold=gold_ref, annotations=annotations, supplements=cards), True)
     gold.base.immutable(gold.EXP / 'summary.json', summary, True)
     gold.base.immutable(gold.EXP / 'exploration.json', secondary, True)
     gold.base.immutable(gold.EXP / 'fallback.json', cascade, True)
-    print(vr.sha(ARCHIVE), ARCHIVE)
+    print(vr.sha(destination), destination)
+
+
+def main():
+    build(ARCHIVE)
 
 
 if __name__ == '__main__':

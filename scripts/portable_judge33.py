@@ -143,7 +143,7 @@ def custom_panel(rows, src):
     return dict(groups=groups, jobs=jobs)
 
 
-def request(port, tokenizer, model, msg, expected, row, spec, cards):
+def request(port, tokenizer, model, msg, expected, row, spec, cards, *, validator=None):
     from frozen import inference, codec
     timeout = model['limits']['request_timeout_seconds']
     body = {k: model[k] for k in ('model', 'temperature', 'top_p', 'reasoning_effort', 'max_tokens')}
@@ -177,20 +177,22 @@ def request(port, tokenizer, model, msg, expected, row, spec, cards):
         return dict(failure=str(exc)), receipt
     try:
         verdict = codec.parse_json(content)
-        validate(row, spec, cards, verdict)
+        if validator is None:
+            validate(row, spec, cards, verdict)
+        else:
+            validator(verdict)
     except (ValueError, KeyError, TypeError) as exc:
         verdict = dict(failure=type(exc).__name__+': '+str(exc))
     return verdict, receipt
 
 
-def infer(args, rows, panel, cards, plan):
-    import fcntl
+def load_tokenizer(weights):
     import importlib.metadata
     runtime = data('runtime.json')
     for name, version in runtime['versions'].items():
         require(importlib.metadata.version(name) == version, 'Different inference library: '+name)
     for name, expected in runtime['weights'].items():
-        path = args.weights / name
+        path = weights / name
         require(path.stat().st_size == expected['bytes'], 'Different model file: '+name)
         sha = hashlib.sha256()
         with path.open('rb') as f:
@@ -198,7 +200,12 @@ def infer(args, rows, panel, cards, plan):
                 sha.update(block)
         require(sha.hexdigest()==expected['sha256'], 'Changed model file: '+name)
     from transformers import AutoTokenizer
-    tokenizer = AutoTokenizer.from_pretrained(str(args.weights.resolve(strict=True)), local_files_only=True)
+    return AutoTokenizer.from_pretrained(str(weights.resolve(strict=True)), local_files_only=True)
+
+
+def infer(args, rows, panel, cards, plan):
+    import fcntl
+    tokenizer = load_tokenizer(args.weights)
     if args.submissions:
         panel = custom_panel(rows, json.loads(read(args.submissions)))
         runbook.ARMS = ('submission',)
