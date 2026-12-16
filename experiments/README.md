@@ -12,6 +12,7 @@
 | 本地裁判与 Codex 逐条判分能否对齐 | [127 项终版与细标](local_judge33/annotations.json) · [双盲判分对照](local_judge33/summary.json) · [逐项核对](local_judge33/exploration.json) · [组合判分](local_judge33/fallback.json) · [历史 109 项](../docs/效果测评.md#33-卷裁判一致性) |
 | 对照三种纠正方向能否改善判分 | [短命题](claims33/rubric.json) · [八组主对照](claims33/summary.json) · [同题新诊断](claims33/stress.json) · [三票一致](claims33/consensus.json) · [逐个归因](claims33/attribution.json) · [本地判分和复算](claims33/README.md) |
 | 标明学生主张、判错原因和修正能否改善本地判分，会否影响检查器 | [两种对照](../docs/效果测评.md#调整检查器的诊断表达) · [配对统计](form33/summary.json) · [按卷隔离校准](form33/calibration.json) · [本地独立判分与复算](form33/README.md) |
+| 固定候选后，裁判看到完整题目和原答能否减少误判 | [288 对候选的对照与复算](context33/README.md) · [诊断一致率、八组 F1 及增益](context33/summary.json) |
 | 120B 规则树中的判据是否送到检查器 | [99 题逐错因覆盖审查](rule_tree_coverage_99.json) · [按原命中复算](../scripts/summarize_rule_tree_coverage.py) · [判据与限制](../docs/项目进展.md#规则树能帮到哪些错因) |
 | 更换检查器后，历史经验是否有用 | [Gemini 首检直投 120B 库 20 题](gemini_direct20_result.json) · [五模型两轮及两模型同卷六轮](cross_model_checker_results.json) · [同卷复算](../scripts/replay_matched_local_checkers.py) |
 | 专家材料能否帮助核查具体错步 | [33 题直投首检与独立复核](expert_direct33_results.json) · [逐条选材](expert_direct33_review.json) · [33 题解题配对与原答错因](expert_rule_fit_33.json) · [完整参考规则](expert_application_full_reference_results.json) · [原句对照](skill_causality/mechanism.md) · [量纲](dimension_execution/README.md) · [无材料多轮覆盖](pure_union/README.md) |
