@@ -1,0 +1,87 @@
+{
+  "catalog": "7b5b7056cd03ac1e3d7bd8223660cf5242a41386c3ad36d7919b35d744651a98",
+  "coverage": "1f23414a224bd42a3535d13bfe0f951db9175381a05046dd317a2a272c5f5ebb",
+  "expert_position_links": {
+    "bindings": 101,
+    "deliveries": 121,
+    "distinct_bound": 63,
+    "distinct_sent": 74,
+    "papers": 33,
+    "papers_with_repeat": 26,
+    "positions": 79,
+    "positions_with_repeat": 53,
+    "repeated_rules": 19,
+    "single_use_only_positions": 26,
+    "source_sha256": "a2201cc2a10e1a5f42eea4d357fe9d136f648bf6bc6a166db004467ec190bdaf"
+  },
+  "historical_pools": {
+    "automatic_components": 1172,
+    "common_case_sources": 964,
+    "components_sha256": "57d4296ea30bcfef3d37e4ca176e50a7d1b69fd1b7876298efb43890fe04feff",
+    "initial_case_sources": 970,
+    "later_case_sources": 969,
+    "later_exclusions": 37,
+    "raw_sources": 1952,
+    "remaining": 1915
+  },
+  "local_tree": {
+    "direct": 59,
+    "distinct_witnesses": 45,
+    "papers": 99,
+    "pure_misses": 122,
+    "repeated_witnesses": 6,
+    "routing": {
+      "cluster": 3,
+      "domain": 38,
+      "no_query": 2,
+      "sent": 4,
+      "topic": 12
+    }
+  },
+  "question_retrieval": {
+    "candidates": 970,
+    "methods": {
+      "bm25": {
+        "later_excluded_pairs": 1,
+        "related": 50,
+        "related_first": 18,
+        "related_hit": 19,
+        "returned": 57,
+        "sources": 55,
+        "useful": 15,
+        "useful_first": 8,
+        "useful_hit": 12,
+        "useful_targets_without_these_pairs": 11
+      },
+      "model": {
+        "later_excluded_pairs": 1,
+        "related": 52,
+        "related_first": 19,
+        "related_hit": 19,
+        "returned": 57,
+        "sources": 54,
+        "useful": 18,
+        "useful_first": 7,
+        "useful_hit": 12,
+        "useful_targets_without_these_pairs": 12
+      },
+      "model_dedup": {
+        "later_excluded_pairs": 1,
+        "related": 54,
+        "related_first": 19,
+        "related_hit": 19,
+        "returned": 57,
+        "sources": 54,
+        "useful": 20,
+        "useful_first": 8,
+        "useful_hit": 13,
+        "useful_targets_without_these_pairs": 13
+      }
+    },
+    "ratings": "gpt-6.2-astra",
+    "sensitivity_sha256": "1a05eff7a631bbfc8a9617e0b74e8358bcc5cf45017d9dce6acdc4b1dfc1b9cc",
+    "targets": 19
+  },
+  "scope": "Retrospective counts only. Separate cohorts, no new retrieval or F1.",
+  "screen": "a77469057d389940c0ac99a531df1ce29cb650b474b513f45cb264e19409ad42"
+}
