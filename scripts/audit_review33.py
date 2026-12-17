@@ -6,6 +6,36 @@ from scripts import run_review33 as job, score_review33 as scoring
 read, sha, require = job.read, job.sha, job.require
 
 
+def source_coverage(rows, panel, vote, prior, ref):
+    """Describe existing provenance. No reference text enters a model or changes a score."""
+    full = read(job.review.SOURCE/'full.json')
+    public = read('experiments/local_judge33/annotations.json')
+    require(job.digest(full) == public['gold']['annotations'], 'Different annotation archive')
+    tiers, criteria = {}, Counter()
+    for i, (row, entry, released) in enumerate(zip(rows, full, public['annotations'], strict=True), 1):
+        support = entry['annotation']['support']
+        require(row['id'] == entry['id'] == released['id'] and support == released['annotation']['support'],
+                'Different source binding')
+        criteria[len(entry['annotation']['criteria'])] += 1
+        for root in row['roots']:
+            rid = root['root_id']
+            facts = support[rid]
+            if any(f['basis'] in ('answer', 'marking') for f in facts):
+                tiers[i, rid] = 'direct_fact'
+            elif any(f['sources'] for f in facts):
+                tiers[i, rid] = 'cited_premise'
+            else:
+                tiers[i, rid] = 'no_citation'
+    targets = scoring.stats.targets
+    errors = {'missed': Counter(), 'extra': Counter()}
+    for k, spec in panel['jobs'].items():
+        selected, given, expected = (targets(d[k]) for d in (vote, prior, ref))
+        require(given <= selected, 'Decision outside majority proposals')
+        errors['missed'].update(tiers[spec['i'], r] for r in (expected & selected) - given)
+        errors['extra'].update(tiers[spec['i'], r] for r in given - expected)
+    return dict(marking_items_per_paper=criteria, roots=Counter(tiers.values()), nominated_errors=errors)
+
+
 def compare_attribution(rows, panel, questions, pairs, reports, checks, refs):
     """Trace old nominations through arm C without changing any decision."""
     old = job.review.attribution
@@ -36,6 +66,7 @@ def compare_attribution(rows, panel, questions, pairs, reports, checks, refs):
         return [sum(status[k].startswith('exact_') for k in keys) for status in (before, after)]
 
     return dict(old_counts=Counter(before.values()), new_counts=Counter(after.values()),
+                source_coverage=source_coverage(rows, panel, vote, prior, ref),
                 total_reference=sum(len(target(x)) for x in ref.values()),
                 nominated_reference=sum(len(target(ref[k]) & target(vote[k])) for k in ref),
                 outside_pairs=len(outside), outside_diagnoses=len(changed_scope),
