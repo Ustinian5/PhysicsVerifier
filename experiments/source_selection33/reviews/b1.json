@@ -1,0 +1,341 @@
+{
+  "H004": {
+    "read": [
+      "E1"
+    ],
+    "note": "用地面系的水平合力求制动车辆的加速度，计入货物对车的摩擦力。",
+    "yes": {
+      "T07.E4": [
+        "E1",
+        "Apply Newton’s second law to the truck (mass M) with all external horizontal forces: ground friction μ₁ (M+m) g acting backward and the kinetic‑friction force from the sliding object μ₂ m g acting forward. The net force is –[μ₁ (M+m) – μ₂ m] g, giving a_T = –[μ₁ (M+m) – μ₂ m] g / M.",
+        "首审直接用地面系中的实际水平力求加速运动物体的加速度。货箱相对列车静止时，代入列车加速度即可在地面系列式，足以反驳必须随车分析。"
+      ]
+    },
+    "close": {
+      "T11.E3": "已知滑动方向时可定摩擦方向，尚缺弹簧达到静摩擦极限后谁更快的判断。"
+    }
+  },
+  "H007": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "线性回复力可查弹簧方向及振子分类，振子的动能和弹性势能可核对平衡点速度与振幅。",
+    "yes": {
+      "T11.E1": [
+        "E1",
+        "Include the harmonic restoring force (F = –kx)",
+        "以伸长方向为正，x<0 时回复力为正，直接排除弹簧向左的说法。粘连匀速时静摩擦与之反向。"
+      ],
+      "T23.E4": [
+        "E1",
+        "Include the harmonic restoring force (F = –kx) and use the energy expression ½ p²/m + ½ k x² = E",
+        "分离处 x=0，代入原句给出的共同速度 L₀√[k/(3.5m)]，单独的 P 仅有 kL₀²/7 的能量。原句改用 L₀ω_P 会给出 kL₀²/2，两者不相容。"
+      ],
+      "T30.E2": [
+        "E1",
+        "Include the harmonic restoring force (F = –kx)",
+        "简谐振子应有与位移成正比的回复力。目标在给定转速后加速度仅含时间，缺少该项，不能据周期驱动就归为受迫简谐振子。"
+      ]
+    },
+    "close": {
+      "T23.E5": "自由段振子能量不能单独确定墙距和往返时间给出的具体数值。",
+      "T15.E1": "缺少对单程恒定摩擦与重力沿斜面分量平移平衡点的处理。"
+    }
+  },
+  "H024": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "抛体过指定点时同时检查轨迹方程和最优发射角。同高飞行也有非零的最小相对速率。",
+    "yes": {
+      "T04.E1": [
+        "E2",
+        "Treat the launch angle θ as a variable. Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)",
+        "叶面保持同高，腾空后相对匀速滑行的叶片取 x=R、y=0。若按原句水平起跳，轨迹在 R 处已低于叶面，无法完成这一跃。"
+      ],
+      "T04.E4": [
+        "E2",
+        "Treat the launch angle θ as a variable. Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+        "以腾空后的叶片为参照，代入 d=R、h=0，最小相对速率对应 tanθ=1，轨迹式给出 v²=gR>0。原句用相对速率可任意小推出零功的前提不成立。"
+      ],
+      "T28.E1": [
+        "E2",
+        "Treat the launch angle θ as a variable. Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+        "将 d 换为 L，代入首审给出的最优正切值和轨迹方程即得 v²=g(h+√(L²+h²))，原句否定了这个等价式。"
+      ],
+      "T28.E2": [
+        "E2",
+        "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)",
+        "以 u=v cosθ、v₀ᵧ=v sinθ 代入目标点 (L,h)，可直接核对 h=L v₀ᵧ/u−gL²/(2u²)。原解优化时漏了过点约束，低于 mgh 不能只归因于垂直条件。"
+      ],
+      "T28.E4": [
+        "E2",
+        "Treat the launch angle θ as a variable. Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+        "距离和高度都为正，首审的最优 tanθ 为正。若初速垂直于目标位移，必须有 tanθ=−L/h，与最优角相反。"
+      ]
+    },
+    "close": {
+      "T04.E2": "首审只规定发射后的轨迹，未区分短时蹬踏位移和离叶后的相对射程。",
+      "T04.E3": "首审未给斜抛时水平相对速度和飞行历时的关系，也未处理蹬踏历时。"
+    }
+  },
+  "H025": {
+    "read": [
+      "E1"
+    ],
+    "note": "热膨胀时质量固定，密度随体积反比变化。没有目标以受热伸缩后的质量或惯量为判据。",
+    "yes": {},
+    "close": {}
+  },
+  "H026": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "气球项涉及内外压差和充气量，所写等温增气内能不变及幂次提取均不能作为可靠核查。",
+    "yes": {},
+    "close": {
+      "T31.E1": "气球的内外压差不能确定隔膜尚未抬起时哪个气室体积固定。"
+    }
+  },
+  "H031": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "反应四动量不变量和低能近似没有给出相对论长度、同时性或光在介质中的速度变换。",
+    "yes": {},
+    "close": {}
+  },
+  "H035": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "由两端给定的位移核定弦的驻波振幅、相位与共振条件。",
+    "yes": {},
+    "close": {
+      "T13.E1": "晶片给定自由端应力和有限区间内的归一化，弦的端点位移条件不能判定该区间中正弦的最大值。"
+    }
+  },
+  "H036": {
+    "read": [
+      "E1"
+    ],
+    "note": "太阳入射通量的全球平均和大气辐射平衡无法判断目标中的泄漏速率量纲。",
+    "yes": {},
+    "close": {}
+  },
+  "H037": {
+    "read": [
+      "E1"
+    ],
+    "note": "转折点之间的动能变化为零，沿整段的摩擦损耗决定势能的减少量。",
+    "yes": {
+      "T15.E2": [
+        "E1",
+        "Use the work‑energy theorem over the full segment from x=‑b to the right‑hand turning point x_max, including friction work over the total distance (b + x_max). This yields k(d‑b)=2μmg, b = d‑2μmg/k",
+        "首审两静止端点之间 k(d−b)=2μmg 等价于 ΔU=−μmg(d+b)=W_f。斜面单程同样起止静止，把重力势能并入总势能后，原句的 ΔU+W_f=0 将摩擦损耗算成势能增加。"
+      ]
+    },
+    "close": {
+      "T05.E3": "原句已把摩擦路程写成 X+h，漏算的是重力跨越的 X，水平首审没有重力势能项。",
+      "T15.E4": "已给振幅衰减，但未给进入静摩擦区时停止的判据。"
+    }
+  },
+  "H054": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "光路三角形中，从竖直方向量角时，水平投影与斜边之比为正弦。",
+    "yes": {
+      "T12.E6": [
+        "E2",
+        "Use the right‑triangle formed by the vertical path 12h (twice the total glass thickness 6h) and the horizontal radius R: sinθ_R = opposite/hypotenuse = R/√(R²+(12h)²)",
+        "目标的半径同样与竖直方向成 θ。把光路斜边换成单位径向量，水平分量为 sinθ，水平加速度的径向投影因此不能乘 cosθ。"
+      ]
+    },
+    "close": {}
+  },
+  "H062": {
+    "read": [
+      "E1"
+    ],
+    "note": "定体积球滴的半径和完整球面面积无法检验电子云过中截面的体积分数。",
+    "yes": {},
+    "close": {
+      "T20.E2": "缺少平移小距离时用中截面积求薄层体积的关系。"
+    }
+  },
+  "H068": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "圆柱电流层的磁压和受力面积不能确定单根导线的环向场符号或轴向场中转杆的切向力。",
+    "yes": {},
+    "close": {}
+  },
+  "H069": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "带电半球与互补半球的电势叠加仅涉及球壳内势值，不能检查实心电子云位移后的电荷分割。",
+    "yes": {},
+    "close": {}
+  },
+  "H092": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "运动磁偶极子的变场在静止管壁激发环向电场，另有释放瞬间的受力判断。",
+    "yes": {},
+    "close": {
+      "T09.E3": "静止管壁的变场感应不包含转杆上运动电荷沿杆方向的动生电动势。"
+    }
+  },
+  "H095": {
+    "read": [
+      "E1"
+    ],
+    "note": "可独立采用惯性系列式及凹球面法向朝球心两点。首审的若干摩擦投影与数值推算有误。",
+    "yes": {
+      "T07.E4": [
+        "E1",
+        "In the inertial frame keep the centripetal term on the right‑hand side",
+        "随支承面加速的物体可以在惯性系把实际加速度列在等式右边。把向心加速度换成同车的水平加速度，即可排除加速时必须换系的说法。"
+      ],
+      "T29.E3": [
+        "E1",
+        "the normal force points toward the centre (inward)",
+        "同为球面内侧接触，右侧弹珠受到碗的法向推力指向球心，水平分量必向左，直接否定原句标出的向外。"
+      ]
+    },
+    "close": {
+      "T29.E4": "首审也把摩擦投影写成与法向相同的正余弦配对，不能用来纠正目标的切向投影。"
+    }
+  },
+  "H109": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "拦截问题比较两人到同一点的时间，再求距离界，不含线性不等式按系数正负分类的规则。",
+    "yes": {},
+    "close": {}
+  },
+  "H117": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "给定向下竖直线与半径的夹角，可由最低点和参考高度确定圆弧上点的高度。",
+    "yes": {
+      "T29.E2": [
+        "E1",
+        "This follows from geometry: h = l(1‑cosθ) ⇒ h' = (l+d)(1‑cosθ)",
+        "取较短半径 l=7 cm、两最低点差 d=3 cm。弹珠中心相对自身最低点升高 l(1−cosθ)，相对碗底还要加 d，得 10−7cosθ。原句只取了向下的投影。"
+      ]
+    },
+    "close": {
+      "T18.E1": "首审提及角动量守恒，未写出半径与切向速度的守恒关系或重力无轴向力矩的条件。"
+    }
+  },
+  "H121": {
+    "read": [
+      "E1"
+    ],
+    "note": "已知两点先后相位推断行波方向，不能判断旋转光路的传播时差或相位换算。",
+    "yes": {},
+    "close": {}
+  },
+  "H130": {
+    "read": [
+      "E1"
+    ],
+    "note": "浸没旋转圆柱的竖直平衡需含排液浮力，目标中没有相同的漏力条件。",
+    "yes": {},
+    "close": {}
+  },
+  "H135": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "连杆活塞的行程确定相邻气柱的长度变化，初始未知长度还需力学与状态方程。",
+    "yes": {},
+    "close": {
+      "T31.E1": "来源的两活塞随杆同步移动，目标还需判断泄漏前隔膜仍受台阶支撑，不能直接认定上室定容。"
+    }
+  },
+  "H137": {
+    "read": [
+      "E1"
+    ],
+    "note": "未指定弹性的正碰不能直接守恒动能。首碰动量关系没有给出斜碰的接触点约束。",
+    "yes": {},
+    "close": {
+      "T14.E2": "首审用无外场正碰的动量守恒，未处理外磁力与瞬时内碰撞冲量的区别。",
+      "T26.E3": "未提供斜碰切向冲量与转动后接触点速度的关系。"
+    }
+  },
+  "H140": {
+    "read": [
+      "E1"
+    ],
+    "note": "宽平行导带的单回路磁通和自感取决于带宽、带间距。",
+    "yes": {},
+    "close": {
+      "T09.E1": "只写出单回路的磁通与自感，没有多匝线圈的总磁链或匝数因子。"
+    }
+  },
+  "H141": {
+    "read": [
+      "E1"
+    ],
+    "note": "孤立振荡回路中电容器仍可与线圈交换电荷，首审以电容器定电荷为前提不可靠。",
+    "yes": {},
+    "close": {
+      "T21.E1": "同一电路随时间的电荷约束无法直接判断完整系统的电荷在洛伦兹变换下是否不变。"
+    }
+  },
+  "H145": {
+    "read": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "note": "洛伦兹力的有序叉积确定横向力及其方向，比较两端电荷和速度符号可检查质心合力。",
+    "yes": {
+      "T09.E2": [
+        "E2",
+        "The magnetic force provides a transverse acceleration that changes the direction of the velocity in the plane perpendicular to \\(\\vec B\\).",
+        "电流沿半径、磁场沿轴时，载流电荷的磁力在垂直磁场的平面内且横于径向运动，只能切向。原句称轴向或沿杆因而没有转矩，与此相矛盾。"
+      ],
+      "T09.E6": [
+        "E3",
+        "The magnetic force \\(\\vec F = q\\vec v\\times\\vec B\\)",
+        "把原句的 ωr eθ 和 B ez 按首审的速度在前、磁场在后的次序代入，右手柱坐标给 eθ×ez=er，径向分量为 +qωrB，原句多了负号。"
+      ],
+      "T30.E1": [
+        "E3",
+        "The magnetic force \\(\\vec F = q\\vec v\\times\\vec B\\)",
+        "代入 v=(vₓ,vᵧ,0)、B=(0,0,B)，按首审的叉乘顺序得 B(vᵧ,−vₓ,0)，原句把两个分量同时反号。"
+      ],
+      "T30.E6": [
+        "E1",
+        "In a uniform magnetic field the Lorentz forces on the two opposite‑velocity, equal‑charge balls are equal in magnitude and opposite in direction, so the net external force on the system is zero.",
+        "首审在两端速度相反时逐个比较电荷符号与磁力。目标初始质心速度为零而杆在转，两端速度相反且电荷也反号，磁力同向相加，不能保持质心静止。"
+      ]
+    },
+    "close": {
+      "T09.E3": "磁力方向还须结合运动导体上的电动势定义和闭合回路，首审未给。",
+      "T33.E3": "合外力为零还需联系共角速度下各粒子的位置与加速度，才能判断位于两侧的依据。"
+    }
+  }
+}

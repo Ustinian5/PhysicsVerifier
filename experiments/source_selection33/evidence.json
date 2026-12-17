@@ -1,0 +1,1424 @@
+[
+  {
+    "error": "E1",
+    "excerpt": "If the charge is taken as q (negative), the force is F = q E = (negative)·(‑ρ d/ε₀) = ‑q ρ d/ε₀. If the charge is written as –q with q > 0, then F = –q E = –q·(‑ρ d/ε₀) = +q ρ d/ε₀, but the final expression must be presented consistently with the chosen notation.",
+    "explanation": "题干未限定 q 为正。按首审区分带符号电荷 q 与正的电量，取 q<0 且 sinθ≠0，原式给出负的力矩模，故须用 |q|。",
+    "missed": true,
+    "source": "H001",
+    "span": [
+      22188,
+      22256
+    ],
+    "student_quote_sha256": "cd1111894c072a8e83173e54373a4f4d6c825cb78a2adcce15377f654359f953",
+    "target": "T21.E6",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "If the charge is taken as q (negative), the force is F = q E = (negative)·(‑ρ d/ε₀) = ‑q ρ d/ε₀. If the charge is written as –q with q > 0, then F = –q E = –q·(‑ρ d/ε₀) = +q ρ d/ε₀, but the final expression must be presented consistently with the chosen notation.",
+    "explanation": "原答已设 qᵢ=−Qᵢ<0。按首审保持带符号电荷与正电量的区别，原答算得的 Q₁/m₁>Q₂/m₂ 代回 μᵢ=−Qᵢ/mᵢ 后次序相反。",
+    "missed": true,
+    "source": "H001",
+    "span": [
+      15101,
+      15258
+    ],
+    "student_quote_sha256": "dda7ab488720de4c48eb7f3a7dfa367ec656226c4a28127ec8842baa8b4fbadc",
+    "target": "T33.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Because kinetic friction reduces the net restoring force by μ_k mg, the effective force that can build up is (μ_s‑μ_k) mg",
+    "explanation": "刚脱粘时弹力大小为 μ₁N。动摩擦抵消其中 μ₂N，合力为 −(μ₁−μ₂)N，故从 v=u 开始减速，原句把两力写成同向。",
+    "missed": true,
+    "source": "H002",
+    "span": [
+      5135,
+      5496
+    ],
+    "student_quote_sha256": "eb77be4d1104102453b0b1ff9c6f5e035818ab97e480db33245e6a75b2367858",
+    "target": "T11.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Apply Newton’s second law to the truck (mass M) with all external horizontal forces: ground friction μ₁ (M+m) g acting backward and the kinetic‑friction force from the sliding object μ₂ m g acting forward. The net force is –[μ₁ (M+m) – μ₂ m] g, giving a_T = –[μ₁ (M+m) – μ₂ m] g / M.",
+    "explanation": "首审直接用地面系中的实际水平力求加速运动物体的加速度。货箱相对列车静止时，代入列车加速度即可在地面系列式，足以反驳必须随车分析。",
+    "missed": true,
+    "source": "H004",
+    "span": [
+      625,
+      896
+    ],
+    "student_quote_sha256": "0da2cf5bfafd3644baf4bc295246c74ee68fc90ae4a11d208e8966261dcbdcf7",
+    "target": "T07.E4",
+    "votes": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Apply Newton’s second law to the truck (mass M) with all external horizontal forces: ground friction μ₁ (M+m) g acting backward and the kinetic‑friction force from the sliding object μ₂ m g acting forward. The net force is –[μ₁ (M+m) – μ₂ m] g, giving a_T = –[μ₁ (M+m) – μ₂ m] g / M.",
+    "explanation": "同样单独检查承载体受地面和所载物施加的水平力。题给各面光滑，原答已写最低点法向竖直，两项水平力均为零，木块此刻无向左加速度。",
+    "missed": true,
+    "source": "H004",
+    "span": [
+      8413,
+      8770
+    ],
+    "student_quote_sha256": "90a84ec4d711190fd04e632cbf95793d7615ed51d884a3af7bbccb70f0a21f2d",
+    "target": "T16.E1",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Include the harmonic restoring force (F = –kx)",
+    "explanation": "只取弹簧力项。原答以自然长为零，代入 x<0 得弹簧力向右，原句把弹力和与之平衡的静摩擦力方向写反。",
+    "missed": true,
+    "source": "H007",
+    "span": [
+      3949,
+      4079
+    ],
+    "student_quote_sha256": "5e37eba96a7039efe0c18c7392295a07e6bf4c603c106407989b3fc9eb51a2cd",
+    "target": "T11.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Write the energy conservation relation ½ p²/m + ½ k x² = E",
+    "explanation": "对分离后的 P 用单体能量式，在 x=0 代入原答给的共同速度 v=L₀√(k/3.5m)，转折时代入 p=0，得 kA₁²=mv²=kL₀²/3.5。不能沿用 L₀ 作单体振幅。",
+    "missed": true,
+    "source": "H007",
+    "span": [
+      26406,
+      26623
+    ],
+    "student_quote_sha256": "467d7067f832a8c542a750d2815cb2fc685d57c17b191e437ce7fa904e3db2ac",
+    "target": "T23.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Write the energy conservation relation ½ p²/m + ½ k x² = E",
+    "explanation": "原答已给分离点 x=0 和共同速度 L₀√(k/3.5m)。据此 P 的分离动能为 kL₀²/7，转折势能为 kA₁²/2。两项代入同一个 1 cm 时不相等。",
+    "missed": false,
+    "source": "H007",
+    "span": [
+      27978,
+      28084
+    ],
+    "student_quote_sha256": "d99c90cb21ec2f221d82b0b78e7f99324e05d06ef7ec9dafbf2d23676fdf31a5",
+    "target": "T23.E5",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Include the harmonic restoring force (F = –kx)",
+    "explanation": "判别简谐振子须有随位移变化的线性回复项。原句列出的加速度只含给定的时间函数，缺少该项，不能据周期驱动称为受迫简谐振子。",
+    "missed": true,
+    "source": "H007",
+    "span": [
+      7103,
+      7318
+    ],
+    "student_quote_sha256": "14fd2378e26aca25129cf5762aa6f6afc48a379de340f41f245c20f99fdb627d",
+    "target": "T30.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "only the translational kinetic energy of the centre of mass, neglecting the rotational kinetic energy about the centre. The correct total kinetic energy is T = ½ I_O θ̇² with I_O = (1/3) m l²",
+    "explanation": "纯滚动时原答已有 ω=v/r、I=Mr²/2。计入绕质心转动后，动能比纯平动多 Mv²/4，同一弹簧的惯性系数增至 3M/2，无耗散仍改变周期。",
+    "missed": true,
+    "source": "H009",
+    "span": [
+      3037,
+      3295
+    ],
+    "student_quote_sha256": "725f8d3a8bdc6232162e036c6af58a496563f22bbd22f1a2b0cb6ec5f421e8cf",
+    "target": "T06.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "induced electric field E = v × B",
+    "explanation": "将转杆各点的切向速度 ωs 与轴向 B 代入，动生场沿径向且同号，大小为 |ωBs|。回路其余部分静止，Bω 非零时不能否认这段杆产生电动势。",
+    "missed": false,
+    "source": "H011",
+    "span": [
+      27902,
+      28012
+    ],
+    "student_quote_sha256": "e4bb64d222a9d74ae3bedc7f50b0837f1e89f1721f83f80c08a5d4c077dcaee1",
+    "target": "T09.E3",
+    "votes": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+    "explanation": "源题 x 为 −q 粒子的横坐标，B 沿 +z。取 x 沿径向、y 沿切向，径向载流必有切向磁力，排除沿轴或沿杆的判断。",
+    "missed": true,
+    "source": "H019",
+    "span": [
+      26027,
+      26600
+    ],
+    "student_quote_sha256": "c69e26ea08ec5611e9a88f20921fec2002fe09e56a1e7e3f7c372395809f87a7",
+    "target": "T09.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+    "explanation": "源式对应电荷 −q，B 沿 +z。令 x 沿切向、y 沿负径向，则该负电荷所受力为 −qBωr eᵣ，改为正电荷即向外。",
+    "missed": true,
+    "source": "H019",
+    "span": [
+      13756,
+      14059
+    ],
+    "student_quote_sha256": "901f397bac06ae7e9b21237077760c2f73274aabaf29c51f738b687267da8335",
+    "target": "T09.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "After obtaining the quadratic for the separation \\(r\\) (or for \\(x\\)), set its discriminant to zero to find the threshold field.",
+    "explanation": "原答已有 A(1+u²)=Lu−h，A=gL²/(2v²)。代入被否定的速度式恰使 L²−4A(A+h)=0，重根在允许区间，正是可达的速度下限。",
+    "missed": true,
+    "source": "H019",
+    "span": [
+      5676,
+      5792
+    ],
+    "student_quote_sha256": "dfa1e0c731d01d1bd0c24b55592d559c7a100f1e3247a12c49949f39c9923faf",
+    "target": "T28.E1",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+    "explanation": "源式取 B 沿 +z，vₓ 对应第二粒子 −q。其磁力 y 分量为 +qBvₓ，除以 −q 得叉乘 y 分量 −Bvₓ，原句符号相反。",
+    "missed": true,
+    "source": "H019",
+    "span": [
+      4617,
+      4842
+    ],
+    "student_quote_sha256": "af2bc0b4cb905c063f38f2882b7fcf30517299e0e4119a6cec78cc786bd5ff39",
+    "target": "T30.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Treat the launch angle θ as a variable. Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)",
+    "explanation": "同为起跳面高度已定、发射方向未定。令 θ=0 时，任意正水平距离的轨迹都低于叶面，叶片不竖移不能推出蛙水平起跳。",
+    "missed": true,
+    "source": "H024",
+    "span": [
+      503,
+      570
+    ],
+    "student_quote_sha256": "6610a788f07f82da430e80ecf49a75068545fd6c73d9b2da1113782de9c157e4",
+    "target": "T04.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+    "explanation": "离叶后叶片匀速，在叶片系取同高的 x=R、y=0，最小相对发射速率满足 v²=gR>0。仅减小水平分量无法让两者起跳动能同时为零。只用轨迹和角度公式。",
+    "missed": false,
+    "source": "H024",
+    "span": [
+      31389,
+      31674
+    ],
+    "student_quote_sha256": "638b1d744753c9df4ba8c3576f8f0361895daccd59ba97d6d4e132e9b3ac07c6",
+    "target": "T04.E4",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+    "explanation": "取单段无阻抛体的 d=x、h=y，把首审给出的最优正切代回轨迹即得 v²=g(y+√(x²+y²))，原句否定了相符的式子。未沿用乒乓球数值。",
+    "missed": true,
+    "source": "H024",
+    "span": [
+      5676,
+      5792
+    ],
+    "student_quote_sha256": "dfa1e0c731d01d1bd0c24b55592d559c7a100f1e3247a12c49949f39c9923faf",
+    "target": "T28.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)",
+    "explanation": "足球还必须满足 y(L)=h。取 u=vₓ，轨迹式要求 v₀ᵧ=hu/L+gL/(2u)。原答只用垂直关系得到的 u²≈23.89 和 v₀ᵧ=−4.4u+11g/u 不满足到点约束，不能把异常只归于垂直条件。",
+    "missed": true,
+    "source": "H024",
+    "span": [
+      17037,
+      17516
+    ],
+    "student_quote_sha256": "37cee8e249200edd93f3f37c8cf723543d29e5ec076c56a37d9a787074ba30c2",
+    "target": "T28.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+    "explanation": "无阻单段抛射，令 d=L，最优 tanθ=h/L+√[(h/L)²+1] 为正，原句所称垂直于位移却要求 tanθ=−L/h。仅用最优角公式。",
+    "missed": true,
+    "source": "H024",
+    "span": [
+      3877,
+      4258
+    ],
+    "student_quote_sha256": "eddd7f2aecc212bc5433c1426e1301411f0d6468ae52d1954d55a2f6d0a479fb",
+    "target": "T28.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "原答已给 Q=ωL/R。按首审同底幂相除逐项减指数，ω 的幂为 1−1=0，不能留下 ω⁻¹。",
+    "missed": false,
+    "source": "H028",
+    "span": [
+      1517,
+      1621
+    ],
+    "student_quote_sha256": "68f876e1edd91fccb5ddb69c8c28a9a65f016f4d4a9daea9c8c260565047b0f0",
+    "target": "T01.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "乘 mr⁴ 等于除以 m⁻¹r⁻⁴。按源式逐因子计算，原项 GMm/r² 的 m 指数变成 1−(−1)=2。",
+    "missed": true,
+    "source": "H028",
+    "span": [
+      3031,
+      3228
+    ],
+    "student_quote_sha256": "5cc996a702ea1dc5ff3a4e904330caf462f243abd159ae0bda63136fa7640ff3",
+    "target": "T17.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "原答已给 G 的质量幂为 −1。GMm 的质量因子为质量²除以质量，与首审 μ²/μ 同形，仍余一次质量。",
+    "missed": true,
+    "source": "H028",
+    "span": [
+      5814,
+      6017
+    ],
+    "student_quote_sha256": "6880ac9efb5273ae3ff442456c5f2a5710dc74e28b3c98cb548370321189a3ab",
+    "target": "T17.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "按原答 α 定义把 ℓ²/(GMm) 再除以 α，差幂依次给出 G⁰M⁰m¹c²。原句第一个乘积除以 α 却只剩 GM。",
+    "missed": true,
+    "source": "H028",
+    "span": [
+      6530,
+      6666
+    ],
+    "student_quote_sha256": "8d476a3bf2bc484840762ac0dd12798c4abd237c84e43fa900f71934fbee1d06",
+    "target": "T17.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "原式两项均含 R³，同除 R³ 后指数均为 3−3=0，右侧多出的 R 无来源。",
+    "missed": true,
+    "source": "H028",
+    "span": [
+      5126,
+      5418
+    ],
+    "student_quote_sha256": "43e2896d8dc66eb6d015b7cf1190453aaee3dfe0d5efca60f903bcbc343449d6",
+    "target": "T20.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "对照化简前后的 y 正弦项，原式两处 1/ω₀ 合计幂次 −1−1=−2，化简后却变成 −2−1=−3。",
+    "missed": true,
+    "source": "H028",
+    "span": [
+      8610,
+      9050
+    ],
+    "student_quote_sha256": "0db514fb7c57f7f0daa9271f55dd40a46b721a728120ebc052f738f392d0bb88",
+    "target": "T30.E3",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+    "explanation": "只核对本行代入后的正弦项。频率幂应为 1−2−1=−2，原句又给括号内多添了一个逆频率。",
+    "missed": true,
+    "source": "H028",
+    "span": [
+      10765,
+      11219
+    ],
+    "student_quote_sha256": "0b8ec0ccf34ff3445e69a9ab54af434de7bda00eea6dbd21fe48a185479ffceb",
+    "target": "T30.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Proper practice is to keep the intermediate value unrounded, perform the multiplication, and only then round the final result to the appropriate number of significant figures",
+    "explanation": "按原句保留全部给定乘数，1185.8×2.5693=3046.67594，保留一位小数应为 3046.7，原句的 3047.5 不成立。",
+    "missed": true,
+    "source": "H029",
+    "span": [
+      19029,
+      19267
+    ],
+    "student_quote_sha256": "b3bc51acd36b8f8506d480d7e581795cfd6363753b1a7e89779634b6ff884c2b",
+    "target": "T28.E3",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Use the work‑energy theorem over the full segment from x=‑b to the right‑hand turning point x_max, including friction work over the total distance (b + x_max).",
+    "explanation": "限于原句假定的完整回弹。首审以两转折点为同一段功能核算的起终点，全程为 X+h。竖直单向上升时该段也是重力势能对应的升高量，不能只在摩擦项计入 X。",
+    "missed": true,
+    "source": "H037",
+    "span": [
+      6329,
+      6402
+    ],
+    "student_quote_sha256": "c69c384088e19431400743b301ec517f2f144dccda10f2659404fa773e14407e",
+    "target": "T05.E3",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Use the work‑energy theorem over the full segment from x=‑b to the right‑hand turning point x_max, including friction work over the total distance (b + x_max). This yields k(d‑b)=2μmg",
+    "explanation": "同为单程两端静止且摩擦力恒定。首审 k(d−b)=2μmg 对应末减初势能 k(b²−d²)/2=−μmg(d+b)，可直接核对总势能变化与负摩擦功同号，原式却取反号。",
+    "missed": true,
+    "source": "H037",
+    "span": [
+      6301,
+      6641
+    ],
+    "student_quote_sha256": "fcf8a09566d89317dbda8a906620135b67d8cd6a7fc34279bdbca6f4f8ef32a1",
+    "target": "T15.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Consequently the final expression for ρ was left in terms of an undefined constant E₀ instead of the required Q and a.",
+    "explanation": "逐一比对结果所含的量与题目指定的量。da/dt 里仍有指定集合 {a,ρ,σ,G} 外的 M，直接否定原句声称已按要求表示。",
+    "missed": false,
+    "source": "H039",
+    "span": [
+      6784,
+      6965
+    ],
+    "student_quote_sha256": "17cb33f5f0a531ebe33478675ee2086ab5622dcc68bda89e68ea4a115b7feb1c",
+    "target": "T24.E2",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\)",
+    "explanation": "取蛙相对地面的非零水平射程 L，起落等高即 H=0。若纯水平起跳，u=0 使射程关系分母为零，有限速度无解。",
+    "missed": true,
+    "source": "H045",
+    "span": [
+      503,
+      570
+    ],
+    "student_quote_sha256": "6610a788f07f82da430e80ecf49a75068545fd6c73d9b2da1113782de9c157e4",
+    "target": "T04.E1",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\) correctly. Setting \\(\\frac{dv^{2}}{du}=0\\) gives the quadratic \\(Lu^{2}+2Hu-L=0\\). The physically admissible root is \\(u=\\dfrac{\\sqrt{H^{2}+L^{2}}-H}{L}\\).",
+    "explanation": "上抛目标取 H=−h、L=x。将首审给出的正根 (√(h²+L²)+h)/L 代回其速度式即得被原句否定的结果。首审后续化简有误。",
+    "missed": true,
+    "source": "H045",
+    "span": [
+      5676,
+      5792
+    ],
+    "student_quote_sha256": "dfa1e0c731d01d1bd0c24b55592d559c7a100f1e3247a12c49949f39c9923faf",
+    "target": "T28.E1",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\)",
+    "explanation": "令 H=−2.5、L=11。原答低能量方案给出 vₓ²≈23.89、u=−4.4+11g/vₓ²≈0.11，使 Lu+H<0，已违反到达条件，不能把矛盾只归给垂直假设。",
+    "missed": true,
+    "source": "H045",
+    "span": [
+      17037,
+      17516
+    ],
+    "student_quote_sha256": "37cee8e249200edd93f3f37c8cf723543d29e5ec076c56a37d9a787074ba30c2",
+    "target": "T28.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\) correctly. Setting \\(\\frac{dv^{2}}{du}=0\\) gives the quadratic \\(Lu^{2}+2Hu-L=0\\). The physically admissible root is \\(u=\\dfrac{\\sqrt{H^{2}+L^{2}}-H}{L}\\).",
+    "explanation": "取 H=−h、L>0，首审的极值方程给出可行斜率 u=(√(h²+L²)+h)/L>0。与位移垂直要求 u=−L/h<0，立即排除。",
+    "missed": true,
+    "source": "H045",
+    "span": [
+      3877,
+      4258
+    ],
+    "student_quote_sha256": "eddd7f2aecc212bc5433c1426e1301411f0d6468ae52d1954d55a2f6d0a479fb",
+    "target": "T28.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Use the right‑triangle formed by the vertical path 12h (twice the total glass thickness 6h) and the horizontal radius R: sinθ_R = opposite/hypotenuse = R/√(R²+(12h)²).",
+    "explanation": "首审明确给出从竖直量角时水平边与斜边之比为 sinθ。目标两球心连线与竖直夹 θ，径向单位矢量的水平分量即 sinθ，原句用的 cosθ 不符。",
+    "missed": true,
+    "source": "H054",
+    "span": [
+      24116,
+      24262
+    ],
+    "student_quote_sha256": "f01643def56b3c0e697e9be117dad6cf4686de1e5f7b63aabb2615a779b78acc",
+    "target": "T12.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Use the constraint x²+(y‑Y)²=a² and its time derivative to relate the components of the m‑balls’ velocity.",
+    "explanation": "杆长固定，代入 x=d、y−Y=−h、a=ℓ，得 d²+h²=ℓ²。杆脚向墙靠近时杆顶可升高，几何上可行。",
+    "missed": true,
+    "source": "H074",
+    "span": [
+      19902,
+      20066
+    ],
+    "student_quote_sha256": "89b889e5f95b435e801e53733b9b470a2ce0a9ef433bef49b0fbaa48196646e5",
+    "target": "T22.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Use the constraint x²+(y‑Y)²=a² and its time derivative to relate the components of the m‑balls’ velocity.",
+    "explanation": "以碗底为零高，对称时球心横距为 3，碗心高 10，两心距 7。代入得 3²+(h−10)²=7²，原答 h=2√10 不满足。",
+    "missed": true,
+    "source": "H074",
+    "span": [
+      29056,
+      29216
+    ],
+    "student_quote_sha256": "c83050d356c95a4c0e9eb0d156e41c2161814d4f57f13670172698b2c6178260",
+    "target": "T29.E2",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "½ m v₀² = GMm/R",
+    "explanation": "由同一个 GMm/R 与动能同量纲可直接核对 [GMm]=质量×长度³/时间²，原答漏掉了质量。",
+    "missed": true,
+    "source": "H080",
+    "span": [
+      5814,
+      6017
+    ],
+    "student_quote_sha256": "6880ac9efb5273ae3ff442456c5f2a5710dc74e28b3c98cb548370321189a3ab",
+    "target": "T17.E2",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "kinematic constraint x = r θ (for rolling without slip)",
+    "explanation": "沿 x 方向取绕 +y 的滚动分量，无滑动测试值为 vₓ=Rωᵧ。原句在此给 uₓ=vₓ+Rωᵧ，不能归零。该检验仅用于接触点速度公式，不把纯滚条件加到滑动阶段。",
+    "missed": false,
+    "source": "H083",
+    "span": [
+      1207,
+      1301
+    ],
+    "student_quote_sha256": "aa69e5bedb156d107444dd2c82886473013a00c49f08cf3be2fc43ebae3d7d16",
+    "target": "T03.E1",
+    "votes": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Apply the torque balance about the centre: net torque = T r – f r.",
+    "explanation": "同取向右平动、顺时针转动为正，使 a=rα。底部正向摩擦对中心的力矩为 −fr，弹簧过中心无力矩，原句写成了 +fr。",
+    "missed": false,
+    "source": "H083",
+    "span": [
+      1760,
+      2098
+    ],
+    "student_quote_sha256": "e30ea28d328544f7d0642bae7baf4758b75b6cc7ceea459df216e9822663398c",
+    "target": "T06.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "The friction force is limited by |f| ≤ μ m g.",
+    "explanation": "仅取静摩擦上界含等号这一点。按原答在 a=0 时的法向力 mg cosθ 代入，μₛ=tanθ 时所需的 mg sinθ 正好达到上界，仍允许静止。",
+    "missed": true,
+    "source": "H083",
+    "span": [
+      5902,
+      6256
+    ],
+    "student_quote_sha256": "657e6d83d319f3fd68257eedce1370c51e13ddb2143b425961e6d158224d802b",
+    "target": "T07.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "use the condition that the relative velocity at the contact point becomes zero",
+    "explanation": "连续地转入无滑动接触，切向相对速度必须为零。平移板与块的相对速度为 v−u，仅仅接近或仍低于 u 均不足以粘住。",
+    "missed": true,
+    "source": "H083",
+    "span": [
+      8357,
+      8632
+    ],
+    "student_quote_sha256": "6eaf4893614cb18a97eea9fcd0756d89d01689e10045b7ea9ba4461367e6c9cf",
+    "target": "T11.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "use the condition that the relative velocity at the contact point becomes zero",
+    "explanation": "只检验碰后接触点是否无相对切向速度。按原答无自转、切向速度不变的假设，代入其已列出的 −V sinθ 与 0，偏心碰撞时差值非零。",
+    "missed": true,
+    "source": "H083",
+    "span": [
+      7147,
+      7639
+    ],
+    "student_quote_sha256": "906acc4aa6ef2fe124d3ac5237267ff963c7552127260d65c3e752c071e6e6b1",
+    "target": "T26.E3",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Apply the torque balance about the centre: net torque = T r – f r.",
+    "explanation": "圆周接触处的切向摩擦对中心产生大小为 fr 的力矩，球的两处摩擦同样有力臂 r，须检查相互抵消。",
+    "missed": true,
+    "source": "H083",
+    "span": [
+      24568,
+      24771
+    ],
+    "student_quote_sha256": "7cf9aa5cb3cfd9cbe6943834455ecc399d2eb253c53eafa9efbd3b893a7f8733",
+    "target": "T29.E5",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Choose a single reference level for gravitational potential (e.g., the top support) and include the centre‑of‑mass gravitational energy \\(U_g = -Mg\\,y_{CM}\\).",
+    "explanation": "原答取 h 为高出顶板的距离。取弹簧原长时顶板的高度为势能零点，滑块从 −X 升至 h，重力势能增加 mg(X+h)，与摩擦功所用路程一致。",
+    "missed": true,
+    "source": "H090",
+    "span": [
+      6329,
+      6402
+    ],
+    "student_quote_sha256": "c69c384088e19431400743b301ec517f2f144dccda10f2659404fa773e14407e",
+    "target": "T05.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Choose a single reference level for gravitational potential (e.g., the top support) and include the centre‑of‑mass gravitational energy \\(U_g = -Mg\\,y_{CM}\\).",
+    "explanation": "按原答以释放点为统一参考，初触顶板已下降 d，继续压缩 x 后 y=−(d+x)。写成 −x 相当于改用顶板为零点。",
+    "missed": true,
+    "source": "H090",
+    "span": [
+      1109,
+      1342
+    ],
+    "student_quote_sha256": "274c0fa4ba2fc5cfde00fad734881188141e74baaa8370d6e0794dafaaf88572",
+    "target": "T05.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "In the inertial frame keep the centripetal term on the right‑hand side",
+    "explanation": "首审明确允许在惯性系将随支承面加速物体的 ma 留在方程右侧。列车上静止的箱子同样有已知的水平随车加速度，地面系可以直接列式。仅用参考系选择。",
+    "missed": true,
+    "source": "H095",
+    "span": [
+      625,
+      896
+    ],
+    "student_quote_sha256": "0da2cf5bfafd3644baf4bc295246c74ee68fc90ae4a11d208e8966261dcbdcf7",
+    "target": "T07.E4",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "In the rotating frame: N sinθ − f sinθ = m ω² r.",
+    "explanation": "只取独立的 N sinθ 项。来源中法线沿球半径，θ 自竖直量起，其水平投影系数是 sinθ。同一夹角下水平加速度沿半径投影也用 sinθ。原式的摩擦项有误，不采用。",
+    "missed": true,
+    "source": "H095",
+    "span": [
+      24116,
+      24262
+    ],
+    "student_quote_sha256": "f01643def56b3c0e697e9be117dad6cf4686de1e5f7b63aabb2615a779b78acc",
+    "target": "T12.E6",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "the normal force points toward the centre (inward)",
+    "explanation": "同为球面内侧接触，碗对右球的法向力指向碗心，水平分量向左，直接排除原句所写的向外。仅取法向力方向。",
+    "missed": true,
+    "source": "H095",
+    "span": [
+      22634,
+      22748
+    ],
+    "student_quote_sha256": "b4c9265cbf3a282a95fb7939efe0d20d41b63dcc43ff367a15812d32c54b155e",
+    "target": "T29.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E4",
+    "excerpt": "Integrate dF = I dℓ × B(ℓ) along the wire",
+    "explanation": "杆中电流沿径向，磁场沿轴向。代入电流元叉积，各段力沿切向，关于轴的力矩同向，排除轴向或沿杆方向。",
+    "missed": true,
+    "source": "H096",
+    "span": [
+      26027,
+      26600
+    ],
+    "student_quote_sha256": "c69e26ea08ec5611e9a88f20921fec2002fe09e56a1e7e3f7c372395809f87a7",
+    "target": "T09.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Using the extra gravitational force \\(F_{\\text{dark}} = \\frac{G M M_{\\text{dark}}}{R^{2}}\\) with \\(R = L/2\\)",
+    "explanation": "同一牛顿引力式给出 GMm=FR²。力乘面积仍有一次质量量纲，排除原答所写的纯 L³/T²。",
+    "missed": true,
+    "source": "H097",
+    "span": [
+      5814,
+      6017
+    ],
+    "student_quote_sha256": "6880ac9efb5273ae3ff442456c5f2a5710dc74e28b3c98cb548370321189a3ab",
+    "target": "T17.E2",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Requiring |f| ≤ μ_s M g",
+    "explanation": "只用静摩擦上限含等号。a=0 时原答已有 N=mg cosθ 和所需摩擦 mg sinθ，μₛ=tanθ 恰在可静止的边界。",
+    "missed": true,
+    "source": "H099",
+    "span": [
+      5902,
+      6256
+    ],
+    "student_quote_sha256": "657e6d83d319f3fd68257eedce1370c51e13ddb2143b425961e6d158224d802b",
+    "target": "T07.E3",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Write the rotational equation I θ̈ = M",
+    "explanation": "平面转动的角速度恒定意味着 θ̈=0，代入该式要求合力矩为零，与原句承认非零力矩仍接受恒角速度矛盾。",
+    "missed": false,
+    "source": "H107",
+    "span": [
+      24389,
+      24912
+    ],
+    "student_quote_sha256": "c5a655b80e170cab5ab248dc99f94289a0216f82856274d21edd987f46e617f0",
+    "target": "T30.E7",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for t → 0, (v_s t / h) → 0, so √(1‑(v_s t / h)²) → 1 and v → v_s / 1 = v_s.",
+    "explanation": "同类根式的倒数取 t→0，其余参数固定。平方项前的正负号都不影响分母趋于 1，原答比值趋于 1，与杆初始静止矛盾。",
+    "missed": true,
+    "source": "H114",
+    "span": [
+      28422,
+      28564
+    ],
+    "student_quote_sha256": "f45d179efcf35737a1e8a5bf6702f23a373b15d0e457e5ead5dc47f8c4e33608",
+    "target": "T09.E4",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "h = l(1‑cosθ)",
+    "explanation": "只用圆弧相对最低点的升高公式。球心轨迹半径为 7 cm，其最低点距碗底 3 cm，故高度为 3+7(1−cosθ)，原句只取了竖直投影。",
+    "missed": true,
+    "source": "H117",
+    "span": [
+      29056,
+      29216
+    ],
+    "student_quote_sha256": "c83050d356c95a4c0e9eb0d156e41c2161814d4f57f13670172698b2c6178260",
+    "target": "T29.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+    "explanation": "把首审的切向基矢转到径向，径向基矢就转到负切向。径向电流与轴向磁场的叉积沿切向，各段对轴有同向力矩。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      26027,
+      26600
+    ],
+    "student_quote_sha256": "c69e26ea08ec5611e9a88f20921fec2002fe09e56a1e7e3f7c372395809f87a7",
+    "target": "T09.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+    "explanation": "同为切向速度与正轴向磁场，θ̂×ẑ=+r̂，直接排除原式中的 −r̂。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      13756,
+      14059
+    ],
+    "student_quote_sha256": "901f397bac06ae7e9b21237077760c2f73274aabaf29c51f738b687267da8335",
+    "target": "T09.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+    "explanation": "按同一右手基底，ẑ×(−ŷ)=x̂、ẑ×(−x̂)=−ŷ，代入接触矢量得 ωr(cosθ x̂−sinθ ŷ)，原句整体反号。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      11323,
+      11655
+    ],
+    "student_quote_sha256": "530b423e161c3838233e8e371067c438e39cafc05bc015ec66307fccfdfb9c74",
+    "target": "T12.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+    "explanation": "按逆时针切向与轴向叉积沿径向向外的关系，轴右侧切向须朝上，左侧须朝下。即便按原句两场都逆时针，也不能都向下。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      2700,
+      3208
+    ],
+    "student_quote_sha256": "5a74d66097aad5ae0c0ddfcd3ce1a7d80795c62977a88e00f7e297d5d3c60ee5",
+    "target": "T19.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+    "explanation": "在下边中点，径向向外为 −ŷ，+x̂×ẑ=−ŷ，故向右对应逆时针，与原答的顺时针相反。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      8908,
+      9249
+    ],
+    "student_quote_sha256": "943503e193347743dde825585bf07c6dd7468a2a445f62c56d567a7fc8317486",
+    "target": "T21.E8",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+    "explanation": "令径向单位矢量依次取 x̂、ŷ，得 ŷ×ẑ=x̂、x̂×ẑ=−ŷ，故 v×B=B(vᵧ,−vₓ,0)。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      4617,
+      4842
+    ],
+    "student_quote_sha256": "af2bc0b4cb905c063f38f2882b7fcf30517299e0e4119a6cec78cc786bd5ff39",
+    "target": "T30.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Use \\(\\vec F_B = dq\\,(\\vec v\\times\\vec B) = dq\\,\\omega R B\\,\\hat{r}\\).",
+    "explanation": "当质心初速为零时，两端取 R=d/2、dq=±q，两个径向单位矢量也相反。两端磁力同向相加为 qω₀dB x̂，非零时质心无法保持静止。",
+    "missed": true,
+    "source": "H119",
+    "span": [
+      18912,
+      18976
+    ],
+    "student_quote_sha256": "1cffaaa9b986f84062506218d64223ebf31289aa169a3cfb765c14c4f27cefac",
+    "target": "T30.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Project the weight onto the radial direction: (−mg ĥy)·ĥr = −mg sinθ.",
+    "explanation": "取向上为检验受力的方向，代入 θ=90°，重力分量为 −mg。故最低点向上启动时除最大静摩擦还要克服 mg，单比 kX 与 mg/2 漏力。",
+    "missed": true,
+    "source": "H133",
+    "span": [
+      8084,
+      8570
+    ],
+    "student_quote_sha256": "94c78d56791b095305dca3a53231870429637a2c24b011af6c2de8d71c6d7145",
+    "target": "T05.E1",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "where ĥr = (cosθ ĥx + sinθ ĥy).",
+    "explanation": "首审的角从水平量起，换成目标从竖直量起的 θ 后，径向单位矢量的水平分量是 sinθ，故水平加速度的投影为 a sinθ。",
+    "missed": true,
+    "source": "H133",
+    "span": [
+      24116,
+      24262
+    ],
+    "student_quote_sha256": "f01643def56b3c0e697e9be117dad6cf4686de1e5f7b63aabb2615a779b78acc",
+    "target": "T12.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Project the weight onto the radial direction: (−mg ĥy)·ĥr = −mg sinθ.",
+    "explanation": "原式明写重力为 −mg ŷ，水平分量恒为零，不随杆倾角而变。",
+    "missed": true,
+    "source": "H133",
+    "span": [
+      10175,
+      10329
+    ],
+    "student_quote_sha256": "b5edd38c8761dfa30b2f6e6ff216aa47059a728eca4d32327c9f1d8336497412",
+    "target": "T22.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "For a sphere contacting a surface at point P, the normal force must be collinear with OP, i.e. **N ĥr** where ĥr = (cosθ ĥx + sinθ ĥy).",
+    "explanation": "球所受支持力沿接触点指向球心。右球与碗的接触点在右下方，法向力向左上，另一球的接触点在左侧，法向力向右。原句两个水平分量的符号都反了。",
+    "missed": true,
+    "source": "H133",
+    "span": [
+      22634,
+      22748
+    ],
+    "student_quote_sha256": "b4c9265cbf3a282a95fb7939efe0d20d41b63dcc43ff367a15812d32c54b155e",
+    "target": "T29.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Write the radial force balance as m R θ̇² = N – m g cosθ – m R ω² sin²θ",
+    "explanation": "源题右侧切线向右上倾，水平向右的 mRω²sinθ 在朝内法向投影为负。按原答沿坡向下取水平力反向，法向分量即 +ma sinθ，与支持力同向。",
+    "missed": true,
+    "source": "H136",
+    "span": [
+      2567,
+      3132
+    ],
+    "student_quote_sha256": "09b18cba902cb7d626088766b7afd2c63560d3d2a53e51133feae7c11b1c3a5b",
+    "target": "T07.E1",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Write the radial force balance as m R θ̇² = N – m g cosθ – m R ω² sin²θ",
+    "explanation": "源题水平离心加速度 Rω²sinθ 在径向上另乘 sinθ。半球同样从竖直量角，换成向外为正，水平加速度的径向分量即 a_hem sinθ。",
+    "missed": true,
+    "source": "H136",
+    "span": [
+      24116,
+      24262
+    ],
+    "student_quote_sha256": "f01643def56b3c0e697e9be117dad6cf4686de1e5f7b63aabb2615a779b78acc",
+    "target": "T12.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E1",
+    "excerpt": "Write the radial force balance as m R θ̇² = N – m g cosθ – m R ω² sin²θ",
+    "explanation": "在竖直线右侧的圆弧内壁，源式中 N 沿向心正向，而向右的水平力投影为负。碗壁推力水平分量因而向左，与原答向外相反。",
+    "missed": true,
+    "source": "H136",
+    "span": [
+      22634,
+      22748
+    ],
+    "student_quote_sha256": "b4c9265cbf3a282a95fb7939efe0d20d41b63dcc43ff367a15812d32c54b155e",
+    "target": "T29.E3",
+    "votes": [
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "Write the tangential force balance as m R θ̈ = m R ω² sinθ cosθ – m g sinθ – f k N.",
+    "explanation": "同为从竖直向下量角的右侧圆弧。切向式中重力投影为 −mg sinθ，水平离心力投影系数为 cosθ，故切向摩擦的水平、竖直分量应依次乘 cosθ、sinθ。",
+    "missed": true,
+    "source": "H136",
+    "span": [
+      24093,
+      24239
+    ],
+    "student_quote_sha256": "00fb366057a939fce772fb56ae50e7d6641efd49f03839c919b68043b4be3ae9",
+    "target": "T29.E4",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E3",
+    "excerpt": "Apply the correct sign change when dividing by a negative logarithm.",
+    "explanation": "原答的不等式为 aD≤B。按除以负数须反向的规则，D<0 时给出 a≥B/D，负商是下界，不能解释为负的最大值。",
+    "missed": true,
+    "source": "H142",
+    "span": [
+      5902,
+      6403
+    ],
+    "student_quote_sha256": "30d9e2bf36e847aeda810a9485dc3aef84127c50056b744f3f84cdb6ca1c989e",
+    "target": "T07.E2",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "The repulsive force on B points away from C",
+    "explanation": "对称时两球沿水平连心线相互挤压。右球受左球的推力须远离左球，故取向右为正时 −Nₘ 已与该方向矛盾。",
+    "missed": true,
+    "source": "H142",
+    "span": [
+      22634,
+      22748
+    ],
+    "student_quote_sha256": "b4c9265cbf3a282a95fb7939efe0d20d41b63dcc43ff367a15812d32c54b155e",
+    "target": "T29.E3",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "The repulsive force on B points away from C",
+    "explanation": "按原答 A₃ 在两粒子之间，A₁ 受到远离 A₂ 的斥力也就远离 A₃，向心投影应减去这一项。",
+    "missed": true,
+    "source": "H142",
+    "span": [
+      10580,
+      10975
+    ],
+    "student_quote_sha256": "242a514e754bb29bf8c3ed92ced09473f68701f91d6f9a07a187dd6845657d67",
+    "target": "T33.E1",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E3",
+    "excerpt": "Apply the correct sign change when dividing by a negative logarithm.",
+    "explanation": "原答已有 μ₁/μ₂=(l₁/l₂)³>1 且 μ₂<0。按负数作除数时不等号反向的规则还原，μ₁<μ₂。",
+    "missed": true,
+    "source": "H142",
+    "span": [
+      15101,
+      15258
+    ],
+    "student_quote_sha256": "dda7ab488720de4c48eb7f3a7dfa367ec656226c4a28127ec8842baa8b4fbadc",
+    "target": "T33.E2",
+    "votes": [
+      false,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E2",
+    "excerpt": "The magnetic force provides a transverse acceleration that changes the direction of the velocity in the plane perpendicular to \\(\\vec B\\).",
+    "explanation": "原答给出径向电流与轴向磁场，横向磁力在垂直磁场的平面内且垂直于径向，故沿切向，排除轴向或沿杆的判断。",
+    "missed": true,
+    "source": "H145",
+    "span": [
+      26027,
+      26600
+    ],
+    "student_quote_sha256": "c69e26ea08ec5611e9a88f20921fec2002fe09e56a1e7e3f7c372395809f87a7",
+    "target": "T09.E2",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "error": "E3",
+    "excerpt": "The magnetic force \\(\\vec F = q\\vec v\\times\\vec B\\)",
+    "explanation": "把原句的 ωr eθ 和 B ez 按首审的速度在前、磁场在后的次序代入，右手柱坐标给 eθ×ez=er，径向分量为 +qωrB，原句多了负号。",
+    "missed": true,
+    "source": "H145",
+    "span": [
+      13756,
+      14059
+    ],
+    "student_quote_sha256": "901f397bac06ae7e9b21237077760c2f73274aabaf29c51f738b687267da8335",
+    "target": "T09.E6",
+    "votes": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "error": "E3",
+    "excerpt": "The magnetic force \\(\\vec F = q\\vec v\\times\\vec B\\)",
+    "explanation": "代入 v=(vₓ,vᵧ,0)、B=(0,0,B)，按首审的叉乘顺序得 B(vᵧ,−vₓ,0)，原句把两个分量同时反号。",
+    "missed": true,
+    "source": "H145",
+    "span": [
+      4617,
+      4842
+    ],
+    "student_quote_sha256": "af2bc0b4cb905c063f38f2882b7fcf30517299e0e4119a6cec78cc786bd5ff39",
+    "target": "T30.E1",
+    "votes": [
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "error": "E3",
+    "excerpt": "The magnetic force \\(\\vec F = q\\vec v\\times\\vec B\\)",
+    "explanation": "原答已列出质心初速为零时两端转动速度互反。代入各自的 ±q 和 ±v，两个 qv×B 同向且非零，故初始质心速度为零也会加速。这里不套用同号电荷的抵消结论。",
+    "missed": true,
+    "source": "H145",
+    "span": [
+      18912,
+      18976
+    ],
+    "student_quote_sha256": "1cffaaa9b986f84062506218d64223ebf31289aa169a3cfb765c14c4f27cefac",
+    "target": "T30.E6",
+    "votes": [
+      true,
+      true,
+      true
+    ]
+  }
+]

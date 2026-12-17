@@ -1,0 +1,403 @@
+{
+  "H001": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审区分负电荷的带符号值与正的电量大小，可把同一负电荷的两种记法代回原式查符号。",
+    "yes": {
+      "T21.E6": [
+        "E1",
+        "Keep a single sign convention for the particle charge. If the charge is taken as q (negative), the force is F = q E = (negative)·(‑ρ d/ε₀) = ‑q ρ d/ε₀. If the charge is written as –q with q > 0, then F = –q E = –q·(‑ρ d/ε₀) = +q ρ d/ε₀, but the final expression must be presented consistently with the chosen notation.",
+        "题中 q 未限为正。按首审允许的带符号记法取 q<0，其余因子取正时原式给出负的力矩模，只有改用正的电量大小才成立。"
+      ],
+      "T33.E2": [
+        "E1",
+        "Keep a single sign convention for the particle charge. If the charge is taken as q (negative), the force is F = q E = (negative)·(‑ρ d/ε₀) = ‑q ρ d/ε₀. If the charge is written as –q with q > 0, then F = –q E = –q·(‑ρ d/ε₀) = +q ρ d/ε₀, but the final expression must be presented consistently with the chosen notation.",
+        "原答已给 qᵢ=−Qᵢ<0 和 μ₁/μ₂=(l₁/l₂)³。保持 μᵢ=−Qᵢ/mᵢ，l₁>l₂ 时大于一的比值给出 μ₁<μ₂，原句把大小关系套到带符号量上。"
+      ]
+    },
+    "close": {
+      "T33.E1": "原答已经把电量换成正值。此处需判明两球连线上斥力的指向，单独统一电荷记号不能排除径向相加。"
+    }
+  },
+  "H007": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "首审明写线性回复力和单个无耗散谐振子的能量。只在符合这些条件的阶段使用。",
+    "yes": {
+      "T11.E1": [
+        "E1",
+        "Include the harmonic restoring force (F = –kx)",
+        "同样用 x 表示带符号形变。x<0 时 −kx 为正，原句把弹簧力指向左侧，匀速黏着时与它平衡的摩擦方向也随之颠倒。"
+      ],
+      "T23.E4": [
+        "E2",
+        "Write the energy conservation relation ½ p²/m + ½ k x² = E",
+        "单块 P 自由振动时，把原答给的分离速度 v=L₀√(k/(3.5m)) 代入 x=0 的能量，再取转折点 p=0，得 kA₁²=mv²。不能把合体振幅 L₀ 代作 A₁。"
+      ],
+      "T23.E5": [
+        "E2",
+        "Write the energy conservation relation ½ p²/m + ½ k x² = E",
+        "用原答在分离处给出的同一速度 v，合体与单块各自的守恒式分别给 kL₀²=3.5mv² 和 kA₁²=mv²。两者不可能同时取 1 cm。"
+      ],
+      "T30.E2": [
+        "E1",
+        "Include the harmonic restoring force (F = –kx)",
+        "检验原式有无与质心位移成正比且反向的回复力。右端只有给定时间函数，没有 −k r_CM 项，周期驱动本身不足以构成受迫谐振子。"
+      ]
+    },
+    "close": {
+      "T15.E1": "还须证明每一程重力和滑动摩擦只贡献常量，并把坐标原点平移到该程的平衡点。首审没给这一条件。",
+      "T23.E2": "相轨迹和能量式未给出合体与单块运动各自的周期及首次过平衡位置的时刻。"
+    }
+  },
+  "H009": {
+    "read": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "note": "可用质心平动加绕质心转动的动能检查滚动惯性。高频角振幅写成 A²/l 量纲不对，不能借用。",
+    "yes": {
+      "T06.E2": [
+        "E1",
+        "only the translational kinetic energy of the centre of mass, neglecting the rotational kinetic energy about the centre. The correct total kinetic energy is T = ½ I_O θ̇² with I_O = (1/3) m l²",
+        "原答已有 v=rω、I=Mr²/2 和弹簧振动周期的质量依赖。计入绕质心转动能后，v²/2 的系数由 M 增至 M+I/r²，故无耗散不能推出周期不变。"
+      ]
+    },
+    "close": {
+      "T12.E8": "能提醒有自转能，但原句用的是相对速度。还需处理半球反冲、滚滑状态和脱离时的径向方程，单补转动能不能判断该相对速度。"
+    }
+  },
+  "H019": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "取原答中第二粒子电荷 −q、磁场沿 +z。首审明确给出该约定下的横向磁力分量，不沿用不同原点下的积分常数。另有以重根检验参数临界值的判据。",
+    "yes": {
+      "T09.E2": [
+        "E1",
+        "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+        "局部 x 轴沿杆，y 轴沿环向。径向载流速度非零就有非零的环向磁力分量，直接排除磁力纯轴向或沿杆的说法。"
+      ],
+      "T09.E6": [
+        "E1",
+        "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+        "取 x 沿正切向、y 沿径向向内、z 沿 B。代入电荷 −q 和 vₓ=ωr，首审给出向内的 qBωr，目标原式对该负电荷却给出向外。"
+      ],
+      "T30.E1": [
+        "E1",
+        "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+        "取原答中的负电荷 −q 及 B 沿 +z。首审给出磁力 y 分量 +qBvₓ，目标叉乘式乘以 −q 得 −qBvₓ，符号相反。"
+      ],
+      "T28.E1": [
+        "E2",
+        "After obtaining the quadratic for the separation \\(r\\) (or for \\(x\\)), set its discriminant to zero to find the threshold field.",
+        "原答已有 A(1+u²)=xu−y，其中 A=gx²/(2v²)，u=tanθ。代入原句否定的速度平方即得 A=(√(x²+y²)−y)/2，判别式 x²−4A(A+y)=0，正是能到达目标的临界值。"
+      ]
+    },
+    "close": {
+      "T17.E4": "二次式临界重根的判别式不能说明有效势的驻点是否必为极值。",
+      "T28.E4": "判别式能查临界速度。判定最优发射方向和位移是否正交，还得求临界根并另作方向判断。",
+      "T30.E6": "首审只给单个粒子在横向无其他力时的运动分量。刚杆约束下还需区分两端的内力和质心所受合力。"
+    }
+  },
+  "H020": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审只给法向均匀磁场中单匝矩形回路的有效面积与变场电动势。",
+    "yes": {},
+    "close": {
+      "T02.E1": "斜场绕环面法线转动时还须取 B 的法向分量并核对面积矢量不变，首审只处理垂直场。",
+      "T09.E1": "单匝电动势没有给出多匝串联的磁通链因子。"
+    }
+  },
+  "H028": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审把相除时各同底幂的指数逐项相减，也写出除以负次幂时的指数相加。可直接核对原式已有的幂次。",
+    "yes": {
+      "T01.E2": [
+        "E1",
+        "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "把原答 Q=ωL/R 代入 ω/(2πQ)，照首审逐项相减，ω 的净指数为 1−1=0，原句多留了 ω⁻¹。"
+      ],
+      "T17.E1": [
+        "E1",
+        "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "对原式第三项 GMm/r² 乘 mr⁴ 时逐项合并同底幂，m 的指数是 1+1=2，r 的指数为 4−2=2。原句 m 只剩一次。"
+      ],
+      "T17.E2": [
+        "E1",
+        "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "原句已写出 G 的质量量纲指数为 −1。M 和 m 各带一次质量，按首审的同底幂相消，质量指数 2−1=1，不能全部消失。"
+      ],
+      "T17.E6": [
+        "E1",
+        "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "对原答 ℓ²/(GMm) 与已定义的 α=ℓ²/(GMm²c²) 作商，逐项减指数，G 和 M 消去，剩 mc²，所写乘积却留下 GM。"
+      ],
+      "T20.E1": [
+        "E1",
+        "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "原句两项都含 R³，所除公因子也含 R³。两边的 R 指数均为 3−3=0，右侧不能剩 R。"
+      ],
+      "T30.E4": [
+        "E1",
+        "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "代入原答给定的 α 后，正弦项的 ω₀ 指数为 1−2−1=−2。学生又在括号内多除一次 ω₀，写成 −3。"
+      ]
+    },
+    "close": {
+      "T12.E5": "原式 X 是含两项的质量组合。漏掉分子 m 与同一底数在分子分母出现时的幂次相减有别。",
+      "T17.E5": "是否无量纲还需另行建立整个 α 的量纲式，首审只改代数幂次。",
+      "T30.E3": "两行之间括号未变，错误在提取公因子时无故改变括号外系数，这一步没有新的同底幂相除。"
+    }
+  },
+  "H031": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "首审针对相对论反应的四动量守恒和不变质量，未给电荷变换、速度变换或接触冲量的判据。",
+    "yes": {},
+    "close": {
+      "T14.E2": "外磁场中还要区分碰撞内冲量和外磁力在碰撞短时内的冲量。反应四动量守恒式没有说明这个适用条件。"
+    }
+  },
+  "H038": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "首审涉及液滴两极间的静水压差。目标没有曲面压强匹配问题，且首审的两极曲率差式漏了轴对称极点的另一主曲率。",
+    "yes": {},
+    "close": {}
+  },
+  "H043": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审核对薄壁圆筒受剪的环形端面及其面积元。目标没有把同类受剪端面误作圆柱侧面的错误。",
+    "yes": {},
+    "close": {}
+  },
+  "H058": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审给出离轴双缝零级亮纹所需的两段光程差。它没有给出运动介质中的传播速度、两束光的时间差或周数到弧度的换算。",
+    "yes": {},
+    "close": {}
+  },
+  "H072": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "可核对不可压缩液体在环形窄隙里的径向连续性。气体小孔逸出的两个单位错误不受这条关系约束。",
+    "yes": {},
+    "close": {}
+  },
+  "H077": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "首审讨论接地平面的镜像及远离平面的小导体球电容。目标没有对应边界，均匀电子云移过球心截面的体积分数也不能靠镜像确定。",
+    "yes": {},
+    "close": {}
+  },
+  "H080": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审给出无穷远速度为零时的引力逃逸能量式。",
+    "yes": {},
+    "close": {
+      "T24.E1": "还需以角动量把无穷远的碰撞参数联系到近心距，才能判断有效截面。",
+      "T25.E1": "逃逸速度不能校验有限周期椭圆轨道的半长轴，缺开普勒第三定律。"
+    }
+  },
+  "H083": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "可独立使用接触点的相对速度、静摩擦上界和底部摩擦力对圆心的力矩。首审把摩擦达到上限等同于转角极大，这一推断不采用。",
+    "yes": {
+      "T03.E1": [
+        "E2",
+        "kinematic constraint x = r θ (for rolling without slip) or, when slipping begins, use the condition that the relative velocity at the contact point becomes zero at θ_c.",
+        "用原答也采用的滑动终止条件 u=0 检验底点速度式。沿 +x 纯滚动的分量满足 vₓ=Rωᵧ，原式却给 uₓ=vₓ+Rωᵧ=2vₓ，未在纯滚动时消去。"
+      ],
+      "T06.E1": [
+        "E1",
+        "Apply the torque balance about the centre: net torque = T r – f r.",
+        "取与 a=rα 一致的正转向。作用于底部且沿平动正方向的摩擦力在首审力矩式中贡献 −fr。弹簧通过圆心，去掉顶部拉力矩后只剩该负项。"
+      ],
+      "T07.E3": [
+        "E1",
+        "The friction force is limited by |f| ≤ μ m g.",
+        "首审的静摩擦上限允许取等。代入原答在 a=0 已列的法向载荷 mg cosθ 和所需摩擦 mg sinθ，μₛ=tanθ 时恰好到上限，仍允许静止。"
+      ],
+      "T11.E2": [
+        "E2",
+        "kinematic constraint x = r θ (for rolling without slip) or, when slipping begins, use the condition that the relative velocity at the contact point becomes zero at θ_c.",
+        "接触面无相对滑动要求接触点相对速度为零。平移的块与板之间该量为 v−u，原句的 v<u 或仅接近 u 都不满足。"
+      ],
+      "T26.E3": [
+        "E2",
+        "kinematic constraint x = r θ (for rolling without slip) or, when slipping begins, use the condition that the relative velocity at the contact point becomes zero at θ_c.",
+        "对原答假定的两盘均不自转且切向速度不变，代入所列 −V sinθ 和 0，接触点相对切向速度在偏心碰撞下非零，不能说已经黏着。"
+      ],
+      "T29.E5": [
+        "E1",
+        "Apply the torque balance about the centre: net torque = T r – f r.",
+        "每个接触的切向摩擦对球心都有大小为 |f|r 的力矩，转动局部坐标即可套用。两处力矩需相抵，原句把每个摩擦力都当作过心力。"
+      ]
+    },
+    "close": {
+      "T12.E1": "首审只有平面上法向力为 mg 的摩擦上限。判断滚动能否持续至脱离，还须比较随位置变化的所需摩擦与 μN。",
+      "T12.E4": "平面上的标量滚动条件未直接核对题中指定的 z 轴和斜向接触半径的叉乘。",
+      "T26.E1": "接触点等速本身不能区分桌面对盘和两盘之间的冲量，首审未给出碰撞冲量和角动量的关系。",
+      "T29.E8": "单个接触的静摩擦上界不能判定倾斜两球中哪个接触先饱和，也不能证明对称构型要求饱和。"
+    }
+  },
+  "H086": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审用等压理想气体的局部温度确定端点摩尔密度。目标中没有把端点密度当全体平均密度的错误。",
+    "yes": {},
+    "close": {}
+  },
+  "H106": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审用变力积分求零自然长度弹簧段的拉伸功。",
+    "yes": {},
+    "close": {
+      "T05.E3": "这里要核对重力与摩擦各自经历的全程位移，首审只给弹簧段伸长时的功。",
+      "T15.E2": "给弹簧做功的积分没有说明摩擦功与系统机械能变化之间的符号关系。"
+    }
+  },
+  "H119": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审明确给出逆时针切向、轴向和径向的右手关系，以及旋转电荷的磁力。只取这些成立的式子，不用其后有误的张力平衡中间式。",
+    "yes": {
+      "T09.E2": [
+        "E1",
+        "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "在垂直于 z 的平面把首审的切向单位矢量转到径向，原来的径向随之转到负切向，故 eᵣ×e_z=−e_θ。原句的轴向或沿杆方向都不成立。"
+      ],
+      "T09.E6": [
+        "E1",
+        "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "与首审同为正切向速度和 +z 方向磁场，e_θ×e_z 直接给出 +eᵣ，原句多出负号。"
+      ],
+      "T12.E4": [
+        "E1",
+        "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "把局部切向取为 (sinθ,cosθ)，对应径向为 (cosθ,−sinθ)。原式 z×(−r e_θ)=r e_θ×z，应沿此正径向，恰与学生展开相反。"
+      ],
+      "T19.E2": [
+        "E1",
+        "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "按首审逆时针切向约定，轴右侧 eᵣ=+x 时切向为 +y，左侧 eᵣ=−x 时切向为 −y。在学生自设的两个逆时针场中，两侧切向不可能都向下。"
+      ],
+      "T21.E8": [
+        "E1",
+        "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "把局部径向取作底边外法线 −y，满足 e_θ×z=−y 的 +x 是逆时针切向。题中按顺时针走，底边方向应反过来。"
+      ],
+      "T30.E1": [
+        "E1",
+        "for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "令 e_θ=+y 时得 y×z=+x，令 e_θ=+x 时得 x×z=−y。故 v×z=(vᵧ,−vₓ,0)，原句两个分量恰好都反号。"
+      ],
+      "T30.E6": [
+        "E1",
+        "Use \\(\\vec F_B = dq\\,(\\vec v\\times\\vec B) = dq\\,\\omega R B\\,\\hat{r}\\).",
+        "在 V₀=0 的初瞬，原答两端分别位于 ±x，半径均为 d/2。代入 ±q 及相反径向，两磁力同向，合力为 qω₀dB x̂，故质心不能一直静止。"
+      ]
+    },
+    "close": {
+      "T02.E2": "首审写的是磁力。要判断科里奥利力还须另给出其对相对速度的叉乘形式。",
+      "T03.E1": "目标把转动速度从平动速度中减去，叉乘本身展开正确。首审没有给刚体两点的速度合成式。",
+      "T09.E3": "旋转电荷受径向力有助判断方向，仍需沿运动导体及回路核算单位电荷的功，首审没有给出这一步。",
+      "T30.E5": "首审只给纯转动环元的磁力，没有质心平动与转动速度的分解或任意时刻力矩所需的投影。"
+    }
+  },
+  "H121": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审由同一列行波两点的相位先后判传播方向。旋转光纤中的两束光方向已经指定，所需的传播时差符号不能从该关系得出。",
+    "yes": {},
+    "close": {}
+  },
+  "H123": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审只讨论双向触发二极管与晶闸管的触发阈值。这个电路条件不能决定静摩擦临界状态是否允许取等。",
+    "yes": {},
+    "close": {}
+  },
+  "H127": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审要求分别计算冰山上下表面的对流热流再相加。目标没有同类双面换热遗漏。",
+    "yes": {},
+    "close": {}
+  },
+  "H130": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审明确补入流体静压产生的浮力。目标没有在流体升力平衡中漏掉排液重力的情况。",
+    "yes": {},
+    "close": {}
+  },
+  "H135": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "首审核对刚性相连的活塞位移与气柱体积，并要求从初始平衡求未知长度。",
+    "yes": {},
+    "close": {
+      "T31.E1": "目标有独立支承隔膜，必须先判定漏气前隔膜未离座。刚性连杆带动两活塞同移不能给出这一边界条件。"
+    }
+  },
+  "H140": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审用宽导带间近似均匀的场算单回路磁通与电感。",
+    "yes": {},
+    "close": {
+      "T02.E1": "仅给出磁场正交于回路时的面积乘积，斜场绕法线转动还须核对磁场法向投影。",
+      "T09.E1": "单回路的 Φ=LI 未说明多匝绕组的总磁通链与每匝磁通的区别。",
+      "T19.E1": "两条导带之间的场值未明说如何按去程和回程判断两根导线的电流方向。"
+    }
+  },
+  "H141": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审把孤立振荡回路中的电容器电荷当作恒量，该断言不成立，也未给出热噪声的频谱积分或线宽关系。",
+    "yes": {},
+    "close": {}
+  }
+}

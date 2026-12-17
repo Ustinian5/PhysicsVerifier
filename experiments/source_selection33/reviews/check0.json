@@ -1,0 +1,242 @@
+{
+  "H002": {
+    "T11.E2": "首审讨论弹簧力阈值，未要求重新粘住时两接触面速度严格相等。",
+    "T11.E3": [
+      "E2",
+      "Because kinetic friction reduces the net restoring force by μ_k mg, the effective force that can build up is (μ_s‑μ_k) mg",
+      "刚脱粘时弹力大小为 μ₁N。动摩擦抵消其中 μ₂N，合力为 −(μ₁−μ₂)N，故从 v=u 开始减速，原句把两力写成同向。"
+    ],
+    "T11.E4": "粘滑能否发生的临界条件没有给出慢驱动时粘住和滑动各占的时间。"
+  },
+  "H003": {
+    "T22.E2": "一维电场的恢复力判据未处理直杆向外倾斜时脱离墙面这一单侧约束，还需判断扰动后的重力矩。",
+    "T29.E9": "静摩擦约束下要区分保持接触的倾斜扰动和临界滑移，光滑一维电场的力梯度不能直接判定。"
+  },
+  "H011": {
+    "T09.E3": "局部 v×B 不保证回路净电动势非零，首审未核查转动杆和其余导体沿回路的贡献。",
+    "T09.E6": "只写了 v×B，未给切向与轴向叉乘的径向符号，原句已写出同一叉乘。",
+    "T30.E1": "标量热功率和未展开的 v×B 均不能区分两种相反的分量符号。"
+  },
+  "H019": {
+    "T09.E2": [
+      "E1",
+      "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+      "源题 x 为 −q 粒子的横坐标，B 沿 +z。取 x 沿径向、y 沿切向，径向载流必有切向磁力，排除沿轴或沿杆的判断。"
+    ],
+    "T09.E6": [
+      "E1",
+      "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+      "源式对应电荷 −q，B 沿 +z。令 x 沿切向、y 沿负径向，则该负电荷所受力为 −qBωr eᵣ，改为正电荷即向外。"
+    ],
+    "T17.E4": "临界场采用二次方程重根条件，未区分一般有效势的驻点与极值点。",
+    "T28.E1": [
+      "E2",
+      "After obtaining the quadratic for the separation \\(r\\) (or for \\(x\\)), set its discriminant to zero to find the threshold field.",
+      "原答已有 A(1+u²)=Lu−h，A=gL²/(2v²)。代入被否定的速度式恰使 L²−4A(A+h)=0，重根在允许区间，正是可达的速度下限。"
+    ],
+    "T28.E4": [
+      "E2",
+      "After obtaining the quadratic for the separation \\(r\\) (or for \\(x\\)), set its discriminant to zero to find the threshold field.",
+      "原答的发射斜率 u 满足 Au²−Lu+A+h=0，A=gL²/(2v²)>0。临界重根 u=L/(2A)>0，与垂直位移所需的 −L/h 相反。"
+    ],
+    "T30.E1": [
+      "E1",
+      "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+      "源式取 B 沿 +z，vₓ 对应第二粒子 −q。其磁力 y 分量为 +qBvₓ，除以 −q 得叉乘 y 分量 −Bvₓ，原句符号相反。"
+    ],
+    "T30.E6": [
+      "E1",
+      "From the Lorentz force \\(m\\dot{v}_y = qB v_x\\)",
+      "源式为 −q 粒子的横向磁力。将源 x、y 轴转到目标 +y、−x，代入零质心初速时已有的两端速度 ±dω₀/2，两电荷磁力均沿杆同向，合力为 qBdω₀ x̂。"
+    ]
+  },
+  "H028": {
+    "T01.E2": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "原答已给 Q=ωL/R。按首审同底幂相除逐项减指数，ω 的幂为 1−1=0，不能留下 ω⁻¹。"
+    ],
+    "T12.E5": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "解出 θ̇² 时除数为 (R+r)X/2，保留原定义的 X 后，右侧显式的 m 幂次为 1−0=1，不能删去。"
+    ],
+    "T17.E1": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "乘 mr⁴ 等于除以 m⁻¹r⁻⁴。按源式逐因子计算，原项 GMm/r² 的 m 指数变成 1−(−1)=2。"
+    ],
+    "T17.E2": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "原答已给 G 的质量幂为 −1。GMm 的质量因子为质量²除以质量，与首审 μ²/μ 同形，仍余一次质量。"
+    ],
+    "T17.E5": "源式只核对给定代数幂次，未给出将角动量、G、光速换成基本量纲的依据，不能只凭符号幂次判定 α 的量纲。",
+    "T17.E6": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "按原答 α 定义把 ℓ²/(GMm) 再除以 α，差幂依次给出 G⁰M⁰m¹c²。原句第一个乘积除以 α 却只剩 GM。"
+    ],
+    "T20.E1": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "原式两项均含 R³，同除 R³ 后指数均为 3−3=0，右侧多出的 R 无来源。"
+    ],
+    "T30.E3": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "对照化简前后的 y 正弦项，原式两处 1/ω₀ 合计幂次 −1−1=−2，化简后却变成 −2−1=−3。"
+    ],
+    "T30.E4": [
+      "E1",
+      "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\):\n\\[\\frac{d\\Omega}{dt}=\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}=\\frac{96}{5}\\frac{G^{5/3}\\mu M^{2/3}}{c^{5}}\\Omega^{11/3}.\\]",
+      "只核对本行代入后的正弦项。频率幂应为 1−2−1=−2，原句又给括号内多添了一个逆频率。"
+    ]
+  },
+  "H039": {
+    "T24.E2": [
+      "E1",
+      "Consequently the final expression for ρ was left in terms of an undefined constant E₀ instead of the required Q and a.",
+      "逐一比对结果所含的量与题目指定的量。da/dt 里仍有指定集合 {a,ρ,σ,G} 外的 M，直接否定原句声称已按要求表示。"
+    ]
+  },
+  "H042": {
+    "T26.E1": "绳长约束下的向心拉力不能检验盘间切向冲量如何改变接触点速度和自转。"
+  },
+  "H045": {
+    "T04.E1": [
+      "E1",
+      "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\)",
+      "取蛙相对地面的非零水平射程 L，起落等高即 H=0。若纯水平起跳，u=0 使射程关系分母为零，有限速度无解。"
+    ],
+    "T04.E3": "固定起落点的最小初速没有给出蛙与叶的相对射程 R，也未计入叶的反冲动能，不能据此确定最小总功。",
+    "T28.E1": [
+      "E1",
+      "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\) correctly. Setting \\(\\frac{dv^{2}}{du}=0\\) gives the quadratic \\(Lu^{2}+2Hu-L=0\\). The physically admissible root is \\(u=\\dfrac{\\sqrt{H^{2}+L^{2}}-H}{L}\\).",
+      "上抛目标取 H=−h、L=x。将首审给出的正根 (√(h²+L²)+h)/L 代回其速度式即得被原句否定的结果。首审后续化简有误。"
+    ],
+    "T28.E2": [
+      "E1",
+      "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\)",
+      "令 H=−2.5、L=11。原答低能量方案给出 vₓ²≈23.89、u=−4.4+11g/vₓ²≈0.11，使 Lu+H<0，已违反到达条件，不能把矛盾只归给垂直假设。"
+    ],
+    "T28.E4": [
+      "E1",
+      "\\(v^{2}=\\dfrac{gL^{2}(1+u^{2})}{2(Lu+H)}\\) with respect to \\(u=\\tan\\theta\\) correctly. Setting \\(\\frac{dv^{2}}{du}=0\\) gives the quadratic \\(Lu^{2}+2Hu-L=0\\). The physically admissible root is \\(u=\\dfrac{\\sqrt{H^{2}+L^{2}}-H}{L}\\).",
+      "取 H=−h、L>0，首审的极值方程给出可行斜率 u=(√(h²+L²)+h)/L>0。与位移垂直要求 u=−L/h<0，立即排除。"
+    ]
+  },
+  "H060": {
+    "T33.E1": "源题每球只受另一球的吸引，逐球列向心方程不能判断目标中第三个电荷造成的斥力该加还是减。",
+    "T33.E3": "两体相互吸引预设等大内力，三体共线情形还需利用第三体静止及总内力为零，才可排除同侧构型。"
+  },
+  "H063": {
+    "T07.E1": "只给出重力沿斜轨的投影，未给出同一水平力沿坡和沿法向的相对符号。",
+    "T15.E2": "首审给的是滑动时的合加速度。原答已把摩擦功写成负值，错在将其与势能变化放在同侧，首审没有给功与机械能变化的关系。"
+  },
+  "H083": {
+    "T03.E1": "x=rθ 只约束纯滚动。目标仍在滑动，首审没有给出此时底点速度中自转项与平动项的合成符号。",
+    "T06.E1": [
+      "E1",
+      "Apply the torque balance about the centre: net torque = T r – f r.",
+      "同取向右平动、顺时针转动为正，使 a=rα。底部正向摩擦对中心的力矩为 −fr，弹簧过中心无力矩，原句写成了 +fr。"
+    ],
+    "T07.E3": [
+      "E1",
+      "The friction force is limited by |f| ≤ μ m g.",
+      "仅取静摩擦上界含等号这一点。按原答在 a=0 时的法向力 mg cosθ 代入，μₛ=tanθ 时所需的 mg sinθ 正好达到上界，仍允许静止。"
+    ],
+    "T11.E2": [
+      "E2",
+      "use the condition that the relative velocity at the contact point becomes zero",
+      "连续地转入无滑动接触，切向相对速度必须为零。平移板与块的相对速度为 v−u，仅仅接近或仍低于 u 均不足以粘住。"
+    ],
+    "T12.E1": "水平圆环的常量摩擦上限未给出半球上维持纯滚的所需摩擦。仅知上限减为零还不能排除所需摩擦同时为零。",
+    "T12.E4": [
+      "E2",
+      "kinematic constraint x = r θ (for rolling without slip)",
+      "在随半球平移的局部切向上采用源题向右为正、顺时针为正的纯滚动约束。目标自转用逆时针正向，故 (R+r)θ̇=−rω_z，原句叉乘却使两者同号。"
+    ],
+    "T26.E1": "无滑动时的速度约束没有说明如何由碰前后速度差判定盘间切向冲量，也未区分支承面与两盘接触面。",
+    "T26.E3": [
+      "E2",
+      "use the condition that the relative velocity at the contact point becomes zero",
+      "只检验碰后接触点是否无相对切向速度。按原答无自转、切向速度不变的假设，代入其已列出的 −V sinθ 与 0，偏心碰撞时差值非零。"
+    ],
+    "T29.E5": [
+      "E1",
+      "Apply the torque balance about the centre: net torque = T r – f r.",
+      "圆周接触处的切向摩擦对中心产生大小为 fr 的力矩，球的两处摩擦同样有力臂 r，须检查相互抵消。"
+    ],
+    "T29.E8": "单个圆环的摩擦上界未说明多个接触中哪个先饱和，也不能判定固定的对称位置是否达到最大高度。"
+  },
+  "H093": {
+    "T20.E1": "源题是均匀引力球内小核近似，目标是等半径电荷云的力平衡。首审没有给出该式两项同除 R³ 的检验，不能直接套小核近似。"
+  },
+  "H097": {
+    "T10.E1": [
+      "E1",
+      "The student’s result follows from the correct volume of the sphere (radius \\(L/2\\)) and therefore has the proper units of mass per volume; the official answer is dimensionally wrong.",
+      "首审明确按体积的三次长度量纲核对商。目标给 A 的单位 m²、V 的单位 m³，代入 A/(3V) 只剩 m⁻¹，不会出现 s⁻¹。"
+    ],
+    "T17.E2": [
+      "E1",
+      "Using the extra gravitational force \\(F_{\\text{dark}} = \\frac{G M M_{\\text{dark}}}{R^{2}}\\) with \\(R = L/2\\)",
+      "同一牛顿引力式给出 GMm=FR²。力乘面积仍有一次质量量纲，排除原答所写的纯 L³/T²。"
+    ]
+  },
+  "H098": {
+    "T31.E1": "活塞离开容器前后的气体动量及绝热功都没有说明带支座的隔板何时移动，不能据此确定上室体积。"
+  },
+  "H099": {
+    "T03.E1": [
+      "E1",
+      "clockwise, causing the bottom point of the wheel to tend to move left relative to the ground",
+      "只取顺时针自转对底点的方向。看 x 向右、z 向上的截面，初始 ω_y>0 为顺时针且 vₓ=0，底点应向左，原式却给 +Rω_y。源题拉力矩方向判断不采用。"
+    ],
+    "T06.E1": "源题把向右的下侧拉力矩误说为顺时针，所给平动式也没有明确正确的底部摩擦力矩符号。",
+    "T07.E3": [
+      "E2",
+      "Requiring |f| ≤ μ_s M g",
+      "只用静摩擦上限含等号。a=0 时原答已有 N=mg cosθ 和所需摩擦 mg sinθ，μₛ=tanθ 恰在可静止的边界。"
+    ],
+    "T12.E1": "源题以恒定载荷 Mg 检查静摩擦，未给出法向力趋零时半球上滚动所需的摩擦及滑动转变。",
+    "T21.E8": [
+      "E1",
+      "clockwise, causing the bottom point of the wheel to tend to move left relative to the ground",
+      "只取顺时针方向对应底端向左这一几何关系。在环的静止系内 x 向右，顺时针绕方环经过底边的速度应为 −u，排除 +u。"
+    ]
+  },
+  "H107": {
+    "T09.E2": "闭合线框绕横轴受阻尼的力矩式未给出径向电流在轴向场中的局部受力方向。",
+    "T09.E3": "整框转动改变磁通的电阻耗散模型与滑动接触的径向杆不同，未给出杆上的动生电动势判据。",
+    "T30.E7": [
+      "E2",
+      "Write the rotational equation I θ̈ = M",
+      "平面转动的角速度恒定意味着 θ̈=0，代入该式要求合力矩为零，与原句承认非零力矩仍接受恒角速度矛盾。"
+    ]
+  },
+  "H136": {
+    "T07.E1": [
+      "E1",
+      "Write the radial force balance as m R θ̇² = N – m g cosθ – m R ω² sin²θ",
+      "源题右侧切线向右上倾，水平向右的 mRω²sinθ 在朝内法向投影为负。按原答沿坡向下取水平力反向，法向分量即 +ma sinθ，与支持力同向。"
+    ],
+    "T12.E6": [
+      "E1",
+      "Write the radial force balance as m R θ̇² = N – m g cosθ – m R ω² sin²θ",
+      "源题水平离心加速度 Rω²sinθ 在径向上另乘 sinθ。半球同样从竖直量角，换成向外为正，水平加速度的径向分量即 a_hem sinθ。"
+    ],
+    "T12.E7": "源式的内侧支持力和离心力与目标外侧支持力和球心平动加速度的符号约定不同，不能直接判定目标把已有式子置 N=0 后的移项符号。",
+    "T29.E3": [
+      "E1",
+      "Write the radial force balance as m R θ̇² = N – m g cosθ – m R ω² sin²θ",
+      "在竖直线右侧的圆弧内壁，源式中 N 沿向心正向，而向右的水平力投影为负。碗壁推力水平分量因而向左，与原答向外相反。"
+    ],
+    "T29.E4": [
+      "E2",
+      "Write the tangential force balance as m R θ̈ = m R ω² sinθ cosθ – m g sinθ – f k N.",
+      "同为从竖直向下量角的右侧圆弧。切向式中重力投影为 −mg sinθ，水平离心力投影系数为 cosθ，故切向摩擦的水平、竖直分量应依次乘 cosθ、sinθ。"
+    ]
+  }
+}

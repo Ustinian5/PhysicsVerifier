@@ -6,7 +6,7 @@
 
 | 问题 | 结果与依据 |
 |---|---|
-| 能否按相近题建精简经验库 | [历史选题和跨题复用](../docs/项目进展.md#按相近题建小库) · [分批计数](experience_reuse.json) · [只读复算](../scripts/summarize_experience_reuse.py) |
+| 能否按相近题建精简经验库 | [三种选题与三档覆盖](source_selection33/README.md) · [逐对首审依据](source_selection33/evidence.json) · [选题前的既有证据](../docs/项目进展.md#选题前的既有证据) · [历史分批计数](experience_reuse.json) |
 | 完整题源能否改善固定 33 卷的错因标注 | [新版终审标注](bench33_v2_annotations.json) · [新旧匿名对照](bench33_v2_results.json) · [还原与校验](../scripts/README.md#固定-33-卷新版步骤标注) |
 | 完整参考三库是否提高 120B 首检 | [99 题步骤](aligned_step_checker_result.json) · [467 份终答](aligned_final_checker_result.json) · [人工选材、BM25F、双读者](aligned_checker_derivatives.json) |
 | 旧 99 题与固定 33 题为何分数不同 | [裁判与分母](../docs/效果测评.md#纯组首检的裁判复核) · [同卷分歧与复核记录](direct_judge_comparison.json) · [原件复算](../scripts/replay_direct_judges.py) |

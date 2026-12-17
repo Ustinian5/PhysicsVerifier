@@ -1,0 +1,365 @@
+{
+  "H001": {
+    "read": [
+      "E1"
+    ],
+    "note": "核查负电荷的带符号记法和电荷量绝对值是否混用。",
+    "yes": {
+      "T33.E2": [
+        "E1",
+        "Keep a single sign convention for the particle charge. If the charge is taken as q (negative), the force is F = q E = (negative)·(‑ρ d/ε₀) = ‑q ρ d/ε₀. If the charge is written as –q with q > 0, then F = –q E = –q·(‑ρ d/ε₀) = +q ρ d/ε₀, but the final expression must be presented consistently with the chosen notation.",
+        "原答已选 qᵢ=−Qᵢ、Qᵢ>0。把同一负号保留到 μᵢ=−Qᵢ/mᵢ，给定的比值大于一只说明 |μ₁| 较大，带符号的 μ₁ 应小于 μ₂。"
+      ]
+    },
+    "close": {
+      "T21.E6": "首审要求静电力按带符号电荷书写，未说明求力矩的模时如何处理电荷符号。"
+    }
+  },
+  "H009": {
+    "read": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "note": "刚体转动时，绕质心的转动动能会改变惯性系数。高频振幅的订正量纲有误。",
+    "yes": {
+      "T06.E2": [
+        "E1",
+        "Kinetic energy of the rotating rod was taken as T = ½ m(l/2)² θ̇², i.e. only the translational kinetic energy of the centre of mass, neglecting the rotational kinetic energy about the centre.",
+        "原答已给无滑动 v=rω、I=Mr²/2。把绕质心的转动动能加回，速度平方项的等效质量由 M 增至 M+I/r²，故在同一弹簧下不能从静摩擦无耗散推出周期不变。"
+      ]
+    },
+    "close": {
+      "T12.E8": "补转动动能仍缺可动半球的反冲及分离时的径向条件，不能据此检验所写相对速度。",
+      "T06.E1": "动能分解未给出摩擦转矩相对平动正向的符号。"
+    }
+  },
+  "H018": {
+    "read": [
+      "E1"
+    ],
+    "note": "只处理六边形切口的底边、面积和剩余质心，目标没有相同的切除几何。",
+    "yes": {},
+    "close": {}
+  },
+  "H020": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审按浸入深度和横边求单匝有效面积。",
+    "yes": {},
+    "close": {
+      "T02.E1": "只给定垂直场下固定面积的变场感应，未说明斜场下绕法线转动的磁通投影。",
+      "T09.E1": "单匝面积计算没有检查整段绕组的匝数。"
+    }
+  },
+  "H029": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审要求中间量保留位数后再乘。目标的乘数已列全，数值偏差来自乘法本身，保留位数的要求不能单独区分。",
+    "yes": {},
+    "close": {
+      "T13.E2": "乘数 5.0625 已保留，第四位错误发生在求积时。",
+      "T28.E3": "给定 1185.8 和 2.5693 的乘积写错，不能由乘前舍入解释。"
+    }
+  },
+  "H047": {
+    "read": [
+      "E1"
+    ],
+    "note": "动滑轮两段绳长变化给出弹簧伸长与位移的二倍关系。",
+    "yes": {},
+    "close": {
+      "T06.E1": "滚筒的弹簧接在中心，绳长约束不能判别接触摩擦的转矩符号。"
+    }
+  },
+  "H049": {
+    "read": [
+      "E1"
+    ],
+    "note": "首审区分球撞地后竖直反弹的角度范围与极限角。",
+    "yes": {},
+    "close": {
+      "T26.E1": "撞地角度阈值未给两圆盘接触点含自转的速度与切向冲量关系。"
+    }
+  },
+  "H058": {
+    "read": [
+      "E1"
+    ],
+    "note": "只检查偏轴光源的双缝总光程差，不能判断旋转介质中的光速变换、传播时差或相位换算。",
+    "yes": {},
+    "close": {}
+  },
+  "H067": {
+    "read": [
+      "E1"
+    ],
+    "note": "带电平板的场强及拉开极板的功不能确定压电片下电极对应的坐标。",
+    "yes": {},
+    "close": {}
+  },
+  "H074": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "只取两点相距恒定的坐标约束及其时间导数，可检查杆端运动和球心高度。",
+    "yes": {
+      "T22.E3": [
+        "E1",
+        "Use the constraint x²+(y‑Y)²=a² and its time derivative to relate the components of the m‑balls’ velocity.",
+        "两端分别贴地和贴墙，代入水平间隔 d、竖直间隔 h 和定长 ℓ 得 d²+h²=ℓ²。两间隔为正时 d 减小可以由 h 增大补偿，墙未挡住尚未抵墙的杆脚。"
+      ],
+      "T29.E2": [
+        "E1",
+        "Use the constraint x²+(y‑Y)²=a² and its time derivative to relate the components of the m‑balls’ velocity.",
+        "以碗底为高度零点，碗心 Y=10，右球心 x=3、y=h，与碗心定距 a=7。原句给的 h=2√10 不满足 3²+(h−10)²=7²，漏掉了碗心高度。"
+      ]
+    },
+    "close": {
+      "T26.E2": "距离约束允许正负两根，还要判断碰撞前圆盘从哪一侧接近。"
+    }
+  },
+  "H077": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "镜像球与接地平面的电容近似没有给出位移球冠的电荷积分或电荷守恒检查。",
+    "yes": {},
+    "close": {}
+  },
+  "H080": {
+    "read": [
+      "E1"
+    ],
+    "note": "引力做功的表达式直接确定 GMm 的量纲。",
+    "yes": {
+      "T17.E2": [
+        "E1",
+        "State that ½ m v₀² = GMm/R (or equivalently, use the work‑energy theorem: work done by gravity from R to ∞ equals –GMm/R, so the required initial kinetic energy equals +GMm/R).",
+        "同一个牛顿引力项 GMm/R 有动能量纲，故 GMm 的量纲为质量乘长度三次方除以时间平方。原句将其写成了 GM 的量纲。"
+      ]
+    },
+    "close": {
+      "T24.E1": "逃逸能量不能单独确定瞄准距离与最近距离的关系，还缺角动量约束。"
+    }
+  },
+  "H086": {
+    "read": [
+      "E1"
+    ],
+    "note": "等压下局部摩尔密度与温度的关系，不能决定双气室的几何容积是否改变。",
+    "yes": {},
+    "close": {}
+  },
+  "H089": {
+    "read": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "note": "所述折射率梯度与掠地光线曲率未涉及运动介质的光速合成，曲率符号本身也有问题。",
+    "yes": {},
+    "close": {}
+  },
+  "H090": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "用同一高度零点核算重力势能，检查压缩和反弹两段的实际高度。",
+    "yes": {
+      "T05.E3": [
+        "E1",
+        "Choose a single reference level for gravitational potential (e.g., the top support) and include the centre‑of‑mass gravitational energy \\(U_g = -Mg\\,y_{CM}\\).",
+        "取弹簧原顶板为零点，向下为正。完全弹起时，块从 X 到 −h，重力势能增加 mg(X+h)。原句的摩擦项计入 X，重力项却漏了这段上升。"
+      ],
+      "T05.E4": [
+        "E1",
+        "Choose a single reference level for gravitational potential (e.g., the top support) and include the centre‑of‑mass gravitational energy \\(U_g = -Mg\\,y_{CM}\\).",
+        "原答以释放点为零并取向上为正。初次接触时 x=0 而质心已降低 d，统一零点后压缩时为 −(d+x)。写 −x 等于在接触时更换了零点。"
+      ]
+    },
+    "close": {
+      "T05.E2": "首审提醒末态弹簧可能仍有弹性能，未给出摩擦下上行到顶板前停下的条件。",
+      "T15.E2": "列出机械能各项并提到耗散，未给出摩擦功与机械能变化的符号关系。"
+    }
+  },
+  "H096": {
+    "read": [
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "note": "载流导线的力须按有向电流元与当地磁场作叉乘。",
+    "yes": {
+      "T09.E2": [
+        "E4",
+        "Integrate dF = I dℓ × B(ℓ)",
+        "代入杆上向外的径向电流元和轴向场，dF 沿 −θ 方向，垂直于杆且有绕轴力矩。原句的轴向或沿杆方向均不满足该叉乘。"
+      ]
+    },
+    "close": {
+      "T19.E2": "给出的长直导体外场仅有大小，没有核查轴线两侧的环向指向。"
+    }
+  },
+  "H106": {
+    "read": [
+      "E1"
+    ],
+    "note": "给出零长弹簧一小段变力做功的积分，未涉及滑动摩擦功与势能增量的相对符号。",
+    "yes": {},
+    "close": {}
+  },
+  "H111": {
+    "read": [
+      "E1"
+    ],
+    "note": "螺旋线半径与整圈轴向进距用于命中轴上目标。",
+    "yes": {},
+    "close": {
+      "T14.E1": "回旋半径本身正确，首审未给两球再碰撞时的球心间距和轨道圆心位置。"
+    }
+  },
+  "H114": {
+    "read": [
+      "E1"
+    ],
+    "note": "只讨论音爆延迟公式的极限，首审对零延迟与飞行速度的解释自相矛盾。",
+    "yes": {},
+    "close": {}
+  },
+  "H119": {
+    "read": [
+      "E1"
+    ],
+    "note": "取逆时针切向、向上轴向及径向的右手关系，并按电荷符号核对旋转电荷的磁力。",
+    "yes": {
+      "T09.E2": [
+        "E1",
+        "In fact, for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "把横截面内的基矢旋转四分之一圈，令原切向对应杆的向外径向，原径向即对应负切向。径向电流叉乘轴向场得到切向力，排除轴向或沿杆的判断。"
+      ],
+      "T09.E6": [
+        "E1",
+        "In fact, for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "原句明确用 +θ 方向的速度与 +z 方向的磁场，叉乘应为 +r，原式在 qωrB 前多了负号。"
+      ],
+      "T12.E4": [
+        "E1",
+        "In fact, for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "原句给定轴向自旋与指向接触点的负径向矢量。按同一右手基循环置换，ẑ×(−r̂)=−θ̂。代入 r̂=(sinθ,cosθ) 得 (cosθ,−sinθ)，原式两项反号。"
+      ],
+      "T19.E2": [
+        "E1",
+        "In fact, for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "只检验原句自称的逆时针环向。取 z 轴出纸面，右侧径向为 +x，故切向应为 +y。左侧径向反向，切向也反向。两处都向下不成立。"
+      ],
+      "T21.E8": [
+        "E1",
+        "In fact, for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "在底边中点，向外为 −y。沿 +x 与 +z 叉乘恰得 −y，按首审的方向约定这是逆时针行进。若为原答所称的顺时针，底边应沿 −x。"
+      ],
+      "T30.E1": [
+        "E1",
+        "In fact, for a positively charged ring rotating counter‑clockwise with \\(\\vec B\\) upward, \\(\\hat{\\theta}\\times\\hat{z}=+\\hat{r}\\)",
+        "分别令正切向沿 +y、+x，对应的径向为 +x、−y，所以 v×ẑ=(v_y,−v_x,0)，原式取了反向。"
+      ],
+      "T30.E6": [
+        "E1",
+        "Use \\(\\vec F_B = dq\\,(\\vec v\\times\\vec B) = dq\\,\\omega R B\\,\\hat{r}\\).",
+        "初始质心静止时两端均为半径 d/2 的纯转动。代入 (+q,+x̂) 和 (−q,−x̂)，两端磁力均为 qω₀Bd x̂/2，合力非零，不能保持质心静止。"
+      ]
+    },
+    "close": {
+      "T09.E3": "局部径向磁力不等同于闭合回路的动生电动势，还要沿各运动和静止段核算。",
+      "T02.E2": "首审给出磁力叉乘，缺少科里奥利力对相对速度的具体依赖。"
+    }
+  },
+  "H123": {
+    "read": [
+      "E1"
+    ],
+    "note": "仅涉及双向晶闸管门极触发的电流阈值，不能据此判断静摩擦是否包含等号。",
+    "yes": {},
+    "close": {}
+  },
+  "H127": {
+    "read": [
+      "E1"
+    ],
+    "note": "双面换热应分别按空气和水的换热系数求和，目标中没有把两面合成一种介质的错误。",
+    "yes": {},
+    "close": {}
+  },
+  "H133": {
+    "read": [
+      "E1",
+      "E2"
+    ],
+    "note": "只采用接触法向、径向单位矢量和重力投影。首审后续径向方程的向心项符号有误。",
+    "yes": {
+      "T05.E1": [
+        "E2",
+        "Project the weight onto the radial direction: (−mg ĥy)·ĥr = −mg sinθ.",
+        "取检验方向竖直向上，重力投影为 −mg。原句向上重启时只把弹簧力和静摩擦上限相比，漏掉同样向下的整项 mg。"
+      ],
+      "T12.E6": [
+        "E1",
+        "For a sphere contacting a surface at point P, the normal force must be collinear with OP, i.e. **N ĥr** where ĥr = (cosθ ĥx + sinθ ĥy).",
+        "来源角从水平量起，目标角从竖直量起，两角互余。代换后半径单位向量的水平分量为 sinθ，故水平加速度的径向投影应乘 sinθ。"
+      ],
+      "T22.E1": [
+        "E2",
+        "Project the weight onto the radial direction: (−mg ĥy)·ĥr = −mg sinθ.",
+        "向上取 y 时重力恒为 −mg ŷ，水平分量在任意杆角均为零，无法随倾角变小来解释力矩变化。"
+      ],
+      "T29.E3": [
+        "E1",
+        "For a sphere contacting a surface at point P, the normal force must be collinear with OP, i.e. **N ĥr** where ĥr = (cosθ ĥx + sinθ ĥy).",
+        "右球的接触法向由接触点指向球心。碗面接触点在右下，法向向左上，另一球接触点在左，法向向右。两项水平符号均与原句相反。"
+      ]
+    },
+    "close": {
+      "T29.E4": "法向分量虽已给出，首审未说明摩擦力沿切向，不能直接移作摩擦力分解。",
+      "T12.E2": "首审只明示球心与接触点的连线方向，未比较接触臂与球心距的长度。"
+    }
+  },
+  "H142": {
+    "read": [
+      "E1",
+      "E2",
+      "E3"
+    ],
+    "note": "采用斥力背离另一物体的方向和负数作除数时的不等号反转。首审另列的斥力分量公式与方向叙述不符，未采用。",
+    "yes": {
+      "T07.E2": [
+        "E3",
+        "Apply the correct sign change when dividing by a negative logarithm.",
+        "原答有 aD≤B。若 D<0，它与首审取对数后的负系数同号，除得 a≥B/D。负值是下界，足以排除原句所谓负的最大值。"
+      ],
+      "T29.E3": [
+        "E2",
+        "The repulsive force on B points away from C",
+        "两球对称相接，左球对右球的接触推力应背离左球，即水平向右。原句把这一项写成向内的 −Nₘ。"
+      ],
+      "T33.E1": [
+        "E2",
+        "The repulsive force on B points away from C",
+        "按原句采用的异侧排列，A₃ 在 A₁ 和 A₂ 之间。A₂ 对 A₁ 的斥力背离 A₂，也背离 A₃，故不能与向心引力同号相加。"
+      ],
+      "T33.E2": [
+        "E3",
+        "Apply the correct sign change when dividing by a negative logarithm.",
+        "原答选 μ₂<0。若按原句 μ₁>μ₂，两侧除以负的 μ₂ 就要反向，得到 μ₁/μ₂<1，与它已求得的 (l₁/l₂)³>1 冲突。"
+      ]
+    },
+    "close": {
+      "T33.E3": "一对斥力方向相反不能单独证明两外粒子分居两侧，还需全系统内力抵消及中心粒子静止条件。"
+    }
+  }
+}

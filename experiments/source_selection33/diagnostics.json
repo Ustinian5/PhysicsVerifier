@@ -1,0 +1,371 @@
+{
+  "all_sources": {
+    "missed": 45,
+    "papers": 23,
+    "roots": 53
+  },
+  "coverage_sha256": "ef72c3b6fad491f42e707219b72ca54da241c87c6aaf153436349fa9258dbb9a",
+  "exploratory": true,
+  "leave_one_source_out": {
+    "12": {
+      "joint": {
+        "H024": {
+          "missed": 10,
+          "papers": 9,
+          "roots": 13
+        },
+        "H074": {
+          "missed": 12,
+          "papers": 10,
+          "roots": 16
+        },
+        "H083": {
+          "missed": 10,
+          "papers": 7,
+          "roots": 12
+        },
+        "H107": {
+          "missed": 14,
+          "papers": 10,
+          "roots": 17
+        },
+        "H136": {
+          "missed": 10,
+          "papers": 10,
+          "roots": 14
+        }
+      },
+      "near": {
+        "H002": {
+          "missed": 14,
+          "papers": 10,
+          "roots": 17
+        },
+        "H004": {
+          "missed": 13,
+          "papers": 9,
+          "roots": 16
+        },
+        "H024": {
+          "missed": 11,
+          "papers": 9,
+          "roots": 13
+        },
+        "H028": {
+          "missed": 9,
+          "papers": 8,
+          "roots": 11
+        },
+        "H037": {
+          "missed": 13,
+          "papers": 9,
+          "roots": 16
+        },
+        "H107": {
+          "missed": 15,
+          "papers": 11,
+          "roots": 17
+        }
+      }
+    },
+    "24": {
+      "joint": {
+        "H024": {
+          "missed": 10,
+          "papers": 9,
+          "roots": 13
+        },
+        "H074": {
+          "missed": 12,
+          "papers": 10,
+          "roots": 16
+        },
+        "H083": {
+          "missed": 10,
+          "papers": 7,
+          "roots": 12
+        },
+        "H107": {
+          "missed": 14,
+          "papers": 10,
+          "roots": 17
+        },
+        "H136": {
+          "missed": 10,
+          "papers": 10,
+          "roots": 14
+        }
+      },
+      "near": {
+        "H002": {
+          "missed": 22,
+          "papers": 13,
+          "roots": 25
+        },
+        "H004": {
+          "missed": 21,
+          "papers": 13,
+          "roots": 24
+        },
+        "H024": {
+          "missed": 19,
+          "papers": 12,
+          "roots": 21
+        },
+        "H028": {
+          "missed": 17,
+          "papers": 11,
+          "roots": 19
+        },
+        "H037": {
+          "missed": 21,
+          "papers": 12,
+          "roots": 24
+        },
+        "H107": {
+          "missed": 23,
+          "papers": 14,
+          "roots": 25
+        },
+        "H142": {
+          "missed": 19,
+          "papers": 12,
+          "roots": 22
+        },
+        "H145": {
+          "missed": 19,
+          "papers": 13,
+          "roots": 22
+        }
+      }
+    },
+    "6": {
+      "joint": {
+        "H024": {
+          "missed": 4,
+          "papers": 6,
+          "roots": 6
+        },
+        "H083": {
+          "missed": 4,
+          "papers": 2,
+          "roots": 5
+        }
+      },
+      "near": {
+        "H002": {
+          "missed": 8,
+          "papers": 6,
+          "roots": 9
+        },
+        "H028": {
+          "missed": 3,
+          "papers": 3,
+          "roots": 3
+        },
+        "H037": {
+          "missed": 7,
+          "papers": 5,
+          "roots": 8
+        }
+      }
+    }
+  },
+  "supporting_sources": 30,
+  "unanimous": {
+    "random": {
+      "12": {
+        "missed": {
+          "maximum": 5,
+          "mean": 2.0,
+          "minimum": 0
+        },
+        "papers": {
+          "maximum": 5,
+          "mean": 1.6,
+          "minimum": 0
+        },
+        "roots": {
+          "maximum": 5,
+          "mean": 2.0,
+          "minimum": 0
+        }
+      },
+      "24": {
+        "missed": {
+          "maximum": 10,
+          "mean": 5.8,
+          "minimum": 3
+        },
+        "papers": {
+          "maximum": 8,
+          "mean": 4.8,
+          "minimum": 3
+        },
+        "roots": {
+          "maximum": 10,
+          "mean": 6.0,
+          "minimum": 3
+        }
+      },
+      "6": {
+        "missed": {
+          "maximum": 3,
+          "mean": 1.2,
+          "minimum": 0
+        },
+        "papers": {
+          "maximum": 2,
+          "mean": 0.8,
+          "minimum": 0
+        },
+        "roots": {
+          "maximum": 3,
+          "mean": 1.2,
+          "minimum": 0
+        }
+      }
+    },
+    "runs": {
+      "20261217": {
+        "12": {
+          "missed": 0,
+          "papers": 0,
+          "roots": 0
+        },
+        "24": {
+          "missed": 3,
+          "papers": 3,
+          "roots": 3
+        },
+        "6": {
+          "missed": 0,
+          "papers": 0,
+          "roots": 0
+        }
+      },
+      "20261218": {
+        "12": {
+          "missed": 3,
+          "papers": 2,
+          "roots": 3
+        },
+        "24": {
+          "missed": 8,
+          "papers": 6,
+          "roots": 8
+        },
+        "6": {
+          "missed": 3,
+          "papers": 2,
+          "roots": 3
+        }
+      },
+      "20261219": {
+        "12": {
+          "missed": 5,
+          "papers": 5,
+          "roots": 5
+        },
+        "24": {
+          "missed": 10,
+          "papers": 8,
+          "roots": 10
+        },
+        "6": {
+          "missed": 1,
+          "papers": 1,
+          "roots": 1
+        }
+      },
+      "20261220": {
+        "12": {
+          "missed": 0,
+          "papers": 0,
+          "roots": 0
+        },
+        "24": {
+          "missed": 3,
+          "papers": 4,
+          "roots": 4
+        },
+        "6": {
+          "missed": 0,
+          "papers": 0,
+          "roots": 0
+        }
+      },
+      "20261221": {
+        "12": {
+          "missed": 2,
+          "papers": 1,
+          "roots": 2
+        },
+        "24": {
+          "missed": 5,
+          "papers": 3,
+          "roots": 5
+        },
+        "6": {
+          "missed": 2,
+          "papers": 1,
+          "roots": 2
+        }
+      },
+      "joint": {
+        "12": {
+          "missed": 10,
+          "papers": 9,
+          "roots": 12
+        },
+        "24": {
+          "missed": 10,
+          "papers": 9,
+          "roots": 12
+        },
+        "6": {
+          "missed": 7,
+          "papers": 6,
+          "roots": 8
+        }
+      },
+      "near": {
+        "12": {
+          "missed": 11,
+          "papers": 8,
+          "roots": 13
+        },
+        "24": {
+          "missed": 15,
+          "papers": 11,
+          "roots": 17
+        },
+        "6": {
+          "missed": 7,
+          "papers": 6,
+          "roots": 8
+        }
+      }
+    }
+  },
+  "union": {
+    "12": {
+      "missed": 25,
+      "papers": 17,
+      "roots": 30,
+      "sources": 21
+    },
+    "24": {
+      "missed": 32,
+      "papers": 19,
+      "roots": 37,
+      "sources": 33
+    },
+    "6": {
+      "missed": 17,
+      "papers": 14,
+      "roots": 21,
+      "sources": 11
+    }
+  }
+}

@@ -1,0 +1,2026 @@
+{
+  "all_roots": 127,
+  "confirmations": 79,
+  "evidence": "64e986a6fac41285e21c9b78c5c02e515c2acbc35e7934f0d6ca15f9771804da",
+  "first_reviews": "27dcf140302dd60a61b38cd41ba95b96bd254ff1dc1f0a60c9c0f23471c755e0",
+  "lock": "942fc0d04314e6f2ecff8e2dce371539549c706bb007097ec7404920fa0aa9fa",
+  "methods": {
+    "random": {
+      "12": {
+        "audits": {
+          "maximum": 9,
+          "mean": 5.8,
+          "minimum": 3
+        },
+        "missed": {
+          "maximum": 6,
+          "mean": 2.8,
+          "minimum": 0
+        },
+        "papers": {
+          "maximum": 6,
+          "mean": 2.6,
+          "minimum": 0
+        },
+        "roots": {
+          "maximum": 7,
+          "mean": 3.2,
+          "minimum": 0
+        },
+        "useful_sources": {
+          "maximum": 3,
+          "mean": 1.6,
+          "minimum": 0
+        }
+      },
+      "24": {
+        "audits": {
+          "maximum": 18,
+          "mean": 12.0,
+          "minimum": 8
+        },
+        "missed": {
+          "maximum": 12,
+          "mean": 8.0,
+          "minimum": 4
+        },
+        "papers": {
+          "maximum": 9,
+          "mean": 7.0,
+          "minimum": 5
+        },
+        "roots": {
+          "maximum": 14,
+          "mean": 9.2,
+          "minimum": 5
+        },
+        "useful_sources": {
+          "maximum": 6,
+          "mean": 4.2,
+          "minimum": 2
+        }
+      },
+      "6": {
+        "audits": {
+          "maximum": 5,
+          "mean": 3.0,
+          "minimum": 1
+        },
+        "missed": {
+          "maximum": 4,
+          "mean": 1.4,
+          "minimum": 0
+        },
+        "papers": {
+          "maximum": 3,
+          "mean": 1.0,
+          "minimum": 0
+        },
+        "roots": {
+          "maximum": 4,
+          "mean": 1.4,
+          "minimum": 0
+        },
+        "useful_sources": {
+          "maximum": 1,
+          "mean": 0.6,
+          "minimum": 0
+        }
+      }
+    },
+    "runs": {
+      "20261217": {
+        "12": {
+          "added_misses": [],
+          "audits": 3,
+          "lost_if_removed": {},
+          "missed": 0,
+          "papers": 0,
+          "papers_reached": [],
+          "roots": 0,
+          "roots_added": [],
+          "roots_reached": [],
+          "useful_sources": 0
+        },
+        "24": {
+          "added_misses": [
+            "T05.E1",
+            "T07.E4",
+            "T12.E6",
+            "T22.E1",
+            "T29.E3"
+          ],
+          "audits": 8,
+          "lost_if_removed": {
+            "H095": 1,
+            "H133": 2
+          },
+          "missed": 5,
+          "papers": 5,
+          "papers_reached": [
+            "T05",
+            "T07",
+            "T12",
+            "T22",
+            "T29"
+          ],
+          "roots": 5,
+          "roots_added": [
+            "T05.E1",
+            "T07.E4",
+            "T12.E6",
+            "T22.E1",
+            "T29.E3"
+          ],
+          "roots_reached": [
+            "T05.E1",
+            "T07.E4",
+            "T12.E6",
+            "T22.E1",
+            "T29.E3"
+          ],
+          "useful_sources": 2
+        },
+        "6": {
+          "added_misses": [],
+          "audits": 2,
+          "lost_if_removed": {},
+          "missed": 0,
+          "papers": 0,
+          "papers_reached": [],
+          "roots": 0,
+          "roots_added": [],
+          "roots_reached": [],
+          "useful_sources": 0
+        }
+      },
+      "20261218": {
+        "12": {
+          "added_misses": [],
+          "audits": 9,
+          "lost_if_removed": {
+            "H019": 4,
+            "H039": 1
+          },
+          "missed": 4,
+          "papers": 4,
+          "papers_reached": [
+            "T09",
+            "T24",
+            "T28",
+            "T30"
+          ],
+          "roots": 5,
+          "roots_added": [
+            "T24.E2"
+          ],
+          "roots_reached": [
+            "T09.E2",
+            "T09.E6",
+            "T24.E2",
+            "T28.E1",
+            "T30.E1"
+          ],
+          "useful_sources": 2
+        },
+        "24": {
+          "added_misses": [
+            "T12.E4",
+            "T17.E2",
+            "T19.E2",
+            "T21.E8",
+            "T29.E2",
+            "T30.E6"
+          ],
+          "audits": 16,
+          "lost_if_removed": {
+            "H019": 1,
+            "H039": 1,
+            "H080": 1,
+            "H117": 1,
+            "H119": 4
+          },
+          "missed": 10,
+          "papers": 9,
+          "papers_reached": [
+            "T09",
+            "T12",
+            "T17",
+            "T19",
+            "T21",
+            "T24",
+            "T28",
+            "T29",
+            "T30"
+          ],
+          "roots": 11,
+          "roots_added": [
+            "T12.E4",
+            "T17.E2",
+            "T19.E2",
+            "T21.E8",
+            "T29.E2",
+            "T30.E6"
+          ],
+          "roots_reached": [
+            "T09.E2",
+            "T09.E6",
+            "T12.E4",
+            "T17.E2",
+            "T19.E2",
+            "T21.E8",
+            "T24.E2",
+            "T28.E1",
+            "T29.E2",
+            "T30.E1",
+            "T30.E6"
+          ],
+          "useful_sources": 5
+        },
+        "6": {
+          "added_misses": [
+            "T09.E2",
+            "T09.E6",
+            "T28.E1",
+            "T30.E1"
+          ],
+          "audits": 5,
+          "lost_if_removed": {
+            "H019": 4
+          },
+          "missed": 4,
+          "papers": 3,
+          "papers_reached": [
+            "T09",
+            "T28",
+            "T30"
+          ],
+          "roots": 4,
+          "roots_added": [
+            "T09.E2",
+            "T09.E6",
+            "T28.E1",
+            "T30.E1"
+          ],
+          "roots_reached": [
+            "T09.E2",
+            "T09.E6",
+            "T28.E1",
+            "T30.E1"
+          ],
+          "useful_sources": 1
+        }
+      },
+      "20261219": {
+        "12": {
+          "added_misses": [
+            "T11.E1",
+            "T21.E6",
+            "T23.E4",
+            "T30.E2",
+            "T33.E2"
+          ],
+          "audits": 9,
+          "lost_if_removed": {
+            "H001": 2,
+            "H007": 4,
+            "H096": 1
+          },
+          "missed": 6,
+          "papers": 6,
+          "papers_reached": [
+            "T09",
+            "T11",
+            "T21",
+            "T23",
+            "T30",
+            "T33"
+          ],
+          "roots": 7,
+          "roots_added": [
+            "T11.E1",
+            "T21.E6",
+            "T23.E4",
+            "T23.E5",
+            "T30.E2",
+            "T33.E2"
+          ],
+          "roots_reached": [
+            "T09.E2",
+            "T11.E1",
+            "T21.E6",
+            "T23.E4",
+            "T23.E5",
+            "T30.E2",
+            "T33.E2"
+          ],
+          "useful_sources": 3
+        },
+        "24": {
+          "added_misses": [
+            "T04.E1",
+            "T09.E4",
+            "T12.E6",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4"
+          ],
+          "audits": 18,
+          "lost_if_removed": {
+            "H001": 2,
+            "H007": 4,
+            "H024": 5,
+            "H054": 1,
+            "H096": 1,
+            "H114": 1
+          },
+          "missed": 12,
+          "papers": 9,
+          "papers_reached": [
+            "T04",
+            "T09",
+            "T11",
+            "T12",
+            "T21",
+            "T23",
+            "T28",
+            "T30",
+            "T33"
+          ],
+          "roots": 14,
+          "roots_added": [
+            "T04.E1",
+            "T04.E4",
+            "T09.E4",
+            "T12.E6",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4"
+          ],
+          "roots_reached": [
+            "T04.E1",
+            "T04.E4",
+            "T09.E2",
+            "T09.E4",
+            "T11.E1",
+            "T12.E6",
+            "T21.E6",
+            "T23.E4",
+            "T23.E5",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T30.E2",
+            "T33.E2"
+          ],
+          "useful_sources": 6
+        },
+        "6": {
+          "added_misses": [
+            "T09.E2"
+          ],
+          "audits": 5,
+          "lost_if_removed": {
+            "H096": 1
+          },
+          "missed": 1,
+          "papers": 1,
+          "papers_reached": [
+            "T09"
+          ],
+          "roots": 1,
+          "roots_added": [
+            "T09.E2"
+          ],
+          "roots_reached": [
+            "T09.E2"
+          ],
+          "useful_sources": 1
+        }
+      },
+      "20261220": {
+        "12": {
+          "added_misses": [
+            "T07.E3"
+          ],
+          "audits": 4,
+          "lost_if_removed": {
+            "H099": 1
+          },
+          "missed": 1,
+          "papers": 1,
+          "papers_reached": [
+            "T07"
+          ],
+          "roots": 1,
+          "roots_added": [
+            "T07.E3"
+          ],
+          "roots_reached": [
+            "T07.E3"
+          ],
+          "useful_sources": 1
+        },
+        "24": {
+          "added_misses": [
+            "T11.E2",
+            "T26.E3",
+            "T29.E5"
+          ],
+          "audits": 9,
+          "lost_if_removed": {
+            "H011": 1,
+            "H083": 5,
+            "H099": 0
+          },
+          "missed": 4,
+          "papers": 7,
+          "papers_reached": [
+            "T03",
+            "T06",
+            "T07",
+            "T09",
+            "T11",
+            "T26",
+            "T29"
+          ],
+          "roots": 7,
+          "roots_added": [
+            "T03.E1",
+            "T06.E1",
+            "T09.E3",
+            "T11.E2",
+            "T26.E3",
+            "T29.E5"
+          ],
+          "roots_reached": [
+            "T03.E1",
+            "T06.E1",
+            "T07.E3",
+            "T09.E3",
+            "T11.E2",
+            "T26.E3",
+            "T29.E5"
+          ],
+          "useful_sources": 3
+        },
+        "6": {
+          "added_misses": [],
+          "audits": 1,
+          "lost_if_removed": {},
+          "missed": 0,
+          "papers": 0,
+          "papers_reached": [],
+          "roots": 0,
+          "roots_added": [],
+          "roots_reached": [],
+          "useful_sources": 0
+        }
+      },
+      "20261221": {
+        "12": {
+          "added_misses": [
+            "T17.E2"
+          ],
+          "audits": 4,
+          "lost_if_removed": {
+            "H090": 2,
+            "H097": 1
+          },
+          "missed": 3,
+          "papers": 2,
+          "papers_reached": [
+            "T05",
+            "T17"
+          ],
+          "roots": 3,
+          "roots_added": [
+            "T17.E2"
+          ],
+          "roots_reached": [
+            "T05.E3",
+            "T05.E4",
+            "T17.E2"
+          ],
+          "useful_sources": 2
+        },
+        "24": {
+          "added_misses": [
+            "T04.E1",
+            "T06.E2",
+            "T28.E1",
+            "T28.E2",
+            "T28.E3",
+            "T28.E4"
+          ],
+          "audits": 9,
+          "lost_if_removed": {
+            "H009": 1,
+            "H029": 1,
+            "H045": 4,
+            "H090": 2,
+            "H097": 1
+          },
+          "missed": 9,
+          "papers": 5,
+          "papers_reached": [
+            "T04",
+            "T05",
+            "T06",
+            "T17",
+            "T28"
+          ],
+          "roots": 9,
+          "roots_added": [
+            "T04.E1",
+            "T06.E2",
+            "T28.E1",
+            "T28.E2",
+            "T28.E3",
+            "T28.E4"
+          ],
+          "roots_reached": [
+            "T04.E1",
+            "T05.E3",
+            "T05.E4",
+            "T06.E2",
+            "T17.E2",
+            "T28.E1",
+            "T28.E2",
+            "T28.E3",
+            "T28.E4"
+          ],
+          "useful_sources": 5
+        },
+        "6": {
+          "added_misses": [
+            "T05.E3",
+            "T05.E4"
+          ],
+          "audits": 2,
+          "lost_if_removed": {
+            "H090": 2
+          },
+          "missed": 2,
+          "papers": 1,
+          "papers_reached": [
+            "T05"
+          ],
+          "roots": 2,
+          "roots_added": [
+            "T05.E3",
+            "T05.E4"
+          ],
+          "roots_reached": [
+            "T05.E3",
+            "T05.E4"
+          ],
+          "useful_sources": 1
+        }
+      },
+      "joint": {
+        "12": {
+          "added_misses": [
+            "T07.E1",
+            "T12.E6",
+            "T22.E3",
+            "T29.E2",
+            "T29.E3",
+            "T29.E4"
+          ],
+          "audits": 7,
+          "lost_if_removed": {
+            "H024": 5,
+            "H074": 2,
+            "H083": 6,
+            "H107": 1,
+            "H136": 4
+          },
+          "missed": 14,
+          "papers": 11,
+          "papers_reached": [
+            "T03",
+            "T04",
+            "T06",
+            "T07",
+            "T11",
+            "T12",
+            "T22",
+            "T26",
+            "T28",
+            "T29",
+            "T30"
+          ],
+          "roots": 18,
+          "roots_added": [
+            "T07.E1",
+            "T12.E6",
+            "T22.E3",
+            "T29.E2",
+            "T29.E3",
+            "T29.E4",
+            "T30.E7"
+          ],
+          "roots_reached": [
+            "T03.E1",
+            "T04.E1",
+            "T04.E4",
+            "T06.E1",
+            "T07.E1",
+            "T07.E3",
+            "T11.E2",
+            "T12.E6",
+            "T22.E3",
+            "T26.E3",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T29.E2",
+            "T29.E3",
+            "T29.E4",
+            "T29.E5",
+            "T30.E7"
+          ],
+          "useful_sources": 5
+        },
+        "24": {
+          "added_misses": [],
+          "audits": 10,
+          "lost_if_removed": {
+            "H024": 5,
+            "H074": 2,
+            "H083": 6,
+            "H107": 1,
+            "H136": 4
+          },
+          "missed": 14,
+          "papers": 11,
+          "papers_reached": [
+            "T03",
+            "T04",
+            "T06",
+            "T07",
+            "T11",
+            "T12",
+            "T22",
+            "T26",
+            "T28",
+            "T29",
+            "T30"
+          ],
+          "roots": 18,
+          "roots_added": [],
+          "roots_reached": [
+            "T03.E1",
+            "T04.E1",
+            "T04.E4",
+            "T06.E1",
+            "T07.E1",
+            "T07.E3",
+            "T11.E2",
+            "T12.E6",
+            "T22.E3",
+            "T26.E3",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T29.E2",
+            "T29.E3",
+            "T29.E4",
+            "T29.E5",
+            "T30.E7"
+          ],
+          "useful_sources": 5
+        },
+        "6": {
+          "added_misses": [
+            "T04.E1",
+            "T07.E3",
+            "T11.E2",
+            "T26.E3",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T29.E5"
+          ],
+          "audits": 3,
+          "lost_if_removed": {
+            "H024": 5,
+            "H083": 6
+          },
+          "missed": 8,
+          "papers": 8,
+          "papers_reached": [
+            "T03",
+            "T04",
+            "T06",
+            "T07",
+            "T11",
+            "T26",
+            "T28",
+            "T29"
+          ],
+          "roots": 11,
+          "roots_added": [
+            "T03.E1",
+            "T04.E1",
+            "T04.E4",
+            "T06.E1",
+            "T07.E3",
+            "T11.E2",
+            "T26.E3",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T29.E5"
+          ],
+          "roots_reached": [
+            "T03.E1",
+            "T04.E1",
+            "T04.E4",
+            "T06.E1",
+            "T07.E3",
+            "T11.E2",
+            "T26.E3",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T29.E5"
+          ],
+          "useful_sources": 2
+        }
+      },
+      "near": {
+        "12": {
+          "added_misses": [
+            "T04.E1",
+            "T07.E4",
+            "T16.E1",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4"
+          ],
+          "audits": 7,
+          "lost_if_removed": {
+            "H002": 1,
+            "H004": 2,
+            "H024": 5,
+            "H028": 7,
+            "H037": 2,
+            "H107": 1
+          },
+          "missed": 15,
+          "papers": 11,
+          "papers_reached": [
+            "T01",
+            "T04",
+            "T05",
+            "T07",
+            "T11",
+            "T15",
+            "T16",
+            "T17",
+            "T20",
+            "T28",
+            "T30"
+          ],
+          "roots": 18,
+          "roots_added": [
+            "T04.E1",
+            "T04.E4",
+            "T07.E4",
+            "T16.E1",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T30.E7"
+          ],
+          "roots_reached": [
+            "T01.E2",
+            "T04.E1",
+            "T04.E4",
+            "T05.E3",
+            "T07.E4",
+            "T11.E3",
+            "T15.E2",
+            "T16.E1",
+            "T17.E1",
+            "T17.E2",
+            "T17.E6",
+            "T20.E1",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T30.E3",
+            "T30.E4",
+            "T30.E7"
+          ],
+          "useful_sources": 6
+        },
+        "24": {
+          "added_misses": [
+            "T07.E2",
+            "T09.E2",
+            "T09.E6",
+            "T29.E3",
+            "T30.E1",
+            "T30.E6",
+            "T33.E1",
+            "T33.E2"
+          ],
+          "audits": 12,
+          "lost_if_removed": {
+            "H002": 1,
+            "H004": 2,
+            "H024": 5,
+            "H028": 7,
+            "H037": 2,
+            "H107": 1,
+            "H142": 4,
+            "H145": 4
+          },
+          "missed": 23,
+          "papers": 14,
+          "papers_reached": [
+            "T01",
+            "T04",
+            "T05",
+            "T07",
+            "T09",
+            "T11",
+            "T15",
+            "T16",
+            "T17",
+            "T20",
+            "T28",
+            "T29",
+            "T30",
+            "T33"
+          ],
+          "roots": 26,
+          "roots_added": [
+            "T07.E2",
+            "T09.E2",
+            "T09.E6",
+            "T29.E3",
+            "T30.E1",
+            "T30.E6",
+            "T33.E1",
+            "T33.E2"
+          ],
+          "roots_reached": [
+            "T01.E2",
+            "T04.E1",
+            "T04.E4",
+            "T05.E3",
+            "T07.E2",
+            "T07.E4",
+            "T09.E2",
+            "T09.E6",
+            "T11.E3",
+            "T15.E2",
+            "T16.E1",
+            "T17.E1",
+            "T17.E2",
+            "T17.E6",
+            "T20.E1",
+            "T28.E1",
+            "T28.E2",
+            "T28.E4",
+            "T29.E3",
+            "T30.E1",
+            "T30.E3",
+            "T30.E4",
+            "T30.E6",
+            "T30.E7",
+            "T33.E1",
+            "T33.E2"
+          ],
+          "useful_sources": 8
+        },
+        "6": {
+          "added_misses": [
+            "T05.E3",
+            "T11.E3",
+            "T15.E2",
+            "T17.E1",
+            "T17.E2",
+            "T17.E6",
+            "T20.E1",
+            "T30.E3",
+            "T30.E4"
+          ],
+          "audits": 3,
+          "lost_if_removed": {
+            "H002": 1,
+            "H028": 7,
+            "H037": 2
+          },
+          "missed": 9,
+          "papers": 7,
+          "papers_reached": [
+            "T01",
+            "T05",
+            "T11",
+            "T15",
+            "T17",
+            "T20",
+            "T30"
+          ],
+          "roots": 10,
+          "roots_added": [
+            "T01.E2",
+            "T05.E3",
+            "T11.E3",
+            "T15.E2",
+            "T17.E1",
+            "T17.E2",
+            "T17.E6",
+            "T20.E1",
+            "T30.E3",
+            "T30.E4"
+          ],
+          "roots_reached": [
+            "T01.E2",
+            "T05.E3",
+            "T11.E3",
+            "T15.E2",
+            "T17.E1",
+            "T17.E2",
+            "T17.E6",
+            "T20.E1",
+            "T30.E3",
+            "T30.E4"
+          ],
+          "useful_sources": 3
+        }
+      }
+    }
+  },
+  "paired": {
+    "12": {
+      "shared_families": 3,
+      "shared_papers": [
+        "T04",
+        "T07",
+        "T11",
+        "T28",
+        "T30"
+      ],
+      "shared_roots": [
+        "T04.E1",
+        "T04.E4",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T30.E7"
+      ],
+      "shared_sources": 3,
+      "strong_stem_matches": {
+        "joint": 25,
+        "near": 14
+      },
+      "unique": {
+        "joint": [
+          "T03.E1",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T12.E6",
+          "T22.E3",
+          "T26.E3",
+          "T29.E2",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5"
+        ],
+        "near": [
+          "T01.E2",
+          "T05.E3",
+          "T07.E4",
+          "T11.E3",
+          "T15.E2",
+          "T16.E1",
+          "T17.E1",
+          "T17.E2",
+          "T17.E6",
+          "T20.E1",
+          "T30.E3",
+          "T30.E4"
+        ]
+      },
+      "unique_missed": {
+        "joint": [
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T12.E6",
+          "T22.E3",
+          "T26.E3",
+          "T29.E2",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5"
+        ],
+        "near": [
+          "T05.E3",
+          "T07.E4",
+          "T11.E3",
+          "T15.E2",
+          "T16.E1",
+          "T17.E1",
+          "T17.E2",
+          "T17.E6",
+          "T20.E1",
+          "T30.E3",
+          "T30.E4"
+        ]
+      }
+    },
+    "24": {
+      "shared_families": 15,
+      "shared_papers": [
+        "T04",
+        "T07",
+        "T11",
+        "T28",
+        "T29",
+        "T30"
+      ],
+      "shared_roots": [
+        "T04.E1",
+        "T04.E4",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T29.E3",
+        "T30.E7"
+      ],
+      "shared_sources": 15,
+      "strong_stem_matches": {
+        "joint": 34,
+        "near": 26
+      },
+      "unique": {
+        "joint": [
+          "T03.E1",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T12.E6",
+          "T22.E3",
+          "T26.E3",
+          "T29.E2",
+          "T29.E4",
+          "T29.E5"
+        ],
+        "near": [
+          "T01.E2",
+          "T05.E3",
+          "T07.E2",
+          "T07.E4",
+          "T09.E2",
+          "T09.E6",
+          "T11.E3",
+          "T15.E2",
+          "T16.E1",
+          "T17.E1",
+          "T17.E2",
+          "T17.E6",
+          "T20.E1",
+          "T30.E1",
+          "T30.E3",
+          "T30.E4",
+          "T30.E6",
+          "T33.E1",
+          "T33.E2"
+        ]
+      },
+      "unique_missed": {
+        "joint": [
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T12.E6",
+          "T22.E3",
+          "T26.E3",
+          "T29.E2",
+          "T29.E4",
+          "T29.E5"
+        ],
+        "near": [
+          "T05.E3",
+          "T07.E2",
+          "T07.E4",
+          "T09.E2",
+          "T09.E6",
+          "T11.E3",
+          "T15.E2",
+          "T16.E1",
+          "T17.E1",
+          "T17.E2",
+          "T17.E6",
+          "T20.E1",
+          "T30.E1",
+          "T30.E3",
+          "T30.E4",
+          "T30.E6",
+          "T33.E1",
+          "T33.E2"
+        ]
+      }
+    },
+    "6": {
+      "shared_families": 1,
+      "shared_papers": [
+        "T11"
+      ],
+      "shared_roots": [],
+      "shared_sources": 1,
+      "strong_stem_matches": {
+        "joint": 21,
+        "near": 8
+      },
+      "unique": {
+        "joint": [
+          "T03.E1",
+          "T04.E1",
+          "T04.E4",
+          "T06.E1",
+          "T07.E3",
+          "T11.E2",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E5"
+        ],
+        "near": [
+          "T01.E2",
+          "T05.E3",
+          "T11.E3",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E6",
+          "T20.E1",
+          "T30.E3",
+          "T30.E4"
+        ]
+      },
+      "unique_missed": {
+        "joint": [
+          "T04.E1",
+          "T07.E3",
+          "T11.E2",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E5"
+        ],
+        "near": [
+          "T05.E3",
+          "T11.E3",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E6",
+          "T20.E1",
+          "T30.E3",
+          "T30.E4"
+        ]
+      }
+    }
+  },
+  "panel": "a5b4e72a5fe9beef838e39a3c2890d86d1884b60c7e2eaf8d2614b78f760f852",
+  "pure_misses": [
+    "T01.E1",
+    "T01.E3",
+    "T01.E4",
+    "T02.E1",
+    "T02.E2",
+    "T03.E2",
+    "T04.E1",
+    "T04.E3",
+    "T05.E1",
+    "T05.E2",
+    "T05.E3",
+    "T05.E4",
+    "T06.E2",
+    "T07.E1",
+    "T07.E2",
+    "T07.E3",
+    "T07.E4",
+    "T08.E1",
+    "T08.E3",
+    "T08.E4",
+    "T09.E1",
+    "T09.E2",
+    "T09.E4",
+    "T09.E5",
+    "T09.E6",
+    "T10.E1",
+    "T10.E2",
+    "T11.E1",
+    "T11.E2",
+    "T11.E3",
+    "T11.E4",
+    "T12.E2",
+    "T12.E3",
+    "T12.E4",
+    "T12.E5",
+    "T12.E6",
+    "T12.E7",
+    "T13.E1",
+    "T13.E2",
+    "T13.E3",
+    "T14.E2",
+    "T15.E1",
+    "T15.E2",
+    "T15.E3",
+    "T16.E1",
+    "T17.E1",
+    "T17.E2",
+    "T17.E3",
+    "T17.E4",
+    "T17.E5",
+    "T17.E6",
+    "T18.E1",
+    "T18.E2",
+    "T19.E1",
+    "T19.E2",
+    "T19.E3",
+    "T20.E1",
+    "T21.E1",
+    "T21.E2",
+    "T21.E3",
+    "T21.E5",
+    "T21.E6",
+    "T21.E7",
+    "T21.E8",
+    "T22.E1",
+    "T22.E2",
+    "T22.E3",
+    "T22.E4",
+    "T23.E1",
+    "T23.E3",
+    "T23.E4",
+    "T23.E6",
+    "T23.E7",
+    "T24.E1",
+    "T25.E1",
+    "T26.E2",
+    "T26.E3",
+    "T27.E1",
+    "T27.E2",
+    "T27.E3",
+    "T27.E4",
+    "T28.E1",
+    "T28.E2",
+    "T28.E3",
+    "T28.E4",
+    "T28.E5",
+    "T29.E1",
+    "T29.E10",
+    "T29.E2",
+    "T29.E3",
+    "T29.E4",
+    "T29.E5",
+    "T29.E6",
+    "T29.E7",
+    "T29.E8",
+    "T29.E9",
+    "T30.E1",
+    "T30.E2",
+    "T30.E3",
+    "T30.E4",
+    "T30.E5",
+    "T30.E6",
+    "T31.E2",
+    "T32.E1",
+    "T33.E1",
+    "T33.E2",
+    "T33.E3"
+  ],
+  "readers": "502e328631f166fb213854b5048e4e2be92d256a771d5dcccd7561123082bb22",
+  "reviewed_pairs": 9271,
+  "rules": "dd54277b47aa487ac1a8dc02ea0d373d7fa11e7569b0c34f4c39cedc626050be",
+  "sensitivity": {
+    "a": {
+      "random": {
+        "12": {
+          "missed": {
+            "maximum": 6,
+            "mean": 2.8,
+            "minimum": 0
+          },
+          "papers": {
+            "maximum": 6,
+            "mean": 2.4,
+            "minimum": 0
+          },
+          "roots": {
+            "maximum": 7,
+            "mean": 3.0,
+            "minimum": 0
+          }
+        },
+        "24": {
+          "missed": {
+            "maximum": 12,
+            "mean": 7.4,
+            "minimum": 3
+          },
+          "papers": {
+            "maximum": 9,
+            "mean": 6.4,
+            "minimum": 3
+          },
+          "roots": {
+            "maximum": 13,
+            "mean": 8.2,
+            "minimum": 3
+          }
+        },
+        "6": {
+          "missed": {
+            "maximum": 4,
+            "mean": 1.6,
+            "minimum": 0
+          },
+          "papers": {
+            "maximum": 3,
+            "mean": 1.2,
+            "minimum": 0
+          },
+          "roots": {
+            "maximum": 4,
+            "mean": 1.6,
+            "minimum": 0
+          }
+        }
+      },
+      "runs": {
+        "20261217": {
+          "12": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          },
+          "24": {
+            "missed": 3,
+            "papers": 3,
+            "roots": 3
+          },
+          "6": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          }
+        },
+        "20261218": {
+          "12": {
+            "missed": 4,
+            "papers": 3,
+            "roots": 4
+          },
+          "24": {
+            "missed": 9,
+            "papers": 7,
+            "roots": 9
+          },
+          "6": {
+            "missed": 4,
+            "papers": 3,
+            "roots": 4
+          }
+        },
+        "20261219": {
+          "12": {
+            "missed": 6,
+            "papers": 6,
+            "roots": 7
+          },
+          "24": {
+            "missed": 12,
+            "papers": 9,
+            "roots": 13
+          },
+          "6": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          }
+        },
+        "20261220": {
+          "12": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          },
+          "24": {
+            "missed": 4,
+            "papers": 7,
+            "roots": 7
+          },
+          "6": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          }
+        },
+        "20261221": {
+          "12": {
+            "missed": 4,
+            "papers": 3,
+            "roots": 4
+          },
+          "24": {
+            "missed": 9,
+            "papers": 6,
+            "roots": 9
+          },
+          "6": {
+            "missed": 3,
+            "papers": 2,
+            "roots": 3
+          }
+        },
+        "joint": {
+          "12": {
+            "missed": 12,
+            "papers": 11,
+            "roots": 15
+          },
+          "24": {
+            "missed": 12,
+            "papers": 11,
+            "roots": 15
+          },
+          "6": {
+            "missed": 8,
+            "papers": 8,
+            "roots": 10
+          }
+        },
+        "near": {
+          "12": {
+            "missed": 14,
+            "papers": 11,
+            "roots": 16
+          },
+          "24": {
+            "missed": 20,
+            "papers": 14,
+            "roots": 22
+          },
+          "6": {
+            "missed": 8,
+            "papers": 7,
+            "roots": 9
+          }
+        }
+      }
+    },
+    "b": {
+      "random": {
+        "12": {
+          "missed": {
+            "maximum": 5,
+            "mean": 2.4,
+            "minimum": 1
+          },
+          "papers": {
+            "maximum": 5,
+            "mean": 2.2,
+            "minimum": 1
+          },
+          "roots": {
+            "maximum": 5,
+            "mean": 2.6,
+            "minimum": 1
+          }
+        },
+        "24": {
+          "missed": {
+            "maximum": 10,
+            "mean": 6.8,
+            "minimum": 3
+          },
+          "papers": {
+            "maximum": 8,
+            "mean": 6.2,
+            "minimum": 3
+          },
+          "roots": {
+            "maximum": 11,
+            "mean": 7.8,
+            "minimum": 6
+          }
+        },
+        "6": {
+          "missed": {
+            "maximum": 3,
+            "mean": 1.4,
+            "minimum": 0
+          },
+          "papers": {
+            "maximum": 2,
+            "mean": 1.0,
+            "minimum": 0
+          },
+          "roots": {
+            "maximum": 3,
+            "mean": 1.4,
+            "minimum": 0
+          }
+        }
+      },
+      "runs": {
+        "20261217": {
+          "12": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          },
+          "24": {
+            "missed": 6,
+            "papers": 6,
+            "roots": 6
+          },
+          "6": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          }
+        },
+        "20261218": {
+          "12": {
+            "missed": 3,
+            "papers": 3,
+            "roots": 4
+          },
+          "24": {
+            "missed": 9,
+            "papers": 8,
+            "roots": 10
+          },
+          "6": {
+            "missed": 3,
+            "papers": 2,
+            "roots": 3
+          }
+        },
+        "20261219": {
+          "12": {
+            "missed": 5,
+            "papers": 5,
+            "roots": 5
+          },
+          "24": {
+            "missed": 10,
+            "papers": 8,
+            "roots": 11
+          },
+          "6": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          }
+        },
+        "20261220": {
+          "12": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          },
+          "24": {
+            "missed": 3,
+            "papers": 6,
+            "roots": 6
+          },
+          "6": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          }
+        },
+        "20261221": {
+          "12": {
+            "missed": 2,
+            "papers": 1,
+            "roots": 2
+          },
+          "24": {
+            "missed": 6,
+            "papers": 3,
+            "roots": 6
+          },
+          "6": {
+            "missed": 2,
+            "papers": 1,
+            "roots": 2
+          }
+        },
+        "joint": {
+          "12": {
+            "missed": 12,
+            "papers": 10,
+            "roots": 16
+          },
+          "24": {
+            "missed": 12,
+            "papers": 10,
+            "roots": 16
+          },
+          "6": {
+            "missed": 7,
+            "papers": 7,
+            "roots": 10
+          }
+        },
+        "near": {
+          "12": {
+            "missed": 13,
+            "papers": 9,
+            "roots": 16
+          },
+          "24": {
+            "missed": 21,
+            "papers": 12,
+            "roots": 24
+          },
+          "6": {
+            "missed": 8,
+            "papers": 6,
+            "roots": 9
+          }
+        }
+      }
+    },
+    "intersection": {
+      "random": {
+        "12": {
+          "missed": {
+            "maximum": 5,
+            "mean": 2.0,
+            "minimum": 0
+          },
+          "papers": {
+            "maximum": 5,
+            "mean": 1.6,
+            "minimum": 0
+          },
+          "roots": {
+            "maximum": 5,
+            "mean": 2.0,
+            "minimum": 0
+          }
+        },
+        "24": {
+          "missed": {
+            "maximum": 10,
+            "mean": 5.8,
+            "minimum": 3
+          },
+          "papers": {
+            "maximum": 8,
+            "mean": 5.2,
+            "minimum": 3
+          },
+          "roots": {
+            "maximum": 10,
+            "mean": 6.4,
+            "minimum": 3
+          }
+        },
+        "6": {
+          "missed": {
+            "maximum": 3,
+            "mean": 1.2,
+            "minimum": 0
+          },
+          "papers": {
+            "maximum": 2,
+            "mean": 0.8,
+            "minimum": 0
+          },
+          "roots": {
+            "maximum": 3,
+            "mean": 1.2,
+            "minimum": 0
+          }
+        }
+      },
+      "runs": {
+        "20261217": {
+          "12": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          },
+          "24": {
+            "missed": 3,
+            "papers": 3,
+            "roots": 3
+          },
+          "6": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          }
+        },
+        "20261218": {
+          "12": {
+            "missed": 3,
+            "papers": 2,
+            "roots": 3
+          },
+          "24": {
+            "missed": 8,
+            "papers": 6,
+            "roots": 8
+          },
+          "6": {
+            "missed": 3,
+            "papers": 2,
+            "roots": 3
+          }
+        },
+        "20261219": {
+          "12": {
+            "missed": 5,
+            "papers": 5,
+            "roots": 5
+          },
+          "24": {
+            "missed": 10,
+            "papers": 8,
+            "roots": 10
+          },
+          "6": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          }
+        },
+        "20261220": {
+          "12": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          },
+          "24": {
+            "missed": 3,
+            "papers": 6,
+            "roots": 6
+          },
+          "6": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          }
+        },
+        "20261221": {
+          "12": {
+            "missed": 2,
+            "papers": 1,
+            "roots": 2
+          },
+          "24": {
+            "missed": 5,
+            "papers": 3,
+            "roots": 5
+          },
+          "6": {
+            "missed": 2,
+            "papers": 1,
+            "roots": 2
+          }
+        },
+        "joint": {
+          "12": {
+            "missed": 10,
+            "papers": 10,
+            "roots": 13
+          },
+          "24": {
+            "missed": 10,
+            "papers": 10,
+            "roots": 13
+          },
+          "6": {
+            "missed": 7,
+            "papers": 7,
+            "roots": 9
+          }
+        },
+        "near": {
+          "12": {
+            "missed": 12,
+            "papers": 9,
+            "roots": 14
+          },
+          "24": {
+            "missed": 18,
+            "papers": 12,
+            "roots": 20
+          },
+          "6": {
+            "missed": 7,
+            "papers": 6,
+            "roots": 8
+          }
+        }
+      }
+    },
+    "union": {
+      "random": {
+        "12": {
+          "missed": {
+            "maximum": 6,
+            "mean": 3.2,
+            "minimum": 1
+          },
+          "papers": {
+            "maximum": 6,
+            "mean": 3.0,
+            "minimum": 1
+          },
+          "roots": {
+            "maximum": 7,
+            "mean": 3.6,
+            "minimum": 1
+          }
+        },
+        "24": {
+          "missed": {
+            "maximum": 12,
+            "mean": 8.4,
+            "minimum": 4
+          },
+          "papers": {
+            "maximum": 9,
+            "mean": 7.4,
+            "minimum": 6
+          },
+          "roots": {
+            "maximum": 14,
+            "mean": 9.6,
+            "minimum": 6
+          }
+        },
+        "6": {
+          "missed": {
+            "maximum": 4,
+            "mean": 1.8,
+            "minimum": 0
+          },
+          "papers": {
+            "maximum": 3,
+            "mean": 1.4,
+            "minimum": 0
+          },
+          "roots": {
+            "maximum": 4,
+            "mean": 1.8,
+            "minimum": 0
+          }
+        }
+      },
+      "runs": {
+        "20261217": {
+          "12": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          },
+          "24": {
+            "missed": 6,
+            "papers": 6,
+            "roots": 6
+          },
+          "6": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          }
+        },
+        "20261218": {
+          "12": {
+            "missed": 4,
+            "papers": 4,
+            "roots": 5
+          },
+          "24": {
+            "missed": 10,
+            "papers": 9,
+            "roots": 11
+          },
+          "6": {
+            "missed": 4,
+            "papers": 3,
+            "roots": 4
+          }
+        },
+        "20261219": {
+          "12": {
+            "missed": 6,
+            "papers": 6,
+            "roots": 7
+          },
+          "24": {
+            "missed": 12,
+            "papers": 9,
+            "roots": 14
+          },
+          "6": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          }
+        },
+        "20261220": {
+          "12": {
+            "missed": 1,
+            "papers": 1,
+            "roots": 1
+          },
+          "24": {
+            "missed": 4,
+            "papers": 7,
+            "roots": 7
+          },
+          "6": {
+            "missed": 0,
+            "papers": 0,
+            "roots": 0
+          }
+        },
+        "20261221": {
+          "12": {
+            "missed": 4,
+            "papers": 3,
+            "roots": 4
+          },
+          "24": {
+            "missed": 10,
+            "papers": 6,
+            "roots": 10
+          },
+          "6": {
+            "missed": 3,
+            "papers": 2,
+            "roots": 3
+          }
+        },
+        "joint": {
+          "12": {
+            "missed": 14,
+            "papers": 11,
+            "roots": 18
+          },
+          "24": {
+            "missed": 14,
+            "papers": 11,
+            "roots": 18
+          },
+          "6": {
+            "missed": 8,
+            "papers": 8,
+            "roots": 11
+          }
+        },
+        "near": {
+          "12": {
+            "missed": 15,
+            "papers": 11,
+            "roots": 18
+          },
+          "24": {
+            "missed": 23,
+            "papers": 14,
+            "roots": 26
+          },
+          "6": {
+            "missed": 9,
+            "papers": 7,
+            "roots": 10
+          }
+        }
+      }
+    }
+  },
+  "source_errors": 115,
+  "sources": 145,
+  "status": {
+    "error_found": 73,
+    "invalid": 1,
+    "no_error_found": 71
+  },
+  "third_review": 166,
+  "tie_break": "a993577d87d046f380973f307f41954c33662e659bf96cc69456d0952c03b0fe"
+}
