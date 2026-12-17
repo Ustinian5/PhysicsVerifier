@@ -11,7 +11,7 @@
 | 旧 99 题与固定 33 题为何分数不同 | [裁判与分母](../docs/效果测评.md#纯组首检的裁判复核) · [同卷分歧与复核记录](direct_judge_comparison.json) · [原件复算](../scripts/replay_direct_judges.py) |
 | 本地裁判与 Codex 逐条判分能否对齐 | [127 项终版与细标](local_judge33/annotations.json) · [双盲判分对照](local_judge33/summary.json) · [逐项核对](local_judge33/exploration.json) · [组合判分](local_judge33/fallback.json) · [历史 109 项](../docs/效果测评.md#33-卷裁判一致性) |
 | Codex 单独看一条批评能否复现按卷判分 | [完整投递](local_judge33/isolated_complete.json) · [最初首答](local_judge33/isolated.json) · [离线复算](local_judge33/README.md#逐条隔离盲裁) · [投递核查](../scripts/isolated33_delivery.py) · [复算包生成](../scripts/package_isolated33.py) |
-| 已试判法里哪些值得保留，怎样复核首判 | [历史判法与标注取舍](local_judge33/review_plan.md#已有方法的取舍) · [完整细标与双向复核方案，尚未执行](local_judge33/review_plan.md#复核时如何利用已有标注) |
+| 已试判法里哪些值得保留，怎样复核首判 | [历史判法与标注取舍](local_judge33/review_plan.md#已有方法的取舍) · [完整细标与双向复核方案，执行中](local_judge33/review_plan.md#复核时如何利用已有标注) |
 | 对照三种纠正方向能否改善判分 | [短命题](claims33/rubric.json) · [八组主对照](claims33/summary.json) · [同题新诊断](claims33/stress.json) · [三票一致](claims33/consensus.json) · [逐个归因](claims33/attribution.json) · [本地判分和复算](claims33/README.md) |
 | 标明学生主张、判错原因和修正能否改善本地判分，会否影响检查器 | [两种对照](../docs/效果测评.md#调整检查器的诊断表达) · [配对统计](form33/summary.json) · [按卷隔离校准](form33/calibration.json) · [本地独立判分与复算](form33/README.md) |
 | 固定候选后，裁判看到完整题目和原答能否减少误判 | [288 对候选的对照与复算](context33/README.md) · [诊断一致率、八组 F1 及增益](context33/summary.json) |
