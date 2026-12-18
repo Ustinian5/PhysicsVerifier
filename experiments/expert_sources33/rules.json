@@ -1,0 +1,697 @@
+{
+  "entries": {
+    "R001": {
+      "errors": [
+        "E1",
+        "E2"
+      ],
+      "original": "S23.0",
+      "source": "S23",
+      "text": "Include both load contact forces in carrier dynamics\nA carrier brakes at the road friction limit on level ground while a load slides forward on its horizontal surface, with no vertical acceleration or other applied forces.\nFor carrier mass M and load mass m, verify N_road = (M+m)g and M a_carrier = -mu_road N_road + mu_slide m g with forward positive. Flag omission of transmitted weight, missing or reversed friction reaction, or an equivalent imbalance. A combined-system equation may cancel internal forces if it retains the two distinct accelerations."
+    },
+    "R002": {
+      "errors": [
+        "E4"
+      ],
+      "original": "S17.1",
+      "source": "S17",
+      "text": "Resolve acceleration on a fixed sphere\nA particle moves at constant speed v on a sphere of radius R under a radial reaction and a known applied force F.\nWith n the outward radial unit vector, verify a·n = −v²/R and the tangent-plane acceleration equals (F − (F·n)n)/m. Check the squared magnitude against v⁴/R² + |F − (F·n)n|²/m². Flag treating constant speed as proof of purely radial acceleration or substituting |F|/m without accounting for the reaction when these projections disagree."
+    },
+    "R003": {
+      "errors": [
+        "E6"
+      ],
+      "original": "S31.1",
+      "source": "S31",
+      "text": "Use the total area-averaged normal field for loop linkage\nA single-turn loop carries outgoing and return currents and its inductance is computed from flux through the gap.\nCompute Phi = integral of (B_out + B_return) dot dA. A point value times area is valid only if it represents the average normal field. Flag use of one conductor's endpoint field throughout a nonuniform gap or omission of the return field. For wide facing sheets carrying opposite currents in a narrow gap, B_gap approximately mu I/b and L approximately mu Dd/b, so a spacing-independent result fails the small-gap limit for external inductance."
+    },
+    "R004": {
+      "errors": [
+        "E3",
+        "E5"
+      ],
+      "original": "S04.1",
+      "source": "S04",
+      "text": "Tension with an accelerating attachment\nA light inextensible string segment of length L joins two moving points A and B and is assumed taut during smooth motion.\nWith n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L and zero longitudinal relative speed. Substitute both points' force balances, including all forces on the attachment. Flag a missing nonzero radial acceleration of the attachment or a force expression inconsistent with this relation. A negative required tension invalidates the taut assumption. Initial tautness alone does not establish continued contact with the length limit."
+    },
+    "R005": {
+      "errors": [
+        "E7"
+      ],
+      "original": "S15.1",
+      "source": "S15",
+      "text": "Weight opposing arc fields by branch current and length\nTwo passive arcs of one circular wire with uniform resistance per length connect the same terminals, and the field at the center is sought.\nUse current magnitudes from the higher to the lower potential. Equal voltage drops imply I1 l1 = I2 l2. The arcs circulate oppositely, so their signed central field is proportional to I1 l1 - I2 l2 and vanishes. Flag an unsupported equal-current assumption for unequal arcs or an inference from total current alone without checking the signed contributions."
+    },
+    "R006": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S26.0",
+      "source": "S26",
+      "text": "Track the force application point through rotation\nA force with fixed direction in the laboratory acts on a material point of a rotating rigid body.\nRotate the initial position vector relative to the center by the body's angular displacement and take its cross product with the force. Compare the signed torque at several orientations. Flag a constant initial lever arm if the perpendicular distance changes, unless the force is continually reapplied at a fixed geometric location."
+    },
+    "R007": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S25.0",
+      "source": "S25",
+      "text": "Distinguish normal velocity exchange from full velocity exchange\nTwo smooth disks or spheres of equal mass undergo a perfectly elastic impact with negligible external impulse.\nProject both velocities onto the same contact normal. Conservation of their sum and reversal of their difference require the outgoing normal projections to equal the opposite bodies' incoming projections, even for oblique impact. Each tangential projection stays with its original body. Flag a claim that normal exchange requires head-on motion or that full velocities exchange despite unequal tangential projections."
+    },
+    "R008": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S33.0",
+      "source": "S33",
+      "text": "Check accessible apsides at a prescribed launch radius\nBound orbits in an attractive inverse-square field are compared at a common initial radius with adjustable velocity.\nFor specific force parameter K, a transverse launch at radius r0 with 0 < u² < K/r0 starts at apocenter. Solve u² = K[2/r0 - 2/(r0 + r_min)] and check the allowed closest approach. If any admissible r_min < r0 exists, reject a claim that every ellipse must reach beyond r0. Compare only invariants actually held fixed."
+    },
+    "R009": {
+      "errors": [
+        "E5"
+      ],
+      "original": "S28.1",
+      "source": "S28",
+      "text": "Evaluate proper acceleration with the full covariant derivative\nA solution infers an accelerometer reading or physical force from coordinate terms along a timelike geodesic.\nCompute a^μ = du^μ/dτ + Γ^μ_ab u^a u^b. On a geodesic the sum vanishes. Flag equating a coordinate second derivative alone with proper acceleration or inferring a physical force from a single connection term without accounting for cancellation."
+    },
+    "R010": {
+      "errors": [
+        "E2",
+        "E4"
+      ],
+      "original": "S28.0",
+      "source": "S28",
+      "text": "Determine geodesic energy from the normalized initial velocity\nA future-directed timelike geodesic starts at rest in static coordinates with g_tt = −c²f, g_ti = 0 and f₀ > 0.\nSeparate u·u = −c² from the Killing constant E = −u_t/c² = f dt/dτ. At release require f₀(dt/dτ)₀² = 1 and hence E = √f₀. Flag identifying normalization alone with energy conservation or a proposed energy that fails this substitution after converting units."
+    },
+    "R011": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S19.0",
+      "source": "S19",
+      "text": "Identify the speed moment used in kinetic energy\nA boundary assigns every outgoing particle a representative speed inferred from a thermal distribution.\nFor prescribed speed u use m u^2/2. If u is the mean speed, compare its square with the second moment fixed by equipartition. Their difference is the speed variance. Flag substitution of the second moment unless the variance vanishes or an RMS convention is justified."
+    },
+    "R012": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S18.0",
+      "source": "S18",
+      "text": "Check each wire's distance from the rotation axis\nComputing the moment of inertia of a rigid assembly of slender uniform rods about a specified axis.\nApply the integral of squared perpendicular distance over mass to each rod. A rod of mass M and length L crossing the axis perpendicularly at its midpoint contributes M L^2/12, while a parallel rod at offset d contributes M d^2. Flag zero contributions based only on a midpoint being on the axis or constant offsets assigned to transverse rods."
+    },
+    "R013": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S20.0",
+      "source": "S20",
+      "text": "Balance the speed requirements on both sides of a bounce\nA projectile can bounce at a selectable point b between launch and an obstacle at distance d and height h. Launch and bounce are level, gravity is uniform, drag is negligible, and the bounce preserves speed with freely selectable outgoing direction.\nCheck that the common squared speed meets both g b and g(h + sqrt(h^2 + (d-b)^2)). With no other binding constraints, minimize the larger bound over admissible b. The bounds increase and decrease respectively, so use their intersection if feasible and otherwise the appropriate boundary. Flag omission of an admissible pre-obstacle bounce if it gives a smaller speed, or a claimed optimum above the achievable minimum."
+    },
+    "R014": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S21.1",
+      "source": "S21",
+      "text": "Verify the input precision cited for rounding\nA solution justifies its rounding by claiming a common significant-figure count for the numerical inputs.\nInspect the stated values that enter the result, excluding exact factors. Count significant digits from the first nonzero digit and respect explicitly indicated precision. Flag a claimed common count contradicted by an unambiguous input. Extra digits alone do not establish numerical disagreement."
+    },
+    "R015": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S07.0",
+      "source": "S07",
+      "text": "Check radial acceleration at fixed separation\nTwo endpoints maintain a fixed distance l and have a nonzero transverse relative speed.\nFor displacement r and its time derivatives v_rel and a_rel, require r·v_rel = 0 and r·a_rel = -|v_rel|^2. Project the proposed accelerations onto the joining line. Flag a missing inward relative acceleration of magnitude |v_rel|^2/l, including claims of zero tension when tension alone can supply it."
+    },
+    "R016": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S30.0",
+      "source": "S30",
+      "text": "Determine spring deformation from endpoint separation\nA solution labels a straight spring with a fixed anchor as stretched or compressed during axial motion.\nCompute the current length L = |q − X| from the moving endpoint q and anchor X. Compare it with the natural length L0. Flag a claim of stretching when L < L0 or compression when L > L0. For an initially undeformed spring, motion toward the anchor shortens it even when the coordinate displacement is positive."
+    },
+    "R017": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S02.1",
+      "source": "S02",
+      "text": "Check force balance along the entire piston path\nLinked opposing pistons are assumed to balance quasistatically while each gas follows a specified pressure law.\nExpress both pressures in terms of one displacement and check the signed pressure forces plus all other forces throughout the proposed motion. For equal areas with no other net force, pressure equality must hold throughout. Flag a claimed balanced path if equality occurs only at one displacement, as with a decreasing expansion pressure and increasing compression pressure. Include any balancing load in the work balance."
+    },
+    "R018": {
+      "errors": [
+        "E3"
+      ],
+      "original": "S33.1",
+      "source": "S33",
+      "text": "Optimize the center of a freely placed enclosing disk\nA circular boundary of minimum radius must contain one or more trajectories and its center is free.\nMinimize the largest distance to a common candidate center over all trajectories and times. Half the separation of any two visited points bounds the radius from below. For an ellipse test the midpoint of its major axis and verify the other paths also fit. Reject a focus-centered optimum if another placement gives a smaller feasible radius."
+    },
+    "R019": {
+      "errors": [
+        "E1",
+        "E3"
+      ],
+      "original": "S24.0",
+      "source": "S24",
+      "text": "Compute the field acting on an axial cylindrical current sheet\nLong coaxial cylinders carry uniform axial surface currents in vacuum, or dense parallel wire arrays are approximated by such sheets.\nAt radius a, let I_< be the signed current strictly inside and I_s the sheet current. Ampere's law gives B_minus = k_m I_</a and B_plus = k_m (I_< + I_s)/a. Use their mean for the sheet force, or an equivalent magnetic stress difference or wire sum. Flag a contribution from a larger-radius sheet or a missing or full own-sheet field instead of the half contribution in the continuum limit."
+    },
+    "R020": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S02.0",
+      "source": "S02",
+      "text": "Keep work signs consistent with the first law\nA closed-system energy balance uses heat positive inward and labels boundary work by or on a gas.\nFor a quasistatic gas, integral p dV is work by the gas and is negative in compression. Subtract work by the system or add work on it. Flag a mismatch between the stated convention and the integral or balance even if the net work later vanishes."
+    },
+    "R021": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S14.0",
+      "source": "S14",
+      "text": "Keep unspecified central forces independent\nA fixed configuration has a central interaction specified only by attraction or repulsion, while other pairs have explicit force laws.\nFor a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive and the reverse force equal and opposite. Check whether a proposed magnitude follows from the data or balance equations. Flag any imposed equality of coefficients or exponents across distinct interactions based solely on pair symmetry."
+    },
+    "R022": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S21.0",
+      "source": "S21",
+      "text": "External forcing of relative motion\nTwo masses coupled by a linear spring move along one axis, and a solution states when the extension measured from natural length obeys a homogeneous equation.\nSubtract the signed external forces per unit mass. The driving term vanishes exactly when F_B/m_B = F_A/m_A. Flag a claim that both forces must vanish or an omission of a nonzero difference. Allow a constant drive to be absorbed by shifting to the displaced equilibrium."
+    },
+    "R023": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S04.0",
+      "source": "S04",
+      "text": "Mirror symmetry at first contact\nTwo distinct particles related by reflection approach the symmetry plane and their pre-impact velocities are sought.\nReflect one velocity to obtain the other. Components normal to the plane are opposite and parallel components are equal. Flag a claim of zero normal speed based solely on coincidence or a minimum separation at the endpoint of the pre-impact interval. Require an independent turning-point condition or a dynamical calculation."
+    },
+    "R024": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S12.0",
+      "source": "S12",
+      "text": "Distinguish reaction direction from load magnitude\nA guided body experiences sliding resistance proportional to a nonnegative normal load and the solution chooses a direction for the constraint force.\nProject the required acceleration and all other forces onto the chosen normal. Their difference m a_n - sum(F_other,n) gives the signed reaction component. For a single normal component use its absolute value as the load. Flag a magnitude assigned the opposite direction from the required force, or a negative trial component interpreted as loss of contact when the guide supports either direction."
+    },
+    "R025": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S09.0",
+      "source": "S09",
+      "text": "Distinguish crossing energy from peak kinetic energy\nA solution identifies the largest kinetic energy at repeated visits to a position with a maximum over the entire trajectory.\nCompare energies at the specified visits using intervening nonconservative work. Separately test any claimed interior peak on a smooth moving segment using dK/dt = F_net dot v. Reject a peak with nonzero power or a change from negative to positive power. For leftward sliding with force -kx + f, the peak occurs at x = f/k if reached."
+    },
+    "R026": {
+      "errors": [
+        "E3"
+      ],
+      "original": "S17.0",
+      "source": "S17",
+      "text": "Check axial magnetic torque before conserving mechanical angular momentum\nA particle moves in a uniform field B e_z with other forces exerting zero axial torque about a fixed origin.\nCompute xF_y − yF_x = −(qB/2) d(x²+y²)/dt. Verify that mechanical L_z plus qB(x²+y²)/2 stays constant. Reject constant mechanical L_z when qB is nonzero and the cylindrical radius changes, even if the magnetic force has no vertical component."
+    },
+    "R027": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S13.0",
+      "source": "S13",
+      "text": "Check the normalization of a dielectric body's dipole moment\nA homogeneous linear dielectric in vacuum has uniform internal field and polarization, and the solution gives its total induced dipole.\nUse p = integral P dV = V epsilon_0 (epsilon_r - 1) E_in. Check units of charge times length, proportionality to volume at fixed internal field, and vanishing response at epsilon_r = 1. Flag a density substituted for the total moment or a missing susceptibility factor."
+    },
+    "R028": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S22.0",
+      "source": "S22",
+      "text": "Check static balance before extending a dry-friction peak sequence\nA free spring oscillator with Coulomb friction reaches zero velocity and a solution predicts further extrema or the final displacement.\nCompare k|x| with the maximum static friction F_s at each proposed restart. If k|x| ≤ F_s the mass can remain there indefinitely. Otherwise follow the next sliding segment and check the sign of its endpoint before counting a peak. Flag a forced restart within the sticking interval or a claim of inevitable zero displacement when the sequence can terminate at a nonzero point in that interval."
+    },
+    "R029": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S16.0",
+      "source": "S16",
+      "text": "Check the periapsis scale against the transverse speed\nA Kepler ellipse crosses a circle of radius r far inside its apoapsis, with a specified angle β between the velocity and the local circle tangent in the orbital plane.\nUse v² ≈ 2GM/r, h = rv|cos β| and r_p = h²/[GM(1+e)] with e approaching 1. Thus r_p/r ≈ cos² β. Flag a requirement that r_p ≪ r based only on high eccentricity when the transverse fraction remains of order unity."
+    },
+    "R030": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S13.1",
+      "source": "S13",
+      "text": "Extract the peak amplitude from the final harmonic response\nA real nonnegative peak amplitude is requested for a scalar harmonic response described by a complex phasor.\nFor a phasor H(omega) A_0 with peak input amplitude A_0, the output amplitude is |H(omega)| A_0. Verify that the modulus applies to the accepted response with all required losses included. Flag a generally complex value presented as the physical magnitude without a modulus or equivalent real expression."
+    },
+    "R031": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S15.0",
+      "source": "S15",
+      "text": "Include the moving source conductor in the circuit resistance\nA rod of finite resistance generates motional emf and supplies passive return branches through two contacts in a quasistatic resistive circuit.\nIdentify the segment carrying the full current before it divides. Require emf = I_rod (R_rod + R_return), where R_rod is the resistance between contacts and R_return is the equivalent load. Flag division by the load alone unless negligible rod resistance is justified. At fixed emf the current must vanish as rod resistance tends to infinity."
+    },
+    "R032": {
+      "errors": [
+        "E3"
+      ],
+      "original": "S06.1",
+      "source": "S06",
+      "text": "Include angular momentum of static electromagnetic fields\nA solution initializes the angular momentum of stationary bodies and their overlapping electric and magnetic fields in vacuum.\nAdd the integral of epsilon_0 r cross (E cross B) to mechanical angular momentum about the same origin. Check the field overlap, signs and possible cancellations. Flag a zero initial total inferred from rest if the field integral is nonzero and there is no compensating contribution."
+    },
+    "R033": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S12.1",
+      "source": "S12",
+      "text": "Retain radial acceleration at constant radius\nA particle moves at fixed radius R in polar coordinates in the chosen frame.\nWith outward positive, the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2, using angular speed relative to that frame and including any required inertial forces. Accept equivalent rearrangements. Flag zero radial force inferred solely from constant radius when nonzero angular speed is allowed."
+    },
+    "R034": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S26.1",
+      "source": "S26",
+      "text": "Determine friction from relative slip and the sticking constraint\nA wheel or hoop can roll or slide on a rough surface with Coulomb friction.\nCompute the tangential contact velocity relative to the surface using both translation and rotation. At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit. When sliding, friction opposes relative motion with the kinetic magnitude. Flag direction inferred from spin alone or arbitrary choices within the static bound that violate sticking."
+    },
+    "R035": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S18.1",
+      "source": "S18",
+      "text": "Distinguish induction braking from a restoring torque\nAn undriven resistive loop rotates in a static field with negligible self-inductance and no other torque about its axis.\nFor external flux Phi(theta), the induced torque is -[dPhi/dtheta]^2 omega/R. At zero speed it vanishes at every orientation. Check the stopping path by equating J |omega_initial| to the integral of [dPhi/dtheta]^2/R over angular distance. Flag a required flux extremum or a stopping distance independent of initial speed inferred solely from zero final torque."
+    },
+    "R036": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S27.0",
+      "source": "S27",
+      "text": "Measure every torque arm from the same pivot\nA planar rigid-body moment balance is taken about a point O in a global coordinate system.\nRecompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix. Flag a changed sign or magnitude caused by using absolute coordinates or mixing pivots. Translating the coordinate origin must preserve each moment about O."
+    },
+    "R037": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S24.1",
+      "source": "S24",
+      "text": "Normalize radial load by the cylinder area\nThe requested quantity is average inward force per unit area of a cylindrical array of wires.\nSum the local inward components over length L and divide by 2 pi a L at array radius a, or divide the inward load per unit length by 2 pi a. Flag division by the sum of individual wire surfaces or cross sections unless the question explicitly requests loading per material area."
+    },
+    "R038": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S09.1",
+      "source": "S09",
+      "text": "Trace turning points before computing friction losses\nA sliding oscillator passes equilibrium and later returns to the same side under constant kinetic friction of magnitude f.\nAt a nonzero-speed crossing without impulse, velocity retains its sign and kinetic friction continues to oppose it. Locate each intervening stop and check that the restoring force exceeds the static limit for each required restart. Compute friction work as -f times the sum of absolute segment lengths. Flag a reversal at the crossing or a return energy balance that omits the intervening excursion. For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B)."
+    },
+    "R039": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S05.0",
+      "source": "S05",
+      "text": "Take the boundary-load limit along the mode frequencies\nA mode condition contains a diverging load coefficient a multiplying a function g of an eigenfrequency approaching a zero of g.\nTrack the finite-load root before substituting the limiting frequency. If a g(θ) = b and b tends to a finite nonzero B, then g(θ) is asymptotic to B/a. For a simple zero θ0 the shift is asymptotic to B/[a g'(θ0)]. Flag a zero product inferred solely from g(θ0) = 0 when the balance requires B."
+    },
+    "R040": {
+      "errors": [
+        "E3"
+      ],
+      "original": "S23.1",
+      "source": "S23",
+      "text": "Check closure through the last phase of approach\nA trailing body keeps moving toward a leading body that stops and remains stationary, and their relative displacement increases until the trailing body stops.\nCompute the maximum gain in displacement on the hypothetical collision-free paths through the trailing body's stop. It equals the trailing stopping distance minus the leading stopping distance. Flag a test ending at the first stop or extrapolating the leader's braking past rest. To avoid positive-speed impact the initial gap must be at least that gain, with equality allowed for zero-speed contact."
+    },
+    "R041": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S19.1",
+      "source": "S19",
+      "text": "Check the normalization of a particle flux integral\nA one-way number flux per area is calculated from a local velocity probability density.\nFor a normalized normal-velocity density f and volume number density c, J = c integral over v > 0 of v f(v) dv. Verify that the density is included once, either explicitly or in the distribution. Flag any absolute flux expressed as a speed alone instead of particles per area per time."
+    },
+    "R042": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S32.1",
+      "source": "S32",
+      "text": "Keep the mass dimension of the gravitational constant\nA gravitational rate or luminosity is checked dimensionally with explicit G and masses in ordinary mechanical units.\nUse [G^p] = L^(3p) M^(-p) T^(-2p). Only a compensating mass factor such as M^p cancels the mass dimension. Flag a missing mass exponent or any base exponent left unscaled before using the dimensional balance to reject a formula."
+    },
+    "R043": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S06.0",
+      "source": "S06",
+      "text": "Check support torques before invoking conservation\nA solution invokes angular momentum conservation for a system containing a fixed or clamped component.\nIdentify the system boundary and rotation axis. For a system with no angular momentum flux through its boundary, the change in total angular momentum equals the external angular impulse. Flag an inference of zero external torque based solely on a fixed component, since a support can exert a reaction torque even at zero angular velocity."
+    },
+    "R044": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S20.1",
+      "source": "S20",
+      "text": "Optimize obstacle clearance over launch angles\nA drag-free projectile must clear a point at horizontal distance s > 0 and height h > 0 with freely chosen angle and a landing position allowed to vary.\nAt fixed speed v, maximize y(s) = s u - g s^2(1+u^2)/(2v^2) over u = tan(theta). The maximum occurs at u = v^2/(g s). Equating it to h gives v^2 = g(h + sqrt(h^2+s^2)). Check the resulting landing point against the permitted interval. If feasible, reject any larger claimed minimum obtained by forcing the apex over the obstacle or the landing at an endpoint. If infeasible, optimize with the landing constraint explicitly."
+    },
+    "R045": {
+      "errors": [
+        "E1",
+        "E3"
+      ],
+      "original": "S01.0",
+      "source": "S01",
+      "text": "Test sticking at the frictional contact\nA body slides on a surface while a separate driver moves, or a moving coordinate is used to describe the body.\nCompute w = v_body - v_surface in one frame. During sliding the friction on the body opposes w. At w = 0 check whether the required tangential force lies within the static limit. Flag a friction reversal or recapture based solely on matching the driver's speed or on a change from acceleration to deceleration while w remains nonzero."
+    },
+    "R046": {
+      "errors": [
+        "E4",
+        "E6"
+      ],
+      "original": "S27.1",
+      "source": "S27",
+      "text": "Verify equilibrium intervals with admissible contact forces\nA parameter range is claimed for static equilibrium of rigid bodies with unilateral dry contacts.\nRequire a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention. Check boundaries, interior feasibility and degenerate configurations. Flag a tensile branch admitted by |N|, an included angle already excluded by the model, or an interval inferred solely from geometric contact."
+    },
+    "R047": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S29.0",
+      "source": "S29",
+      "text": "Check spring and wall forces against the contact geometry\nA compressed light spring between two bodies holds one stationary against a nonadhesive wall, with no other external force along the wall normal.\nChoose positive away from the wall. For axial compression x along this normal, the spring forces on the near and far bodies are -kx and +kx. The wall reaction balances the near body's spring force and equals +kx until x reaches zero. Flag spring forces pointing the same way, a wall pulling the body inward, or center-of-mass acceleration or impulse toward the wall during compression."
+    },
+    "R048": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S32.0",
+      "source": "S32",
+      "text": "Distribute a common power before cancelling orbital factors\nAn orbital rate is isolated by dividing a monomial in G and M by (GM)^p.\nExpand G^a M^b/(GM)^p as G^(a-p) M^(b-p). Compare both exponents with the simplified rate, flagging any unequal subtraction unless a separate factor accounts for it."
+    },
+    "R049": {
+      "errors": [
+        "E5"
+      ],
+      "original": "S01.1",
+      "source": "S01",
+      "text": "Check the first return to rest after breakaway\nA constant-speed drive stretches a spring attached to a box on a stationary floor, with constant forward kinetic friction and weak fractional amplitude loss per cycle.\nMeasure extension from the kinetic equilibrium. For release offset d and extension rate u, the initial harmonic amplitude satisfies A_0^2 = d^2 + (u/omega)^2. Compare the next peak extension rate with u since the box velocity is u minus the extension rate. At marginal return after nearly a period, omega (1-eta) A_0 approximately equals u. Accept equivalent energy or trajectory tests. Flag a threshold based only on reaching the static breakaway extension without testing renewed rest."
+    },
+    "R050": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S14.1",
+      "source": "S14",
+      "text": "Enforce axial and transverse balance for each rotating mass\nParticles maintain a fixed configuration in uniform rotation around a fixed axis with nonzero axial projections.\nResolve each net force into zero axial force and transverse force -m omega^2 times the transverse displacement vector, using one angular speed. Sum axial balances to cancel internal pair forces. If the remaining forces are attractions toward a common point on the axis, the signed axial projections weighted by force magnitude divided by distance must sum to zero. Flag omitted axial constraints or a geometry in which all these projections have the same sign."
+    },
+    "R051": {
+      "errors": [
+        "E1",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "original": "S31.0",
+      "source": "S31",
+      "text": "Check Ampere's law across a broad current sheet\nA solution derives the near field of a long, thin, uniformly current-carrying strip away from its edges in a homogeneous medium.\nCheck that the enclosed current crosses the chosen surface. For a transverse rectangle around one isolated strip, the two broad-face contributions add because both field and path reverse. Neglecting short sides gives 2b B_single approximately mu I. Flag a longitudinal contour assigned the full current, cancellation of those contributions, or a circular 1/r field assumed without cylindrical symmetry or a justified far-field limit. For a pair, check the gap is small compared with width before neglecting lateral fringing on geometric grounds."
+    },
+    "R052": {
+      "errors": [
+        "E1"
+      ],
+      "original": "S10.0",
+      "source": "S10",
+      "text": "Match each strand to its local rim velocity\nA taut inextensible string runs without slip along a translating and rotating pulley, with a moving end connected directly to a spring.\nProject the center velocity plus ω × r onto each strand at tangency. Compare the result with that strand's signed velocity, accounting for which end is fixed. For opposite vertical strands the velocities are v_C ± Rω. If one vanishes, the other is 2v_C. Flag spring motions inconsistent with the corresponding strand velocity or its time integral."
+    },
+    "R053": {
+      "errors": [
+        "E3"
+      ],
+      "original": "S07.1",
+      "source": "S07",
+      "text": "Separate impact impulse from the force after impact\nA solution uses an instantaneous collision model to determine a constraint force just after contact ends.\nUse the impulse integral to determine momentum jumps, then apply the post-impact equations of motion to the resulting state. Flag an inference that a vanishing impact impulse alone forces the subsequent reaction to vanish. Any bounded force contributes vanishing impulse over a shrinking time interval."
+    },
+    "R054": {
+      "errors": [
+        "E2"
+      ],
+      "original": "S10.1",
+      "source": "S10",
+      "text": "Check moment balance before accepting a static spring load\nA rigid body initially at rest in equilibrium is supported by off-center string or spring forces.\nSubstitute the proposed static tensions into both ΣF = 0 and Στ_C = 0, including support reactions and any applied couples. Flag any residual force or moment. With weight through the center and only two opposing equal-radius vertical tangent supports, each tension must equal half the weight at equilibrium."
+    }
+  },
+  "lock": "ae46823d6594c199d8d1683eec25a4af342aa5cd153aa846a948ee31d1bd23cd",
+  "states": {
+    "S01": {
+      "rules": [
+        "R045",
+        "R049"
+      ],
+      "sha256": "2d9449fab9e6e9d5a75cfd7639a0ffd14dd0a6fc5e0fc7b461397ef6ba4994dc",
+      "status": "error_found"
+    },
+    "S02": {
+      "rules": [
+        "R017",
+        "R020"
+      ],
+      "sha256": "faa41e2ab8ecbe093fed690eb35b1c18a68d8aa9283837e1b077c789b48219aa",
+      "status": "error_found"
+    },
+    "S03": {
+      "rules": [],
+      "sha256": "2637e84f75bd9c2c1179570a93e76f43cb82a6e266d16096b99479fd4c485911",
+      "status": "no_error_found"
+    },
+    "S04": {
+      "rules": [
+        "R004",
+        "R023"
+      ],
+      "sha256": "1d0d836b1d0a6adc8b0a0340c5f39d04d24c46eb5a938b2d342399fa3b94cdd4",
+      "status": "error_found"
+    },
+    "S05": {
+      "rules": [
+        "R039"
+      ],
+      "sha256": "6e1e4495a505877df5cd799dfa01503791fe6f6d464bd973fc483caa79a07776",
+      "status": "error_found"
+    },
+    "S06": {
+      "rules": [
+        "R032",
+        "R043"
+      ],
+      "sha256": "f12e2fd2452ea5b24c941f40926f730ff8dcce72c7d8c4dc4e3e727cbc20d601",
+      "status": "error_found"
+    },
+    "S07": {
+      "rules": [
+        "R015",
+        "R053"
+      ],
+      "sha256": "db9d9f15e7c83702f5eee771d3cc44071da77a8f61b9f299de56147e7390a1d3",
+      "status": "error_found"
+    },
+    "S08": {
+      "rules": [],
+      "sha256": "f6617ef9db9f4ab671f7c3b3ee41333d9a4f3d3570f90f0d203bf2622c9acde4",
+      "status": "no_error_found"
+    },
+    "S09": {
+      "rules": [
+        "R025",
+        "R038"
+      ],
+      "sha256": "d4192fceddb2081a9270bb608010abaa20e62de12c7eb2ecc037a091c9746a3a",
+      "status": "error_found"
+    },
+    "S10": {
+      "rules": [
+        "R052",
+        "R054"
+      ],
+      "sha256": "373913e0f02e7b667b7d8d7aa796afb923bd802e609abff6428659f68710478e",
+      "status": "error_found"
+    },
+    "S11": {
+      "rules": [],
+      "sha256": "97e77787551fd90e120e95649a8b809f4ae39b3181c7dc3322d5f30375319d63",
+      "status": "no_error_found"
+    },
+    "S12": {
+      "rules": [
+        "R024",
+        "R033"
+      ],
+      "sha256": "9dfaa4a409013cd0a4bf1915f471db43d85f2a3caea981f87487a59daf6a4dd5",
+      "status": "error_found"
+    },
+    "S13": {
+      "rules": [
+        "R027",
+        "R030"
+      ],
+      "sha256": "6bb17973938797c223f5d60e2604707ac151f41be09b298964de30baae578f1d",
+      "status": "error_found"
+    },
+    "S14": {
+      "rules": [
+        "R021",
+        "R050"
+      ],
+      "sha256": "f55ec1fe81cf1b6207904ec9d34f595dadfdf60d5034118ffa00db43e84b5dc1",
+      "status": "error_found"
+    },
+    "S15": {
+      "rules": [
+        "R005",
+        "R031"
+      ],
+      "sha256": "4a5c34024f589a1bae14599a1d3d369aeea36c54cba6e0990f84a8dcaa1efd2c",
+      "status": "error_found"
+    },
+    "S16": {
+      "rules": [
+        "R029"
+      ],
+      "sha256": "4f6741e89056afb619f43f8ec4c7075cfad871932709ce691ec45b3d2a737763",
+      "status": "error_found"
+    },
+    "S17": {
+      "rules": [
+        "R002",
+        "R026"
+      ],
+      "sha256": "9e1c9f70c5797fa3f034c32f7256018d1e0f66c7baefc40603b1250afe222394",
+      "status": "error_found"
+    },
+    "S18": {
+      "rules": [
+        "R012",
+        "R035"
+      ],
+      "sha256": "acde452901c2757edbeef84b92f0c68826ced44be1abdb243397b171093b2234",
+      "status": "error_found"
+    },
+    "S19": {
+      "rules": [
+        "R011",
+        "R041"
+      ],
+      "sha256": "bf3593630a22a0f1a57784872590e0741f4432ab2993acc3ba2e457e9e99bc4a",
+      "status": "error_found"
+    },
+    "S20": {
+      "rules": [
+        "R013",
+        "R044"
+      ],
+      "sha256": "2c4c810f513f4ccddcd248f81ed9832ed9bba1c75fa1ad4beccbc09d16b3706c",
+      "status": "error_found"
+    },
+    "S21": {
+      "rules": [
+        "R014",
+        "R022"
+      ],
+      "sha256": "3795077aa6af698a68d732f1b11775df67976f61e21ed077ee61bc1378342ff1",
+      "status": "error_found"
+    },
+    "S22": {
+      "rules": [
+        "R028"
+      ],
+      "sha256": "e55c81d19f94caa99f9f647d38ca01dcde4809f7b4bbe084832979bbe6c54c1c",
+      "status": "error_found"
+    },
+    "S23": {
+      "rules": [
+        "R001",
+        "R040"
+      ],
+      "sha256": "e81de9486f5c01ad11da5a21e124961516522cb7889810764b471e8ae4482980",
+      "status": "error_found"
+    },
+    "S24": {
+      "rules": [
+        "R019",
+        "R037"
+      ],
+      "sha256": "35b98adb635d0a05500794e1a452e62745a7eaf39a6b7d02bab3edbc1b761959",
+      "status": "error_found"
+    },
+    "S25": {
+      "rules": [
+        "R007"
+      ],
+      "sha256": "6918237c1a1bfe43bc64b2e18d147ab049f868db0876a506472a0da87d66fb09",
+      "status": "error_found"
+    },
+    "S26": {
+      "rules": [
+        "R006",
+        "R034"
+      ],
+      "sha256": "c609c055286eb8c945f07c3ea0711759d00449a1d7c23642bedf6f4e88c12b74",
+      "status": "error_found"
+    },
+    "S27": {
+      "rules": [
+        "R036",
+        "R046"
+      ],
+      "sha256": "efbf48c030e077705ee60c68467bc2d44b6d086f68f996e22d314e5ef764fb4d",
+      "status": "error_found"
+    },
+    "S28": {
+      "rules": [
+        "R009",
+        "R010"
+      ],
+      "sha256": "b07232f001c7de3a43b941d41fb1297444b37086b009b7adb8512bee8e7216df",
+      "status": "error_found"
+    },
+    "S29": {
+      "rules": [
+        "R047"
+      ],
+      "sha256": "1d79fc9eaf623c84f40e23b11ea8d0baa1b6b68d41209b809cfa12b9ac2b6dfa",
+      "status": "error_found"
+    },
+    "S30": {
+      "rules": [
+        "R016"
+      ],
+      "sha256": "fd3e2492f967734329e916b28d519c3546adb2e91a05d1592f9f6cb6765023df",
+      "status": "error_found"
+    },
+    "S31": {
+      "rules": [
+        "R003",
+        "R051"
+      ],
+      "sha256": "a2532d66598dbdaa9736aac7eb396694899e2e23819db94364f6104524dc9f6f",
+      "status": "error_found"
+    },
+    "S32": {
+      "rules": [
+        "R042",
+        "R048"
+      ],
+      "sha256": "4ba54b4adaafdb6cdcf5f5882b82c30416d158d95a757b4a22aaa8b6937d74e2",
+      "status": "error_found"
+    },
+    "S33": {
+      "rules": [
+        "R008",
+        "R018"
+      ],
+      "sha256": "3cb4564ad1a6f8daaef7e7970a8f432bcfbed95774af773424d75649d69f67b1",
+      "status": "error_found"
+    }
+  }
+}
