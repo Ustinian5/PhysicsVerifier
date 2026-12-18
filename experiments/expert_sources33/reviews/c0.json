@@ -1,0 +1,217 @@
+{
+  "P006": [
+    false,
+    "effective radial force sum",
+    "规则检查向心项是否遗漏，未指定如何把半球水平加速度投到两心连线上，保留向心项仍可能用错角。"
+  ],
+  "P010": [
+    true,
+    "The maximum occurs at u = v^2/(g s).",
+    "无阻力且只要求通过横梁下缘，取 s=L 得最优斜率为正，而垂直于位移要求斜率为负的 −L/h。"
+  ],
+  "P011": [
+    true,
+    "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d",
+    "两球间压缩法向力正是沿连心线的斥力，右球减左球的位置指向右，足以排除原句的向内 −Nm。"
+  ],
+  "P014": [
+    false,
+    "compare its magnitude with the static limit",
+    "核验纯滚所需静摩擦只判断能否保持约束，缺少约束对振动惯量或周期的影响。"
+  ],
+  "P017": [
+    false,
+    "using both translation and rotation",
+    "学生已考虑平移和转动，规则没给出从半球中心到实际接触点的力臂取法，不能辨别 R 与 R+r。"
+  ],
+  "P019": [
+    false,
+    "Two smooth disks or spheres",
+    "光滑的是支承面，两盘碰撞未规定相互光滑，套用切向速度不变恰好沿用待查假设。"
+  ],
+  "P021": [
+    true,
+    "g(h + sqrt(h^2 + (d-b)^2))",
+    "反弹后的自由抛射段可独立使用该最低速度平方界，代入水平跨度 x 和高度 y 就是学生否定的式子。"
+  ],
+  "P023": [
+    false,
+    "For leftward sliding with force -kx + f",
+    "规则预设了力的符号以定位动能峰值，没有检验相对运动板的初滑方向。"
+  ],
+  "P024": [
+    true,
+    "At w = 0 check whether the required tangential force lies within the static limit.",
+    "取两表面接触点速度，纯滚对应 w=0。题给上限 μN 在脱离时降至零，必须核对所需切向力，不能沿用不滑假定。"
+  ],
+  "P027": [
+    true,
+    "Project the proposed accelerations onto the joining line.",
+    "接触时两心定距，按题意连心线与竖直夹 θ，投影水平加速度得到 sinθ 因子，直接排除 cosθ。"
+  ],
+  "P035": [
+    true,
+    "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+    "球面滚动同样受库仑约束，按规则检查维持纯滚所需摩擦能否落在随 N 降至零的上限内，可识别漏检失滑。"
+  ],
+  "P036": [
+    false,
+    "A single-turn loop",
+    "单匝磁通的空间平均不能核验多匝线圈的磁链累加，漏乘 nℓ 仍会通过。"
+  ],
+  "P037": [
+    true,
+    "N >= 0 with |T| <= mu N in a compressive normal convention",
+    "两处均为单侧压接，按压缩法向取向，右球受碗壁推向左上、受左球推向右，原两项水平符号对应拉力。"
+  ],
+  "P041": [
+    false,
+    "using both translation and rotation",
+    "原式两项都有，规则没有给出转动项的叉乘顺序和符号，不能查出反号。"
+  ],
+  "P042": [
+    true,
+    "r·a_rel = -|v_rel|^2",
+    "接触极限下将原式的球加速度减半球加速度作径向投影，N=0 时有 −g cosθ−a半径向=−v相对²/(R+r)，移项后半球项须为负。"
+  ],
+  "P044": [
+    false,
+    "integral p dV is work by the gas",
+    "气体边界功约定未给出摩擦功与机械能变化的等式，无法判别势能和负摩擦功应在哪一侧。"
+  ],
+  "P045": [
+    false,
+    "effective radial force sum",
+    "只限定合力向心，两个正大小相加也能满足这一形式，缺少判定两粒子间斥力朝外的步骤。"
+  ],
+  "P047": [
+    true,
+    "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+    "按原答 α 定义核对质量幂，GM 不带质量量纲，αGM 质量幂为零而 ℓ²/(GMm) 为一，等号不成立。"
+  ],
+  "P048": [
+    false,
+    "A particle moves at constant speed",
+    "半球平动且球速变化，固定球面的匀速法向公式不能直接核验移动球心的加速度项。"
+  ],
+  "P050": [
+    true,
+    "Check boundaries, interior feasibility and degenerate configurations.",
+    "竖直端点须单独验算，墙反力和地面摩擦都取零，地面支持重力即可平衡，不能删去零度。"
+  ],
+  "P057": [
+    true,
+    "Compute w = v_body - v_surface in one frame. During sliding the friction on the body opposes w.",
+    "脱离粘着时两者同速，原句的负合力使块减速而板匀速，故 w 随即为负，摩擦应向正向，与所设负号矛盾。"
+  ],
+  "P058": [
+    true,
+    "the change in total angular momentum equals the external angular impulse",
+    "刚性偶极子绕质心惯量固定，恒角速使该轴角动量不变，原答持续非零的合外力矩在短时内却给出非零角冲量。"
+  ],
+  "P062": [
+    true,
+    "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+    "以各球心为支点代入两个接触点，切向摩擦分别有半径大小的力臂，需检验相消，不能逐项置零。"
+  ],
+  "P065": [
+    false,
+    "At w = 0 check whether the required tangential force lies within the static limit.",
+    "瞬时粘着判据没有比较滑动和随板运动所占时间，无法从中判断哪个阶段占多数。"
+  ],
+  "P068": [
+    true,
+    "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+    "将引力常量量纲代入 α 定义，角动量平方除以 GMm²c² 后余 T²/L，足以否定无量纲。"
+  ],
+  "P070": [
+    false,
+    "Check boundaries, interior feasibility and degenerate configurations.",
+    "规则核查给定接触下的平衡区间，未指明须去掉球间接触再检验单球平衡，不能直接论证接触的必要性。"
+  ],
+  "P072": [
+    true,
+    "Project the required acceleration and all other forces onto the chosen normal.",
+    "球面单侧接触法向就是连心线，水平平动加速度与该线夹角为 90°−θ，依所述投影即得 sinθ 而非 cosθ。"
+  ],
+  "P073": [
+    false,
+    "Compare energies at the specified visits using intervening nonconservative work.",
+    "只提示使用非保守功，未写功与势能差的符号关系，且原句讨论不同端点间的能量收支。"
+  ],
+  "P076": [
+    false,
+    "Compute friction work as -f times the sum of absolute segment lengths.",
+    "分段计算耗能不能判定单程的回复力是否严格线性，缺少恒力移动平衡点的关系。"
+  ],
+  "P086": [
+    false,
+    "N >= 0 with |T| <= mu N",
+    "大小约束不检验碗壁切线与坐标轴的夹角，未提供分解切向力或检验其与法向正交的操作。"
+  ],
+  "P088": [
+    true,
+    "Rotate the initial position vector relative to the center by the body's angular displacement and take its cross product with the force.",
+    "重力在实验室始终竖直，绕杆底转动的是中点位置矢量，按规则取叉积得力矩大小 mgℓ sinθ/2，变化来自力臂。"
+  ],
+  "P089": [
+    false,
+    "A force with fixed direction in the laboratory",
+    "磁力取决于瞬时速度，方向不固定，单转动力臂不能发现把当前质心速度冻结为初值的错误。"
+  ],
+  "P091": [
+    true,
+    "Compare the next peak extension rate with u since the box velocity is u minus the extension rate.",
+    "换到板的匀速参考系，箱相对板静止对应伸长率恰为驱动速率，即原系 v=u，速度接近仍不满足再粘条件。"
+  ],
+  "P093": [
+    false,
+    "negligible self-inductance",
+    "题中线圈自感不可忽略，静外场下转动线圈的制动力矩公式也未给出径向导杆的动生电动势。"
+  ],
+  "P096": [
+    true,
+    "Flag a missing mass exponent",
+    "按规则 GM 的质量幂为零，ℓ²r 的质量幂为二，GMmr² 仅为一，直接定位到清分母后少乘一个 m。"
+  ],
+  "P098": [
+    true,
+    "If k|x| ≤ F_s the mass can remain there indefinitely.",
+    "卸载后以重力平衡点为原点，转折点落在静摩擦区内即可停住，区内非零偏移也允许，不能断定停在中心。"
+  ],
+  "P101": [
+    true,
+    "A single-turn loop carries outgoing and return currents",
+    "同一电流丝的两条平行直线段分别去、回，沿同一 z 轴投影必反号，排除两条都向外。"
+  ],
+  "P107": [
+    true,
+    "Project the center velocity plus ω × r onto each strand at tangency.",
+    "刚体接触点速度的加法独立于绳索无滑条件，代入球底位矢 −Rẑ 应加上该叉积，学生误减。"
+  ],
+  "P111": [
+    true,
+    "Project the center velocity plus ω × r onto each strand at tangency.",
+    "对两盘分别取接触点切速，若如原答所设均不转且质心切速不变，斜碰时一侧切速非零另一侧为零，直接违反末态相等条件。"
+  ],
+  "P121": [
+    false,
+    "Equating it to h gives v^2 = g(h + sqrt(h^2+s^2)).",
+    "闭式可复核最小速度，却不检查原解近似数的乘法，不能定位分子算错。"
+  ],
+  "P122": [
+    true,
+    "Expand G^a M^b/(GM)^p as G^(a-p) M^(b-p).",
+    "按原答定义展开 α，其中 G、M 指数各为 −1，乘 GM 后都为零；左端仍各为 −1，指数核对即可判错。"
+  ],
+  "P124": [
+    false,
+    "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+    "逐项叉积可查单个力矩，未知桌面支持力作用位置时仍缺平动中几何中心与质心的合矩转换，无法判定总矩。"
+  ],
+  "P128": [
+    true,
+    "Require a common set of reactions satisfying force and moment balance for each body",
+    "逐球检查接触反力的力矩平衡，球心到两接触切线的距离均为球半径，摩擦矩必须互抵，球形本身不能保证平衡。"
+  ]
+}

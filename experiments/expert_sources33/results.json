@@ -1,0 +1,1462 @@
+{
+  "ballots": {
+    "a0": "2bf3c6c5a860f2d2416fcdc54aa46614733774e80041ab12cee6a3f3509fcb06",
+    "a1": "53ac4f5a83dfe75221cb445a9a17d43e92d1cce7fc78cd50992fecdc9e03783d",
+    "a2": "08a27233103f83478faba61bbc6c764cc49901be2766ca639ff64b0894868e6b",
+    "b0": "f95676b5868f97c1885d17916f88434618e9d084ff3b8655ac38ba818c3076e5",
+    "b1": "ea2a70f867a0207abafc6918d65e9d107e9ff1d569cc223e119988c60fcc527c",
+    "b2": "966ab1cabd99cda660affcb12f839fe53579f65d3a3afa838a6230d26009c1e2",
+    "c0": "98a5501218a7ea510d430545db8e993dfaa200c295480987be7511836b0f0216",
+    "c1": "e37e782be765912d1ff5c455e0fd1e34e120813857e4653328dc8e28fed87b14",
+    "c2": "586f82493563b82e9ceb283a28a9870b545990c25753b14437111c852f648f82"
+  },
+  "comparisons": {
+    "12": {
+      "joint": {
+        "gained": [
+          "T03.E1",
+          "T05.E1",
+          "T05.E2",
+          "T12.E2",
+          "T12.E4",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6"
+        ],
+        "lost": [
+          "T19.E1"
+        ],
+        "missed_gained": [
+          "T05.E1",
+          "T05.E2",
+          "T12.E2",
+          "T12.E4",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6"
+        ],
+        "missed_lost": [
+          "T19.E1"
+        ],
+        "papers_delta": 2
+      },
+      "near": {
+        "gained": [
+          "T06.E1",
+          "T07.E1",
+          "T11.E3",
+          "T12.E6",
+          "T12.E7",
+          "T22.E1",
+          "T22.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "lost": [],
+        "missed_gained": [
+          "T07.E1",
+          "T11.E3",
+          "T12.E6",
+          "T12.E7",
+          "T22.E1",
+          "T22.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "missed_lost": [],
+        "papers_delta": 3
+      }
+    },
+    "24": {
+      "joint": {
+        "gained": [
+          "T05.E1",
+          "T05.E2",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T33.E1"
+        ],
+        "lost": [],
+        "missed_gained": [
+          "T05.E1",
+          "T05.E2",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T33.E1"
+        ],
+        "missed_lost": [],
+        "papers_delta": 3
+      },
+      "near": {
+        "gained": [
+          "T11.E3",
+          "T12.E6",
+          "T12.E7"
+        ],
+        "lost": [
+          "T05.E4",
+          "T09.E2",
+          "T18.E1",
+          "T30.E1"
+        ],
+        "missed_gained": [
+          "T11.E3",
+          "T12.E6",
+          "T12.E7"
+        ],
+        "missed_lost": [
+          "T05.E4",
+          "T09.E2",
+          "T18.E1",
+          "T30.E1"
+        ],
+        "papers_delta": -3
+      }
+    },
+    "6": {
+      "joint": {
+        "gained": [
+          "T05.E1",
+          "T05.E2",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6"
+        ],
+        "lost": [
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T22.E4",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "missed_gained": [
+          "T05.E1",
+          "T05.E2",
+          "T15.E2",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6"
+        ],
+        "missed_lost": [
+          "T07.E1",
+          "T07.E3",
+          "T22.E4",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "papers_delta": -2
+      },
+      "near": {
+        "gained": [
+          "T11.E3",
+          "T12.E6",
+          "T12.E7",
+          "T22.E1",
+          "T26.E3"
+        ],
+        "lost": [
+          "T07.E3"
+        ],
+        "missed_gained": [
+          "T11.E3",
+          "T12.E6",
+          "T12.E7",
+          "T22.E1",
+          "T26.E3"
+        ],
+        "missed_lost": [
+          "T07.E3"
+        ],
+        "papers_delta": 1
+      }
+    }
+  },
+  "confirmed": [
+    {
+      "rule": "R003",
+      "target": "T19.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R004",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R004",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R006",
+      "target": "T22.E1",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R007",
+      "target": "T14.E2",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R007",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R013",
+      "target": "T28.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R015",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R015",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R016",
+      "target": "T05.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R021",
+      "target": "T29.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R021",
+      "target": "T33.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R024",
+      "target": "T07.E1",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "R024",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R024",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R026",
+      "target": "T09.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R026",
+      "target": "T18.E1",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "R026",
+      "target": "T30.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R028",
+      "target": "T15.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R033",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T11.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T11.E3",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T12.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T26.E3",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R036",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R036",
+      "target": "T22.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R036",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T05.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T05.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T15.E2",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T15.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E6",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "R044",
+      "target": "T28.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R044",
+      "target": "T28.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R044",
+      "target": "T28.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T05.E1",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T07.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T11.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T12.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T07.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T07.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T22.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E10",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E4",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E8",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R049",
+      "target": "T11.E2",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T12.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "drop_one_margin": {
+    "12": {
+      "S01": 9,
+      "S04": 9,
+      "S05": 9,
+      "S06": 9,
+      "S07": 7,
+      "S09": 7,
+      "S10": 6,
+      "S11": 9,
+      "S12": 9,
+      "S13": 9,
+      "S16": 9,
+      "S18": 9,
+      "S19": 9,
+      "S20": 9,
+      "S22": 10,
+      "S23": 9,
+      "S26": 12,
+      "S27": 4,
+      "S28": 9,
+      "S31": 10,
+      "S32": 5
+    },
+    "24": {
+      "S01": 1,
+      "S02": -1,
+      "S03": -1,
+      "S04": -1,
+      "S05": -1,
+      "S06": -1,
+      "S07": -1,
+      "S08": -1,
+      "S09": -1,
+      "S10": -1,
+      "S11": -1,
+      "S12": -1,
+      "S13": -1,
+      "S14": -1,
+      "S15": -1,
+      "S16": -1,
+      "S17": 2,
+      "S18": -1,
+      "S19": -1,
+      "S20": -1,
+      "S21": -1,
+      "S22": -1,
+      "S23": -1,
+      "S24": -1,
+      "S25": -1,
+      "S26": -2,
+      "S27": 1,
+      "S28": -1,
+      "S29": -1,
+      "S30": 0,
+      "S31": -1,
+      "S32": -1,
+      "S33": -1
+    },
+    "6": {
+      "S01": -6,
+      "S06": -6,
+      "S07": -6,
+      "S09": -9,
+      "S11": -6,
+      "S20": -3,
+      "S22": -5,
+      "S26": -7,
+      "S27": 4,
+      "S28": -6,
+      "S32": -10
+    }
+  },
+  "lock": "ae46823d6594c199d8d1683eec25a4af342aa5cd153aa846a948ee31d1bd23cd",
+  "margin": {
+    "12": 9,
+    "24": -1,
+    "6": -6
+  },
+  "mix_robust_on_development": false,
+  "potential_pairs": 6858,
+  "publication": "887c7a8e2a3e2b6490b4272407bbbd0d837d3243ed3df1c91ed58d247a477a3b",
+  "readers": "442c130b6b66c62c36f9c2f52b11e569f7e8ac29775edaf2517bb814c33afc1d",
+  "runs": {
+    "joint": {
+      "12": {
+        "characters": 10583,
+        "helpful_sources": 8,
+        "lost_if_removed": {
+          "S04": 0,
+          "S07": 0,
+          "S11": 0,
+          "S12": 0,
+          "S16": 0,
+          "S18": 0,
+          "S19": 0,
+          "S20": 3,
+          "S22": 1,
+          "S26": 4,
+          "S27": 9,
+          "S31": 1
+        },
+        "missed": 19,
+        "papers": 10,
+        "roots": 22,
+        "roots_added": [
+          "T19.E1"
+        ],
+        "roots_reached": [
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E6",
+          "T12.E7",
+          "T15.E4",
+          "T19.E1",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "rules": 20,
+        "sources": 12,
+        "states": {
+          "error_found": 11,
+          "no_error_found": 1
+        }
+      },
+      "24": {
+        "characters": 18994,
+        "helpful_sources": 10,
+        "lost_if_removed": {
+          "S02": 0,
+          "S03": 0,
+          "S04": 0,
+          "S05": 0,
+          "S07": 0,
+          "S08": 0,
+          "S10": 3,
+          "S11": 0,
+          "S12": 0,
+          "S13": 0,
+          "S15": 0,
+          "S16": 0,
+          "S18": 0,
+          "S19": 0,
+          "S20": 3,
+          "S21": 0,
+          "S22": 1,
+          "S25": 1,
+          "S26": 3,
+          "S27": 9,
+          "S28": 0,
+          "S29": 0,
+          "S31": 1,
+          "S33": 0
+        },
+        "missed": 22,
+        "papers": 12,
+        "roots": 26,
+        "roots_added": [
+          "T03.E1",
+          "T12.E2",
+          "T12.E4",
+          "T14.E2"
+        ],
+        "roots_reached": [
+          "T03.E1",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E2",
+          "T12.E4",
+          "T12.E6",
+          "T12.E7",
+          "T14.E2",
+          "T15.E4",
+          "T19.E1",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "rules": 37,
+        "sources": 24,
+        "states": {
+          "error_found": 21,
+          "no_error_found": 3
+        }
+      },
+      "6": {
+        "characters": 4796,
+        "helpful_sources": 5,
+        "lost_if_removed": {
+          "S07": 2,
+          "S11": 0,
+          "S20": 3,
+          "S22": 1,
+          "S26": 4,
+          "S27": 10
+        },
+        "missed": 18,
+        "papers": 9,
+        "roots": 21,
+        "roots_added": [
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E6",
+          "T12.E7",
+          "T15.E4",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "roots_reached": [
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E6",
+          "T12.E7",
+          "T15.E4",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "rules": 9,
+        "sources": 6,
+        "states": {
+          "error_found": 5,
+          "no_error_found": 1
+        }
+      }
+    },
+    "mix": {
+      "12": {
+        "characters": 10672,
+        "helpful_sources": 9,
+        "lost_if_removed": {
+          "S01": 0,
+          "S06": 0,
+          "S07": 2,
+          "S09": 2,
+          "S10": 3,
+          "S11": 0,
+          "S20": 3,
+          "S22": 0,
+          "S26": 1,
+          "S27": 9,
+          "S28": 0,
+          "S32": 4
+        },
+        "missed": 27,
+        "papers": 12,
+        "roots": 31,
+        "roots_added": [
+          "T03.E1",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T12.E2",
+          "T12.E4",
+          "T22.E4",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "roots_reached": [
+          "T03.E1",
+          "T05.E1",
+          "T05.E2",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E2",
+          "T12.E4",
+          "T12.E6",
+          "T12.E7",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8"
+        ],
+        "rules": 21,
+        "sources": 12,
+        "states": {
+          "error_found": 11,
+          "no_error_found": 1
+        }
+      },
+      "24": {
+        "characters": 21742,
+        "helpful_sources": 14,
+        "lost_if_removed": {
+          "S01": 0,
+          "S02": 0,
+          "S04": 0,
+          "S05": 0,
+          "S06": 0,
+          "S07": 0,
+          "S09": 2,
+          "S10": 3,
+          "S11": 0,
+          "S12": 0,
+          "S13": 0,
+          "S14": 1,
+          "S16": 0,
+          "S18": 0,
+          "S19": 0,
+          "S20": 3,
+          "S22": 0,
+          "S23": 0,
+          "S25": 1,
+          "S26": 1,
+          "S27": 7,
+          "S28": 0,
+          "S31": 1,
+          "S32": 4
+        },
+        "missed": 30,
+        "papers": 15,
+        "roots": 34,
+        "roots_added": [
+          "T14.E2",
+          "T19.E1",
+          "T33.E1"
+        ],
+        "roots_reached": [
+          "T03.E1",
+          "T05.E1",
+          "T05.E2",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E2",
+          "T12.E4",
+          "T12.E6",
+          "T12.E7",
+          "T14.E2",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T19.E1",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8",
+          "T33.E1"
+        ],
+        "rules": 42,
+        "sources": 24,
+        "states": {
+          "error_found": 23,
+          "no_error_found": 1
+        }
+      },
+      "6": {
+        "characters": 5277,
+        "helpful_sources": 5,
+        "lost_if_removed": {
+          "S07": 2,
+          "S09": 3,
+          "S22": 0,
+          "S26": 5,
+          "S28": 0,
+          "S32": 4
+        },
+        "missed": 13,
+        "papers": 7,
+        "roots": 15,
+        "roots_added": [
+          "T05.E1",
+          "T05.E2",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E6",
+          "T12.E7",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T22.E1",
+          "T26.E3"
+        ],
+        "roots_reached": [
+          "T05.E1",
+          "T05.E2",
+          "T11.E2",
+          "T11.E3",
+          "T12.E1",
+          "T12.E6",
+          "T12.E7",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T22.E1",
+          "T26.E3"
+        ],
+        "rules": 11,
+        "sources": 6,
+        "states": {
+          "error_found": 6
+        }
+      }
+    },
+    "near": {
+      "12": {
+        "characters": 11431,
+        "helpful_sources": 6,
+        "lost_if_removed": {
+          "S01": 3,
+          "S05": 0,
+          "S06": 0,
+          "S09": 2,
+          "S10": 4,
+          "S13": 0,
+          "S18": 0,
+          "S20": 3,
+          "S22": 0,
+          "S23": 0,
+          "S28": 0,
+          "S32": 4
+        },
+        "missed": 15,
+        "papers": 9,
+        "roots": 18,
+        "roots_added": [
+          "T03.E1",
+          "T12.E2",
+          "T12.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4"
+        ],
+        "roots_reached": [
+          "T03.E1",
+          "T05.E1",
+          "T05.E2",
+          "T07.E3",
+          "T11.E2",
+          "T12.E1",
+          "T12.E2",
+          "T12.E4",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4"
+        ],
+        "rules": 22,
+        "sources": 12,
+        "states": {
+          "error_found": 12
+        }
+      },
+      "24": {
+        "characters": 19864,
+        "helpful_sources": 12,
+        "lost_if_removed": {
+          "S01": 2,
+          "S02": 0,
+          "S03": 0,
+          "S05": 0,
+          "S06": 0,
+          "S08": 0,
+          "S09": 2,
+          "S10": 3,
+          "S11": 0,
+          "S13": 0,
+          "S14": 1,
+          "S15": 0,
+          "S17": 3,
+          "S18": 0,
+          "S20": 3,
+          "S22": 0,
+          "S23": 0,
+          "S24": 0,
+          "S25": 1,
+          "S27": 9,
+          "S28": 0,
+          "S30": 1,
+          "S31": 1,
+          "S32": 4
+        },
+        "missed": 31,
+        "papers": 18,
+        "roots": 35,
+        "roots_added": [
+          "T05.E4",
+          "T06.E1",
+          "T07.E1",
+          "T09.E2",
+          "T14.E2",
+          "T18.E1",
+          "T19.E1",
+          "T22.E1",
+          "T22.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8",
+          "T30.E1",
+          "T33.E1"
+        ],
+        "roots_reached": [
+          "T03.E1",
+          "T05.E1",
+          "T05.E2",
+          "T05.E4",
+          "T06.E1",
+          "T07.E1",
+          "T07.E3",
+          "T09.E2",
+          "T11.E2",
+          "T12.E1",
+          "T12.E2",
+          "T12.E4",
+          "T14.E2",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6",
+          "T18.E1",
+          "T19.E1",
+          "T22.E1",
+          "T22.E4",
+          "T26.E3",
+          "T28.E1",
+          "T28.E2",
+          "T28.E4",
+          "T29.E10",
+          "T29.E3",
+          "T29.E4",
+          "T29.E5",
+          "T29.E7",
+          "T29.E8",
+          "T30.E1",
+          "T33.E1"
+        ],
+        "rules": 38,
+        "sources": 24,
+        "states": {
+          "error_found": 21,
+          "no_error_found": 3
+        }
+      },
+      "6": {
+        "characters": 5481,
+        "helpful_sources": 4,
+        "lost_if_removed": {
+          "S01": 3,
+          "S06": 0,
+          "S09": 2,
+          "S22": 0,
+          "S28": 0,
+          "S32": 4
+        },
+        "missed": 9,
+        "papers": 6,
+        "roots": 11,
+        "roots_added": [
+          "T05.E1",
+          "T05.E2",
+          "T07.E3",
+          "T11.E2",
+          "T12.E1",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6"
+        ],
+        "roots_reached": [
+          "T05.E1",
+          "T05.E2",
+          "T07.E3",
+          "T11.E2",
+          "T12.E1",
+          "T15.E2",
+          "T15.E4",
+          "T17.E1",
+          "T17.E2",
+          "T17.E5",
+          "T17.E6"
+        ],
+        "rules": 11,
+        "sources": 6,
+        "states": {
+          "error_found": 6
+        }
+      }
+    }
+  },
+  "strict": {
+    "first_two": {
+      "margin": {
+        "12": 9,
+        "24": -1,
+        "6": -8
+      },
+      "roots": {
+        "joint": {
+          "12": 20,
+          "24": 25,
+          "6": 19
+        },
+        "mix": {
+          "12": 29,
+          "24": 32,
+          "6": 11
+        },
+        "near": {
+          "12": 17,
+          "24": 33,
+          "6": 10
+        }
+      }
+    },
+    "unanimous": {
+      "margin": {
+        "12": 8,
+        "24": -1,
+        "6": -7
+      },
+      "roots": {
+        "joint": {
+          "12": 18,
+          "24": 22,
+          "6": 17
+        },
+        "mix": {
+          "12": 26,
+          "24": 28,
+          "6": 10
+        },
+        "near": {
+          "12": 16,
+          "24": 29,
+          "6": 9
+        }
+      }
+    }
+  },
+  "supported": 56,
+  "third": "75d372765de4492f93e96768a69b424ff694b7c2e8d9175c785d862cad8aff43",
+  "third_reviewed": 129
+}

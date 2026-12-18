@@ -1,0 +1,217 @@
+{
+  "P001": [
+    true,
+    "Project the required acceleration and all other forces onto the chosen normal. Their difference m a_n - sum(F_other,n) gives the signed reaction component.",
+    "取向外为正，将原答已列的法向加速度与重力代入有符号反力式，置零后半球径向加速度须从向心项中减去。"
+  ],
+  "P002": [
+    true,
+    "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+    "以杆脚为矩心代入竖直重力，水平分量恒零，随倾角变小的是重心横距 ℓ sinθ/2。"
+  ],
+  "P007": [
+    false,
+    "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+    "静摩擦需求和上限的比较没有给出有向力矩，原答已采用无滑动关系，仍需另算底端摩擦对质心的矩向。"
+  ],
+  "P008": [
+    true,
+    "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+    "两盘接触点可互作相对速度参照。按原答无自旋且平动切向不变，斜碰时相对切速大小仍为 V|b|/(R_A+R_B)，不为零。"
+  ],
+  "P009": [
+    true,
+    "For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B).",
+    "在弹簧接触段以重力平衡点计，代入 A=X−mg/k、f=mg/2 得 B=X−2mg/k。若 B 小于到原长的距离 mg/k，就会提前折返。"
+  ],
+  "P013": [
+    true,
+    "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+    "要核对的是盘与盘的相对切速。零切向冲量且无自旋会保留斜入射时两盘的切速差，光滑底面不能保证两盘接触点同速。"
+  ],
+  "P015": [
+    true,
+    "With outward positive, the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2, using angular speed relative to that frame and including any required inertial forces.",
+    "在半球平移系按向外正方向计，惯性力为负的半球径向加速度乘质量，与重力径向分量同列，移项后不能把该加速度加到向心项上。"
+  ],
+  "P016": [
+    false,
+    "Two smooth disks or spheres of equal mass undergo a perfectly elastic impact with negligible external impulse.",
+    "只规定特定弹性碰撞的速度交换，未核验磁场外力与球间内力之别，外冲量可略也不等于系统孤立。"
+  ],
+  "P020": [
+    true,
+    "At fixed speed v, maximize y(s) = s u - g s^2(1+u^2)/(2v^2) over u = tan(theta). The maximum occurs at u = v^2/(g s).",
+    "令规则中的 y(L)=h，代入斜率 v₀y/vx 和 v²=vx²+v₀y² 即可检查过点约束。原答只用垂直关系自由优化 vx，漏检是否射中。"
+  ],
+  "P022": [
+    true,
+    "At fixed speed v, maximize y(s) = s u - g s^2(1+u^2)/(2v^2) over u = tan(theta). The maximum occurs at u = v^2/(g s). Equating it to h gives v^2 = g(h + sqrt(h^2+s^2)).",
+    "自由选角且无落点限制，轨迹在横距 x 处的最大高度恰等于 y 时即得原式，可核实被否定的式子成立。"
+  ],
+  "P029": [
+    false,
+    "For a single normal component use its absolute value as the load.",
+    "反力大小可给出载荷，但没有比较维持纯滚动所需的摩擦与静摩擦上限，不能判定何时失滚。"
+  ],
+  "P030": [
+    false,
+    "Check boundaries, interior feasibility and degenerate configurations.",
+    "可验竖直时反力满足静平衡，却没有偏离竖直后的恢复性判据，不能判定稳定。"
+  ],
+  "P032": [
+    true,
+    "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+    "以质心为原点，底端水平力 f 的逆时针矩为 rf，而 a=rα 取向右对应顺时针正，故该约定下矩为 −rf。"
+  ],
+  "P034": [
+    false,
+    "Expand G^a M^b/(GM)^p as G^(a-p) M^(b-p).",
+    "处理的是除以 GM 的幂，未核验逐项乘 mr⁴ 时随引力项多出的另一个小写 m。"
+  ],
+  "P038": [
+    false,
+    "For a phasor H(omega) A_0 with peak input amplitude A_0, the output amplitude is |H(omega)| A_0.",
+    "复谐响应的峰值公式不适用于带符号电荷取值下的力矩模，未给出该力矩的取模操作。"
+  ],
+  "P043": [
+    false,
+    "Compute w = v_body - v_surface in one frame.",
+    "同系相减须先知道球底速度。规则没有给出从质心到接触点的转动速度符号。"
+  ],
+  "P054": [
+    false,
+    "Two smooth disks or spheres of equal mass undergo a perfectly elastic impact with negligible external impulse.",
+    "切向分量不变以盘间光滑为前提，题中光滑的是支承面。规则未核验包含自旋的碰后接触点同速条件。"
+  ],
+  "P055": [
+    true,
+    "Verify that mechanical L_z plus qB(x²+y²)/2 stays constant.",
+    "赤道自由落体所受重力对地轴无矩，取 qB=0 后直接检查 L_z=mrv_t 恒定。半径变小时原答的恒定切速与此冲突。"
+  ],
+  "P056": [
+    true,
+    "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L and zero longitudinal relative speed. Substitute both points' force balances, including all forces on the attachment.",
+    "接触时质点与腔心定距，可按规则核对承载端全部受力。底点法向竖直，木块又无水平摩擦，水平合力为零，排除向左加速。"
+  ],
+  "P059": [
+    false,
+    "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+    "只要求合计平动与转动，未给出接触速度的分量映射，无法直接核对两个微分式各应代入哪个角加速度。"
+  ],
+  "P060": [
+    false,
+    "For displacement r and its time derivatives v_rel and a_rel, require r·v_rel = 0 and r·a_rel = -|v_rel|^2.",
+    "定距关系可检查径向运动，未处理反冲、转动及耗散的能量分配，不能直接判别将势能全转为相对平动能的错误。"
+  ],
+  "P063": [
+    false,
+    "The arcs circulate oppositely, so their signed central field is proportional to I1 l1 - I2 l2 and vanishes.",
+    "并联圆弧绕心方向相反来自共端点电势差，不能用来判断单一闭合回路中两条串联直线段的电流方向。"
+  ],
+  "P069": [
+    false,
+    "Express both pressures in terms of one displacement and check the signed pressure forces plus all other forces throughout the proposed motion.",
+    "压力随位移的检查预设两侧气体的体积关系已知，没有区分固定隔板与移动活塞所界定的上腔体积。"
+  ],
+  "P071": [
+    false,
+    "Compare the next peak extension rate with u since the box velocity is u minus the extension rate.",
+    "峰值比较检验能否再次相对静止，未比较粘连和滑动历时，无法从中判断占周期的比例。"
+  ],
+  "P074": [
+    false,
+    "A negative required tension invalidates the taut assumption.",
+    "负张力判据针对单向长度约束，未区分仍接触但切向摩擦已不足的滑动阶段。"
+  ],
+  "P080": [
+    true,
+    "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention. Check boundaries, interior feasibility and degenerate configurations.",
+    "零加速时沿坡平衡需 mg sinθ，法向为 mg cosθ。非严格摩擦界包含 μ_s=tanθ 的临界静止状态。"
+  ],
+  "P081": [
+    true,
+    "Compute xF_y − yF_x = −(qB/2) d(x²+y²)/dt.",
+    "单独检验磁力项，把原答叉积代入 q(v×B) 再取矩得正 qB(xv_x+yv_y)，与规则的磁力矩恒等式反号，无需假设杆力矩为零。"
+  ],
+  "P082": [
+    false,
+    "At radius a, let I_< be the signed current strictly inside and I_s the sheet current. Ampere's law gives B_minus = k_m I_</a and B_plus = k_m (I_< + I_s)/a.",
+    "同轴电流片内外侧的场强关系不含偏轴两导线各自的方位单位矢量，无法检查右侧逆时针场指向。"
+  ],
+  "P084": [
+    false,
+    "Measure extension from the kinetic equilibrium. For release offset d and extension rate u, the initial harmonic amplitude satisfies A_0^2 = d^2 + (u/omega)^2.",
+    "该振幅式针对恒速驱动释放后的伸长量，没有给出分离前后质量改变时两段运动的初态衔接或自由振幅。"
+  ],
+  "P085": [
+    false,
+    "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive and the reverse force equal and opposite.",
+    "规定一对排斥力等大反向，没有把所有内力与第三体静止、共同向心加速度联系起来，不能判别共线条件是否充分。"
+  ],
+  "P087": [
+    true,
+    "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention. Check boundaries, interior feasibility and degenerate configurations.",
+    "球间和碗面均为单边干接触，逐球验力与矩且各处只要求不等式，必须查可行范围边界，不能凭求最大值就在固定对称位置取等。"
+  ],
+  "P090": [
+    false,
+    "Check that the common squared speed meets both g b and g(h + sqrt(h^2 + (d-b)^2)).",
+    "允许反弹的分段速度界既不适用直接罚球，也不检验垂直条件给出的轨迹能否通过横梁位置。"
+  ],
+  "P095": [
+    true,
+    "When sliding, friction opposes relative motion with the kinetic magnitude.",
+    "将平板作为接触面，释放时同速，按原答负摩擦与向后弹簧力会使块立刻落后，故此假设产生的相对滑动要求正摩擦，直接矛盾。"
+  ],
+  "P100": [
+    true,
+    "Substitute the proposed static tensions into both ΣF = 0 and Στ_C = 0, including support reactions and any applied couples.",
+    "逐球绕球心核对全部支反力矩，接触处切向力有半径长的力臂，两个有向矩须抵消，不能把它们都当成过心力。"
+  ],
+  "P104": [
+    false,
+    "Flag a tensile branch admitted by |N|, an included angle already excluded by the model, or an interval inferred solely from geometric contact.",
+    "能指出只靠几何不能保证平衡，但未检验固定三边的三角形仍可整体转动，也未给出非对称构型的稳定性检验。"
+  ],
+  "P106": [
+    true,
+    "Project the required acceleration and all other forces onto the chosen normal. Their difference m a_n - sum(F_other,n) gives the signed reaction component.",
+    "按原答沿坡向下的纵向假设，把同一水平惯性力投到外法向得正 ma sinθ，故反力减小，不能同时向内压。"
+  ],
+  "P110": [
+    false,
+    "At w = 0 check whether the required tangential force lies within the static limit.",
+    "静摩擦检验只说明哪些静止位置可保持，不能确定实际首次停点，也未给出逐次转折位置的核验。"
+  ],
+  "P114": [
+    true,
+    "At w = 0 check whether the required tangential force lies within the static limit.",
+    "物块相对板速度为 v−u，仍落后时尚在滑动，必须严格同速才可用静摩擦界判定重粘。"
+  ],
+  "P117": [
+    true,
+    "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention. Check boundaries, interior feasibility and degenerate configurations.",
+    "用同一组反力在水平竖直方向核验平衡，原答向下坡和向内两分量都有向下竖直投影，合力不可能是水平惯性力。"
+  ],
+  "P118": [
+    false,
+    "Compare the next peak extension rate with u since the box velocity is u minus the extension rate.",
+    "比较后续峰值与驱动速度只检验重返静止，未说明刚脱粘时如何判定相对滑向和摩擦方向。"
+  ],
+  "P125": [
+    false,
+    "For a phasor H(omega) A_0 with peak input amplitude A_0, the output amplitude is |H(omega)| A_0.",
+    "时谐峰值公式没有检查有限空间区间是否含正弦波腹，也不能从模确定系数正负。"
+  ],
+  "P126": [
+    true,
+    "Project the center velocity plus ω × r onto each strand at tangency.",
+    "球底同样满足刚体点速度式，取 r=−Rẑ 后两方向分别含 −Rω_y 和 Rω_x。对照原答已列的角加速度，微分应依次取 y、x 分量。"
+  ],
+  "P127": [
+    false,
+    "Require emf = I_rod (R_rod + R_return), where R_rod is the resistance between contacts and R_return is the equivalent load.",
+    "电阻分配式把电动势当成输入，未核验旋转导体沿径向的动生电动势是否非零。"
+  ]
+}

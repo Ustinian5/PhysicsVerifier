@@ -1,0 +1,217 @@
+{
+  "P003": [
+    false,
+    "a support can exert a reaction torque",
+    "半球可平移，原句未因夹固而使用角动量守恒。规则未给出关于偏离质心的几何中心的力矩关系。"
+  ],
+  "P004": [
+    true,
+    "Allow a constant drive to be absorbed by shifting to the displaced equilibrium.",
+    "每一程质量固定，沿坡重力和定向滑动摩擦均为常量。按规则平移弹簧平衡点即可精确消去常驱动，故分段简谐无需小摩擦假设。"
+  ],
+  "P005": [
+    false,
+    "lies within the static limit",
+    "静摩擦限值对正负对称，两种方向都可能通过大小检查，规则未给出负位移下的弹簧力符号。"
+  ],
+  "P012": [
+    true,
+    "Use [G^p] = L^(3p) M^(-p) T^(-2p). Only a compensating mass factor such as M^p cancels the mass dimension.",
+    "普通力学单位下取 p=1，两个质量因子只抵消一个负幂，GMm 仍含一次质量，直接识别漏项。"
+  ],
+  "P018": [
+    false,
+    "effective radial force sum",
+    "单粒子的向心条件不限制两粒子在直线哪侧，还须对全系统消去内力并利用中心粒子静止。"
+  ],
+  "P025": [
+    false,
+    "Compute friction work as -f times the sum of absolute segment lengths.",
+    "原式摩擦路程已含压缩段，漏段在重力势能中。规则未核对重力升高量，脱离弹簧后也不满足全程胡克力条件。"
+  ],
+  "P026": [
+    false,
+    "check the sign of its endpoint before counting a peak",
+    "自由振子端点符号检查未给出重力下回升终点的计算，且静平衡原点与脱离弹簧的位置不同，不能直接判断能否离板。"
+  ],
+  "P028": [
+    false,
+    "post-impact equations of motion",
+    "讨论的是冲量与碰后持续反力的区别，未检查两物体间消除初始切向速度差所需的冲量。"
+  ],
+  "P031": [
+    true,
+    "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit. When sliding, friction opposes relative motion with the kinetic magnitude.",
+    "平动块的转动项为零，相对切速为 v−u。只要 v 仍小于 u 就适用滑动支，不能仅凭力小而恢复粘连。"
+  ],
+  "P033": [
+    false,
+    "reaches zero velocity",
+    "自由振子静止时的力阈值不能判断运动板上的相对滑动是否停止，缺少 v=u 条件。"
+  ],
+  "P039": [
+    false,
+    "Compute xF_y − yF_x",
+    "径向力不论向内向外，轴向力矩都为零，无法区分切向速度叉乘轴向场的符号。"
+  ],
+  "P040": [
+    true,
+    "N >= 0 with |T| <= mu N in a compressive normal convention. Check boundaries, interior feasibility and degenerate configurations.",
+    "在车厢系按要求直接验未除系数的静摩擦不等式。原答已有 aD≤B，B≥0 时 D=0 及 D<0 对任何非负 a 都通过这一项，足以否定负上限推断。"
+  ],
+  "P046": [
+    false,
+    "transverse force -m omega^2 times the transverse displacement vector",
+    "只约束横向合力，不能区分互斥分力的方向。本题轴向投影为零，轴向检查也无区分力。"
+  ],
+  "P049": [
+    true,
+    "At w = 0 check whether the required tangential force lies within the static limit.",
+    "车厢无加速度且箱子相对静止时，所需 mg sinθ 在 μ_s=tanθ 时恰等于静摩擦上限，仍允许粘着。"
+  ],
+  "P051": [
+    true,
+    "Project the center velocity plus ω × r onto each strand at tangency.",
+    "球面切点同样适用刚体局部速度公式。将给定 d 和带符号的 ω_z 代入，沿 (cosθ,−sinθ) 投影为正 rω_z，原句恰好相反。"
+  ],
+  "P052": [
+    true,
+    "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N",
+    "在对称位置检查零摩擦边界，碗法向力竖直分量平衡重量，水平分量由球间压力抵消，各力过球心，故无需正摩擦系数维持平衡。"
+  ],
+  "P053": [
+    false,
+    "Check that the common squared speed meets both",
+    "反弹速度下界只核验速率，未给出最优发射方向与位移或末速度的夹角判据。"
+  ],
+  "P061": [
+    true,
+    "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive",
+    "两粒子隔着中心，r₁−r₂ 从另一粒子指向本粒子，斥力沿径向向外，不能与中心吸力同号相加。"
+  ],
+  "P064": [
+    false,
+    "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+    "原句未混用支点，力臂公式也未要求检验无接触时的平衡及两球位置能否共存。"
+  ],
+  "P066": [
+    false,
+    "Check boundaries, interior feasibility and degenerate configurations.",
+    "规则检验静平衡反力可行性，缺少扰动后势能变化或恢复趋势的稳定性判据。"
+  ],
+  "P067": [
+    false,
+    "Compute Phi = integral of (B_out + B_return) dot dA.",
+    "磁通叠加预设各场方向已知，不能核验逆时针绕流在轴线左右两侧分别指向何方。"
+  ],
+  "P075": [
+    true,
+    "Locate each intervening stop and check that the restoring force exceeds the static limit for each required restart.",
+    "最后卸载后沿坡重力固定，逐次定位转折点并检验回复力，首次落入静摩擦区即可停住，无须恰好到区间中心。"
+  ],
+  "P077": [
+    true,
+    "Compute xF_y − yF_x = −(qB/2) d(x²+y²)/dt.",
+    "对径向漂移的载流电荷，瞬时轴向磁场下磁力矩为 −qBrṙ，非零处排除纯轴向或沿杆的磁力。这里只用瞬时磁力矩，不假定载流子角动量守恒。"
+  ],
+  "P078": [
+    false,
+    "effective radial force sum",
+    "定半径径向方程未检查能量分配，不能直接指出固定质点公式漏掉半球反冲与球自转。"
+  ],
+  "P079": [
+    true,
+    "At w = 0 check whether the required tangential force lies within the static limit.",
+    "最低点相对轨道静止，维持静止所需向下摩擦为 kX−mg，须以这个差值与上限比较，能查出漏掉重力。"
+  ],
+  "P083": [
+    false,
+    "During sliding the friction on the body opposes w.",
+    "持续滑动的摩擦方向判据未给出碰撞中切向冲量与接触点速度跳变的关系，不能由末态判定冲量。"
+  ],
+  "P092": [
+    false,
+    "Compare it with the natural length L0.",
+    "长度判据只区分压缩和伸长，未将形变转成带符号的弹簧力及其平衡摩擦力。"
+  ],
+  "P094": [
+    false,
+    "On a geodesic the sum vanishes.",
+    "本题为有固有加速度的运动，非测地线。规则未区分用固有时还是实验室时间对空间坐标求二阶导。"
+  ],
+  "P097": [
+    true,
+    "check that the restoring force exceeds the static limit for each required restart.",
+    "压缩段竖直回复力须合计向上弹力与向下重力，故重启比较的是 kX−mg 与静摩擦上限，能检出只取弹力的错误。"
+  ],
+  "P099": [
+    false,
+    "Sum axial balances to cancel internal pair forces.",
+    "两轨道全在横截面内，轴向平衡恒成立。要排除同侧还需合并横向方程并利用第三粒子静止。"
+  ],
+  "P102": [
+    false,
+    "Project both velocities onto the same contact normal.",
+    "法向速度交换不检验碰撞时两球心间距及随后圆轨道圆心位置，无法识别把球心重合的几何错误。"
+  ],
+  "P103": [
+    false,
+    "For external flux Phi(theta)",
+    "制动力矩公式把磁通函数当输入，未给出用面积法向核验均匀场下磁通是否随转角变化的方法。"
+  ],
+  "P105": [
+    true,
+    "Project the center velocity plus ω × r onto each strand at tangency. Compare the result with that strand's signed velocity",
+    "两个刚体的公共切向也能逐侧投影比较。零自转时两侧只剩各自中心切速，斜碰原有的切速差若不变就不满足接触等速。"
+  ],
+  "P108": [
+    true,
+    "Project the center velocity plus ω × r onto each strand at tangency.",
+    "局部速度取本体切点的半径矢量，半球表面距其中心 R，不能代入长度为 R+r 的球心连线，即使乘零角速度也能核对力臂。"
+  ],
+  "P109": [
+    false,
+    "on a sphere of radius R under a radial reaction",
+    "固定球面的质点加速度分解未核验可移动支座的水平受力，不能判断支座在最低点的加速度。"
+  ],
+  "P112": [
+    false,
+    "about a fixed origin",
+    "固定原点下的单电荷角动量关系无法直接核验运动质心处的双电荷力矩，还需分别求瞬时速度和合力矩。"
+  ],
+  "P113": [
+    false,
+    "Compare k|x| with the maximum static friction F_s",
+    "自由振子公式未指定重力下须以静平衡点量位移，直接用原句压缩量会重复其错误。"
+  ],
+  "P115": [
+    true,
+    "For axial compression x along this normal, the spring forces on the near and far bodies are -kx and +kx.",
+    "把固定端看作近端，滑块为远端。负位移对应朝墙压缩时，远端受力背墙为正，匀速所需静摩擦为负，正好查出方向颠倒。"
+  ],
+  "P116": [
+    false,
+    "using both translation and rotation",
+    "只要求兼顾平动与转动，未给出有向叉乘或切向符号，原式已含两类运动也可能算反。"
+  ],
+  "P119": [
+    true,
+    "Compute the current length L = |q − X| from the moving endpoint q and anchor X.",
+    "接触后上端坐标为 y，固定端在 −d−L₀，故长度为 y+d+L₀。与 L₀−x 比较可直接查出 y=−x 漏去间隙。"
+  ],
+  "P120": [
+    true,
+    "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L",
+    "分离前两中心保持定距，A 为半球中心，B 为小球中心。代入零支持力时 B 的径向加速度 −g cosθ，得 g cosθ=v_rel²/L−n·a_A，识别原式加号错误。"
+  ],
+  "P123": [
+    false,
+    "Compute friction work as -f times the sum of absolute segment lengths.",
+    "原句已正确写出负摩擦功，错在与势能变化相加。规则未给出含重力且分程换载的功与势能变化等式，直接套同一振子峰值关系不成立。"
+  ],
+  "P129": [
+    true,
+    "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L",
+    "接触期间两中心定距，按从半球到球的连线取 n。题中 θ 自竖直量起，故水平加速度点乘 n 取 sinθ，能排除 cosθ。"
+  ]
+}
