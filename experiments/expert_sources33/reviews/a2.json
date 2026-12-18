@@ -1,0 +1,219 @@
+{
+  "R001": {
+    "note": "只核查水平制动车与前滑载荷之间的载重传递和摩擦反力。",
+    "yes": {},
+    "close": {}
+  },
+  "R002": {
+    "note": "限于定球面上的恒速运动。",
+    "yes": {},
+    "close": {
+      "T12.E6": "球心移动且相对速率可变，固定球面公式未包含球心加速度的投影。",
+      "T16.E1": "不能用固定球面的径向加速度判定可动木块的水平加速度。"
+    }
+  },
+  "R003": {
+    "note": "单匝回路去程与回程的区分可直接用于两根平行导线。",
+    "yes": {
+      "T19.E1": [
+        "A single-turn loop carries outgoing and return currents",
+        "两根平行线属于同一闭合电流丝，一根去程、一根回程，轴向电流不能同为正。"
+      ]
+    },
+    "close": {
+      "T19.E2": "给出两场矢量相加，未给出每根线两侧的环向场指向。",
+      "T09.E1": "单匝面积分未说明多匝绕组的磁链求和。"
+    }
+  },
+  "R004": {
+    "note": "绳长不变的相对加速度投影同样适用于分离前球心间距固定的阶段。",
+    "yes": {
+      "T12.E6": [
+        "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L",
+        "从半球心指向小球心的单位向量与竖直夹角为θ，点乘水平加速度得到其大小的有符号分量乘sinθ。"
+      ],
+      "T12.E7": [
+        "require n dot (a_A - a_B) = |v_B - v_A|^2/L",
+        "取A为半球心、B为小球心，法向力归零时左端为半球径向加速度加g cosθ，移项后半球项应取负号。"
+      ]
+    },
+    "close": {
+      "T12.E1": "定长条件只限制法向相对运动，未给出维持纯滚动的摩擦界限。",
+      "T16.E1": "最低处径向投影消去了水平加速度，规则未给出光滑曲面对木块的反力方向。"
+    }
+  },
+  "R015": {
+    "note": "固定间距的相对径向加速度与接触面是否滑动无关。",
+    "yes": {
+      "T12.E6": [
+        "Project the proposed accelerations onto the joining line.",
+        "两球心连线与竖直成θ，水平加速度在该线上的投影系数为sinθ。"
+      ],
+      "T12.E7": [
+        "r·a_rel = -|v_rel|^2",
+        "分离临界仍可取接触侧极限，小球径向加速度减半球径向加速度等于负向心项，代入小球的−g cosθ可查出移项符号错误。"
+      ]
+    },
+    "close": {
+      "T12.E8": "单靠相对加速度还不能判定半球在分离时的加速度或能量如何分配。"
+    }
+  },
+  "R016": {
+    "note": "已知弹簧固定端与动端位置时，可直接核对形变和位置的对应。",
+    "yes": {
+      "T05.E4": [
+        "Compute the current length L = |q − X| from the moving endpoint q and anchor X. Compare it with the natural length L0.",
+        "自然长度时上端在−d，固定端在−d−L₀，代入所写动端−x会得到长度L₀+d−x，与压缩x不符。"
+      ]
+    },
+    "close": {
+      "T11.E1": "只判伸缩，不给出弹力与平衡摩擦力的方向关系。"
+    }
+  },
+  "R017": {
+    "note": "核查联动对置活塞沿途受力。",
+    "yes": {},
+    "close": {
+      "T31.E1": "隔板在泄漏前受台阶约束，规则未判明上室边界是否移动。"
+    }
+  },
+  "R021": {
+    "note": "排斥力的矢量方向独立于其大小是否已知。",
+    "yes": {
+      "T33.E1": [
+        "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive",
+        "按原答两粒子分居中心两侧，r₁−r₂从中心向外，排斥力应抵消部分吸引力。"
+      ],
+      "T29.E3": [
+        "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive",
+        "两球接触法向力为沿心线的排斥力，右球受力向右，直接否定其所写的向内分量。"
+      ]
+    },
+    "close": {}
+  },
+  "R022": {
+    "note": "限于比较弹簧两端外力造成的相对驱动。",
+    "yes": {},
+    "close": {
+      "T15.E1": "提到常驱动可平移平衡点，但还需判定单板每段所受摩擦及重力沿斜面的合力恒定。"
+    }
+  },
+  "R023": {
+    "note": "要求碰前两粒子运动互为镜像，目标中的斜碰不满足该条件。",
+    "yes": {},
+    "close": {}
+  },
+  "R025": {
+    "note": "核查重复过点与瞬时功率判定的动能峰值。",
+    "yes": {},
+    "close": {
+      "T11.E3": "给定向左滑动时的峰值位置不能判定脱粘瞬间相对板的滑动方向。"
+    }
+  },
+  "R032": {
+    "note": "仅判定初始静态电磁场对总角动量的贡献。",
+    "yes": {},
+    "close": {}
+  },
+  "R036": {
+    "note": "平面力矩的有符号坐标公式可逐力核验支点和接触点。",
+    "yes": {
+      "T06.E1": [
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "接触点在圆心正下方，向右的摩擦力给出逆时针正矩rf，而a=rα取顺时针为正，故该约定下必须写−rf。"
+      ],
+      "T22.E1": [
+        "(x_i - x_O) F_iy - (y_i - y_O) F_ix",
+        "以杆脚为支点，重力只有竖直分量，变化的是质心的水平力臂，不能归因于重力水平分量。"
+      ],
+      "T29.E5": [
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "以球心为支点，切向摩擦力施于球面接触点，代入得各力矩大小为半径乘摩擦力，须相互抵消。"
+      ]
+    },
+    "close": {
+      "T12.E3": "单算力矩未给出几何中心与质心不同且参考点加速时的动力学关系。",
+      "T29.E10": "可查单个摩擦力的力矩，仍须另做平动平衡与两球相容性判断。"
+    }
+  },
+  "R042": {
+    "note": "引力常数的质量幂次可直接核查轨道表达式的量纲。",
+    "yes": {
+      "T17.E1": [
+        "Use [G^p] = L^(3p) M^(-p) T^(-2p). Only a compensating mass factor such as M^p cancels the mass dimension.",
+        "GMmr²的质量幂为一，而另两项含角动量平方且GM不带质量量纲，质量幂为二，可查出漏乘m。"
+      ],
+      "T17.E2": [
+        "Only a compensating mass factor such as M^p cancels the mass dimension.",
+        "G只抵消一个质量因子，GMm仍带一次质量量纲。"
+      ],
+      "T17.E5": [
+        "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+        "GM量纲为L³/T²，代入原式并计入角动量和光速，α剩T²/L，不能称无量纲。"
+      ],
+      "T17.E6": [
+        "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+        "原等式左边量纲为质量乘长度，右边首个乘积化为αGM，质量幂为零，等式不成立。"
+      ]
+    },
+    "close": {}
+  },
+  "R044": {
+    "note": "无阻力且落点自由时，轨迹包络能检验命中条件及最优发射角。",
+    "yes": {
+      "T28.E1": [
+        "At fixed speed v, maximize y(s) = s u - g s^2(1+u^2)/(2v^2) over u = tan(theta). The maximum occurs at u = v^2/(g s). Equating it to h gives v^2 = g(h + sqrt(h^2+s^2)).",
+        "取s=x、h=y，对发射角求最大可达高度再令其等于横梁高度，恰好验证被否定的公式。"
+      ],
+      "T28.E2": [
+        "y(s) = s u - g s^2(1+u^2)/(2v^2) over u = tan(theta)",
+        "将原答所取水平速度及由垂直条件确定的斜率代入轨迹式，横梁处高度不等于h，说明还漏了命中约束，不能唯一归因于垂直条件。"
+      ],
+      "T28.E4": [
+        "The maximum occurs at u = v^2/(g s).",
+        "最优斜率为正，若初速度垂直于目标位移则斜率为−s/h，二者不相容。"
+      ]
+    },
+    "close": {}
+  },
+  "R048": {
+    "note": "只核查同幂乘积作除数时的逐因子消幂。",
+    "yes": {},
+    "close": {
+      "T17.E1": "漏乘的是清分母时额外的m，未以GM的共同幂作除数。",
+      "T17.E6": "α的代换还含独立的m和c次幂，原句没有单独给出同幂除法的错误步骤。"
+    }
+  },
+  "R052": {
+    "note": "局部接触点的刚体速度投影可用于绳轮以外的切向速度核查。",
+    "yes": {
+      "T03.E1": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "以球心到触点的−Rẑ作r，接触速度须加上旋转项，原答却将它减去。"
+      ],
+      "T12.E2": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "半球表面触点的局部半径为R，代入整段心距R+r取到的是小球心而非触点。"
+      ],
+      "T12.E4": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "将给定的触点向量代入ω×r，沿(cosθ,−sinθ)的投影为正rω_z，原式取反。"
+      ],
+      "T26.E3": [
+        "Project the center velocity plus ω × r onto each strand at tangency. Compare the result with that strand's signed velocity",
+        "两盘接触处取同一切向，按原答无自旋且切向速度不变，投影分别为非零入射切向分量和零，斜碰后不可能相等。"
+      ]
+    },
+    "close": {
+      "T26.E1": "触点速度核验可排除原答的运动状态，但未说明盘间冲量怎样改变平动和自旋。",
+      "T03.E2": "瞬时速度公式不核验微分后角加速度分量的代入。"
+    }
+  },
+  "R053": {
+    "note": "区分碰撞冲量与碰后有限约束力。",
+    "yes": {},
+    "close": {
+      "T26.E1": "错误是用碰后等速推断碰时无切向冲量，规则检查的是由冲量推断碰后约束力。"
+    }
+  }
+}

@@ -15,7 +15,6 @@ from scripts.select_sources33 import require, save
 ROOT = Path("experiments/expert_sources33")
 WORK = Path("results/expert_sources33_20261219")
 MIX = Path("experiments/source_mix33/frozen.json")
-PRIOR = Path("results/expert_direct33_20261214/bank.json")
 PROMPT = "b8cba1fa22a317960c928925b9add276582b428ac132d05a2e265f47dae0431f"
 SOURCE_HASH = "6e01f87d9d9f9bce753a04ed719378876627e3f53e4d3b4a28387663ccf6a6f7"
 MIX_HASH = "b564f99bf66fb9b5bb0554d9d147fd12b07235e8c74ff7ed38bb95a5fdeb9db5"
@@ -71,11 +70,6 @@ def packet(row, taxonomy):
     return dict(instructions=instructions, input=[user])
 
 
-def old_request(visible):
-    return dict(**visible, model="gpt-6.2-astra", reasoning={"effort": "medium"},
-                tools=[], stream=True, store=False, max_output_tokens=16384)
-
-
 def validate(answer, row, taxonomy):
     from scripts.generate_experience_rules import normalize_120b_experience
     return normalize_120b_experience(answer, sample=row, taxonomy=taxonomy,
@@ -86,70 +80,17 @@ def text_rules(value):
     return ["\n".join(r[k] for k in FIELDS) for r in value["experience_rules"]]
 
 
-def inventory(rows, taxonomy, sources):
-    """Resolve old FIRST outputs by input, not by success in the candidate bank."""
-    require(sha(PRIOR) == read(Path("experiments/expert_direct33_results.json"))["sha256"]["bank.json"],
-            "Historical candidate registry changed")
-    bank = read(PRIOR)
-    inventory = {}
-    for code, sid in sources.items():
-        expected = packet(rows[sid], taxonomy)
-        request = digest(old_request(expected))
-        entries = [r for r in bank["treeexpert"] if r["sources"] == [sid]]
-        api = WORK / "prior" / code / "receipt.json"
-        if api.exists():
-            meta = read(api)
-            raw = meta["response"]
-            key = digest(raw)
-            require(meta["request"] == request and raw["model"] == bank["model"]
-                    and raw["reasoning"]["effort"] == "medium" and raw["status"] == "completed",
-                    "Historical author changed")
-            if not entries:
-                proofs = [folder / (sid + ".json") for folder in (
-                    pick.BLIND / "expert_rag_paired/sources",
-                    pick.BLIND / "expert_rag_small_library/reviews/expert")]
-                trace, = [read(p)["traces"][0] for p in proofs if p.is_file()]
-                require((trace["request"], trace["response"]) == (request, key), "Not first reply")
-            answer = json.loads("".join(c["text"] for m in raw["output"] if m["type"] == "message"
-                                        for c in m["content"] if c["type"] == "output_text"))
-            kind = "archived_api"
-        elif entries:
-            proof, = [record for record in bank["receipts"] if record["source"] == sid]
-            folder = Path(proof["directory"])
-            require(proof["packet"] == sha(folder / "packet.json")
-                    and read(folder / "packet.json") == expected and request == proof["request"]
-                    and proof["response"] == sha(folder / "response.json"), "Archived packet drift")
-            answer = read(folder / "response.json")
-            key, kind = digest(answer), "archived_agent"
-        else:
-            continue
-        require(all(r["request"] == request and r["response"] == key for r in entries),
-                "Inconsistent candidate hash")
-        try:
-            result = validate(answer, rows[sid], taxonomy)
-        except ValueError as err:
-            require(str(err) == read(Path("results/solver_published33_1211/final_bank.json"))["skipped"][sid]
-                    and not entries, "Different historical failure")
-            status = "invalid_output"
-        else:
-            require(text_rules(result) == [e["text"] for e in entries], "Archived candidates changed")
-            status = result["semantic_audit"]["status"]
-        inventory[code] = (dict(origin=kind, request=request, response=key, status=status), answer)
-    return inventory
-
-
 def distribution(alias):
-    """Create two lossless views of the same source for a single isolated author."""
+    """Decode the original message for a single isolated author."""
     user, = alias["input"]
     payload = json.loads(user["content"])
     return dict(instructions=alias["instructions"], payload=payload)
 
 
 def prepare(model):
-    require(model in ("gpt-6.2-astra", "gpt-6.3-astra"), "Unexpected author")
+    require(model == "gpt-6.3-astra", "Only fresh 6.3 first reviews are admissible")
     sources, arms = lists()
     rows, taxonomy = material()
-    prior = inventory(rows, taxonomy, sources) if model == "gpt-6.2-astra" else {}
     jobs = {}
     for code, sid in sources.items():
         visible = packet(rows[sid], taxonomy)
@@ -157,11 +98,6 @@ def prepare(model):
         save(path / "input.json", distribution(visible))
         record = dict(source=sid, visible=digest(visible), file=sha(path / "input.json"),
                       origin="new_agent", characters=len(visible["instructions"])+len(visible["input"][0]["content"]))
-        if code in prior:
-            proof, answer = prior[code]
-            record.update(proof)
-            save(path / "answer.json", answer)
-            record["archived_answer"] = sha(path / "answer.json")
         jobs[code] = record
     lock = dict(arms=arms, budgets=list(BUDGETS), primary=24, author=model, effort="medium",
                 prompt=PROMPT, source_inputs=SOURCE_HASH, mix=MIX_HASH, protocol=sha(ROOT / "protocol.md"),
@@ -191,8 +127,6 @@ def seal():
             for j, text in enumerate(text_rules(normalized)):
                 rule = answer["experience_rules"][j]
                 entries[f"{code}.{j}"] = dict(source=code, text=text, errors=rule["source_error_ids"])
-        if "status" in spec:
-            require(status[code]["status"] == spec["status"], "Historical status mismatch")
     ordered = sorted(entries, key=lambda k: digest(["rule-blank", k]))
     indexed = {}
     for i, name in enumerate(ordered, 1):

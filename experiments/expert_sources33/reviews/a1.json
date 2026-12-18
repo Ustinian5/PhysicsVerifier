@@ -1,0 +1,171 @@
+{
+  "R007": {
+    "note": "等质量光滑球的瞬时弹性碰撞可核对总动量，也能检验假定无切向冲量时的速度是否相容。",
+    "yes": {
+      "T14.E2": [
+        "Conservation of their sum and reversal of their difference require the outgoing normal projections to equal the opposite bodies' incoming projections, even for oblique impact. Each tangential projection stays with its original body.",
+        "两球等质量、无摩擦，瞬时碰撞时磁场冲量可忽略。法向分量交换且切向不变，故两球动量和在碰撞时连续，不能把碰撞本身当成外界作用。"
+      ],
+      "T26.E3": [
+        "Each tangential projection stays with its original body.",
+        "只检验原答假设的光滑弹碰分支。斜碰时入射盘有非零切向投影，静止盘为零，各自保留且无自旋时两接触点切向速度仍不等。"
+      ]
+    },
+    "close": {
+      "T26.E1": "规则以相互光滑为前提，不能从支承面光滑判断盘间冲量或给出自旋响应。",
+      "T14.E1": "速度交换不决定两球碰撞时的中心间距及下一段圆弧。"
+    }
+  },
+  "R011": {
+    "note": "只区分热粒子出射速率的一阶矩与均方根，目标未出现这种替换。",
+    "yes": {},
+    "close": {}
+  },
+  "R012": {
+    "note": "仅核查细杆组合的轴距和转动惯量，目标没有相应惯量积分错误。",
+    "yes": {},
+    "close": {}
+  },
+  "R018": {
+    "note": "目标不涉及可自由选圆心的轨迹包围问题。",
+    "yes": {},
+    "close": {}
+  },
+  "R019": {
+    "note": "只给出同轴面电流处的平均磁场和自场权重。",
+    "yes": {},
+    "close": {
+      "T19.E2": "两根异轴导线的场要分别确定方位，面电流处的内外场平均不能检查两轴间的箭头。"
+    }
+  },
+  "R024": {
+    "note": "有摩擦的约束运动可沿指定法向独立核对投影及反力的符号。",
+    "yes": {
+      "T07.E1": [
+        "Project the required acceleration and all other forces onto the chosen normal.",
+        "按原答纵向下坡的假设取外法向，水平向下坡侧的惯性力投影为正的 ma sinθ，不能同时压向斜面。"
+      ],
+      "T12.E6": [
+        "Project the required acceleration and all other forces onto the chosen normal.",
+        "接触法向是两心连线，与竖直成 θ，水平平移加速度沿该方向的投影应乘 sinθ。"
+      ],
+      "T12.E7": [
+        "Their difference m a_n - sum(F_other,n) gives the signed reaction component.",
+        "沿外径向令反力为零，按原句的加速度分解有零等于平移投影项减去向心项再加重力大小的径向分量，因此把平移项移到重力对侧必须变号。"
+      ]
+    },
+    "close": {}
+  },
+  "R027": {
+    "note": "仅检验均匀极化介质的总偶极矩，不能确定电子云切片电量或运动线电荷分布。",
+    "yes": {},
+    "close": {}
+  },
+  "R030": {
+    "note": "只处理复相量响应的峰值，未涉及空间受限的振型归一化。",
+    "yes": {},
+    "close": {
+      "T13.E1": "取复模不能确定有限区间内正弦是否达到波腹。",
+      "T21.E6": "带符号电荷进入静电力矩，不是复谐波传递函数的峰值。"
+    }
+  },
+  "R035": {
+    "note": "限于无驱动且自感可忽略的电阻回路，需已知磁通对转角的依赖。",
+    "yes": {},
+    "close": {
+      "T02.E1": "未给面积法向随轴转动的判据，且该环由外力驱动。",
+      "T09.E3": "回路有自感且仅径向杆转动，不能用整体回路的制动力矩公式判断动生电动势。"
+    }
+  },
+  "R038": {
+    "note": "在恒摩擦的弹簧运动段，可按实际平衡点检验重启、转折和机械能损失。",
+    "yes": {
+      "T05.E1": [
+        "check that the restoring force exceeds the static limit for each required restart",
+        "最低点处向上回复力为弹力减重力，故应以 kX−mg 与 mg/2 比较，原答只用了弹力。"
+      ],
+      "T05.E2": [
+        "For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B).",
+        "在接触段以压缩 mg/k 为平衡点，取 A=X−mg/k，得 B=A−mg/k。若 mg/k<A<2mg/k，下一转折仍在压缩段，故不能断言必离板。"
+      ],
+      "T15.E2": [
+        "For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B).",
+        "每趟分别以该载荷的重力平衡点计振幅，两端机械能之差为正的 fL，即终态势能降低 fL，原式却给出势能升高。"
+      ],
+      "T15.E4": [
+        "Locate each intervening stop and check that the restoring force exceeds the static limit for each required restart.",
+        "卸载后每个转折都应按回复力能否超过静摩擦极限决定是否重启。非零偏移也可停住，不能直接指定区间中心。"
+      ]
+    },
+    "close": {
+      "T05.E3": "原句摩擦路程已正确，漏掉的是脱离前的重力势能增量，规则没有跨越脱离点的重力功公式。",
+      "T15.E1": "转折点的能量关系不能判定各段的时间演化是否严格简谐。"
+    }
+  },
+  "R039": {
+    "note": "没有目标涉及发散负载系数和趋零模态函数的乘积极限。",
+    "yes": {},
+    "close": {}
+  },
+  "R040": {
+    "note": "只适用前车先停且相对位移单调增加的刹车过程。",
+    "yes": {},
+    "close": {}
+  },
+  "R041": {
+    "note": "单向粒子通量的密度归一化不能检验几何系数单位或引力聚焦截面。",
+    "yes": {},
+    "close": {}
+  },
+  "R043": {
+    "note": "只有固定或夹持构件的角动量守恒论证才涉及该支承力矩判据。",
+    "yes": {},
+    "close": {
+      "T12.E3": "半球能平移，原答从桌面光滑断定零力矩，规则未给平移参考点的力矩关系。"
+    }
+  },
+  "R045": {
+    "note": "核查实际接触处的速度差和静摩擦限值，不能单凭滑动摩擦方向反推初始滑向。",
+    "yes": {
+      "T07.E3": [
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "车厢匀速且箱子相对静止时，μ_s=tanθ 恰使所需的 mg sinθ 等于静摩擦上限，仍可保持静止。"
+      ],
+      "T11.E2": [
+        "Compute w = v_body - v_surface in one frame. During sliding the friction on the body opposes w. At w = 0 check whether the required tangential force lies within the static limit.",
+        "木块与板速度差 v−u 非零就仍在滑动，只有等速后才能用所需摩擦力是否超限判断再黏着。"
+      ],
+      "T12.E1": [
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "纯滚动时接触点相对速度为零，仍须逐时检查所需摩擦力不超过 μN。分离时上限降为零，不能仅凭此前滚动沿用约束。"
+      ]
+    },
+    "close": {
+      "T11.E3": "假设 v>u 后负摩擦符合规则，判断刚释放时实际落后还需考察弹力与滑动摩擦造成的加速度。",
+      "T11.E4": "瞬时黏着判据不给滑动和黏着的时长。",
+      "T03.E1": "相对速度相减不能决定球面点相对球心的转动速度符号。",
+      "T26.E1": "持续接触的静摩擦限值不能代替碰撞中的切向冲量关系。"
+    }
+  },
+  "R047": {
+    "note": "仅适用于压簧把一物体压在墙上的受力检查。",
+    "yes": {},
+    "close": {
+      "T11.E1": "弹簧一端固定，木块由移动板摩擦平衡，不符合两物体与墙的受力几何，规则未给有符号位移下的静摩擦方向。"
+    }
+  },
+  "R049": {
+    "note": "适用静止地面上受匀速弹簧驱动且振幅弱衰减的回停临界问题。",
+    "yes": {},
+    "close": {
+      "T11.E2": "移动板的题目不具备所设弱衰减条件，近一周期的临界比较不能直接当作此处再黏着条件。",
+      "T11.E4": "首次回停的临界速率不决定各阶段占时。",
+      "T23.E4": "规则中的释放振幅针对驱动弹簧的伸长量，未处理分离时有效质量改变及速度衔接。"
+    }
+  },
+  "R051": {
+    "note": "只核对宽薄电流带的安培回路和边缘近似，目标没有相应推断。",
+    "yes": {},
+    "close": {}
+  }
+}

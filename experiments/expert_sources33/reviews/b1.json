@@ -1,0 +1,252 @@
+{
+  "R002": {
+    "note": "固定球面匀速运动的加速度分解不能代替移动球面的相对运动方程。",
+    "yes": {},
+    "close": {
+      "T12.E6": "球面反冲且速率变化，规则没有球心加速度的投影。"
+    }
+  },
+  "R004": {
+    "note": "两点定距的运动学约束可用于仍接触的两球球心，绳张力的符号限制不能照搬。",
+    "yes": {
+      "T12.E6": [
+        "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L",
+        "取半球心到球心的单位向量，和竖直夹角为θ，点乘水平加速度得到的是正弦项。"
+      ],
+      "T12.E7": [
+        "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L",
+        "以半球心为A、小球心为B，原句的径向方程在零支持力处要求重力内向分量等于相对向心项减去半球外向加速度项。"
+      ]
+    },
+    "close": {}
+  },
+  "R006": {
+    "note": "固定方向的力随物质点转动时可查力臂变化。",
+    "yes": {
+      "T22.E1": [
+        "Rotate the initial position vector relative to the center by the body's angular displacement and take its cross product with the force.",
+        "取杆脚为矩心，将指向中点的半杆矢量转过θ与恒竖直重力叉乘，变化的是水平力臂，重力水平分量始终为零。"
+      ]
+    },
+    "close": {
+      "T30.E5": "磁力本身随速度变化，错误在沿用初速度而非固定力臂。"
+    }
+  },
+  "R009": {
+    "note": "只判断测地线上的固有加速度与坐标项。",
+    "yes": {},
+    "close": {
+      "T27.E1": "加速观察者不沿测地线，原句混淆两种求导时间。"
+    }
+  },
+  "R013": {
+    "note": "弹跳后的单段抛体速度下界可单独核对定点可达公式。",
+    "yes": {
+      "T28.E1": [
+        "g(h + sqrt(h^2 + (d-b)^2))",
+        "把末段水平距离和高度分别记为x、y，出射方向自由时给出的最小速率平方正是被否定的公式。"
+      ]
+    },
+    "close": {
+      "T28.E2": "能判能量过低，未给出漏掉的轨迹约束。",
+      "T28.E4": "只给最小速率，未给最优速度方向。"
+    }
+  },
+  "R018": {
+    "note": "未涉及自由选圆心包围轨迹的最小圆问题。",
+    "yes": {},
+    "close": {}
+  },
+  "R019": {
+    "note": "同轴电流面两侧场强的均值不适用于并排导线的场方向判断。",
+    "yes": {},
+    "close": {}
+  },
+  "R020": {
+    "note": "气体边界功的符号约定不能直接核对滑动摩擦的机械能方程。",
+    "yes": {},
+    "close": {}
+  },
+  "R022": {
+    "note": "两质量间弹簧的相对驱动判据只涉及外加加速度之差。",
+    "yes": {},
+    "close": {
+      "T15.E1": "这里是单个等效质量分程受力，需要另外建立各程的运动方程。"
+    }
+  },
+  "R026": {
+    "note": "轴向磁力矩的瞬时恒等式可查磁力方向，守恒式另需无其他轴向力矩。",
+    "yes": {
+      "T09.E2": [
+        "Compute xF_y − yF_x = −(qB/2) d(x²+y²)/dt.",
+        "对径向运动电荷代入瞬时轴向场得磁力矩−qBrṙ，非零径向电流产生同向轴向力矩，排除磁力沿轴或沿杆。"
+      ],
+      "T30.E1": [
+        "Compute xF_y − yF_x = −(qB/2) d(x²+y²)/dt.",
+        "对单个电荷只核对磁力项，原句代入给出正的qB(xvₓ+yvᵧ)，与恒等式相反。"
+      ]
+    },
+    "close": {
+      "T09.E6": "切向速度产生的径向力无论向内向外轴向力矩均为零。",
+      "T30.E5": "固定原点的粒子守恒式不能直接给出运动质心处双电荷的合力矩。"
+    }
+  },
+  "R030": {
+    "note": "复相量取模不能判断有限区间的空间正弦峰值。",
+    "yes": {},
+    "close": {
+      "T13.E1": "缺少指定空间范围内的最大值检查，且归一化系数可带符号。"
+    }
+  },
+  "R034": {
+    "note": "接触相对速度和静摩擦检验可用于滚滑接触，纯平移时转动项为零。",
+    "yes": {
+      "T03.E1": [
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+        "球底相对静止地面速度应把转动速度加到平动速度上，向下的半径已含负号，原句又减了一次。"
+      ],
+      "T11.E2": [
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration",
+        "平动接触的滑移速度为v−u，尚未为零就不满足黏着前提。"
+      ],
+      "T11.E3": [
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit. When sliding, friction opposes relative motion with the kinetic magnitude.",
+        "达到正向静摩擦极限后，动摩擦不足以抵消向左弹力，块落后于板，摩擦应向右。"
+      ],
+      "T12.E1": [
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "球沿曲面滚动也须逐点检查维持滚动的摩擦，分离时极限降至零，无法继续提供滚动所需的切向摩擦。"
+      ],
+      "T12.E2": [
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+        "计算半球接触点转动速度应取到表面的半径R，球心连线长R+r到达的是小球中心。"
+      ],
+      "T12.E4": [
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+        "将给出的有向自转和接触位矢代入接触点转动速度，得到正的余弦横分量和负的正弦纵分量，原句整体反号。"
+      ],
+      "T26.E3": [
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+        "仅检验碰后接触速度。两盘无自转时接触相对切速就是两中心切速差，斜碰保持原切速会留下非零差。"
+      ]
+    },
+    "close": {
+      "T03.E2": "未提供滑动时角加速度分量的代入关系。",
+      "T06.E1": "需另算摩擦力矩的正负，零滑移条件本身不能定位力矩符号。",
+      "T06.E2": "未给滚动运动方程与周期的关系。",
+      "T26.E1": "碰撞中的切向冲量还需冲量和角动量关系，持续接触摩擦律不能直接判定。"
+    }
+  },
+  "R035": {
+    "note": "无自感被动线圈的制动力矩不适用于有自感的滑杆回路。",
+    "yes": {},
+    "close": {
+      "T02.E1": "公式以外磁通函数为输入，未给出转轴下磁通是否变化的几何判据。"
+    }
+  },
+  "R038": {
+    "note": "恒滑动摩擦下可逐次检查再启动和相邻转折点，压簧段需以重力平衡位置为原点。",
+    "yes": {
+      "T05.E1": [
+        "check that the restoring force exceeds the static limit for each required restart",
+        "最低点向上的回复力是kX−mg，须以此与静摩擦上限比较，原句只用了弹力。"
+      ],
+      "T05.E2": [
+        "For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B).",
+        "在压缩量mg/k处取平衡点，反向振幅比起始振幅少2f/k，若反向振幅小于mg/k就已在离板前停下。"
+      ],
+      "T15.E2": [
+        "For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B).",
+        "各程分别以该载荷的重力平衡点为原点，转折间有效势能应减少fL，原式却给出增加fL。"
+      ],
+      "T15.E4": [
+        "Locate each intervening stop and check that the restoring force exceeds the static limit for each required restart.",
+        "卸载后逐次核对转折处回复力，首次不足以克服静摩擦即停，回复力不必恰为零。"
+      ]
+    },
+    "close": {
+      "T05.E3": "原句摩擦路程本已正确，错误在重力势能位移，离簧后不能套用整段弹簧公式。"
+    }
+  },
+  "R042": {
+    "note": "显式含G的力学量可直接核对质量和时空指数。",
+    "yes": {
+      "T17.E1": [
+        "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+        "清分母后前两项均含质量二次方，GMmr²仅有一次，直接定位末项少乘一个质量。"
+      ],
+      "T17.E2": [
+        "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+        "G只抵消一个质量因子，GMm仍有一次质量量纲。"
+      ],
+      "T17.E5": [
+        "Use [G^p] = L^(3p) M^(-p) T^(-2p).",
+        "将G的指数与角动量、两种质量和光速的指数合并，剩下时间平方除以长度。"
+      ]
+    },
+    "close": {
+      "T17.E6": "量纲可排除错误等式，但不能直接检查如何按α的定义换元。"
+    }
+  },
+  "R046": {
+    "note": "逐体静力平衡和单边接触约束可查可行性，不能直接判断扰动稳定性。",
+    "yes": {
+      "T07.E1": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "在车架系按原句的下坡方向平衡同一个水平惯性力，法向必须朝离面方向，向内分量与所取下坡投影不能同时成立。"
+      ],
+      "T07.E3": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "零加速度时沿面重力等于最大静摩擦仍满足非严格不等式。"
+      ],
+      "T22.E4": [
+        "Check boundaries, interior feasibility and degenerate configurations.",
+        "直立端点取墙反力和摩擦为零、地面法向力平衡重力，各项平衡均成立，应保留。"
+      ],
+      "T29.E3": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "右球受碗压向碗心，受左球向右推，原句的两个水平法向分量均违反压缩方向。"
+      ],
+      "T29.E4": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "按法向和切向分解同一接触反力，右侧碗面切向须垂直半径，水平应取余弦、竖直取正弦。"
+      ],
+      "T29.E5": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "逐球绕球心取矩时接触切力有球半径大小的力臂，两处力矩须抵消。"
+      ],
+      "T29.E7": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "对称时令两切力全零，碗法向的竖直分量平衡重力，水平分量由互压抵消，任意非负摩擦系数都可行。"
+      ],
+      "T29.E8": [
+        "Check boundaries, interior feasibility and degenerate configurations. Flag a tensile branch admitted by |N|, an included angle already excluded by the model, or an interval inferred solely from geometric contact.",
+        "最大高度须在各构型中查可行边界，固定对称构型仅凭极值目标不能把摩擦不等式改成等式。"
+      ],
+      "T29.E10": [
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N in a compressive normal convention.",
+        "试令球间反力为零，各球绕心力矩平衡要求碗摩擦为零，法向独自平衡重力又要求都在碗底，排除不接触靠的是平衡条件。"
+      ]
+    },
+    "close": {
+      "T22.E2": "可证直立平衡，未判扰动后的运动。",
+      "T29.E9": "接触力可行性不能替代势能或扰动稳定性检验。",
+      "T29.E1": "可质疑只按几何定解，但未给出保距倾斜构型及其稳定性判据。"
+    }
+  },
+  "R050": {
+    "note": "规则要求非零轴向投影，平面共线转动不满足。",
+    "yes": {},
+    "close": {
+      "T33.E1": "横向合力要求没有规定库仑斥力方向。",
+      "T33.E3": "消去轴向内力不能替代全系统横向质心条件。"
+    }
+  },
+  "R053": {
+    "note": "区分碰撞冲量和碰后约束力，不能由碰后黏着反推碰撞冲量。",
+    "yes": {},
+    "close": {
+      "T26.E1": "这里要判碰撞过程中有无切向冲量，缺少接触切速与自转的跳变关系。"
+    }
+  }
+}

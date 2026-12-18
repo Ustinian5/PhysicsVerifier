@@ -1,0 +1,210 @@
+{
+  "R001": {
+    "note": "适用于水平载体极限制动且货物前滑时的载体受力，不能判定斜面上静止货物的惯性力投影。",
+    "yes": {},
+    "close": {}
+  },
+  "R005": {
+    "note": "两并联圆弧的电压约束和圆心磁场抵消不适用于同一回路的直线去程和回程。",
+    "yes": {},
+    "close": {
+      "T19.E1": "并联支路从高电势流向低电势的判据不能决定串接去回导线的相对方向。"
+    }
+  },
+  "R007": {
+    "note": "等质量光滑弹性碰撞固定法向和切向动量的变化，可检验碰撞瞬间的守恒及假设光滑的后果。",
+    "yes": {
+      "T14.E2": [
+        "Conservation of their sum and reversal of their difference",
+        "两球等质量且光滑，正碰前后法向速度和守恒，切向无变化，碰撞本身不引起总动量跳变。"
+      ],
+      "T26.E3": [
+        "Each tangential projection stays with its original body.",
+        "按原句假定无切向冲量且无自转，斜碰时入射盘的非零切向投影和静止盘的零投影各自保留，接触速度并不相等。"
+      ]
+    },
+    "close": {
+      "T26.E1": "规则预设两盘间光滑，未说明支承面光滑与盘间光滑的区别，也未给出粗糙冲击的转动响应。"
+    }
+  },
+  "R008": {
+    "note": "只检验反平方引力场中固定发射半径下的远近拱点可达性，无相应主张。",
+    "yes": {},
+    "close": {}
+  },
+  "R014": {
+    "note": "核对输入有效数字的共同位数，不能判断乘法或平方数值算错。",
+    "yes": {},
+    "close": {}
+  },
+  "R015": {
+    "note": "接触期间球心距固定，分离前一刻仍可按两心连线投影相对加速度。",
+    "yes": {
+      "T12.E6": [
+        "Project the proposed accelerations onto the joining line.",
+        "连心线与竖直夹角为θ，按此线投影水平加速度，系数为sinθ而非cosθ。"
+      ],
+      "T12.E7": [
+        "r·a_rel = -|v_rel|^2",
+        "以向外为正，小球径向加速度减半球径向加速度等于负的相对向心加速度，令支持力为零后重力向内分量应扣除半球向外项。"
+      ]
+    },
+    "close": {
+      "T12.E8": "相对径向约束仍含半球加速度，无法单凭它检验所用的固定轨道能量式。"
+    }
+  },
+  "R016": {
+    "note": "端点间距直接决定压缩量，能核对位移原点，但不能决定反弹能否完成。",
+    "yes": {
+      "T05.E4": [
+        "Compute the current length L = |q − X| from the moving endpoint q and anchor X. Compare it with the natural length L0.",
+        "以初始位置为零，固定端在−d−L₀，接触时长度为y+d+L₀，等于L₀−x，故y漏了−d。"
+      ]
+    },
+    "close": {}
+  },
+  "R021": {
+    "note": "斥力的单位方向向量不依赖力的大小是否已知。",
+    "yes": {
+      "T33.E1": [
+        "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive",
+        "按原答两粒子分居中心两侧，另一粒子对本粒子的斥力沿远离中心方向，向内合力中须减去这一项。"
+      ],
+      "T29.E3": [
+        "For a repulsive pair at distance d write the force on i as F(r_i - r_j)/d with F positive",
+        "两球接触法向为沿连心线的斥力，右球所受该力沿右球中心减左球中心的方向，直接排除向内的符号。"
+      ]
+    },
+    "close": {
+      "T33.E3": "成对反向只约束相互作用，尚须建立全系统的质量加权加速度关系。"
+    }
+  },
+  "R025": {
+    "note": "核查重复过点的动能与全程动能峰值，没有目标混淆这两种极值。",
+    "yes": {},
+    "close": {
+      "T15.E2": "只要求用非保守功比较过点能量，未写出异地两端势能差与摩擦功的符号关系。"
+    }
+  },
+  "R028": {
+    "note": "对恒定重力分量可将坐标原点平移到无摩擦平衡点，再判断停留和重新起动。",
+    "yes": {
+      "T05.E1": [
+        "Compare k|x| with the maximum static friction F_s at each proposed restart.",
+        "在弹簧接触段取相对平衡点的压缩量X−mg/k，向上重启需kX−mg超过mg/2，原句直接拿kX比较。"
+      ],
+      "T15.E4": [
+        "Flag a forced restart within the sticking interval or a claim of inevitable zero displacement when the sequence can terminate at a nonzero point in that interval.",
+        "卸载后以原答给出的静摩擦区中心为零，转折点只要落在区间内即可停住，不能由进入区间推出落在中心。"
+      ]
+    },
+    "close": {
+      "T05.E2": "规则要求跟踪下一端点，但未给出反弹行程或到达自然长度时的动能判据，需另算。"
+    }
+  },
+  "R029": {
+    "note": "近抛物椭圆的横向速度占比决定近心距尺度，不能据此核算周期与半长轴。",
+    "yes": {},
+    "close": {}
+  },
+  "R031": {
+    "note": "适用于有限内阻的动生电源与纯电阻并联负载。",
+    "yes": {},
+    "close": {
+      "T09.E3": "预设动生电动势，未提供旋转杆上的动生积分来判断是否有电动势。"
+    }
+  },
+  "R032": {
+    "note": "仅判定静态电磁场的初始角动量有无遗漏，无对应目标。",
+    "yes": {},
+    "close": {}
+  },
+  "R036": {
+    "note": "平面力矩分量式可核查接触力作用点、重力力臂及选定正向下的力矩符号。",
+    "yes": {
+      "T06.E1": [
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "以右为正，接触点在中心下方，向右摩擦给逆时针力矩rf，而a=rα选顺时针为正，故该约定下为−rf。"
+      ],
+      "T22.E1": [
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "绕杆脚代入竖直重力，水平力分量恒为零，变化的是质心水平力臂ℓsinθ/2。"
+      ],
+      "T29.E5": [
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "绕球心代入两个接触点的切向摩擦，各有半径长的力臂，力矩须相互抵消，不能当作作用于球心。"
+      ]
+    },
+    "close": {
+      "T12.E3": "给出了力矩计算式，但还要确定支承作用及几何中心与质心的动力学关系。",
+      "T29.E10": "可核查单个接触的摩擦力矩，还须另做两球平动平衡与位置相容性判断。"
+    }
+  },
+  "R041": {
+    "note": "仅核对单向粒子通量中数密度因子，不能检查后续温度方程系数的单位。",
+    "yes": {},
+    "close": {}
+  },
+  "R045": {
+    "note": "黏着需接触处相对速度为零且所需摩擦力处于静摩擦限度内。",
+    "yes": {
+      "T11.E2": [
+        "Compute w = v_body - v_surface in one frame. During sliding the friction on the body opposes w.",
+        "实际接触面是速度为u的板，v小于u时相对速度仍非零，摩擦需求再小也不能黏着。"
+      ],
+      "T07.E3": [
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "零加速度且无相对滑动时，所需mg sinθ在μ_s=tanθ时恰等于上限μ_s mg cosθ，仍可静止。"
+      ],
+      "T12.E1": [
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "纯滚动对应接触处w=0，仍须核对所需摩擦与μN，分离时可用上限降为零，仅凭接触尚未断开不能维持滚动假设。"
+      ],
+      "T05.E1": [
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "块与轨道在最低点相对静止，沿轨道维持静止需摩擦抵消弹力与重力之差，原答只用了弹力。"
+      ],
+      "T15.E4": [
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "板相对斜面速度为零时，原答已列出的整个静摩擦区间均满足保持静止的要求，无须让所需摩擦恰为零。"
+      ]
+    },
+    "close": {
+      "T11.E3": "给定v>u时原句摩擦方向符合规则，判断该速度次序能否从等速起步还需比较脱黏后的加速度。",
+      "T11.E1": "限值测试仅核查大小，不能直接辨别同时反向的弹力和静摩擦力。",
+      "T11.E4": "瞬时滑动判据不能确定一周期内黏着与滑动各占多长时间。"
+    }
+  },
+  "R048": {
+    "note": "仅检查分母共用幂次对两个因子的消去。",
+    "yes": {},
+    "close": {
+      "T17.E1": "漏乘的是清分母时另一个质量因子m，并未除以共同的(GM)幂。"
+    }
+  },
+  "R052": {
+    "note": "轮缘接触点的刚体速度合成式也适用于球和圆盘的接触点，合成这一步不要求无滑动。",
+    "yes": {
+      "T03.E1": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "以球底的两个切向为投影轴，中心到球底的矢量已取−Rẑ，转动项应加到平动项上，不能再减。"
+      ],
+      "T12.E2": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "合成速度要取从半球中心到切点的矢量，沿连心线长度为R，不是到小球中心的R+r。"
+      ],
+      "T12.E4": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "将明确的正z角速度及球心到接触点的位矢代入ω×r，沿x和y分别为正的ωr cosθ与负的ωr sinθ，原式两项相反。"
+      ],
+      "T26.E3": [
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "两盘接触处沿公切线分别投影，无自转时只剩中心速度，斜入射盘的非零切向速度不能等于静止盘的零值。"
+      ]
+    },
+    "close": {
+      "T03.E2": "规则仅给瞬时速度的合成，未给角加速度与速度导数的分量代换。",
+      "T26.E1": "能检验接触速度，但未给出地面和盘间冲量的区分或旋转响应。"
+    }
+  }
+}
