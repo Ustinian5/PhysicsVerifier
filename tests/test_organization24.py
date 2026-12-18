@@ -5,7 +5,7 @@ from io import StringIO
 
 from rule_framework.verified_resume import read
 from scripts.organize_sources24 import OUT, describe, export, partition, rendering
-from scripts.review_organization24 import choices, layout, marks, tally
+from scripts.review_organization24 import choices, layout, marks, report, tally
 
 
 class SourceOnlyTests(unittest.TestCase):
@@ -47,6 +47,25 @@ class SourceOnlyTests(unittest.TestCase):
 
 
 class BallotTests(unittest.TestCase):
+    def test_public_votes_and_source_interventions(self):
+        with redirect_stdout(StringIO()):
+            result = report()
+        self.assertEqual(result, read(OUT/"results.json"))
+        self.assertEqual(len(result["decisions"]), 106)
+        self.assertEqual(sum(len(v["texts"]) for v in result["decisions"].values()), 354)
+        fidelity = read(OUT/"fidelity.json")
+        members, _ = partition(read(OUT/"flat.json"), read(OUT/"merge.json"))
+        self.assertEqual(set(fidelity), set(members))
+        levels = ["extract", "qualify", "reason"]
+        interventions = {k: max((fidelity[s]["intervention"] for s in members if members[s] == k),
+                                key=levels.index) for k in set(members.values())}
+        self.assertEqual(Counter(interventions.values()), {"reason": 7, "qualify": 3, "extract": 8})
+        for arm, row in result["majority"].items():
+            self.assertEqual(row["roots"], len(row["evidence"]))
+            self.assertTrue(result["unanimous"][arm]["evidence"].keys() <= row["evidence"].keys())
+            self.assertEqual(row["roots"] - result["majority"]["flat"]["roots"],
+                             len(row["added"]) - len(row["lost"]))
+
     def test_double_blind_order_and_exact_substrings(self):
         texts = {"flat":{"one":"exact phrase"}, "merged":{"two":"different words"}}
         item = dict(cards=[(k, next(iter(v))) for k, v in texts.items()])

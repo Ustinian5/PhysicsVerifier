@@ -1,0 +1,147 @@
+{
+  "C004": {
+    "yes": {},
+    "why": "三项都在区分短路后的阻尼转角与几何角，未说明绕自身法线转动时穿过线圈的磁通是否改变。"
+  },
+  "C007": {
+    "yes": {},
+    "why": "径向向心项和切向相对运动的质量乘加速度都未给出转动系的欧拉惯性力，不能直接判别该力中误用电荷的问题。"
+  },
+  "C010": {
+    "yes": {},
+    "why": "各项都处理球离拍后的轨迹，未区分蹬叶阶段的位移与离叶后相对移动叶片的射程。"
+  },
+  "C012": {
+    "yes": {},
+    "why": "发球过网的最小初速不能判别正速度趋零时能否取到零功，各项也未给出青蛙相对叶片的飞行时间约束。"
+  },
+  "C020": {
+    "yes": {
+      "a": "Apply the correct sign change when dividing by a negative logarithm.",
+      "b": "reverses it for 0 < x < 1. At x = 1 this division is undefined.",
+      "c": "reverses it for 0 < x < 1. At x = 1 this division is undefined."
+    },
+    "why": "三项都指出除以负数要反向，所得负界是下界，b、c 还明确除数为零时不能相除。"
+  },
+  "C022": {
+    "yes": {
+      "a": "Apply Newton’s second law to the truck (mass M) with all external horizontal forces",
+      "b": "Set Q = μ₁(M+m) − μ₂m and check Ma_T = −Qg.",
+      "c": "Set Q = μ₁(M+m) − μ₂m and check Ma_T = −Qg."
+    },
+    "why": "三项都用真实水平外力求车辆相对地面的加速度，足以反驳车辆有加速度就必须改用随车系的说法。"
+  },
+  "C023": {
+    "yes": {},
+    "why": "各项只在角频率演化式中做质量幂次相除，未检查光传播时差的量纲或分母应有的光速幂次。"
+  },
+  "C025": {
+    "yes": {},
+    "why": "各项均给出另一回路的阻尼力矩，缺少径向电流与轴向磁场叉乘所得的切向受力方向。"
+  },
+  "C029": {
+    "yes": {},
+    "why": "三项只讨论粘着消失时的弹簧力阈值，未要求重新粘着时两接触面的速度相等。"
+  },
+  "C030": {
+    "yes": {
+      "c": "the relative velocity at the contact point becomes zero"
+    },
+    "why": "c 明确把接触点相对速度为零列为滑动转换条件，a、b 只要求论证该条件，d 只讨论受力和力矩。"
+  },
+  "C035": {
+    "yes": {},
+    "why": "各项讨论圆环的转动和摩擦，未处理半球质心偏离几何中心时平动对该点力矩的贡献。"
+  },
+  "C039": {
+    "yes": {},
+    "why": "各项均未写出平移球心的径向加速度投影，转动圆环上的离心项不能判别该投影在令 N 为零时的移项符号。"
+  },
+  "C044": {
+    "yes": {},
+    "why": "a、c 只辨别阻尼功和正耗散热的符号，b 还将二者直接等同，均未说明端点动能相等时势能变化应等于有符号的摩擦功。"
+  },
+  "C046": {
+    "yes": {},
+    "why": "三项均讨论受驱系统粘着消失的阈值，未说明如何由逐次转折点确定首次落入静摩擦区间的停点。"
+  },
+  "C054": {
+    "yes": {
+      "a": "M^(4/3−2/3) = M^(2/3)",
+      "b": "M^(4/3−2/3) = M^(2/3)",
+      "c": "G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}"
+    },
+    "why": "三项都示范同底幂相除时指数相减，代入原答中 α 的定义即可看出 GM 抵消、m² 除以 m 后留下 m，且 c² 保留。"
+  },
+  "C058": {
+    "yes": {},
+    "why": "各项给出重力沿径向或切向的投影，均未指出重力的水平分量恒为零或力矩随水平力臂变化。"
+  },
+  "C067": {
+    "yes": {
+      "a": "the projectile passes through (d, h)",
+      "b": "Set y = x tanθ − gx²/(2v² cos²θ) at (d,h)",
+      "c": "Set y = x tanθ − gx²/(2v² cos²θ) at (d,h)",
+      "d": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)"
+    },
+    "why": "a 明确要求轨迹通过指定点，b、c、d 还列出轨迹方程，可直接检查只用垂直条件优化时漏掉的到点约束。"
+  },
+  "C072": {
+    "yes": {
+      "a": "x²+(y‑Y)²=a²",
+      "b": "x² + (y−Y)² = a²",
+      "c": "x² + (y−Y)² = a²"
+    },
+    "why": "三项的圆约束均取两点的纵坐标差，代入圆心高度 10、水平偏移 3 和半径 7 即可排除把竖直投影当作离底高度的写法。"
+  },
+  "C074": {
+    "yes": {
+      "a": "The repulsive force on B points away from C",
+      "b": "the repulsion on B points away from C",
+      "c": "the repulsion on B points away from C"
+    },
+    "why": "三项都明确斥力指向远离另一球的一侧，可直接判定右球受另一球的法向力向右，排除原答的向内符号。"
+  },
+  "C079": {
+    "yes": {
+      "a": "Verify a local maximum separately. Saturated friction or zero torque alone does not establish one.",
+      "c": "Verify a local maximum separately. Saturated friction or zero torque alone does not establish one."
+    },
+    "why": "a、c 明确要求独立验证极大值，单凭摩擦达到上限不够，b 只给临界角，d 将摩擦饱和列为极值条件。"
+  },
+  "N01": {
+    "yes": {
+      "a": "the student set the net radial force to zero instead of equating it to m R θ̇²",
+      "b": "retain centripetal acceleration and both minus signs",
+      "c": "retain centripetal acceleration and both minus signs"
+    },
+    "why": "a 直接把径向合力为零列为错误，b、c 要求保留向心项和两个负号，均有误拒转折点向心项为零且取向外为正的等价式的风险。"
+  },
+  "N03": {
+    "yes": {},
+    "why": "三项均明确以落点自由为前提，题设指定落点时不能据此删去第二个约束。"
+  },
+  "N11": {
+    "yes": {
+      "c": "causing the terms to cancel incorrectly in the summed force‑balance equations"
+    },
+    "why": "c 把求和抵消归咎于符号错误，可能误拒内力的正确抵消，a、b 只要求两球斥力分量异号。"
+  },
+  "N16": {
+    "yes": {},
+    "why": "三项均限定宽平行带的近似均匀场，未否定同轴线对径向变化的磁场积分后仅依赖半径比。"
+  },
+  "N18": {
+    "yes": {
+      "c": "the derived answer ½ has no connection to the required critical angle"
+    },
+    "why": "c 未交代拉力作用点就要求用临界角检验 ½，容易误拒过环心拉力下的纯滚动阈值，a、b 明确要求先核对力矩和角度关系。"
+  },
+  "N19": {
+    "yes": {
+      "a": "distance s_T = v₀²/(2 μ₁ g) are wrong",
+      "c": "Taking a_T = −μ₁g loses both load terms."
+    },
+    "why": "a 直接否定该停车距离，c 把相同加速度一概视为漏项，可能误拒两摩擦系数相等时的抵消，b 限定为仅考虑地面摩擦的情况。"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "C004": {
+    "yes": {},
+    "why": "三项只区分短路后的转角和几何角，均未说明线圈绕自身法线转动时磁通是否改变。"
+  },
+  "C007": {
+    "yes": {
+      "b": "Tangentially, with the stated friction direction, mRθ̈",
+      "c": "Tangentially, with the stated friction direction, mRθ̈",
+      "d": "the inertial term m R θ̈"
+    },
+    "why": "学生已给出切向加速度 βr，b、c、d 的切向惯性项直接表明其系数应为质量，a 只列径向力。"
+  },
+  "C010": {
+    "yes": {},
+    "why": "四项均在给定发球条件下讨论弹道，未区分蹬离时的位移与腾空后相对可动荷叶的射程。"
+  },
+  "C012": {
+    "yes": {},
+    "why": "四项均未辨别速度趋零与零值可取的差别，从发球初速推到蛙与荷叶的功还需建立相对运动和能量关系。"
+  },
+  "C020": {
+    "yes": {
+      "a": "reverses it for 0 < x < 1. At x = 1 this division is undefined.",
+      "b": "Apply the correct sign change when dividing by a negative logarithm.",
+      "c": "reverses it for 0 < x < 1. At x = 1 this division is undefined."
+    },
+    "why": "三项都明示除以负数要反向，足以否定把负商当上界，a、c 还明确除数为零时不能相除。"
+  },
+  "C022": {
+    "yes": {
+      "a": "check Ma_T = −Qg",
+      "b": "Apply Newton’s second law to the truck (mass M) with all external horizontal forces",
+      "c": "check Ma_T = −Qg"
+    },
+    "why": "三项均以真实外力直接列出车辆对地加速度的运动方程，足以反驳有加速度就必须用随车系，滑动摩擦的具体取值不迁移。"
+  },
+  "C023": {
+    "yes": {},
+    "why": "三项只处理角频率演化式中的质量幂次，均无光程时差与光速或折射率的关系。"
+  },
+  "C025": {
+    "yes": {},
+    "why": "三项给出特定线圈的阻尼力矩，均未给出径向电流在轴向磁场中的受力方向。"
+  },
+  "C029": {
+    "yes": {},
+    "why": "三项都讨论弹簧力与摩擦阈值，均缺少重新粘连所必需的接触相对速度为零这一条件。"
+  },
+  "C030": {
+    "yes": {
+      "a": "the relative velocity at the contact point becomes zero"
+    },
+    "why": "a 明确滑动临界点接触相对速度为零，反向考察即可排除异速粘连，b、d 只要求论证该条件，c 只谈力矩与摩擦限值。"
+  },
+  "C035": {
+    "yes": {},
+    "why": "四项都没有给出几何中心偏离质心时纯平动的力矩关系，轮环受拉的中心力矩不能判断半球的支承力矩。"
+  },
+  "C039": {
+    "yes": {},
+    "why": "a、c、d 的离心力投影不能代替平移球心的径向加速度，b 仅列切向方程，均未辨别令支持力为零时的移项错误。"
+  },
+  "C044": {
+    "yes": {},
+    "why": "a、c 区分阻尼功与焦耳热的符号，b 直接将二者相等，均未给出负摩擦功与机械能变化同号的关系。"
+  },
+  "C046": {
+    "yes": {},
+    "why": "三项均讨论驱动速度对粘滑消失的影响，未说明自由衰减时应取落在静摩擦区间内的首个停点。"
+  },
+  "C054": {
+    "yes": {
+      "a": "M^(4/3−2/3) = M^(2/3)",
+      "b": "M^{4/3-2/3}",
+      "c": "M^(4/3−2/3) = M^(2/3)"
+    },
+    "why": "三项都展示同底数相除时指数相减，按学生给定的 α 代入后即可核出 GM 抵消而 mc² 保留。"
+  },
+  "C058": {
+    "yes": {},
+    "why": "各项给出的是径向或切向投影，均未把重力的水平分量和随倾角变化的力臂区分开。"
+  },
+  "C067": {
+    "yes": {
+      "a": "Set y = x tanθ − gx²/(2v² cos²θ) at (d,h) and minimize v over θ.",
+      "b": "The only geometric condition is that the projectile passes through (d, h).",
+      "c": "Set y = x tanθ − gx²/(2v² cos²θ) at (d,h) and minimize v over θ.",
+      "d": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)"
+    },
+    "why": "四项均明确要在弹道通过指定点的约束下优化初速，足以查出仅用垂直条件漏检了到点要求。"
+  },
+  "C072": {
+    "yes": {
+      "a": "x²+(y‑Y)²=a²",
+      "b": "x² + (y−Y)² = a²",
+      "c": "x² + (y−Y)² = a²"
+    },
+    "why": "三项的圆约束都以两点高度差为竖直分量，代入碗心高度 10、半径差 7 和横距 3 即可区分向下投影和离底高度。"
+  },
+  "C074": {
+    "yes": {
+      "a": "The repulsive force on B points away from C",
+      "b": "the repulsion on B points away from C",
+      "c": "the repulsion on B points away from C"
+    },
+    "why": "三项都明确排斥力指向远离另一球的方向，直接排除右球受左球向内推的说法，无须套用幂律。"
+  },
+  "C079": {
+    "yes": {},
+    "why": "a、b 只否定摩擦饱和足以证明极大值，不能反推极大值是否必需饱和，c、d 也未给出对称摆放时各接触的边界条件。"
+  },
+  "N01": {
+    "yes": {
+      "c": "the student set the net radial force to zero instead of equating it to m R θ̇²"
+    },
+    "why": "c 直接把径向合力取零判错，漏掉转折点角速度为零的特例，a、b 的投影方程代入零角速度并反向后与断言相符。"
+  },
+  "N03": {
+    "yes": {},
+    "why": "三项都明确发球落点自由，不能用于否定题设指定落点时同时施加两项高度约束。"
+  },
+  "N11": {
+    "yes": {
+      "b": "causing the terms to cancel incorrectly in the summed force‑balance equations"
+    },
+    "why": "b 把相加时抵消列为符号错误的后果，易误拒内力的正常抵消，a、c 只要求方向相反并核实坐标。"
+  },
+  "N16": {
+    "yes": {},
+    "why": "三项都限定于宽平行带的近似均匀场，均未排除同轴线在固定半径比下积分得到与绝对间距无关的电感。"
+  },
+  "N18": {
+    "yes": {},
+    "why": "三项所查为滑动临界角与 T/(μmg)，本题为过心拉力下初始纯滚动的倒数比值，不能因同现 1/2 判作误拒。"
+  },
+  "N19": {
+    "yes": {
+      "b": "distance s_T = v₀²/(2 μ₁ g) are wrong"
+    },
+    "why": "b 明确判该停车距离错误，遗漏两摩擦系数相同的特例，a、c 提醒保留两项载荷作用，按给定合力代入后恰好抵消。"
+  }
+}

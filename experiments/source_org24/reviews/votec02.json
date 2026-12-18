@@ -1,0 +1,161 @@
+{
+  "C001": {
+    "yes": {
+      "a": "M^{4/3-2/3}",
+      "b": "M^(4/3−2/3) = M^(2/3)",
+      "c": "M^(4/3−2/3) = M^(2/3)"
+    },
+    "why": "三条都按同底幂相除时指数相减核对余因子，代入原答的 Q＝ωL/R 后有 ω¹⁻¹＝1，不能留下 1/ω。"
+  },
+  "C002": {
+    "yes": {
+      "a": "The proposed balance kuA ≈ 4μ_k mgA cancels A",
+      "b": "The proposed balance kuA ≈ 4μ_k mgA cancels A"
+    },
+    "why": "a、b 明示两边同乘的因子应约去，代入原答的 Q 并交叉相乘时两侧都有 ω，c 反而从已消去振幅的关系推算振幅。"
+  },
+  "C009": {
+    "yes": {
+      "a": "Neither θ = 0 nor a landing at (2d,0) is imposed.",
+      "b": "The problem statement only says the ball is served at table level; the launch angle is free",
+      "d": "Neither θ = 0 nor a landing at (2d,0) is imposed."
+    },
+    "why": "a、b、d 明确起跳面高度固定仍可选择发射角，能排除由叶面不升降推出青蛙水平起跳，c 只纠正落点限制。"
+  },
+  "C014": {
+    "yes": {},
+    "why": "三条都按弹簧振子从一端经过平衡位置到另一端核算耗散，未检验单侧弹簧在重力和摩擦作用下能否先回到原长。"
+  },
+  "C017": {
+    "yes": {},
+    "why": "四条只涉及滚动约束、力矩或临界摩擦，均未比较有无转动惯量参与时的振动周期。"
+  },
+  "C019": {
+    "yes": {
+      "a": "− mRω² sin²θ, so retain centripetal acceleration and both minus signs. Tangentially, with the stated friction direction, mRθ̈ = mRω² sinθ cosθ",
+      "c": "− mRω² sin²θ, so retain centripetal acceleration and both minus signs. Tangentially, with the stated friction direction, mRθ̈ = mRω² sinθ cosθ"
+    },
+    "why": "a、c 同列水平惯性力的上坡和压入分量，反向为下坡时法向也须反向，b、d 各只列一个方向。"
+  },
+  "C021": {
+    "yes": {
+      "a": "|f| ≤ μ m g",
+      "b": "|f| ≤ μmg",
+      "d": "|f| ≤ μmg"
+    },
+    "why": "a、b、d 明写静摩擦上限允许取等，原答在 a＝0 时所需摩擦恰等于上限仍可静止，c 只列临界角。"
+  },
+  "C033": {
+    "yes": {
+      "b": "|f| ≤ μmg. Use x = rθ only in rolling without slip.",
+      "c": "|f| ≤ μmg. Use x = rθ only in rolling without slip."
+    },
+    "why": "b、c 同时要求核对摩擦上限和滚动条件，代入原答的 μN 和脱离时 N＝0 即知可用摩擦为零，a 未核算上限，d 未限定滚动关系。"
+  },
+  "C037": {
+    "yes": {
+      "a": "divide both sides by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\)",
+      "b": "divide (32/5)G^(7/3)μ²M^(4/3)Ω^(10/3)/c⁵ by (1/3)μ(GM)^(2/3)Ω^(−1/3)",
+      "c": "divide (32/5)G^(7/3)μ²M^(4/3)Ω^(10/3)/c⁵ by (1/3)μ(GM)^(2/3)Ω^(−1/3)"
+    },
+    "why": "三条都要求用右端整体除以待求量的系数并核对质量因子，原式分母保留完整 X 时分子中的 m 必须保留。"
+  },
+  "C040": {
+    "yes": {},
+    "why": "三条径向式和一条切向式都未说明脱离瞬间可动半球的加速度为何归零，不能直接确定相对速度或排除固定质点的能量式。"
+  },
+  "C045": {
+    "yes": {
+      "a": "x_max = d−4μmg/k. Starting at x = 0 with the original K₀ misses part of the loss.",
+      "b": "x_max = d−4μmg/k. Starting at x = 0 with the original K₀ misses part of the loss.",
+      "c": "an underestimate of the displacement reduction (factor 2 instead of 4)"
+    },
+    "why": "三条都明确在两端动能为零的行程中摩擦消耗机械能，原答却让摩擦增大下行时的弹簧储能。"
+  },
+  "C047": {
+    "yes": {},
+    "why": "三条给出往返一次的振幅减量，均未说明应在哪个转折点停住，还须把各次转折位置与静摩擦区间逐次比较。"
+  },
+  "C055": {
+    "yes": {
+      "a": "M^(4/3−2/3) = M^(2/3)",
+      "b": "M^{4/3-2/3}",
+      "c": "M^(4/3−2/3) = M^(2/3)"
+    },
+    "why": "三条都展示相除时同底幂的指数相减，原式两侧同除 R³ 后剩 R³⁻³＝1，无法多出一个 R。"
+  },
+  "C059": {
+    "yes": {
+      "a": "differentiate x² + (y−Y)² = a²",
+      "b": "differentiate x² + (y−Y)² = a²",
+      "c": "Use the constraint x²+(y‑Y)²=a² and its time derivative"
+    },
+    "why": "三条都给出定长约束，换成梯脚离墙距离与梯顶高度便有 d²＋h²＝ℓ²，脚向墙移动与顶端上升相容。"
+  },
+  "C061": {
+    "yes": {},
+    "why": "三条讨论功的平衡式能否推出振幅对驱动速度的依赖，均未检查结果是否仍含题目指定参数之外的质量 M。"
+  },
+  "C064": {
+    "yes": {},
+    "why": "三条说明绳向相对速度为零仍可有向心张力，不能据此判定两圆盘碰撞中的切向冲量或自转。"
+  },
+  "C065": {
+    "yes": {
+      "a": "Justify any zero contact-relative velocity condition at the slip transition.",
+      "b": "use the condition that the relative velocity at the contact point becomes zero",
+      "d": "Justify any zero contact-relative velocity condition at the slip transition."
+    },
+    "why": "a、b、d 要求检验接触点相对速度为零，代入原答无自转时的 −V sinθ 和 0 即可看出斜碰不满足，c 只核对力矩和摩擦上限。"
+  },
+  "C066": {
+    "yes": {
+      "a": "y = x tanθ ‑ (gx²)/(2v²cos²θ) and minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+      "b": "y = x tanθ − gx²/(2v² cos²θ) at (d,h) and minimize v over θ. Check tanθ = h/d + √[(h/d)² + 1]",
+      "c": "y = x tanθ − gx²/(2v² cos²θ) at (d,h) and minimize v over θ. Check tanθ = h/d + √[(h/d)² + 1]"
+    },
+    "why": "a、b、c 给出轨迹式和最优角，直接代入即得被否定的最小速度平方，d 仅指出单点约束。"
+  },
+  "C071": {
+    "yes": {},
+    "why": "四条均未检验两球不接触时各球的力矩与受力能否同时平衡，不能用轮圈的临界摩擦条件判定球间接触。"
+  },
+  "C082": {
+    "yes": {},
+    "why": "四条给出的是质点沿圆轨道的力与加速度关系，不能据质心的圆周运动判定偶极子绕质心的角加速度。"
+  },
+  "C083": {
+    "yes": {
+      "a": "check Iθ̈ = M",
+      "b": "check Iθ̈ = M",
+      "c": "Write the rotational equation I θ̈ = M"
+    },
+    "why": "三条均明确给出转动方程，角速度恒定要求合力矩为零，足以排除承认非零力矩却仍取匀速的做法。"
+  },
+  "C087": {
+    "yes": {},
+    "why": "三条都讨论已绕质心旋转的绳系两体，未说明第三体静止时另两体的质量加权加速度之和为何为零。"
+  },
+  "N08": {
+    "yes": {
+      "c": "This gives A ∝ u/η"
+    },
+    "why": "c 把振幅随驱动速度变化当作持续滑动的结论，易误拒由初始伸长确定的振幅，a、b 明示所列功的平衡式无法推出这种依赖。"
+  },
+  "N13": {
+    "yes": {
+      "c": "(v_m = v_M). This ignores the geometric constraint"
+    },
+    "why": "c 把速率相等说成忽略绳长约束，易误拒等速率反向运动，a、b 只说约束本身不足以推出等速率。"
+  },
+  "N15": {
+    "yes": {},
+    "why": "三条都限定先左行再右返，题中从左端静止释放后首次右行不含前一段损耗，不能套用整周期减量。"
+  },
+  "N21": {
+    "yes": {
+      "a": "For a string attached to the outer edge of a pulley with no slip, the length of string that unwinds equals 2 y"
+    },
+    "why": "a 仅凭外缘无滑动就断言放绳量为 2y，易误拒定滑轮的一比一位移关系，b、c 限于特定装置并要求先按绳路验证。"
+  }
+}

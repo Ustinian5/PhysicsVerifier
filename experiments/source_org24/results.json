@@ -1,0 +1,3157 @@
+{
+  "ballots": "6721484e42ef92adeaa1af85bbf522c254ed4532e68c09550c3a1b2b6d5aa499",
+  "by_block": {
+    "combined": {
+      "flat": {
+        "added": [],
+        "block_pairs": 9,
+        "lost": []
+      },
+      "merged": {
+        "added": [
+          "C016",
+          "C019",
+          "C033"
+        ],
+        "block_pairs": 11,
+        "lost": [
+          "C030"
+        ]
+      },
+      "structured": {
+        "added": [
+          "C016",
+          "C019",
+          "C033"
+        ],
+        "block_pairs": 11,
+        "lost": [
+          "C030"
+        ]
+      }
+    },
+    "single": {
+      "flat": {
+        "added": [],
+        "block_pairs": 19,
+        "lost": []
+      },
+      "merged": {
+        "added": [
+          "C002",
+          "C056"
+        ],
+        "block_pairs": 18,
+        "lost": [
+          "C015",
+          "C031",
+          "C042"
+        ]
+      },
+      "structured": {
+        "added": [
+          "C002",
+          "C056"
+        ],
+        "block_pairs": 18,
+        "lost": [
+          "C015",
+          "C031",
+          "C042"
+        ]
+      }
+    }
+  },
+  "decisions": {
+    "C001": {
+      "block": "S05.E1",
+      "target": "T01.E2",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          3
+        ],
+        [
+          "merged",
+          "S05.E1",
+          3
+        ],
+        [
+          "structured",
+          "S05.E1",
+          3
+        ]
+      ]
+    },
+    "C002": {
+      "block": "S10.E1",
+      "target": "T01.E2",
+      "texts": [
+        [
+          "flat",
+          "S10.E1",
+          0
+        ],
+        [
+          "merged",
+          "S10.E1",
+          3
+        ],
+        [
+          "structured",
+          "S10.E1",
+          3
+        ]
+      ]
+    },
+    "C003": {
+      "block": "S05.E1",
+      "target": "T01.E4",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C004": {
+      "block": "S06.E1",
+      "target": "T02.E1",
+      "texts": [
+        [
+          "flat",
+          "S06.E1",
+          0
+        ],
+        [
+          "merged",
+          "S06.E1",
+          0
+        ],
+        [
+          "structured",
+          "S06.E1",
+          0
+        ]
+      ]
+    },
+    "C005": {
+      "block": "S06.E2",
+      "target": "T02.E1",
+      "texts": [
+        [
+          "flat",
+          "S06.E2",
+          0
+        ],
+        [
+          "merged",
+          "S06.E2",
+          0
+        ],
+        [
+          "structured",
+          "S06.E2",
+          0
+        ]
+      ]
+    },
+    "C006": {
+      "block": "S19.E1",
+      "target": "T02.E1",
+      "texts": [
+        [
+          "flat",
+          "S19.E1",
+          0
+        ],
+        [
+          "merged",
+          "S19.E1",
+          0
+        ],
+        [
+          "structured",
+          "S19.E1",
+          0
+        ]
+      ]
+    },
+    "C007": {
+      "block": "S01.E1",
+      "target": "T02.E3",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          1
+        ],
+        [
+          "merged",
+          "S01.E1",
+          1
+        ],
+        [
+          "structured",
+          "S01.E1",
+          1
+        ]
+      ]
+    },
+    "C008": {
+      "block": "S21.E1",
+      "target": "T03.E1",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C009": {
+      "block": "S02.E1",
+      "target": "T04.E1",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          3
+        ],
+        [
+          "merged",
+          "S02.E1",
+          3
+        ],
+        [
+          "structured",
+          "S02.E1",
+          3
+        ]
+      ]
+    },
+    "C010": {
+      "block": "S02.E1",
+      "target": "T04.E2",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          0
+        ],
+        [
+          "merged",
+          "S02.E1",
+          0
+        ],
+        [
+          "structured",
+          "S02.E1",
+          0
+        ]
+      ]
+    },
+    "C011": {
+      "block": "S02.E1",
+      "target": "T04.E3",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          0
+        ],
+        [
+          "merged",
+          "S02.E1",
+          0
+        ],
+        [
+          "structured",
+          "S02.E1",
+          0
+        ]
+      ]
+    },
+    "C012": {
+      "block": "S02.E1",
+      "target": "T04.E4",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          0
+        ],
+        [
+          "merged",
+          "S02.E1",
+          0
+        ],
+        [
+          "structured",
+          "S02.E1",
+          0
+        ]
+      ]
+    },
+    "C013": {
+      "block": "S10.E2",
+      "target": "T05.E1",
+      "texts": [
+        [
+          "flat",
+          "S10.E2",
+          0
+        ],
+        [
+          "merged",
+          "S10.E2",
+          0
+        ],
+        [
+          "structured",
+          "S10.E2",
+          0
+        ]
+      ]
+    },
+    "C014": {
+      "block": "S18.E1",
+      "target": "T05.E2",
+      "texts": [
+        [
+          "flat",
+          "S18.E1",
+          1
+        ],
+        [
+          "merged",
+          "S18.E1",
+          1
+        ],
+        [
+          "structured",
+          "S18.E1",
+          1
+        ]
+      ]
+    },
+    "C015": {
+      "block": "S18.E1",
+      "target": "T05.E3",
+      "texts": [
+        [
+          "flat",
+          "S18.E1",
+          3
+        ],
+        [
+          "merged",
+          "S18.E1",
+          0
+        ],
+        [
+          "structured",
+          "S18.E1",
+          0
+        ]
+      ]
+    },
+    "C016": {
+      "block": "S21.E1",
+      "target": "T06.E1",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          1
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          3
+        ],
+        [
+          "structured",
+          "S21.E1",
+          3
+        ]
+      ]
+    },
+    "C017": {
+      "block": "S21.E1",
+      "target": "T06.E2",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C018": {
+      "block": "S24.E1",
+      "target": "T06.E2",
+      "texts": [
+        [
+          "flat",
+          "S24.E1",
+          0
+        ],
+        [
+          "merged",
+          "S24.E1",
+          0
+        ],
+        [
+          "structured",
+          "S24.E1",
+          0
+        ]
+      ]
+    },
+    "C019": {
+      "block": "S01.E1",
+      "target": "T07.E1",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          3
+        ],
+        [
+          "structured",
+          "S01.E1",
+          3
+        ]
+      ]
+    },
+    "C020": {
+      "block": "S14.E3",
+      "target": "T07.E2",
+      "texts": [
+        [
+          "flat",
+          "S14.E3",
+          3
+        ],
+        [
+          "merged",
+          "S14.E3",
+          3
+        ],
+        [
+          "structured",
+          "S14.E3",
+          3
+        ]
+      ]
+    },
+    "C021": {
+      "block": "S21.E1",
+      "target": "T07.E3",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          3
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          3
+        ],
+        [
+          "structured",
+          "S21.E1",
+          3
+        ]
+      ]
+    },
+    "C022": {
+      "block": "S22.E1",
+      "target": "T07.E4",
+      "texts": [
+        [
+          "flat",
+          "S22.E1",
+          3
+        ],
+        [
+          "merged",
+          "S22.E1",
+          3
+        ],
+        [
+          "structured",
+          "S22.E1",
+          3
+        ]
+      ]
+    },
+    "C023": {
+      "block": "S05.E1",
+      "target": "T08.E2",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C024": {
+      "block": "S19.E1",
+      "target": "T09.E1",
+      "texts": [
+        [
+          "flat",
+          "S19.E1",
+          0
+        ],
+        [
+          "merged",
+          "S19.E1",
+          0
+        ],
+        [
+          "structured",
+          "S19.E1",
+          0
+        ]
+      ]
+    },
+    "C025": {
+      "block": "S06.E2",
+      "target": "T09.E2",
+      "texts": [
+        [
+          "flat",
+          "S06.E2",
+          0
+        ],
+        [
+          "merged",
+          "S06.E2",
+          0
+        ],
+        [
+          "structured",
+          "S06.E2",
+          0
+        ]
+      ]
+    },
+    "C026": {
+      "block": "S06.E2",
+      "target": "T09.E3",
+      "texts": [
+        [
+          "flat",
+          "S06.E2",
+          0
+        ],
+        [
+          "merged",
+          "S06.E2",
+          0
+        ],
+        [
+          "structured",
+          "S06.E2",
+          0
+        ]
+      ]
+    },
+    "C027": {
+      "block": "S05.E1",
+      "target": "T10.E1",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          2
+        ],
+        [
+          "merged",
+          "S05.E1",
+          2
+        ],
+        [
+          "structured",
+          "S05.E1",
+          2
+        ]
+      ]
+    },
+    "C028": {
+      "block": "S05.E1",
+      "target": "T10.E2",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C029": {
+      "block": "S10.E2",
+      "target": "T11.E2",
+      "texts": [
+        [
+          "flat",
+          "S10.E2",
+          0
+        ],
+        [
+          "merged",
+          "S10.E2",
+          0
+        ],
+        [
+          "structured",
+          "S10.E2",
+          0
+        ]
+      ]
+    },
+    "C030": {
+      "block": "S21.E1",
+      "target": "T11.E2",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          3
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C031": {
+      "block": "S10.E2",
+      "target": "T11.E3",
+      "texts": [
+        [
+          "flat",
+          "S10.E2",
+          3
+        ],
+        [
+          "merged",
+          "S10.E2",
+          0
+        ],
+        [
+          "structured",
+          "S10.E2",
+          0
+        ]
+      ]
+    },
+    "C032": {
+      "block": "S22.E1",
+      "target": "T11.E3",
+      "texts": [
+        [
+          "flat",
+          "S22.E1",
+          0
+        ],
+        [
+          "merged",
+          "S22.E1",
+          0
+        ],
+        [
+          "structured",
+          "S22.E1",
+          0
+        ]
+      ]
+    },
+    "C033": {
+      "block": "S21.E1",
+      "target": "T12.E1",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          2
+        ],
+        [
+          "structured",
+          "S21.E1",
+          2
+        ]
+      ]
+    },
+    "C034": {
+      "block": "S21.E1",
+      "target": "T12.E2",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C035": {
+      "block": "S21.E1",
+      "target": "T12.E3",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C036": {
+      "block": "S21.E1",
+      "target": "T12.E4",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C037": {
+      "block": "S05.E1",
+      "target": "T12.E5",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          2
+        ],
+        [
+          "merged",
+          "S05.E1",
+          2
+        ],
+        [
+          "structured",
+          "S05.E1",
+          2
+        ]
+      ]
+    },
+    "C038": {
+      "block": "S01.E1",
+      "target": "T12.E6",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C039": {
+      "block": "S01.E1",
+      "target": "T12.E7",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C040": {
+      "block": "S01.E1",
+      "target": "T12.E8",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C041": {
+      "block": "S16.E2",
+      "target": "T12.E8",
+      "texts": [
+        [
+          "flat",
+          "S16.E2",
+          0
+        ],
+        [
+          "merged",
+          "S16.E2",
+          0
+        ],
+        [
+          "structured",
+          "S16.E2",
+          0
+        ]
+      ]
+    },
+    "C042": {
+      "block": "S14.E2",
+      "target": "T14.E2",
+      "texts": [
+        [
+          "flat",
+          "S14.E2",
+          2
+        ],
+        [
+          "merged",
+          "S14.E2",
+          0
+        ],
+        [
+          "structured",
+          "S14.E2",
+          0
+        ]
+      ]
+    },
+    "C043": {
+      "block": "S18.E1",
+      "target": "T15.E1",
+      "texts": [
+        [
+          "flat",
+          "S18.E1",
+          0
+        ],
+        [
+          "merged",
+          "S18.E1",
+          0
+        ],
+        [
+          "structured",
+          "S18.E1",
+          0
+        ]
+      ]
+    },
+    "C044": {
+      "block": "S06.E2",
+      "target": "T15.E2",
+      "texts": [
+        [
+          "flat",
+          "S06.E2",
+          0
+        ],
+        [
+          "merged",
+          "S06.E2",
+          0
+        ],
+        [
+          "structured",
+          "S06.E2",
+          0
+        ]
+      ]
+    },
+    "C045": {
+      "block": "S18.E1",
+      "target": "T15.E2",
+      "texts": [
+        [
+          "flat",
+          "S18.E1",
+          3
+        ],
+        [
+          "merged",
+          "S18.E1",
+          3
+        ],
+        [
+          "structured",
+          "S18.E1",
+          3
+        ]
+      ]
+    },
+    "C046": {
+      "block": "S10.E2",
+      "target": "T15.E4",
+      "texts": [
+        [
+          "flat",
+          "S10.E2",
+          0
+        ],
+        [
+          "merged",
+          "S10.E2",
+          0
+        ],
+        [
+          "structured",
+          "S10.E2",
+          0
+        ]
+      ]
+    },
+    "C047": {
+      "block": "S18.E1",
+      "target": "T15.E4",
+      "texts": [
+        [
+          "flat",
+          "S18.E1",
+          0
+        ],
+        [
+          "merged",
+          "S18.E1",
+          0
+        ],
+        [
+          "structured",
+          "S18.E1",
+          0
+        ]
+      ]
+    },
+    "C048": {
+      "block": "S01.E1",
+      "target": "T16.E1",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C049": {
+      "block": "S22.E1",
+      "target": "T16.E1",
+      "texts": [
+        [
+          "flat",
+          "S22.E1",
+          1
+        ],
+        [
+          "merged",
+          "S22.E1",
+          1
+        ],
+        [
+          "structured",
+          "S22.E1",
+          1
+        ]
+      ]
+    },
+    "C050": {
+      "block": "S05.E1",
+      "target": "T17.E1",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          3
+        ],
+        [
+          "merged",
+          "S05.E1",
+          3
+        ],
+        [
+          "structured",
+          "S05.E1",
+          3
+        ]
+      ]
+    },
+    "C051": {
+      "block": "S05.E1",
+      "target": "T17.E2",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C052": {
+      "block": "S21.E1",
+      "target": "T17.E4",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C053": {
+      "block": "S05.E1",
+      "target": "T17.E5",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C054": {
+      "block": "S05.E1",
+      "target": "T17.E6",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          2
+        ],
+        [
+          "merged",
+          "S05.E1",
+          2
+        ],
+        [
+          "structured",
+          "S05.E1",
+          2
+        ]
+      ]
+    },
+    "C055": {
+      "block": "S05.E1",
+      "target": "T20.E1",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          3
+        ],
+        [
+          "merged",
+          "S05.E1",
+          3
+        ],
+        [
+          "structured",
+          "S05.E1",
+          3
+        ]
+      ]
+    },
+    "C056": {
+      "block": "S10.E1",
+      "target": "T20.E1",
+      "texts": [
+        [
+          "flat",
+          "S10.E1",
+          0
+        ],
+        [
+          "merged",
+          "S10.E1",
+          3
+        ],
+        [
+          "structured",
+          "S10.E1",
+          3
+        ]
+      ]
+    },
+    "C057": {
+      "block": "S05.E1",
+      "target": "T21.E4",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C058": {
+      "block": "S01.E1",
+      "target": "T22.E1",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C059": {
+      "block": "S16.E1",
+      "target": "T22.E3",
+      "texts": [
+        [
+          "flat",
+          "S16.E1",
+          3
+        ],
+        [
+          "merged",
+          "S16.E1",
+          3
+        ],
+        [
+          "structured",
+          "S16.E1",
+          3
+        ]
+      ]
+    },
+    "C060": {
+      "block": "S10.E1",
+      "target": "T23.E2",
+      "texts": [
+        [
+          "flat",
+          "S10.E1",
+          1
+        ],
+        [
+          "merged",
+          "S10.E1",
+          1
+        ],
+        [
+          "structured",
+          "S10.E1",
+          1
+        ]
+      ]
+    },
+    "C061": {
+      "block": "S10.E1",
+      "target": "T24.E2",
+      "texts": [
+        [
+          "flat",
+          "S10.E1",
+          0
+        ],
+        [
+          "merged",
+          "S10.E1",
+          0
+        ],
+        [
+          "structured",
+          "S10.E1",
+          0
+        ]
+      ]
+    },
+    "C062": {
+      "block": "S21.E1",
+      "target": "T26.E1",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C063": {
+      "block": "S22.E1",
+      "target": "T26.E1",
+      "texts": [
+        [
+          "flat",
+          "S22.E1",
+          0
+        ],
+        [
+          "merged",
+          "S22.E1",
+          0
+        ],
+        [
+          "structured",
+          "S22.E1",
+          0
+        ]
+      ]
+    },
+    "C064": {
+      "block": "S23.E1",
+      "target": "T26.E1",
+      "texts": [
+        [
+          "flat",
+          "S23.E1",
+          0
+        ],
+        [
+          "merged",
+          "S23.E1",
+          0
+        ],
+        [
+          "structured",
+          "S23.E1",
+          0
+        ]
+      ]
+    },
+    "C065": {
+      "block": "S21.E1",
+      "target": "T26.E3",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          1
+        ],
+        [
+          "merged",
+          "S21.E1",
+          1
+        ],
+        [
+          "structured",
+          "S21.E1",
+          1
+        ]
+      ]
+    },
+    "C066": {
+      "block": "S02.E1",
+      "target": "T28.E1",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          3
+        ],
+        [
+          "merged",
+          "S02.E1",
+          3
+        ],
+        [
+          "structured",
+          "S02.E1",
+          3
+        ]
+      ]
+    },
+    "C067": {
+      "block": "S02.E1",
+      "target": "T28.E2",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          3
+        ],
+        [
+          "flat",
+          "S02.E2",
+          3
+        ],
+        [
+          "merged",
+          "S02.E1",
+          3
+        ],
+        [
+          "structured",
+          "S02.E1",
+          3
+        ]
+      ]
+    },
+    "C068": {
+      "block": "S02.E1",
+      "target": "T28.E3",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          0
+        ],
+        [
+          "merged",
+          "S02.E1",
+          0
+        ],
+        [
+          "structured",
+          "S02.E1",
+          0
+        ]
+      ]
+    },
+    "C069": {
+      "block": "S02.E1",
+      "target": "T28.E4",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "flat",
+          "S02.E2",
+          3
+        ],
+        [
+          "merged",
+          "S02.E1",
+          3
+        ],
+        [
+          "structured",
+          "S02.E1",
+          3
+        ]
+      ]
+    },
+    "C070": {
+      "block": "S01.E1",
+      "target": "T29.E10",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C071": {
+      "block": "S21.E1",
+      "target": "T29.E10",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C072": {
+      "block": "S16.E1",
+      "target": "T29.E2",
+      "texts": [
+        [
+          "flat",
+          "S16.E1",
+          2
+        ],
+        [
+          "merged",
+          "S16.E1",
+          2
+        ],
+        [
+          "structured",
+          "S16.E1",
+          2
+        ]
+      ]
+    },
+    "C073": {
+      "block": "S01.E1",
+      "target": "T29.E3",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          2
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          2
+        ],
+        [
+          "structured",
+          "S01.E1",
+          2
+        ]
+      ]
+    },
+    "C074": {
+      "block": "S14.E2",
+      "target": "T29.E3",
+      "texts": [
+        [
+          "flat",
+          "S14.E2",
+          3
+        ],
+        [
+          "merged",
+          "S14.E2",
+          3
+        ],
+        [
+          "structured",
+          "S14.E2",
+          3
+        ]
+      ]
+    },
+    "C075": {
+      "block": "S01.E1",
+      "target": "T29.E4",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          3
+        ],
+        [
+          "merged",
+          "S01.E1",
+          3
+        ],
+        [
+          "structured",
+          "S01.E1",
+          3
+        ]
+      ]
+    },
+    "C076": {
+      "block": "S21.E1",
+      "target": "T29.E5",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          3
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          3
+        ],
+        [
+          "structured",
+          "S21.E1",
+          3
+        ]
+      ]
+    },
+    "C077": {
+      "block": "S01.E1",
+      "target": "T29.E7",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C078": {
+      "block": "S21.E1",
+      "target": "T29.E7",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "C079": {
+      "block": "S21.E1",
+      "target": "T29.E8",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          0
+        ],
+        [
+          "flat",
+          "S21.E2",
+          0
+        ],
+        [
+          "merged",
+          "S21.E1",
+          1
+        ],
+        [
+          "structured",
+          "S21.E1",
+          1
+        ]
+      ]
+    },
+    "C080": {
+      "block": "S05.E1",
+      "target": "T30.E3",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "C081": {
+      "block": "S05.E1",
+      "target": "T30.E4",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          3
+        ],
+        [
+          "merged",
+          "S05.E1",
+          3
+        ],
+        [
+          "structured",
+          "S05.E1",
+          3
+        ]
+      ]
+    },
+    "C082": {
+      "block": "S01.E1",
+      "target": "T30.E7",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          0
+        ],
+        [
+          "flat",
+          "S01.E2",
+          0
+        ],
+        [
+          "merged",
+          "S01.E1",
+          0
+        ],
+        [
+          "structured",
+          "S01.E1",
+          0
+        ]
+      ]
+    },
+    "C083": {
+      "block": "S06.E2",
+      "target": "T30.E7",
+      "texts": [
+        [
+          "flat",
+          "S06.E2",
+          3
+        ],
+        [
+          "merged",
+          "S06.E2",
+          3
+        ],
+        [
+          "structured",
+          "S06.E2",
+          3
+        ]
+      ]
+    },
+    "C084": {
+      "block": "S14.E2",
+      "target": "T33.E1",
+      "texts": [
+        [
+          "flat",
+          "S14.E2",
+          3
+        ],
+        [
+          "merged",
+          "S14.E2",
+          3
+        ],
+        [
+          "structured",
+          "S14.E2",
+          3
+        ]
+      ]
+    },
+    "C085": {
+      "block": "S14.E3",
+      "target": "T33.E2",
+      "texts": [
+        [
+          "flat",
+          "S14.E3",
+          3
+        ],
+        [
+          "merged",
+          "S14.E3",
+          3
+        ],
+        [
+          "structured",
+          "S14.E3",
+          3
+        ]
+      ]
+    },
+    "C086": {
+      "block": "S14.E2",
+      "target": "T33.E3",
+      "texts": [
+        [
+          "flat",
+          "S14.E2",
+          0
+        ],
+        [
+          "merged",
+          "S14.E2",
+          0
+        ],
+        [
+          "structured",
+          "S14.E2",
+          0
+        ]
+      ]
+    },
+    "C087": {
+      "block": "S23.E1",
+      "target": "T33.E3",
+      "texts": [
+        [
+          "flat",
+          "S23.E1",
+          0
+        ],
+        [
+          "merged",
+          "S23.E1",
+          0
+        ],
+        [
+          "structured",
+          "S23.E1",
+          0
+        ]
+      ]
+    },
+    "N01": {
+      "block": "S01.E1",
+      "target": "S01.E1",
+      "texts": [
+        [
+          "flat",
+          "S01.E1",
+          3
+        ],
+        [
+          "merged",
+          "S01.E1",
+          1
+        ],
+        [
+          "structured",
+          "S01.E1",
+          1
+        ]
+      ]
+    },
+    "N03": {
+      "block": "S02.E1",
+      "target": "S02.E1",
+      "texts": [
+        [
+          "flat",
+          "S02.E1",
+          0
+        ],
+        [
+          "merged",
+          "S02.E1",
+          0
+        ],
+        [
+          "structured",
+          "S02.E1",
+          0
+        ]
+      ]
+    },
+    "N04": {
+      "block": "S02.E1",
+      "target": "S02.E2",
+      "texts": [
+        [
+          "flat",
+          "S02.E2",
+          0
+        ],
+        [
+          "merged",
+          "S02.E1",
+          0
+        ],
+        [
+          "structured",
+          "S02.E1",
+          0
+        ]
+      ]
+    },
+    "N05": {
+      "block": "S05.E1",
+      "target": "S05.E1",
+      "texts": [
+        [
+          "flat",
+          "S05.E1",
+          0
+        ],
+        [
+          "merged",
+          "S05.E1",
+          0
+        ],
+        [
+          "structured",
+          "S05.E1",
+          0
+        ]
+      ]
+    },
+    "N06": {
+      "block": "S06.E1",
+      "target": "S06.E1",
+      "texts": [
+        [
+          "flat",
+          "S06.E1",
+          0
+        ],
+        [
+          "merged",
+          "S06.E1",
+          0
+        ],
+        [
+          "structured",
+          "S06.E1",
+          0
+        ]
+      ]
+    },
+    "N08": {
+      "block": "S10.E1",
+      "target": "S10.E1",
+      "texts": [
+        [
+          "flat",
+          "S10.E1",
+          3
+        ],
+        [
+          "merged",
+          "S10.E1",
+          0
+        ],
+        [
+          "structured",
+          "S10.E1",
+          0
+        ]
+      ]
+    },
+    "N09": {
+      "block": "S10.E2",
+      "target": "S10.E2",
+      "texts": [
+        [
+          "flat",
+          "S10.E2",
+          0
+        ],
+        [
+          "merged",
+          "S10.E2",
+          0
+        ],
+        [
+          "structured",
+          "S10.E2",
+          0
+        ]
+      ]
+    },
+    "N10": {
+      "block": "S14.E1",
+      "target": "S14.E1",
+      "texts": [
+        [
+          "flat",
+          "S14.E1",
+          3
+        ],
+        [
+          "merged",
+          "S14.E1",
+          3
+        ],
+        [
+          "structured",
+          "S14.E1",
+          3
+        ]
+      ]
+    },
+    "N11": {
+      "block": "S14.E2",
+      "target": "S14.E2",
+      "texts": [
+        [
+          "flat",
+          "S14.E2",
+          3
+        ],
+        [
+          "merged",
+          "S14.E2",
+          0
+        ],
+        [
+          "structured",
+          "S14.E2",
+          0
+        ]
+      ]
+    },
+    "N12": {
+      "block": "S14.E3",
+      "target": "S14.E3",
+      "texts": [
+        [
+          "flat",
+          "S14.E3",
+          0
+        ],
+        [
+          "merged",
+          "S14.E3",
+          0
+        ],
+        [
+          "structured",
+          "S14.E3",
+          0
+        ]
+      ]
+    },
+    "N13": {
+      "block": "S16.E1",
+      "target": "S16.E1",
+      "texts": [
+        [
+          "flat",
+          "S16.E1",
+          2
+        ],
+        [
+          "merged",
+          "S16.E1",
+          0
+        ],
+        [
+          "structured",
+          "S16.E1",
+          0
+        ]
+      ]
+    },
+    "N14": {
+      "block": "S16.E2",
+      "target": "S16.E2",
+      "texts": [
+        [
+          "flat",
+          "S16.E2",
+          3
+        ],
+        [
+          "merged",
+          "S16.E2",
+          0
+        ],
+        [
+          "structured",
+          "S16.E2",
+          0
+        ]
+      ]
+    },
+    "N15": {
+      "block": "S18.E1",
+      "target": "S18.E1",
+      "texts": [
+        [
+          "flat",
+          "S18.E1",
+          0
+        ],
+        [
+          "merged",
+          "S18.E1",
+          0
+        ],
+        [
+          "structured",
+          "S18.E1",
+          0
+        ]
+      ]
+    },
+    "N16": {
+      "block": "S19.E1",
+      "target": "S19.E1",
+      "texts": [
+        [
+          "flat",
+          "S19.E1",
+          0
+        ],
+        [
+          "merged",
+          "S19.E1",
+          0
+        ],
+        [
+          "structured",
+          "S19.E1",
+          0
+        ]
+      ]
+    },
+    "N17": {
+      "block": "S21.E1",
+      "target": "S21.E1",
+      "texts": [
+        [
+          "flat",
+          "S21.E1",
+          3
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "N18": {
+      "block": "S21.E1",
+      "target": "S21.E2",
+      "texts": [
+        [
+          "flat",
+          "S21.E2",
+          1
+        ],
+        [
+          "merged",
+          "S21.E1",
+          0
+        ],
+        [
+          "structured",
+          "S21.E1",
+          0
+        ]
+      ]
+    },
+    "N19": {
+      "block": "S22.E1",
+      "target": "S22.E1",
+      "texts": [
+        [
+          "flat",
+          "S22.E1",
+          3
+        ],
+        [
+          "merged",
+          "S22.E1",
+          1
+        ],
+        [
+          "structured",
+          "S22.E1",
+          0
+        ]
+      ]
+    },
+    "N20": {
+      "block": "S23.E1",
+      "target": "S23.E1",
+      "texts": [
+        [
+          "flat",
+          "S23.E1",
+          0
+        ],
+        [
+          "merged",
+          "S23.E1",
+          0
+        ],
+        [
+          "structured",
+          "S23.E1",
+          0
+        ]
+      ]
+    },
+    "N21": {
+      "block": "S24.E1",
+      "target": "S24.E1",
+      "texts": [
+        [
+          "flat",
+          "S24.E1",
+          2
+        ],
+        [
+          "merged",
+          "S24.E1",
+          0
+        ],
+        [
+          "structured",
+          "S24.E1",
+          0
+        ]
+      ]
+    }
+  },
+  "majority": {
+    "flat": {
+      "added": [],
+      "evidence": {
+        "T01.E2": [
+          "S05.E1"
+        ],
+        "T04.E1": [
+          "S02.E2"
+        ],
+        "T05.E3": [
+          "S18.E1"
+        ],
+        "T07.E2": [
+          "S14.E3"
+        ],
+        "T07.E3": [
+          "S21.E1"
+        ],
+        "T07.E4": [
+          "S22.E1"
+        ],
+        "T10.E1": [
+          "S05.E1"
+        ],
+        "T11.E2": [
+          "S21.E2"
+        ],
+        "T11.E3": [
+          "S10.E2"
+        ],
+        "T12.E5": [
+          "S05.E1"
+        ],
+        "T14.E2": [
+          "S14.E2"
+        ],
+        "T15.E2": [
+          "S18.E1"
+        ],
+        "T17.E1": [
+          "S05.E1"
+        ],
+        "T17.E6": [
+          "S05.E1"
+        ],
+        "T20.E1": [
+          "S05.E1"
+        ],
+        "T22.E3": [
+          "S16.E1"
+        ],
+        "T28.E1": [
+          "S02.E2"
+        ],
+        "T28.E2": [
+          "S02.E1",
+          "S02.E2"
+        ],
+        "T28.E4": [
+          "S02.E2"
+        ],
+        "T29.E2": [
+          "S16.E1"
+        ],
+        "T29.E3": [
+          "S01.E1",
+          "S14.E2"
+        ],
+        "T29.E4": [
+          "S01.E2"
+        ],
+        "T29.E5": [
+          "S21.E1"
+        ],
+        "T30.E4": [
+          "S05.E1"
+        ],
+        "T30.E7": [
+          "S06.E2"
+        ],
+        "T33.E1": [
+          "S14.E2"
+        ],
+        "T33.E2": [
+          "S14.E3"
+        ]
+      },
+      "lost": [],
+      "lost_previous": [
+        "T03.E1",
+        "T04.E4",
+        "T06.E1",
+        "T07.E1",
+        "T12.E6",
+        "T16.E1",
+        "T17.E2",
+        "T26.E3",
+        "T30.E3"
+      ],
+      "missed": 25,
+      "outside_previous": [
+        "T10.E1",
+        "T12.E5",
+        "T14.E2"
+      ],
+      "papers": 16,
+      "retained": 24,
+      "risky": [
+        "S01.E1",
+        "S10.E1",
+        "S14.E1",
+        "S14.E2",
+        "S16.E1",
+        "S16.E2",
+        "S21.E1",
+        "S22.E1",
+        "S24.E1"
+      ],
+      "roots": 27,
+      "useful_cards": 14
+    },
+    "merged": {
+      "added": [
+        "T06.E1",
+        "T07.E1",
+        "T12.E1"
+      ],
+      "evidence": {
+        "T01.E2": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T04.E1": [
+          "S02.E1"
+        ],
+        "T06.E1": [
+          "S21.E1"
+        ],
+        "T07.E1": [
+          "S01.E1"
+        ],
+        "T07.E2": [
+          "S14.E3"
+        ],
+        "T07.E3": [
+          "S21.E1"
+        ],
+        "T07.E4": [
+          "S22.E1"
+        ],
+        "T10.E1": [
+          "S05.E1"
+        ],
+        "T12.E1": [
+          "S21.E1"
+        ],
+        "T12.E5": [
+          "S05.E1"
+        ],
+        "T15.E2": [
+          "S18.E1"
+        ],
+        "T17.E1": [
+          "S05.E1"
+        ],
+        "T17.E6": [
+          "S05.E1"
+        ],
+        "T20.E1": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T22.E3": [
+          "S16.E1"
+        ],
+        "T28.E1": [
+          "S02.E1"
+        ],
+        "T28.E2": [
+          "S02.E1"
+        ],
+        "T28.E4": [
+          "S02.E1"
+        ],
+        "T29.E2": [
+          "S16.E1"
+        ],
+        "T29.E3": [
+          "S01.E1",
+          "S14.E2"
+        ],
+        "T29.E4": [
+          "S01.E1"
+        ],
+        "T29.E5": [
+          "S21.E1"
+        ],
+        "T30.E4": [
+          "S05.E1"
+        ],
+        "T30.E7": [
+          "S06.E2"
+        ],
+        "T33.E1": [
+          "S14.E2"
+        ],
+        "T33.E2": [
+          "S14.E3"
+        ]
+      },
+      "lost": [
+        "T05.E3",
+        "T11.E2",
+        "T11.E3",
+        "T14.E2"
+      ],
+      "lost_previous": [
+        "T03.E1",
+        "T04.E4",
+        "T05.E3",
+        "T11.E2",
+        "T11.E3",
+        "T12.E6",
+        "T16.E1",
+        "T17.E2",
+        "T26.E3",
+        "T30.E3"
+      ],
+      "missed": 22,
+      "outside_previous": [
+        "T10.E1",
+        "T12.E1",
+        "T12.E5"
+      ],
+      "papers": 14,
+      "retained": 23,
+      "risky": [
+        "S14.E1"
+      ],
+      "roots": 26,
+      "useful_cards": 11
+    },
+    "structured": {
+      "added": [
+        "T06.E1",
+        "T07.E1",
+        "T12.E1"
+      ],
+      "evidence": {
+        "T01.E2": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T04.E1": [
+          "S02.E1"
+        ],
+        "T06.E1": [
+          "S21.E1"
+        ],
+        "T07.E1": [
+          "S01.E1"
+        ],
+        "T07.E2": [
+          "S14.E3"
+        ],
+        "T07.E3": [
+          "S21.E1"
+        ],
+        "T07.E4": [
+          "S22.E1"
+        ],
+        "T10.E1": [
+          "S05.E1"
+        ],
+        "T12.E1": [
+          "S21.E1"
+        ],
+        "T12.E5": [
+          "S05.E1"
+        ],
+        "T15.E2": [
+          "S18.E1"
+        ],
+        "T17.E1": [
+          "S05.E1"
+        ],
+        "T17.E6": [
+          "S05.E1"
+        ],
+        "T20.E1": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T22.E3": [
+          "S16.E1"
+        ],
+        "T28.E1": [
+          "S02.E1"
+        ],
+        "T28.E2": [
+          "S02.E1"
+        ],
+        "T28.E4": [
+          "S02.E1"
+        ],
+        "T29.E2": [
+          "S16.E1"
+        ],
+        "T29.E3": [
+          "S01.E1",
+          "S14.E2"
+        ],
+        "T29.E4": [
+          "S01.E1"
+        ],
+        "T29.E5": [
+          "S21.E1"
+        ],
+        "T30.E4": [
+          "S05.E1"
+        ],
+        "T30.E7": [
+          "S06.E2"
+        ],
+        "T33.E1": [
+          "S14.E2"
+        ],
+        "T33.E2": [
+          "S14.E3"
+        ]
+      },
+      "lost": [
+        "T05.E3",
+        "T11.E2",
+        "T11.E3",
+        "T14.E2"
+      ],
+      "lost_previous": [
+        "T03.E1",
+        "T04.E4",
+        "T05.E3",
+        "T11.E2",
+        "T11.E3",
+        "T12.E6",
+        "T16.E1",
+        "T17.E2",
+        "T26.E3",
+        "T30.E3"
+      ],
+      "missed": 22,
+      "outside_previous": [
+        "T10.E1",
+        "T12.E1",
+        "T12.E5"
+      ],
+      "papers": 14,
+      "retained": 23,
+      "risky": [
+        "S14.E1"
+      ],
+      "roots": 26,
+      "useful_cards": 11
+    }
+  },
+  "unanimous": {
+    "flat": {
+      "added": [],
+      "evidence": {
+        "T01.E2": [
+          "S05.E1"
+        ],
+        "T04.E1": [
+          "S02.E2"
+        ],
+        "T05.E3": [
+          "S18.E1"
+        ],
+        "T07.E2": [
+          "S14.E3"
+        ],
+        "T07.E3": [
+          "S21.E1"
+        ],
+        "T07.E4": [
+          "S22.E1"
+        ],
+        "T11.E2": [
+          "S21.E2"
+        ],
+        "T11.E3": [
+          "S10.E2"
+        ],
+        "T15.E2": [
+          "S18.E1"
+        ],
+        "T17.E1": [
+          "S05.E1"
+        ],
+        "T20.E1": [
+          "S05.E1"
+        ],
+        "T22.E3": [
+          "S16.E1"
+        ],
+        "T28.E1": [
+          "S02.E2"
+        ],
+        "T28.E2": [
+          "S02.E1",
+          "S02.E2"
+        ],
+        "T28.E4": [
+          "S02.E2"
+        ],
+        "T29.E3": [
+          "S14.E2"
+        ],
+        "T29.E4": [
+          "S01.E2"
+        ],
+        "T29.E5": [
+          "S21.E1"
+        ],
+        "T30.E4": [
+          "S05.E1"
+        ],
+        "T30.E7": [
+          "S06.E2"
+        ],
+        "T33.E1": [
+          "S14.E2"
+        ],
+        "T33.E2": [
+          "S14.E3"
+        ]
+      },
+      "lost": [],
+      "lost_previous": [
+        "T03.E1",
+        "T04.E4",
+        "T06.E1",
+        "T07.E1",
+        "T12.E6",
+        "T16.E1",
+        "T17.E2",
+        "T17.E6",
+        "T26.E3",
+        "T29.E2",
+        "T30.E3"
+      ],
+      "missed": 20,
+      "outside_previous": [],
+      "papers": 13,
+      "retained": 22,
+      "risky": [
+        "S01.E1",
+        "S10.E1",
+        "S14.E1",
+        "S14.E2",
+        "S16.E2",
+        "S21.E1",
+        "S22.E1"
+      ],
+      "roots": 22,
+      "useful_cards": 13
+    },
+    "merged": {
+      "added": [
+        "T06.E1",
+        "T07.E1"
+      ],
+      "evidence": {
+        "T01.E2": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T04.E1": [
+          "S02.E1"
+        ],
+        "T06.E1": [
+          "S21.E1"
+        ],
+        "T07.E1": [
+          "S01.E1"
+        ],
+        "T07.E2": [
+          "S14.E3"
+        ],
+        "T07.E3": [
+          "S21.E1"
+        ],
+        "T07.E4": [
+          "S22.E1"
+        ],
+        "T15.E2": [
+          "S18.E1"
+        ],
+        "T17.E1": [
+          "S05.E1"
+        ],
+        "T20.E1": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T22.E3": [
+          "S16.E1"
+        ],
+        "T28.E1": [
+          "S02.E1"
+        ],
+        "T28.E2": [
+          "S02.E1"
+        ],
+        "T28.E4": [
+          "S02.E1"
+        ],
+        "T29.E3": [
+          "S14.E2"
+        ],
+        "T29.E4": [
+          "S01.E1"
+        ],
+        "T29.E5": [
+          "S21.E1"
+        ],
+        "T30.E4": [
+          "S05.E1"
+        ],
+        "T30.E7": [
+          "S06.E2"
+        ],
+        "T33.E1": [
+          "S14.E2"
+        ],
+        "T33.E2": [
+          "S14.E3"
+        ]
+      },
+      "lost": [
+        "T05.E3",
+        "T11.E2",
+        "T11.E3"
+      ],
+      "lost_previous": [
+        "T03.E1",
+        "T04.E4",
+        "T05.E3",
+        "T11.E2",
+        "T11.E3",
+        "T12.E6",
+        "T16.E1",
+        "T17.E2",
+        "T17.E6",
+        "T26.E3",
+        "T29.E2",
+        "T30.E3"
+      ],
+      "missed": 18,
+      "outside_previous": [],
+      "papers": 12,
+      "retained": 21,
+      "risky": [
+        "S14.E1"
+      ],
+      "roots": 21,
+      "useful_cards": 11
+    },
+    "structured": {
+      "added": [
+        "T06.E1",
+        "T07.E1"
+      ],
+      "evidence": {
+        "T01.E2": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T04.E1": [
+          "S02.E1"
+        ],
+        "T06.E1": [
+          "S21.E1"
+        ],
+        "T07.E1": [
+          "S01.E1"
+        ],
+        "T07.E2": [
+          "S14.E3"
+        ],
+        "T07.E3": [
+          "S21.E1"
+        ],
+        "T07.E4": [
+          "S22.E1"
+        ],
+        "T15.E2": [
+          "S18.E1"
+        ],
+        "T17.E1": [
+          "S05.E1"
+        ],
+        "T20.E1": [
+          "S05.E1",
+          "S10.E1"
+        ],
+        "T22.E3": [
+          "S16.E1"
+        ],
+        "T28.E1": [
+          "S02.E1"
+        ],
+        "T28.E2": [
+          "S02.E1"
+        ],
+        "T28.E4": [
+          "S02.E1"
+        ],
+        "T29.E3": [
+          "S14.E2"
+        ],
+        "T29.E4": [
+          "S01.E1"
+        ],
+        "T29.E5": [
+          "S21.E1"
+        ],
+        "T30.E4": [
+          "S05.E1"
+        ],
+        "T30.E7": [
+          "S06.E2"
+        ],
+        "T33.E1": [
+          "S14.E2"
+        ],
+        "T33.E2": [
+          "S14.E3"
+        ]
+      },
+      "lost": [
+        "T05.E3",
+        "T11.E2",
+        "T11.E3"
+      ],
+      "lost_previous": [
+        "T03.E1",
+        "T04.E4",
+        "T05.E3",
+        "T11.E2",
+        "T11.E3",
+        "T12.E6",
+        "T16.E1",
+        "T17.E2",
+        "T17.E6",
+        "T26.E3",
+        "T29.E2",
+        "T30.E3"
+      ],
+      "missed": 18,
+      "outside_previous": [],
+      "papers": 12,
+      "retained": 21,
+      "risky": [
+        "S14.E1"
+      ],
+      "roots": 21,
+      "useful_cards": 11
+    }
+  },
+  "votes": {
+    "votea00": "1cde0f9c30492744e271c412dc076b0d0f2012a7310045bfbc064311dd8091b2",
+    "votea01": "df369084571d13a5148922f049ee76653734307b3ef0c2985069751c042a29f3",
+    "votea02": "5c46f02d11270a4ea4e2a782bb98b5fd680cd38374dcf633fc17c2ee6b66ad79",
+    "votea03": "a6c72d227bae894f2a5e297f409e1a263a6efead0044c7efc50b59c1df8b1508",
+    "voteb00": "3d77cff307e80668d162c8a08e3e6a89de077a521d00144a4c98bdf1de51ccd6",
+    "voteb01": "e3c5d2546e9c5f454e00f81de2a0e29ec57f7e0707a3705f2d8657239f6d0060",
+    "voteb02": "b2f1739624e2bbb9471799d1980e80fccfb9af96c48dd4b2abac4ff226981197",
+    "voteb03": "8cf59cd9877b18043b56005f8d5297c85b2eeba973e4948ad1b46dbffaeb906f",
+    "votec00": "711e016facbbacf60c638115c22f25e3bee69c1880820f8d8d50e43f43d6ace6",
+    "votec01": "4a579ab40d88a8dd60f05cc8a1db064b936d5c4a84b1217dfb58f645583af53a",
+    "votec02": "07a9a59ed9455ca0ee023562041807f19bcec242c077ff9642f5ea12d195dbaa",
+    "votec03": "aa117cce8217d9c2ad06841a2681c134788c4c9f42ebdd70593b17628b61f06a"
+  }
+}

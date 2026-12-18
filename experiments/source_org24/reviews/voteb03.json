@@ -1,0 +1,131 @@
+{
+  "C004": {
+    "yes": {},
+    "why": "各项只区分短路时的倾角和阻尼转角，未说明绕环面法线旋转时面积矢量不变。"
+  },
+  "C007": {
+    "yes": {},
+    "why": "各项中的质量乘的是圆周运动的加速度，未给出变角速度参考系中欧拉惯性力与质量的关系。"
+  },
+  "C010": {
+    "yes": {},
+    "why": "各项给出球离手后的轨迹或落点约束，未区分蛙蹬叶期间的位移和离叶后的相对射程。"
+  },
+  "C012": {
+    "yes": {},
+    "why": "各项讨论固定目标的抛射速度优化，未区分正速度趋零与能取到零，也未给出相对速度和两体做功的关系。"
+  },
+  "C020": {
+    "yes": {
+      "a": "Apply the correct sign change when dividing by a negative logarithm.",
+      "b": "reverses it for 0 < x < 1. At x = 1 this division is undefined.",
+      "c": "reverses it for 0 < x < 1. At x = 1 this division is undefined."
+    },
+    "why": "三项都指出除以负系数要反向，足以否定负分母给出负上限，后两项还明确排除除数为零。"
+  },
+  "C022": {
+    "yes": {
+      "a": "check Ma_T = −Qg",
+      "b": "Apply Newton’s second law to the truck (mass M) with all external horizontal forces",
+      "c": "check Ma_T = −Qg"
+    },
+    "why": "三项都用真实外力与对地加速度列出制动车辆的运动方程，直接反驳有加速度就必须采用随车系的说法。"
+  },
+  "C023": {
+    "yes": {},
+    "why": "各项只核算角频率演化式中的质量幂次，未约束光程时差的量纲或光速幂次。"
+  },
+  "C025": {
+    "yes": {},
+    "why": "各项给的是另一种回路的阻尼力矩，未给出径向电流在轴向磁场中的受力方向。"
+  },
+  "C029": {
+    "yes": {},
+    "why": "各项比较弹力与摩擦阈值，均未要求接触面的相对速度先降至零。"
+  },
+  "C030": {
+    "yes": {
+      "a": "the relative velocity at the contact point becomes zero"
+    },
+    "why": "a 明确给出接触点相对速度为零的转变条件，b 只限制摩擦力，c、d 要求论证零相对速度却未断言其为必要条件。"
+  },
+  "C035": {
+    "yes": {},
+    "why": "各项的圆环中心力矩式未涉及质心偏离几何中心或桌面支持力的力矩，无法据此判断半球的情形。"
+  },
+  "C039": {
+    "yes": {},
+    "why": "各项未列出平移圆心的径向加速度项，旋转引起的离心项不能确定该项在令支持力为零后的符号。"
+  },
+  "C044": {
+    "yes": {},
+    "why": "a 把阻力功直接等同于正耗散量，b、c 指出二者异号，但都未给出有符号摩擦功与势能变化的等式。"
+  },
+  "C046": {
+    "yes": {},
+    "why": "各项只讨论驱动下黏着阶段消失的力阈值，未说明自由衰减中首次落入静摩擦区间的转折点决定停位。"
+  },
+  "C054": {
+    "yes": {},
+    "why": "各项仅核算另一式中质量的分数幂，未给出角动量平方和 α 的换算关系。"
+  },
+  "C058": {
+    "yes": {},
+    "why": "各项给出重力沿圆周径向或切向的投影，未将重力的水平分量与重力力臂区分开。"
+  },
+  "C067": {
+    "yes": {
+      "a": "Use the general projectile‑motion relation y = x tanθ ‑ (gx²)/(2v²cos²θ)",
+      "b": "The only geometric condition is that the projectile passes through (d, h).",
+      "c": "Set y = x tanθ − gx²/(2v² cos²θ) at (d,h)",
+      "d": "Set y = x tanθ − gx²/(2v² cos²θ) at (d,h)"
+    },
+    "why": "四项都要求轨迹经过指定点，足以检查仅代入垂直条件的优化漏掉了到达横梁高度的约束。"
+  },
+  "C072": {
+    "yes": {},
+    "why": "各项用绳长约束求速度分量，未说明圆心下方的竖直投影与从碗底量起的高度如何换算。"
+  },
+  "C074": {
+    "yes": {
+      "a": "the repulsion on B points away from C",
+      "b": "the repulsion on B points away from C",
+      "c": "The repulsive force on B points away from C"
+    },
+    "why": "三项均明确斥力使受力物体远离另一物体，故左球对右球的接触推力向右，足以否定所写的向内方向。"
+  },
+  "C079": {
+    "yes": {},
+    "why": "a、b 未检验多接触平衡，c、d 仅指出摩擦饱和不足以证明局部极大，未判定固定对称位置是否应取极限摩擦力。"
+  },
+  "N01": {
+    "yes": {
+      "c": "the student set the net radial force to zero instead of equating it to m R θ̇²"
+    },
+    "why": "c 直接批评径向合力置零却未限定相对角速度非零，a、b 的投影式在转折点代入零角速度并反向即与断言一致。"
+  },
+  "N03": {
+    "yes": {},
+    "why": "各项都说明原发球落点自由，题设明确指定落点时不适用删去第二个约束的做法。"
+  },
+  "N11": {
+    "yes": {
+      "a": "causing the terms to cancel incorrectly in the summed force‑balance equations"
+    },
+    "why": "a 将相加时的抵消列为符号错误的结果，易误拒这对内力的正确抵消，b、c 只要求两分量反号并限定坐标。"
+  },
+  "N16": {
+    "yes": {},
+    "why": "各项均明确限定宽平行带的场模型，同轴线按半径积分得到的尺度抵消不在其适用范围内。"
+  },
+  "N18": {
+    "yes": {},
+    "why": "a 针对临界角和倒数形式的比值，b、c 还明确以特定力矩和角度关系为前提，均未排除通过环心施力时的起滚条件。"
+  },
+  "N19": {
+    "yes": {
+      "c": "distance s_T = v₀²/(2 μ₁ g) are wrong"
+    },
+    "why": "c 直接判定该停车距离错误却未排除两摩擦系数相等的情形，a、b 要求计入两项载荷作用，代入同一系数后恰好抵消。"
+  }
+}

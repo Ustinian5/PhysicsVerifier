@@ -1,0 +1,86 @@
+{
+  "S01.E1": {
+    "intervention": "extract",
+    "note": "保留径向向心项和重力、离心项的负号，略去等价移项式。"
+  },
+  "S01.E2": {
+    "intervention": "qualify",
+    "note": "保留切向加速度和受力式，补充限定摩擦方向须与式中约定一致。"
+  },
+  "S02.E1": {
+    "intervention": "extract",
+    "note": "保留只以过网点为约束、落点不固定在远端的判断。"
+  },
+  "S02.E2": {
+    "intervention": "extract",
+    "note": "保留发射角可调、抛体轨迹式、最优角及原例的最小速度，略去错误的水平抛射式。"
+  },
+  "S05.E1": {
+    "intervention": "extract",
+    "note": "按原式整理除数和质量指数，保留更正后的完整结果。"
+  },
+  "S06.E1": {
+    "intervention": "extract",
+    "note": "保留角度的参照方向、短路时刻及随后附加转角的原定义。"
+  },
+  "S06.E2": {
+    "intervention": "reason",
+    "note": "新增对力矩功与焦耳热符号冲突及 I 一符两义的判断，因而质疑原文给出的转角及极小值。"
+  },
+  "S10.E1": {
+    "intervention": "reason",
+    "note": "验算发现原收支式消去 A 且不含 η，指出它推不出原文声称的振幅与临界速度。"
+  },
+  "S10.E2": {
+    "intervention": "reason",
+    "note": "指出原文两条临界式对同一 A 给出不同阈值且未交代如何相容，因而不采信原临界速度推导。"
+  },
+  "S14.E1": {
+    "intervention": "extract",
+    "note": "保留吸引力定律的适用范围及排斥力大小应独立处理的要求。"
+  },
+  "S14.E2": {
+    "intervention": "reason",
+    "note": "识别出原分量公式隐含 BC 幂律，指出仅核对方向和正负号不足以推出原文的指数范围。"
+  },
+  "S14.E3": {
+    "intervention": "reason",
+    "note": "除原有的对数正负两种情形外，新增 x 等于 1 时不能除以 ln x 的边界检查。"
+  },
+  "S16.E1": {
+    "intervention": "qualify",
+    "note": "保留几何约束求导，提示两条速度式缺少清楚推导，未另行验算。"
+  },
+  "S16.E2": {
+    "intervention": "reason",
+    "note": "将原文给出的垂直速度平方代入张力式，发现得不到原文声称的张力。"
+  },
+  "S18.E1": {
+    "intervention": "extract",
+    "note": "保留返程起点、全程摩擦路程及两次位移损失的原式。"
+  },
+  "S19.E1": {
+    "intervention": "extract",
+    "note": "保留宽条间匀强场近似、磁通和自感公式，略去安培回路的具体说明。"
+  },
+  "S21.E1": {
+    "intervention": "reason",
+    "note": "新增判断认为摩擦饱和或力矩为零均不足以单独判定局部极大值，要求另行核实。"
+  },
+  "S21.E2": {
+    "intervention": "qualify",
+    "note": "保留纯滚动约束和临界角关系，要求另证滑动转换时接触点相对速度为零的条件。"
+  },
+  "S22.E1": {
+    "intervention": "extract",
+    "note": "用 Q 缩写原文的质量与摩擦系数组合，保留两力方向、制动时间和距离。"
+  },
+  "S23.E1": {
+    "intervention": "extract",
+    "note": "保留沿绳相对速度与横向相对速度的区别、张力公式及代入结果。"
+  },
+  "S24.E1": {
+    "intervention": "qualify",
+    "note": "保留绳长约束与等效刚度，要求另证原文的角位移等价关系和周期，未给出替代结论。"
+  }
+}
