@@ -6,6 +6,7 @@
 
 | 问题 | 结果与依据 |
 |---|---|
+| 120B 能否自行提炼并保留补漏依据 | [24 题三组设计，未执行](distill24/README.md) · [提示与计分规则](../scripts/distill_sources24.py) |
 | 经验怎样压缩才保得住检查依据 | [24 题平铺、归并与结构化对照](source_org24/README.md) · [原始判据](source_org24/flat.json) · [提炼与归并](source_org24/merge.json) · [逐条判决](source_org24/results.json) |
 | 能否按相近题建精简经验库 | [同题量混合选题](source_mix33/README.md) · [原始三种选题与三档覆盖](source_selection33/README.md) · [逐对首审依据](source_selection33/evidence.json) · [选题前的既有证据](../docs/项目进展.md#选题前的既有证据) · [历史分批计数](experience_reuse.json) |
 | 完整题源能否改善固定 33 卷的错因标注 | [新版终审标注](bench33_v2_annotations.json) · [新旧匿名对照](bench33_v2_results.json) · [还原与校验](../scripts/README.md#固定-33-卷新版步骤标注) |
