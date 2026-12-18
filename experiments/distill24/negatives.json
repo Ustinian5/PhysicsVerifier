@@ -1,0 +1,32 @@
+{
+  "identities": {
+    "basis": "7424417289f3d01842a25edebaae128017a0901ee63f7cffaa720ac61bcff922",
+    "generated": "91aee6593c008948fb0d434666b382c8c972de3b7314f24c986ca04450f7efc3"
+  },
+  "inputs": [
+    "S01.E1",
+    "S02.E1",
+    "S02.E2",
+    "S05.E1",
+    "S06.E1",
+    "S10.E1",
+    "S10.E2",
+    "S14.E1",
+    "S14.E2",
+    "S14.E3",
+    "S16.E1",
+    "S16.E2",
+    "S18.E1",
+    "S19.E1",
+    "S21.E1",
+    "S21.E2",
+    "S22.E1",
+    "S23.E1",
+    "S24.E1"
+  ],
+  "packets": {
+    "risk1": "e2b0464b8af0fa28d62e87562534dcada35798c9fc986647f5c49e3f662f78c6",
+    "risk2": "fac8a6bcdb10014eac27ed8bfae5ba1c5ededbaa9fcccd92f840f768789abdec",
+    "risk3": "762835882dd6fd94f5652f88cb722e54dfa6b825a85e97e3019f39cbc0d100d6"
+  }
+}

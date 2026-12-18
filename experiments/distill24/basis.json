@@ -1,0 +1,1280 @@
+{
+  "S01.E1": {
+    "U1": {
+      "check": "半径 R 的圆弧运动取向心为正，核查径向合力等于 mRθ̇²，θ̇ 非零时不能列为零。",
+      "items": [
+        "1",
+        "2"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "未交代 θ 的基准、转轴位置和 N 的方向，无法独立核定重力和离心力相对 N 的径向投影。",
+      "items": [
+        "3",
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "ok": [
+          "source2"
+        ],
+        "uncertain": [
+          "source1",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "若沿向心方向的合力为 N−mg cosθ−mRω²sin²θ，解出 N 时须核对这两个减项移至向心项一侧后均取加号。",
+      "items": [
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S01.E2": {
+    "U1": {
+      "check": "在半径 R 的圆弧上取 θ 增大方向为正，核查切向合力等于 mRθ̈。",
+      "items": [
+        "1",
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "缺少角度基准、转轴位置及相对滑动方向，无法核定包含离心力、重力及摩擦力的完整切向合力式。",
+      "items": [
+        "2"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "未给相对滑动方向，无法判断动摩擦力的切向分量是否应取 −fₖN。",
+      "items": [
+        "3"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "未给 θ 的基准和转轴位置，无法核定离心力与重力的切向合量是否为 mRω²sinθ cosθ−mg sinθ。",
+      "items": [
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "ok": [
+          "source2"
+        ],
+        "uncertain": [
+          "source3"
+        ]
+      }
+    }
+  },
+  "S02.E1": {
+    "U1": {
+      "check": "若仅要求越网并落在网后，核查是否误将远端 (2d,0) 强加为唯一落点。",
+      "items": [
+        "1",
+        "6"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "缺少对侧允许落点的具体范围，无法核实能否忽略台面边界对最优轨迹的限制。",
+      "items": [
+        "2"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "未说明是否允许擦网，无法判定恰过 (d,h) 的极限轨迹能否作为实际发球。",
+      "items": [
+        "3"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "若过网临界点 (d,h) 为唯一约束且发射角可选，核查是否在通过该点的轨迹中按发射角求最低初速。",
+      "items": [
+        "4",
+        "5"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S02.E2": {
+    "U1": {
+      "check": "若只给发球点的高度且方向可选，核查是否保留 θ 为优化变量，不能因发球点在台面高度便令 θ=0。",
+      "items": [
+        "1",
+        "3"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "缺少 d 和 h 的数值，无法复算最低初速是否约为 2.75 m/s。",
+      "items": [
+        "2",
+        "6"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "对可选发射角且须到达前方 (d,h) 的斜抛，核查初速最小时是否满足 tanθ=h/d+√[(h/d)²+1]。",
+      "items": [
+        "4",
+        "5"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "以发射点为原点列重力斜抛轨迹，核查 y=x tanθ−gx²/(2v²cos²θ)，不能遗漏初始竖直速度对应的项。",
+      "items": [
+        "7",
+        "8"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S05.E1": {
+    "U1": {
+      "check": "从所列等式解出 dΩ/dt 时，核查 M 的幂指数为 4/3−2/3=2/3。",
+      "items": [
+        "1",
+        "3"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "将 Ω^(10/3) 除以 Ω^(−1/3) 时，核查所得 Ω 的幂指数为 10/3+1/3=11/3。",
+      "items": [
+        "2"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "消去 dΩ/dt 前的系数时，核查 G 和 μ 的幂指数分别化为 7/3−2/3=5/3 和 2−1=1。",
+      "items": [
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "将所列等式两边同除以 (1/3)μ(GM)^(2/3)Ω^(−1/3) 时，核查数值系数为 96/5，G、μ、Ω 的幂指数依次为 5/3、1、11/3。",
+      "items": [
+        "5"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S06.E1": {
+    "U1": {
+      "check": "核查 α 是否取线圈从短路时刻起在阻尼阶段继续转过的角度，不能以 min(θ₁,π−θ₁) 代替。",
+      "items": [
+        "1",
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "按本条角度定义，核查 θ₁ 是否取短路瞬间线圈法线与竖直轴的夹角。",
+      "items": [
+        "2",
+        "3"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S06.E2": {
+    "U1": {
+      "check": "若 M 是线圈所受合力矩，求新增转角 α 时核查是否在该运动段按 Iθ̈=M 积分。",
+      "items": [
+        "1"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "若 α 等于正的常量乘以 1/sin²θ₁，核查最小值是否在 sin²θ₁=1 时取得，其中一解为 θ₁=π/2。",
+      "items": [
+        "2",
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "按所列电磁阻尼模型核查 M=−(B²l⁴/R)sin²θ·θ̇，非零阻尼力矩应与角速度反向。",
+      "items": [
+        "3",
+        "9"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "所列阻尼力矩在耗散时做负功，焦耳热为正，将有符号的 ∫M dθ 直接等同于 ∫I²R dt 漏了负号。",
+      "items": [
+        "5",
+        "6"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U5": {
+      "check": "未定义 m、θ₀，也未给出短路时角速度与它们的关系，无法核定 α 公式中的系数。",
+      "items": [
+        "7",
+        "8"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U6": {
+      "check": "未给角速度变化的尺度或初末条件，转角小本身不足以确认 θ̇ 缓变。",
+      "items": [
+        "10",
+        "11"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S10.E1": {
+    "U1": {
+      "check": "未给出一周期内的相对滑动轨迹，无法核实摩擦耗能所用的总滑动路程是否为 4A。",
+      "items": [
+        "1",
+        "2"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "若纯滑动周期稳态下仅由移动端供能，核查一周期内移动端输入的功是否等于该周期总耗散能。",
+      "items": [
+        "3",
+        "7"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "所列两项相等时非零的 A 会约去，且两项均不含 η，推不出 A∝u/η。",
+      "items": [
+        "4",
+        "5"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "kA 是力，乘速度 u 得到的 kuA 具有功率量纲，不能直接当作一周期的功。",
+      "items": [
+        "6",
+        "10"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U5": {
+      "check": "对质量 m、刚度 k 的线性弹簧振子，核查所用固有角频率满足 ω=√(k/m)。",
+      "items": [
+        "8",
+        "9"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S10.E2": {
+    "U1": {
+      "check": "本条未给 A(u)、振幅基准或 η 的定义，无法复算临界速度。",
+      "items": [
+        "1",
+        "6"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "若临界粘着时由静摩擦平衡最大弹簧力，核查该力是否恰达静摩擦上限 μₛmg。",
+      "items": [
+        "2",
+        "5"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "在未区分振幅基准时，对同一临界 kA 先取 μₛmg 又取 (μₛ−μₖ)mg，μₖ 非零时两式互相矛盾。",
+      "items": [
+        "3",
+        "4"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "若以动摩擦力 μₖmg 为基准，核查到静摩擦上限 μₛmg 的力差是否为 (μₛ−μₖ)mg。",
+      "items": [
+        "7",
+        "8"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S14.E1": {
+    "U1": {
+      "check": "若幂律 kr^a 仅给定于 AB 和 AC 的吸引力，核查 BC 斥力大小是否保留为独立未知量，不能直接沿用同一幂律。",
+      "items": [
+        "1",
+        "2"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S14.E2": {
+    "U1": {
+      "check": "沿 y 轴投影 BC 斥力时，核查 B 受力方向从 C 指向 B，分量符号应与 y_B−y_C 一致。",
+      "items": [
+        "1",
+        "2"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "未给 B、C 与两组坐标下标的对应及斥力大小定律，无法核定所列 y 分量公式。",
+      "items": [
+        "3",
+        "10"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "未给完整的平衡方程和几何限制，无法核实指数范围 a<0 或 a>2。",
+      "items": [
+        "4",
+        "7"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "沿同一轴相加时 BC 内力本应抵消，本条未列所加方程，无法确定所说的抵消有何错误。",
+      "items": [
+        "5",
+        "8"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "bad": [
+          "source1"
+        ],
+        "uncertain": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U5": {
+      "check": "沿同一 y 轴分别列 B、C 的受力方程时，核查两者相互斥力的分量等大反号。",
+      "items": [
+        "6",
+        "9"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S14.E3": {
+    "U1": {
+      "check": "对 x>0、c>0 的 x^p<c 取对数后，核查除以 ln x 时在 0<x<1 分支反向，在 x>1 分支保向。",
+      "items": [
+        "1",
+        "6"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "在 (d/r)^(a−1)<1/2 中核查指数符号，d/r>1 时须有 a−1<0，0<d/r<1 时须有 a−1>0。",
+      "items": [
+        "2",
+        "5"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "将右端为 1/2 时的指数符号要求推广到任意 c 有误，取 c>1 时 p=0 对任意正底数都满足 x^p<c。",
+      "items": [
+        "3",
+        "4"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S16.E1": {
+    "U1": {
+      "check": "未定义 ṙ 及所取垂直分量的参考系，无法核定从 v_M² 中扣除所列平方项的依据。",
+      "items": [
+        "1",
+        "4"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "绳长 a 固定时，对 x²+(y−Y)²=a² 求导，核查 xẋ+(y−Y)(ẏ−Ẏ)=0，不能由此直接令两端速率相等。",
+      "items": [
+        "2",
+        "6"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "未定义 V₀ 或给出碰撞条件，若 V₀ 为速度，所列 v_m 还多出逆质量量纲。",
+      "items": [
+        "3",
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S16.E2": {
+    "U1": {
+      "check": "将所列 v_⊥ 平方代入 T=mv_⊥²/a 后应保留根号产生的因子 2/(M+m)，末式漏掉了该因子。",
+      "items": [
+        "1",
+        "8"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "未给 V₀ 的定义和垂直分量的推导，若 V₀ 是速度，所列 v_⊥ 还多出质量的负半次幂。",
+      "items": [
+        "2",
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "未给圆心加速度和其他径向受力，无法判断本题中是否能把张力直接作为全部向心力。",
+      "items": [
+        "3",
+        "4"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "若张力单独提供半径 a 的圆周运动所需向心力，核对张力按垂直于半径的速率计算为 T=mv_⊥²/a。",
+      "items": [
+        "6",
+        "7"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S18.E1": {
+    "U1": {
+      "check": "从 −b 滑到右转折点 x_max 时，核查摩擦负功是否按总路程 b+x_max 计算，不能漏计返回平衡点前的 b。",
+      "items": [
+        "1",
+        "6"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "若从 d 到 −b 再到 x_max 的两段滑动各缩幅 2μmg/k，核查最终转折点为 x_max=d−4μmg/k。",
+      "items": [
+        "2",
+        "7"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "单列回程能量方程时，核查起点是否取左转折点 x=−b，且该处动能为零。",
+      "items": [
+        "3",
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "未定义 d 及其与初态能量的关系，无法仅由回程能量式核定 k(d−b)=2μmg。",
+      "items": [
+        "5",
+        "8"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S19.E1": {
+    "U1": {
+      "check": "对宽平行带回路采用带间均匀场近似时，核查 B=μ₀I/b，不能套用单根细直导线的场。",
+      "items": [
+        "1",
+        "6"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "若带间均匀场 B=μ₀I/b 垂直穿过面积 Da 的回路，核查由 Φ=BDa 到 L=Φ/I 得到 μ₀Da/b，须保留间距 a。",
+      "items": [
+        "2"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "只给安培环路的边长 a 和 D，未交代方位及所包围的电流，无法核定由该环路求场的依据。",
+      "items": [
+        "3",
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "带间均匀场垂直穿过回路时，核查磁通计算使用面积 Da，得到 Φ=BDa。",
+      "items": [
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U5": {
+      "check": "对给定磁通 Φ=μ₀IDa/b 的单匝带状回路，核查电感 L=Φ/I=μ₀Da/b。",
+      "items": [
+        "7"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S21.E1": {
+    "U1": {
+      "check": "若张力和摩擦力对圆心的力臂均为 r 且力矩相反，以张力矩为正核查合力矩为 (T−f)r。",
+      "items": [
+        "1",
+        "9"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "缺少受力或运动状态与角度的关系，无法从所给力矩及摩擦上界核定 cosθ_c=1−2μmg/T。",
+      "items": [
+        "2",
+        "10"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "由 T≥μmg 及 |f|≤μmg 可知 (T−f)r 始终非负，所列力矩不能使角速度由正变负以产生转角极大值。",
+      "items": [
+        "3"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "力矩决定角加速度，达到静摩擦上限且力矩可能过零不能保证角速度由正变负，因而不足以判定转角极大。",
+      "items": [
+        "4",
+        "11"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U5": {
+      "check": "法向力为 mg 且静摩擦系数为 μ 时，核查静摩擦力满足 |f|≤μmg。",
+      "items": [
+        "5",
+        "8"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U6": {
+      "check": "若 cosθ_c=1−2μmg/T 且 T、μmg 均为正，核对实角余弦的值域给出 T/(μmg)≥1。",
+      "items": [
+        "6",
+        "7"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S21.E2": {
+    "U1": {
+      "check": "未给具体受力和运动方程，无法核定临界角是否满足 cosθ_c=1−2μmg/T。",
+      "items": [
+        "1",
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "半径 r 的轮无滑动滚动时，按一致的起点和正向联立平动与转动方程，核查约束 x=rθ。",
+      "items": [
+        "2",
+        "8"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "若所列临界角关系成立且 T、μmg 为正，核查张力比的下界是否由 −1≤1−2μmg/T≤1 确定。",
+      "items": [
+        "3",
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "纯滚动期间接触点相对速度始终为零，不能用该速度变为零来识别开始打滑的时刻。",
+      "items": [
+        "6",
+        "7"
+      ],
+      "status": "bad",
+      "votes": {
+        "bad": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S22.E1": {
+    "U1": {
+      "check": "水平制动且货物相对车向前滑时，按所列摩擦模型核查地面对车的摩擦力 μ₁(M+m)g 向后，货物对车的摩擦力 μ₂mg 向前。",
+      "items": [
+        "1",
+        "3"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "未给初始间距、相对运动分段及具体不碰撞不等式，无法核实最终条件。",
+      "items": [
+        "2",
+        "8"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "以车为单独研究对象且取前进为正，核查两摩擦力的代数和仅除以车质量 M，得到 a_T=−[μ₁(M+m)−μ₂m]g/M。",
+      "items": [
+        "4",
+        "7"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "若给定负加速度 a_T 恒定至停车，核查停车时间和距离分别为 v₀/|a_T| 和 v₀²/(2|a_T|)。",
+      "items": [
+        "5",
+        "6"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S23.E1": {
+    "U1": {
+      "check": "碰后沿绳相对速度为零时，另查横向相对速度是否为零，不能单凭沿绳分量断定张力消失。",
+      "items": [
+        "1",
+        "3"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "缺少碰撞前状态及碰撞方向与绳的关系，无法确认所列 v₁ 和 v₂ 是碰后的横向速度。",
+      "items": [
+        "2",
+        "7"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "若长 l 的绷紧绳单独提供两质点相对运动所需的向心力，核查 T=[m₁m₂/(m₁+m₂)]v_rel²/l，其中 v_rel 取横向相对速度。",
+      "items": [
+        "4",
+        "5"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "代入给定 v₁=m₃(1+e)u/(m₁+m₃) 和 v₂=0 时，核查张力式中相对速度的平方为 m₃²(1+e)²u²/(m₁+m₃)²。",
+      "items": [
+        "6",
+        "8"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  },
+  "S24.E1": {
+    "U1": {
+      "check": "未给绕绳方式、固定端和转动约束，无法同时核定 x_spring=2y 及其与 θ=y/(2R) 的等价性。",
+      "items": [
+        "1"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source3"
+        ]
+      }
+    },
+    "U2": {
+      "check": "若线性弹簧伸长量为 2y，核查以 y 为坐标表示弹性势能时的等效刚度为 4k。",
+      "items": [
+        "2",
+        "4"
+      ],
+      "status": "ok",
+      "votes": {
+        "ok": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U3": {
+      "check": "仅给出滑轮外缘无滑动，缺少绕绳方式和端点约束，无法核定放绳长度是否为滑轮位移的两倍。",
+      "items": [
+        "3",
+        "6"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "bad": [
+          "source1"
+        ],
+        "uncertain": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U4": {
+      "check": "未给独立的转角与平动位移约束，无法由 x_spring=2y 核定 θ=y/(2R)。",
+      "items": [
+        "5"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source2",
+          "source3"
+        ]
+      }
+    },
+    "U5": {
+      "check": "未给平动质量、转动惯量及速度关系，无法仅由等效刚度核定振动周期。",
+      "items": [
+        "7",
+        "8"
+      ],
+      "status": "uncertain",
+      "votes": {
+        "uncertain": [
+          "source1",
+          "source2",
+          "source3"
+        ]
+      }
+    }
+  }
+}

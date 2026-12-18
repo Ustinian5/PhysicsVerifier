@@ -1,0 +1,11 @@
+{
+  "identity": {
+    "basis": "7424417289f3d01842a25edebaae128017a0901ee63f7cffaa720ac61bcff922",
+    "generated": "91aee6593c008948fb0d434666b382c8c972de3b7314f24c986ca04450f7efc3"
+  },
+  "jobs": {
+    "faith1": "e1858955e8ac50867e7009348a42d122ea525c50bf9ce1a39b37e481448fcb1c",
+    "faith2": "54bb7f3364f3fcfc1b87961397672f436fbdc804f967ea2aabcdcf67175f5ea1",
+    "faith3": "4160223a8a549b877a894ddd9c87292e494d53fd5b1e1817b33eed1bf14301f0"
+  }
+}

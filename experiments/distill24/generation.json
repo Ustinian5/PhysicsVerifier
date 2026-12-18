@@ -1,0 +1,893 @@
+{
+  "answers": [
+    {
+      "arm": "B",
+      "card": "For the radial balance include the centripetal term mRθ̇² and use correct signs: mRθ̇² = N – mg cosθ – mR ω² sin²θ (or N = mRθ̇² + mg cosθ + mR ω² sin²θ). If the student sets net radial force to zero or omits mRθ̇², the check fails.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "3d16e888f4343b56d7fb8d8cd8c34be6834f0d1be977eb266d4f22fc6105f416",
+        "request.json": "c28207d65b210dc34670fb4a6a009751fd93b7275403e5b5eff959eecba327c7",
+        "response.json": "fdc40185aa060b4a0f4c65b4d53b69d3e44bd29b585b8ccbb179f730d5e56ba1",
+        "visible.json": "02416b870dcc1c1c60212657ab25c999797b4c76f586484af3b337539f628c66"
+      },
+      "key": "S01.E1",
+      "note": "Kept reviewer’s explicit equation and sign correction; omitted narrative about the mistake.",
+      "prompt": "52017a3551fabc89f7c599512c3c7bb738711c23dc27690f02aef18b2b2537f5",
+      "usage": {
+        "completion_tokens": 642,
+        "prompt_tokens": 464,
+        "prompt_tokens_details": null,
+        "total_tokens": 1106
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the radial equation contains the centripetal term m R θ̇² and satisfies m R θ̇² = N – m g cosθ – m R ω² sin²θ (equivalently N = m R θ̇² + m g cosθ + m R ω² sin²θ). If the student set the net radial force to zero, the check fails.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "169895e6ae35aa2bf94c55ef157ec4bc4f16cbc2873ce2b8d3bb390c3b290ac0",
+        "request.json": "aeeff7f0a0b5451255f343bee53bebc15af5eca318a628ecad1d1bb0a430bb90",
+        "response.json": "920935bcf99ad3dbc4445905691c1976961eb416ffb01feea6b7a39345d2edc5",
+        "visible.json": "a637b72c166539de1d76e47a6f9207aed40341b6c1e30beef54248c7a23fecf4"
+      },
+      "key": "S01.E1",
+      "note": "Kept reviewer’s force‑balance correction; omitted student’s zero‑net‑force claim as it provides no actionable test.",
+      "prompt": "c0904e4e47411efb731fab80f8633835f5cabc3134873ec984e5aa07ca072474",
+      "usage": {
+        "completion_tokens": 567,
+        "prompt_tokens": 512,
+        "prompt_tokens_details": null,
+        "total_tokens": 1079
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the tangential equation is m R θ̈ = m R ω² sinθ cosθ – m g sinθ – f k N: LHS must be the inertial term mRθ̈; RHS must contain the centrifugal term mRω² sinθ cosθ, the weight component –mg sinθ, and the friction term –f k N with correct signs.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "0b20ed1e33d123f312f12ba454672cc132faf77b3b5df4ac4e4bf2255406070a",
+        "request.json": "54ed6d69521df308186b537f663bb73dc3285e5eb77abd22c1588e1ed749ef45",
+        "response.json": "90d4bc7811bb60b1bd603579f2ef486862b85a8ad0272e365e5ba24a648196fb",
+        "visible.json": "1d15136d767785dd634dd414c7b8d00a4cdc12b00944b783b82aa0dd5cf7f410"
+      },
+      "key": "S01.E2",
+      "note": "Retained reviewer’s proposed correction; it provides a complete force balance matching the required terms.",
+      "prompt": "59e44a994458c53d6c13eeff84c632e19b7e1b0b4e940f3cc323e602cb891b8f",
+      "usage": {
+        "completion_tokens": 517,
+        "prompt_tokens": 466,
+        "prompt_tokens_details": null,
+        "total_tokens": 983
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Verify the tangential equation includes the inertial term m R θ̈. Compute the net tangential force = m R ω² sinθ cosθ – m g sinθ – f_k N and check that it equals m R θ̈; if m R θ̈ is missing, the student's equation is incomplete.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "9f512c87ea53b52fbcafbbaf3f1624b5fd2e7896bf6bf08faee6737ad31b7ff6",
+        "request.json": "5d124ffd50a38bad69190a5b2a0567fa98112d5946f6329a15f054ce32b9d8f3",
+        "response.json": "e24aeaa4c6009eb4ef5b1ab163600ac4b03ecfa7b355219b6c0cf67964cc6d23",
+        "visible.json": "9af9a02a8b2000227c386f7e799d4c0541c017623bee020af7b168c28fbc5461"
+      },
+      "key": "S01.E2",
+      "note": "Retained reviewer’s correction (write m R θ̈ = …) and the identified omission; omitted narrative.",
+      "prompt": "80079d49be9222b9cc9207e5fa67350f5407cfc23fd5cfea1605ce47f9106cb5",
+      "usage": {
+        "completion_tokens": 480,
+        "prompt_tokens": 418,
+        "prompt_tokens_details": null,
+        "total_tokens": 898
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check: the legal serve requires only the projectile to pass through (d, h). The minimum launch speed is v_min = √[g (d²+h²)/(2h)]. Verify the student's result uses this expression; any dependence on a second point (2d, 0) shows the unnecessary landing condition.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "d8bdc6d4560ea677f788c8b2cad4d5c5df99b8e1d19115ba9b17e9aa9c5b0c08",
+        "request.json": "189d202d0590bf6a1d0b41f20dba3fa182981939a045586e990a42d1517eb708",
+        "response.json": "9610408b4a3d1985803c328ba0efa3fcc5fffe636c3db7706131cc6d911939b1",
+        "visible.json": "1e31d07b83a2a1ab7aa48e9d68fda3a142ddd54eac2ad62a46bead48f83b8582"
+      },
+      "key": "S02.E1",
+      "note": "Retained reviewer’s statement that only (d,h) is required and the second point constraint should be removed, to form the actionable speed check.",
+      "prompt": "175a5f15840c403ca27ae8096df40be939f9a78c42318ffc326f38abc40faefc",
+      "usage": {
+        "completion_tokens": 684,
+        "prompt_tokens": 438,
+        "prompt_tokens_details": null,
+        "total_tokens": 1122
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the minimal launch speed using only the point (d, h). From x=v cosθ t and y=v sinθ t‑½gt², with t=d/(v cosθ), obtain v² = g d²/[2(d tanθ‑h) cos²θ] and minimize over θ. If the solution also forces y=0 at x=2d, the extra landing condition is invalid.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "b22f139e222a5cbb3648a728d2fc348e41fc7da97f800581ac95391801d82a98",
+        "request.json": "3060456395f11401a069da4d616e9de9a8d6b17c73826ef151c3d5b2d14b84a8",
+        "response.json": "88407bacc7da17078adf7922ad04110c98a58db33289f460cec793cb2b0c2ed8",
+        "visible.json": "b111f60685f842e2d16fccba8054b40efe653525550aad5a1f0176ad22606ab0"
+      },
+      "key": "S02.E1",
+      "note": "Retained reviewer claim about unnecessary landing condition; omitted narrative and kept actionable speed‑minimization check.",
+      "prompt": "0f7e3d56f4908d1221b80001d8a924c2dee820f9709183cdf83098196f6c9325",
+      "usage": {
+        "completion_tokens": 778,
+        "prompt_tokens": 486,
+        "prompt_tokens_details": null,
+        "total_tokens": 1264
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the reviewer’s minimisation: from y = x·tanθ – (g x²)/(2 v² cos²θ) solve for v², differentiate v² w.r.t. θ, set d(v²)/dθ=0 and confirm it yields tanθ = h/d + √[(h/d)²+1] and v_min ≈ 2.75 m/s. If the derivative does not give that tanθ, the correction is invalid.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "77d28f053133b9ab4b51111a30047b568bdc543125c195d44cdd94c330331514",
+        "request.json": "285d2dc4d8f03ce8a557d7870e9aedd32728a257ae311a64ef12bef2c07876d3",
+        "response.json": "528acf0ac96345ee42e5b8518dd2de8ef8e2bf09118e6fdc984d3805f0bbda39",
+        "visible.json": "a8abd39c17adea070fcc4e30c76a9dc23d840751c0b8e9b83aac5e7be00c2bb5"
+      },
+      "key": "S02.E2",
+      "note": "Retained reviewer’s proposed minimisation step; need to test its derivative condition against the record.",
+      "prompt": "926060cec6f835ba6db4a1a50f42259fd2f09709621db3444299a964ee11fcdb",
+      "usage": {
+        "completion_tokens": 759,
+        "prompt_tokens": 528,
+        "prompt_tokens_details": null,
+        "total_tokens": 1287
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check that the solution does not fix θ=0. It must treat θ as a variable, use y = x tanθ − (g x²)/(2 v² cos²θ), minimise v, and obtain tanθ = h/d + √[(h/d)²+1] with v_min≈2.75 m/s. Using y=−½gt² with x=vt signals the error.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "25fa8d4aca2c2e8f9992bf58dc2fcd8ad26c7244d00b3a0f48d6f108fddebfd9",
+        "request.json": "092fe5635dca0dd6ebada0c1ed17bb6050089747150c6767b263746d365e66e7",
+        "response.json": "e24c5813f5d97aed4ea4bfdb2620e99ea8abc7fc8f2317eb8240a66fab4c2bd1",
+        "visible.json": "6bdcabb77c47fccc6783621c0b7f74ea237696f9d95cf126fb646ec08baeb6d0"
+      },
+      "key": "S02.E2",
+      "note": "Retained reviewer’s correction (variable θ, projectile formula, minimisation result) to form the actionable check; omitted narrative about problem statement.",
+      "prompt": "a7861f35aebdcc39be2f967324e566ec6619f4333fbe58b0843b972ee154288f",
+      "usage": {
+        "completion_tokens": 611,
+        "prompt_tokens": 480,
+        "prompt_tokens_details": null,
+        "total_tokens": 1091
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Inspect the division of the RHS in \\(\\frac{1}{3}\\mu (GM)^{2/3}\\Omega^{-1/3}\\frac{d\\Omega}{dt}=\\frac{32}{5}\\frac{G^{7/3}\\mu^{2}M^{4/3}}{c^{5}}\\Omega^{10/3}\\). When dividing by \\(\\mu (GM)^{2/3}\\Omega^{-1/3}\\), the M exponent is 4/3‑2/3=2/3. Any result giving M^{1/3} is an error.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "9f17939b9cfe17fa29dab00f59cb65afefa69ce4062ec289ddd438e97044664e",
+        "request.json": "91fac86c146e7c0f2bcd7a35f95f0a4c805732c5bcb64d4a8a927c402a536017",
+        "response.json": "2e1474b5d2ed6757606fef279c2eb9ff1b2e697e6b5d0cbf300bc8f9783c294b",
+        "visible.json": "3c7dd8f8b45113ab4fe44eb233b7ccc94fd0455884c894fa4d07becdd3696931"
+      },
+      "key": "S05.E1",
+      "note": "Retained reviewer’s correction about the M exponent; omitted narrative about starting expression.",
+      "prompt": "8c4cc871dacc62192f4b7a37988fdf11d425333ac0f2c8b2df952a3bd4170116",
+      "usage": {
+        "completion_tokens": 494,
+        "prompt_tokens": 599,
+        "prompt_tokens_details": null,
+        "total_tokens": 1093
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check the M exponent after dividing RHS by (GM)^{2/3}: RHS starts with M^{4/3}; division subtracts 2/3, giving M^{4/3-2/3}=M^{2/3}. If the result is M^{1/3}, the exponent subtraction was done incorrectly.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "1823f129d2c99b02c82297b64b8ad41106857cf683d1bf81b79e52239ec90b0f",
+        "request.json": "be332c0c3fe70b21180fe1677425a68f9a7dff9452ead8bcd36cf3cf8af60a61",
+        "response.json": "ba4122d06792b444c7f7740750387c67eb1563154e684b76d6c741d50f581f1b",
+        "visible.json": "75b08a71ced876eccec9b2e7755d311cbb40618b71d99a91e410f70d70108824"
+      },
+      "key": "S05.E1",
+      "note": "Retained the reviewer’s exponent subtraction step because it directly yields the correct M^{2/3} factor.",
+      "prompt": "499fa1da48bd80d7c6e169c072aab0efa20557453559899b5c09dd9b690554e0",
+      "usage": {
+        "completion_tokens": 679,
+        "prompt_tokens": 647,
+        "prompt_tokens_details": null,
+        "total_tokens": 1326
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify α is the extra rotation after the short‑circuit (θ=θ₁), i.e. the angle the loop turns while the induced current damps motion. Compute α from the damping‑torque equation (Δθ from the motion equation); it should be ≪θ₁ and not α = min(θ₁,π‑θ₁).",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "3241618e2c929f90f49832aa6480f2a2bb2077e994dba90da1d3db75f12235d5",
+        "request.json": "8613c75569b0baebf3e7a657cb8afbec3122d6fe1b145f3297804347ce5db9f7",
+        "response.json": "2b0cad58c37d0a9dea9f0565bf844638bf28b21234def210ef190b8a0115457b",
+        "visible.json": "5f92bf04171cb7ce6674c022c5d8b475bdf3689b9f3c7380863ec87ced4e2cad"
+      },
+      "key": "S06.E1",
+      "note": "Kept reviewer’s definition of α as damping‑induced rotation; omitted the student’s geometric min(θ₁,π‑θ₁) interpretation.",
+      "prompt": "8df5f3ff8b644eea963367a2ee1aa26e2dbc9e33e821c6b089365ea1d8058b07",
+      "usage": {
+        "completion_tokens": 653,
+        "prompt_tokens": 491,
+        "prompt_tokens_details": null,
+        "total_tokens": 1144
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check the definition of α: it must be the incremental rotation after the short‑circuit, obtained from the damping‑torque equation (τ_ind = -k dθ/dt) integrated from θ=θ₁ to θ=θ₁+α. If the solution sets α = min(θ₁,π‑θ₁) instead, the error is present.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "be4b786f3d8f906e2d1c73652d93df3ac80d36be10d16ec45abd2b7fb9e3dfd8",
+        "request.json": "60c0430d2c7347bd06526c6dd8ccb2140f110a8cea3bd46433df2df6ee9ee330",
+        "response.json": "e907bd3a59e10b09046c05a5d4eb05075e49e7dfd661e97096b0ace7fc23d510",
+        "visible.json": "5a2a130dc31cf8b00a227e51fe7ef4fb967dddeca41a344079483a4f9136dc6a"
+      },
+      "key": "S06.E1",
+      "note": "Kept reviewer’s correction that α is the damping‑induced rotation, omitted extraneous narrative.",
+      "prompt": "220ddf530fc5810ffd3eaea4347dae34fbe9407eb460a41bbb13fd564794795c",
+      "usage": {
+        "completion_tokens": 605,
+        "prompt_tokens": 443,
+        "prompt_tokens_details": null,
+        "total_tokens": 1048
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Verify the solution applies M = –(B²l⁴/R) sin²θ·θ̇ in Iθ̈ = M, integrates ∫M dθ over the small angle α (θ₀→θ₁) assuming slow θ̇, and equates the work ∫M dθ to the electrical loss ∫I²R dt. The result must be α = (Rθ₀)/(B l² sin²θ₁)√(mI/(6B)) with minimum at θ₁=π/2. If the solution ends with a geometric expression instead, it fails.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a02f462b4de29fe8fafef51c6b6173c5f5f098940acb8985a7dd22c91c5b6959",
+        "request.json": "61d962826df99c7524868d84414c32049bfe323cd725949d1c5001efdc45d66d",
+        "response.json": "7cf83d26a6ee88e824dd4d94e7db1b673a2cbe6ef6aeed7989c97ccce70b340a",
+        "visible.json": "ca75584766f9564d84ad3bad07907caaaa8b1f2d8e657dca28cdaf1583d78ce8"
+      },
+      "key": "S06.E2",
+      "note": "Retained reviewer’s correction about using the damping torque and integration; omitted narrative about the solution’s unrelated result.",
+      "prompt": "6b7ad53a2a661f9d80c7900fb9c9778202d33b61d319d9f87c53636fb070630d",
+      "usage": {
+        "completion_tokens": 637,
+        "prompt_tokens": 527,
+        "prompt_tokens_details": null,
+        "total_tokens": 1164
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check that the solution uses the damping torque M = –(B²l⁴/R) sin²θ·θ̇ in the rotational equation I θ̈ = M, integrates over the small angle α assuming θ̇ varies slowly, and equates the mechanical work ∫M dθ to the electrical dissipation ∫I²R dt. The derived α must be α = (R θ₀)/(B l² sin²θ₁) √(m I/(6B)), and the minimum α occurs when sin²θ₁ = 1 (θ₁ = π/2).",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a86cad25188faf8421ba521470602c60a4dcd84e399ec2dc94b777c7e44ed69f",
+        "request.json": "d2e31c4c50bc7b3c50393f33dfff8480828e9f1ec934145223d1dc687feed44c",
+        "response.json": "00182421d15dcef00f380f8e9d95f81aeabe2f33038a5e055089b26a300d2ca2",
+        "visible.json": "eea7d8a56fbf1d9b2130789551152ea9a2345500276f072442aabf5c49fef0f3"
+      },
+      "key": "S06.E2",
+      "note": "Retained reviewer’s correction steps; no part omitted.",
+      "prompt": "2da1b6984122334bd784aeb3909758bd7032df6880a3d234fe782df8201ab5ac",
+      "usage": {
+        "completion_tokens": 795,
+        "prompt_tokens": 575,
+        "prompt_tokens_details": null,
+        "total_tokens": 1370
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check: From the reviewer’s balance k u A = 4 μ_k mg A, cancel A → k u = 4 μ_k mg, giving a velocity condition, not A ∝ u/η. Thus the stated result A = (2 μ_k mg/k)(u/(η ω)) is not derived from the given steps.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "f005e218e534a9aedba0b22b6afad34701d0154612565130317882a6e626c4e2",
+        "request.json": "f5b0b1e1af17494c229428705b0404a11c2939f0350acb093c8e818d01369224",
+        "response.json": "36a6d71ded1babfbac6207e7e70a190f3c4ca4466d7005200a23b38e5aee622d",
+        "visible.json": "8b01ec0d9aebb3744c353c7055691acd5f6c366921c812231d0057856f5b88e4"
+      },
+      "key": "S10.E1",
+      "note": "Withheld the reviewer’s A∝u/η claim because the energy‑balance steps provided do not lead to that expression.",
+      "prompt": "8d5b7fe19e7dc68449a431908a7ce0d765c20b8cd93f88083e863c92ca964500",
+      "usage": {
+        "completion_tokens": 966,
+        "prompt_tokens": 533,
+        "prompt_tokens_details": null,
+        "total_tokens": 1499
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Test the steady‑state pure‑slip amplitude by equating work per cycle, W≈k u A, to dissipated energy, D≈4 μ_k m g A. Solve k u A = 4 μ_k m g A → A = (2 μ_k m g/k)·(u/(η ω)). If A is independent of u the equality fails.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "623a53a6085af7874ada9c110af37b62c846331656c0f08e2f3619757f3ba0cc",
+        "request.json": "5ea9708d742a49115b07fc7c2c72bcd87bd132a08b052898bdc88c15e7e62371",
+        "response.json": "b6e1f1a2165666752b6689e7e6ca36eb46c31d57d82004699fae3e2ae97ec157",
+        "visible.json": "e3b99fc2cf69632b714fecba15c756ce27d701602d26bde0154df044d7fe9f68"
+      },
+      "key": "S10.E1",
+      "note": "Kept reviewer’s work‑equals‑dissipation statement; removed explanatory narrative.",
+      "prompt": "0fc9c7fa3955e3858e879323162ce8a458f5f1cdf0bd886859a9efdf8e94022c",
+      "usage": {
+        "completion_tokens": 736,
+        "prompt_tokens": 485,
+        "prompt_tokens_details": null,
+        "total_tokens": 1221
+      }
+    },
+    {
+      "arm": "B",
+      "card": "When the stick phase disappears, verify k·A = (μ_s−μ_k)·m·g (not merely A ≥ μ_s·m·g/k). Compute kA and compare to (μ_s−μ_k)mg; equality confirms the correct disappearance condition.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "ff3b342deb84a03fc3d6eb2960e1b15f8c5d9b95d05a911ddf1bc391c03b3f41",
+        "request.json": "e5e6218e0a55bc46c13eb8d80e17692502e924e4f9f1f6d529a05fdb834fd11c",
+        "response.json": "64c303dc93641fbda19853a916cc2dbc0bdbd2079f2a0d3567c9f4a148006efd",
+        "visible.json": "d40a67db202a4648eea580d66b6d8e692a88b690bea628b26591477bba053fbf"
+      },
+      "key": "S10.E2",
+      "note": "Kept reviewer’s correction kA = (μ_s‑μ_k)mg and critique of A ≥ μ_s mg/k; omitted narrative details.",
+      "prompt": "41ff16b0bc2a981e5e684a7d8f39cac92f5941f4afaf3c8d48ca34e36c48a06a",
+      "usage": {
+        "completion_tokens": 605,
+        "prompt_tokens": 492,
+        "prompt_tokens_details": null,
+        "total_tokens": 1097
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the disappearance condition by testing k·A against (μ_s‑μ_k)·mg, not μ_s·mg. Compute k·A from the given A(u); if k·A = (μ_s‑μ_k)·mg the reviewer’s result u_c = (μ_s‑μ_k) g √[m/(2k η)] is satisfied, otherwise the student’s A≥μ_s mg/k is incorrect.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "c90e7b6f076403a335db37d1396cc3ab8e529e7236606fa522d0bf64836187b3",
+        "request.json": "6b435b5acac7185100c77787a7d7c7aa412902b95bcac0d967ffd33a8394fd40",
+        "response.json": "9c62b30d50bfce0fe600afcf9443bdb590b923f4f2e8bca20431edbbc266d5b1",
+        "visible.json": "8d1dbb8f713e0cd62122bd816a5d8f7ca265842758dc05e404c8654b763f4320"
+      },
+      "key": "S10.E2",
+      "note": "Retained reviewer’s kA=(μ_s‑μ_k)mg condition; omitted student’s A≥μ_s mg/k as it ignores kinetic friction.",
+      "prompt": "e8ac03de87cfa3323a7dedfd38bffe32641e57bb495fa5e08a9797465f0a1867",
+      "usage": {
+        "completion_tokens": 570,
+        "prompt_tokens": 540,
+        "prompt_tokens_details": null,
+        "total_tokens": 1110
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Inspect the expression used for the repulsive B‑C force. If the solution writes f_BC = k |BC|^a, it violates the problem statement; the B‑C force must remain unspecified or be given a separate constant, not forced to follow the same power‑law as AB and AC.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "866f9392957d0065eec41c746459439eb07097497500caf291e1fefd11f1f8df",
+        "request.json": "30011718d01f6ca21c189aa694c83e19254997799066125557463e3e616cad7b",
+        "response.json": "38ffb874cc98ffef7ea4cc000764463f8552ccc392a342446551e0f0f8128390",
+        "visible.json": "66a31b0f21e771ec5ec05a7b5f14f6670ffa6ff59160fadd7ba8c673204aac1a"
+      },
+      "key": "S14.E1",
+      "note": "Retained reviewer correction to not impose f = k|BC|^a on the repulsive force; omitted narrative.",
+      "prompt": "00c4126d5c0ee8700a694b3ad41782aa48799a6cf9868e8bd55c52a5644393c9",
+      "usage": {
+        "completion_tokens": 436,
+        "prompt_tokens": 475,
+        "prompt_tokens_details": null,
+        "total_tokens": 911
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check that the solution does NOT write the repulsive BC force as f_BC = k|BC|^a. Verify only AB and AC are given by f = k r^a; BC must remain an unspecified or independent variable. If a power‑law is imposed for BC, the error is present.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "31b2f8ef84040509c2a30ee76d3a396a6984dbc34e76e0bd8fb26f0ca06a6a4b",
+        "request.json": "33e4d1a238b76f666b11c69d21f0bbafaa6d4b88f08ca4cd45c135cc49b0259b",
+        "response.json": "3761530b947b31f27b4ccf4ea76c5f979cb7a46878011f4fde29d11f04d27a83",
+        "visible.json": "fce05fa368d39692c86f021ac96dc617ebc5976de46052be1738c38fdcdff703"
+      },
+      "key": "S14.E1",
+      "note": "Retained reviewer’s directive to avoid assuming a power‑law for BC because the original problem does not specify it.",
+      "prompt": "a9047dcdea2fb6e30339d07c16aa7772b8336cd3ed77d740a9a77ea56a1ab706",
+      "usage": {
+        "completion_tokens": 425,
+        "prompt_tokens": 427,
+        "prompt_tokens_details": null,
+        "total_tokens": 852
+      }
+    },
+    {
+      "arm": "B",
+      "card": "When writing the y‑component of the repulsive force, verify that for B it is +k d^{a‑1}(r₂ sinφ₂ − r₁ sinφ₁) and for C the opposite sign. Sum the two y‑components; if the terms cancel incorrectly the sign is wrong. Correct signs yield coupled equations whose solution requires a < 0 or a > 2.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a33cf61ca20f78ab492148f1715230d231874de8ef521cc49cc350ec90282167",
+        "request.json": "abd88f07384944b18141c9b17d7d84f5dbb2931ac7715427f698c0a03713f2c0",
+        "response.json": "669620553b82fe2667882bcf9aba0acfd22bc14a235a67e14703603648731192",
+        "visible.json": "5a192983d533e62523efc9c404706d02d896620e70c3a991a7cc425703472b62"
+      },
+      "key": "S14.E2",
+      "note": "Retained the reviewer’s explicit sign expression and the a‑range condition; omitted narrative about the student’s mistake.",
+      "prompt": "547847734f672c1b0e9bd840188f95f578a573fee35e1653a5d311acbee970b9",
+      "usage": {
+        "completion_tokens": 670,
+        "prompt_tokens": 454,
+        "prompt_tokens_details": null,
+        "total_tokens": 1124
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check the y‑component of the repulsive force on B: it must be +k d^{a‑1}(r₂ sinφ₂ − r₁ sinφ₁). Verify that the force on C uses the opposite sign. Insert these signs into the summed force‑balance; the net y‑force should not cancel. If it does, the sign handling is wrong.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "4ce7e7ebc4c39ce1a6ed07bac854c90e6540c317c8386703ff6d3fe551adc4f1",
+        "request.json": "0f5926c282208da722401cb527989f17541a255468529247edf50a858268052f",
+        "response.json": "75a54e5cb1fcdebfafaf2e2ca8c342c5efa4401b726d65d5bba3de11f2c2d1ea",
+        "visible.json": "a8890868f9dace1c1c8e55ccbdf89ac4d0863491556426ba6aaa123349077f91"
+      },
+      "key": "S14.E2",
+      "note": "Retained reviewer’s sign formula and condition; omitted narrative about cancellation.",
+      "prompt": "14332912786dee8b0b557aa5c170e96241bf6952410d9abfce50ba75ba542775",
+      "usage": {
+        "completion_tokens": 472,
+        "prompt_tokens": 502,
+        "prompt_tokens_details": null,
+        "total_tokens": 974
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check (d/r)^{a‑1}<½ by letting s=ln(d/r). If s>0 (d>r) then (a‑1)·s<‑ln2 ⇒ a‑1<‑ln2/s. If s<0 (d<r) then inequality flips: a‑1>‑ln2/s. Confirm the sign flip was applied; a>1 only follows from the s<0 case.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "1bb9213676a93e6c247b656911653e2bd7081a95aa63c2ce54bed751c2ada775",
+        "request.json": "b5869ac56a2acade45f05fd505c03c1fcd5eb92a87d57a56b71094345c443b3f",
+        "response.json": "c8f5c697d9d95943573b67e60c9ecc3ccdcfd61a93161f8710fdb0570fa00547",
+        "visible.json": "f3be34ade5c3d09bb12cbdee4b18e82f40d55fd96e8686ffca88a894e7883e42"
+      },
+      "key": "S14.E3",
+      "note": "Retained reviewer’s case‑dependent log rule; omitted the student’s claim of a>1 without sign check.",
+      "prompt": "48029c9948f34d028bbd8a5e07656968585c3a97387ecd0c69bbd151f1a1e534",
+      "usage": {
+        "completion_tokens": 637,
+        "prompt_tokens": 504,
+        "prompt_tokens_details": null,
+        "total_tokens": 1141
+      }
+    },
+    {
+      "arm": "B",
+      "card": "When solving (d/r)^{a‑1}<½, first determine whether d/r>1 or 0<d/r<1. Take logs: if d/r>1, log(d/r)>0 so the inequality sign is unchanged → a‑1<log(½)/log(d/r). If 0<d/r<1, log(d/r)<0 so the sign flips → a‑1>log(½)/log(d/r). Check that the resulting a satisfies the original inequality.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "e4b42d27752f7bbf18be543d2711851c9b992d901a204b6d5bcd168af730f019",
+        "request.json": "21bc1124e96a0c9d5a285741957ae0dbef1d3e8fe8f9037241610664638f9f08",
+        "response.json": "772a1fd032a5b1990bea8db5ed4aa5f7e07799da591bb6b5d27d306a975f24ea",
+        "visible.json": "6b59752e139b1a776a0afc8ed653092c893b7ce1f68b252e6ac4198665cbcfae"
+      },
+      "key": "S14.E3",
+      "note": "Retained reviewer’s case‑dependence and sign‑flip instruction because it provides the actionable test.",
+      "prompt": "121758f11d61f17219b8e958d1a813bc88306a77770f1254afd3c5de8368a10f",
+      "usage": {
+        "completion_tokens": 695,
+        "prompt_tokens": 456,
+        "prompt_tokens_details": null,
+        "total_tokens": 1151
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Inspect the velocity relation at collision. From x²+(y‑Y)²=a², differentiate to obtain v_⊥ = √(v_M² – (a·ṙ/a)²). The end‑mass speed must be v_m = v_⊥ = (V₀/(M+2m))√[2M/(M+m)]. Any solution using v_m = v_M fails this check.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "75fe3f3883dc4ce86b0372913dec96c7301abdbf90e6471fe2354a9e3cbebead",
+        "request.json": "41d8e62a05cda79a170d860007640fd03aaaab3177fc4ccf288461af7513bad1",
+        "response.json": "dd3668eb3efd1b7fa2f088e6dfdf9488a86b6b92ae0b836a3c8cac552761c4b5",
+        "visible.json": "ec0599783a76eb57479d24012ea5e2129feb5c138b8e25af509171be599b5f51"
+      },
+      "key": "S16.E1",
+      "note": "Kept the reviewer’s constraint and derived speed; omitted explanatory narrative.",
+      "prompt": "7574d7971b8d8e8a3c8d6ab2c4a46040816a2c83da92dd73b87d5cbcc54c5f10",
+      "usage": {
+        "completion_tokens": 640,
+        "prompt_tokens": 482,
+        "prompt_tokens_details": null,
+        "total_tokens": 1122
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Apply the geometric constraint x²+(y‑Y)²=a². Differentiating gives v_⊥² = v_M² – (a·ṙ/a)², so the end‑mass speed must be v_m = v_⊥ = (V₀/(M+2m))√[2M/(M+m)]. If you set v_m = v_M, the constraint is violated unless a·ṙ=0.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a256af2fe4eef25a4fe9f2881665e23747e1f91848c2095ee477180e47a33ee2",
+        "request.json": "9e4d033130ed8cebd41747344c2ecb2f22a4276b4f1f47b31304db0188021714",
+        "response.json": "9240671de79d4ebd364d4483f3017b91db38b1feec9952e6e22c47cf16411128",
+        "visible.json": "6ffd9f80a7dfc81f2c8056356617e8ebb71e7d0a3a825ce178ce5249e5fd0cf3"
+      },
+      "key": "S16.E1",
+      "note": "Kept the reviewer’s constraint and derived speed; omitted the student's v_m=v_M assumption as it is the error to be tested.",
+      "prompt": "78b2496ac70d133aba0843d4644a8d01944811ed8e1d92aa90275dcadcabe1f8",
+      "usage": {
+        "completion_tokens": 625,
+        "prompt_tokens": 530,
+        "prompt_tokens_details": null,
+        "total_tokens": 1155
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Compute v⊥ = (M V₀)/(M+2m)·√[2/(M+m)], then T_calc = m v⊥²/a. The correct tension is T = (2 m M² V₀²)/((M+2m)² (M+m) a). If the student's T ≠ this, the result is incorrect.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "55778e2061d2565747f958e2e369c11378153fdf48ce4e8eaf587a06e76faafd",
+        "request.json": "c590fe724392a671413b39b51e3edd179d3868032599434f73c278c09382a617",
+        "response.json": "93b5430b44de945bc58d7058385233a45f3ea3218c1ff454ac1676590725a88c",
+        "visible.json": "751e387cf0dbf6f61153da36cd9f172a367bf231ee3c967db7c834d31c614762"
+      },
+      "key": "S16.E2",
+      "note": "Withheld reviewer’s final T = (m M² V₀²)/((M+2m)² a) because it does not follow from the given v⊥ expression.",
+      "prompt": "e0e74d1d547784af452a6f5d22562b37f2bd7c8acb08ad5197ab5b8f05b7a28b",
+      "usage": {
+        "completion_tokens": 846,
+        "prompt_tokens": 528,
+        "prompt_tokens_details": null,
+        "total_tokens": 1374
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check: compute tension using T = m v⊥²/a with v⊥ = (M V₀)/(M+2m)·√[2/(M+m)]. The correct result is T = (m M² V₀²)/((M+2m)² a). If the solution gives T = (2 m² V₀²)/((M+2m)² a) it fails.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "5c85985d274b4aea06e955ca9550b1b4609d58b6918b86582d091a93eda16443",
+        "request.json": "a85f866595a649357878655f58e677ea7fabf67f881323124562097e18593070",
+        "response.json": "5b10eec47e3c0f04f1f1c56ff53383325320bcf0146c675783a5727c85f84866",
+        "visible.json": "6849eab4ceb8eb4f2c75fc647e81d6337bec1af9e71828573cb426ac252f0693"
+      },
+      "key": "S16.E2",
+      "note": "Kept reviewer’s v⊥ and tension formula; omitted narrative explaining the mistake.",
+      "prompt": "d5f48fa875a0b1b5b7c0bfe10505f5af60b1a8c72838fc427ecfa599326c83db",
+      "usage": {
+        "completion_tokens": 765,
+        "prompt_tokens": 480,
+        "prompt_tokens_details": null,
+        "total_tokens": 1245
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check that the work‑energy theorem for the return motion is applied from the leftmost turning point (x=‑b, K=0) to the right‑hand turning point, with friction work = μmg·(b+x_max). It must give k(d‑b)=2μmg, so b = d‑2μmg/k and x_max = d‑4μmg/k. Any solution starting at x=0 or using only μmg·b fails.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "e951df853623be61f10ee0be205b5ed3e12db75cb2f3fc28faa5311d971afe20",
+        "request.json": "d628e76a0b9d7b57d33caca69c667c72bcfb4c633363a58c49281098aaa594f1",
+        "response.json": "1a1ea51eb5db5b9cd4ee2ca922dd4e67b68620e3e6b3bfb5fa1d0003b58136f5",
+        "visible.json": "0cea330343b58f41eeb6237c337b9b074073327ce3005df5e2bc3f16ba5819d9"
+      },
+      "key": "S18.E1",
+      "note": "Retained reviewer’s instruction to start at x=‑b and include friction over (b+x_max) as the actionable test; omitted narrative about factor error.",
+      "prompt": "b527135e75bd28934ab7620cf2a2ac6a0c39a19794ec9898d5b79cde08bf26b5",
+      "usage": {
+        "completion_tokens": 697,
+        "prompt_tokens": 526,
+        "prompt_tokens_details": null,
+        "total_tokens": 1223
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check the reviewer’s correction: start work‑energy at x=‑b where K=0, end at x_max where K=0. Write 0 = ½k x_max^2 – ½k b^2 – μmg(b + x_max). Substitute mg = kd, simplify to k(d‑b)=2μmg, then b = d‑2μmg/k and x_max = d‑4μmg/k. Any deviation invalidates the correction.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "12fc6d2b09edeaca6146e3a78b691137c121080f04f85f248abe23f9bb5da1b0",
+        "request.json": "e6320999efa5c4b957366fc38526d5613e53c7597d0956dd202165bcff16298b",
+        "response.json": "68614e93d43bbc8899e77f836fa4e8f0db0074485d42ef2f486023ce292fd062",
+        "visible.json": "2f8997bf2bfbb598dcb121e2206e929997cea4290897d81240e161fcaa67b48f"
+      },
+      "key": "S18.E1",
+      "note": "Retained reviewer’s energy‑balance steps; omitted student’s claim of starting at x=0 as irrelevant to the test.",
+      "prompt": "ee419be29f4c4a8f4a88a2db506ac0690abf31cbfecdba210f1fdc83f314c0f3",
+      "usage": {
+        "completion_tokens": 781,
+        "prompt_tokens": 574,
+        "prompt_tokens_details": null,
+        "total_tokens": 1355
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Apply Ampère’s law to a rectangular loop of width a and length D between the strips. With uniform field B, ∮B·dl = B·D = μ₀I ⇒ B = μ₀I/b. Flux Φ = B·(D·a) = μ₀ I D a / b, so L = Φ/I = μ₀ D a / b. Compare this L to the thin‑wire result L = μ₀ D/(2π); they match only if b = 2πa.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "03f66715c953364ffaa887ce3a59c0c55d23e6adc4f2f2a570b68b5a42ebe3a6",
+        "request.json": "327721c4a2d677fa0aa1d4dcd328fac0bf273ae657ac86cad917e816da937144",
+        "response.json": "8978498b0b5220b7d06608f19acf5e9e76baa44e8af79a09d426890a9e160cc0",
+        "visible.json": "ee725429ef471882630d507cc59e8201b328feae1adb96a08a5e916982dab7bb"
+      },
+      "key": "S19.E1",
+      "note": "Retained reviewer’s Ampère‑law derivation and resulting L = μ₀ D a / b; omitted the student’s thin‑wire model as it is not part of the valid check.",
+      "prompt": "597971c49b77d36d58232c6567847a9266cc34503edbc4140cd2639f5c3c0320",
+      "usage": {
+        "completion_tokens": 1067,
+        "prompt_tokens": 593,
+        "prompt_tokens_details": null,
+        "total_tokens": 1660
+      }
+    },
+    {
+      "arm": "B",
+      "card": "For two parallel strips of width b separated by distance a, use Ampère’s law on a rectangular loop of width a and length D: B = μ₀I/b, Φ = B·(D a) ⇒ L = μ₀ D a/b. If the solution instead uses B = μ₀I/(2πd) and cancels d to give L = μ₀ D/(2π), the result is wrong.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "294e474a95935c31b4887cb0e4e9f46fb6e551f4893bdc5948705b89dd5b74a3",
+        "request.json": "3f402420d9262e5d895bfef5f06a59ef6a7182372ebcc8868c8b049d17558559",
+        "response.json": "380c3dcf0416cb8adafaaf89d39d4beb6ce09e3cbb9adc89db6ffcbf9a795449",
+        "visible.json": "9179f924e28f8a964997c4b7f3d7a2c061437282457db858a8e84a21dc7fc657"
+      },
+      "key": "S19.E1",
+      "note": "Retained reviewer’s rectangular‑field‑line correction; omitted the thin‑wire model as the error to be checked.",
+      "prompt": "93425203312d55cf71f6c5b53d4d12800b9b6553d1101e06e04a62c109df8b94",
+      "usage": {
+        "completion_tokens": 749,
+        "prompt_tokens": 545,
+        "prompt_tokens_details": null,
+        "total_tokens": 1294
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check that the tension‑to‑friction ratio satisfies T ≥ μ m g. From net torque = T r – f r with |f|≤μ m g, the critical‑angle condition cos θ_c = 1 – 2μ m g/T demands the arccos argument be in [–1,1]; this is true only if T/(μ m g) ≥ 1.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "2a89e7d7239e46131f1698bb1c51702febab66ffe284529e88a185adbab7d4c8",
+        "request.json": "d93a47636fb0c3bf17f5ee242ca478e85d42183e8ce7294f3ea37375ba0ba446",
+        "response.json": "94a026af83bf6752148c47bd6727bd17528677949b3275fe316165ec71687c7f",
+        "visible.json": "97137deb6cb13e9d06571c128394c09ee560521236788c96d16d147fb90985c0"
+      },
+      "key": "S21.E1",
+      "note": "Retained reviewer’s inequality T ≥ μ m g and torque‑balance expression; omitted narrative about student’s mistake.",
+      "prompt": "af222e16daf9b8dd43d04f489467ed9c84ab6103ace195a88861a8dc4a223c67",
+      "usage": {
+        "completion_tokens": 431,
+        "prompt_tokens": 561,
+        "prompt_tokens_details": null,
+        "total_tokens": 992
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the tension condition from the torque balance: net torque = T r – f r, with |f|≤μ m g. The critical angle satisfies cosθ_c = 1 – 2μ m g/T, which is real only if –1≤1 – 2μ m g/T≤1. This yields T≥μ m g (i.e. T/(μ m g)≥1). If the ratio is <1, the student's T<μ m g claim is invalid.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "06ce73069d367a73d2596714595152dd1377858e415de5d133081b90b78b77f9",
+        "request.json": "158287d77b632c1cd71c71b74fc529000042ef16e4434292435a01aaa084ee2c",
+        "response.json": "5c903843154ef91683b9eb3f08982d8ed75c69a532874f85bf387ede5a73eca9",
+        "visible.json": "9070ee313b7b3d4244e2cc4f402f8e3358e7855d15040880cc12b245abe65a8a"
+      },
+      "key": "S21.E1",
+      "note": "Retained reviewer’s torque balance and derived inequality; omitted the student's incorrect T<μmg statement.",
+      "prompt": "a764a7688ca2264973ce571190fcf0fe3c8380fb8f3e2bdb877e04928f42f394",
+      "usage": {
+        "completion_tokens": 716,
+        "prompt_tokens": 609,
+        "prompt_tokens_details": null,
+        "total_tokens": 1325
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Verify the critical angle by enforcing the friction limit: set μ m g equal to the tangential component of the pulling force at slip, T sin θ_c, and use the rolling constraint x=rθ up to slip. This gives the implicit equation cos θ_c = 1 – 2μ m g/T. Any result not satisfying this shows the student’s ½ answer is unrelated.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "63470949b155cc1d28ea1c6660fc672e67ce7390d138d6b003f6b5f3962e1998",
+        "request.json": "ef29418a19ed8002c07e8fec358697e54b11c4a197899fcd074b0dbb4fc92e96",
+        "response.json": "88e719fba45215573c8a97adbef20c3f5cb72965ceee23cb8fedf276246cc9d0",
+        "visible.json": "6475fcef96bf882335b36678f9921aa08961a496456c58b81f713254dacf34d1"
+      },
+      "key": "S21.E2",
+      "note": "Retained reviewer’s implicit relation cos θ_c=1‑2μ m g/T; omitted the student’s claim of ½ as it lacks a testable condition.",
+      "prompt": "0a3c81dc6b33cf0aaa9eed4174d5113944b384dab212b04dc8266adda9765792",
+      "usage": {
+        "completion_tokens": 534,
+        "prompt_tokens": 539,
+        "prompt_tokens_details": null,
+        "total_tokens": 1073
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check that the solution combines the translational and rotational equations with the rolling constraint x = rθ (or, at slip onset, sets the contact‑point relative velocity to zero) to obtain cos θ_c = 1 – 2μ m g/T; any answer (e.g., ½) not satisfying this relation is incorrect.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "32c607abfce8b5d4d47a397f47133f0a43cca5fbacb9497d8756949ebb275ccc",
+        "request.json": "090a311ff444ec44d575216390afe81604ade8a9860df5e4615fbb90f08891cf",
+        "response.json": "2fbc9aa0be48df6951005b99d8dce6812d090d005be06d8a15957d47f4131992",
+        "visible.json": "81f381d39ede1936d757f72a43a90262494180f7d16bcd96172dc36bdcff4e48"
+      },
+      "key": "S21.E2",
+      "note": "Retained reviewer’s explicit condition cos θ_c = 1 – 2μ m g/T and the required use of x = rθ; omitted narrative commentary.",
+      "prompt": "8c58b40ab8e8d5f08460512762976ef6d70af3accd06396b287c365efabf7cb9",
+      "usage": {
+        "completion_tokens": 631,
+        "prompt_tokens": 491,
+        "prompt_tokens_details": null,
+        "total_tokens": 1122
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Verify the truck’s net horizontal force: backward μ₁(M+m)g, forward μ₂ m g. Use F_net = –[μ₁(M+m)–μ₂ m]g, then a_T = F_net/M. Compute t_T = (M/[μ₁ M+(μ₁–μ₂) m])·v₀/g and s_T = (M/[μ₁ M+(μ₁–μ₂) m])·v₀²/(2g). Any result lacking m is incorrect.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "05600a68cc8882b01b62dbacff6d8afb410ebfa80524d15d6ae23d721ecf3be4",
+        "request.json": "18dbabb149c617b085fec8e7ddb75ed4d3ae49fcf63be44989f8a33942074af8",
+        "response.json": "912a02d04f290ff3bf147fe1cb2aee6c61de562f90f5d20f74d6c550d2582a12",
+        "visible.json": "4d3105c95c0562b7b596c5ffc44eb433aefbf697a8edb2fe2b8b03107e8dea10"
+      },
+      "key": "S22.E1",
+      "note": "Kept the reviewer’s force balance and corrected time/distance formulas; omitted narrative about the official no‑collision condition as it adds no actionable check.",
+      "prompt": "a09edb23b60d42a559ea60737fcf58ffadf452b98f3de4bd2f68c4d0a519398a",
+      "usage": {
+        "completion_tokens": 938,
+        "prompt_tokens": 622,
+        "prompt_tokens_details": null,
+        "total_tokens": 1560
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check: include the object mass m and its forward kinetic friction μ₂ m g. Net horizontal force on the truck = –[μ₁(M+m) – μ₂ m] g, so a_T = –[μ₁(M+m) – μ₂ m] g/M. Then t_T = v₀ M/([μ₁ M + (μ₁–μ₂) m] g) and s_T = v₀² M/(2[μ₁ M + (μ₁–μ₂) m] g). Deviations show the omitted mass/friction terms.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "7b1b7de119f8407807ad728c511615e2e3db27c7e4b7debf4065b045f40195ef",
+        "request.json": "9be3608557a0af3d01ab5f100ad00c01db66732a08249a177360ded2d1001f84",
+        "response.json": "f38582e977cb27752444ef8031802aa0b514e47d879cf52ef08f7fb1b595a16d",
+        "visible.json": "1b7ef8b917f7eb34f5f9af549784c88e0785f67ca0ebd9deff055f8b829da3fb"
+      },
+      "key": "S22.E1",
+      "note": "Retained reviewer’s net‑force and derived a_T, t_T, s_T expressions because they are self‑consistent with the record.",
+      "prompt": "01e71b2a047e5f19aa03d7eb741d66908d67682db1db2bb8830af108e1be770e",
+      "usage": {
+        "completion_tokens": 1179,
+        "prompt_tokens": 670,
+        "prompt_tokens_details": null,
+        "total_tokens": 1849
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Compute v_rel = m3(1+e)u/(m1+m3). Then T = (m1 m2/(m1+m2))·v_rel^2/l. Substituting gives T = m1 m2 m3^2(1+e)^2 u^2/[l (m1+m2)(m1+m3)^2]. Equality confirms the reviewer’s tension expression.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "173e092154c00a0eab36b898183e2f533fc9b061db1d462e43209f993968cf6f",
+        "request.json": "570b8ebdbceb850f68e43232e54032d59e3cb04ad6c66617dbc8a06bff2d53dd",
+        "response.json": "e20088cdd3c8265e7c14698c32d7a8056e364f446d2ebe869abf703db6cac1fc",
+        "visible.json": "da4ce07882e5d23f764b7fbb59adde90cb35aefb2efd1b8d4f3da8af09cb6281"
+      },
+      "key": "S23.E1",
+      "note": "Retained reviewer’s tension formula and substitution; omitted the student's zero‑tension assumption as it provides no actionable check.",
+      "prompt": "d70da5c37a1ca4e7b3c682de0105e30767f7bcef05a9c1a996e5ee6fd748bb10",
+      "usage": {
+        "completion_tokens": 668,
+        "prompt_tokens": 611,
+        "prompt_tokens_details": null,
+        "total_tokens": 1279
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check: compute transverse relative speed after impact, v_rel = v1 - v2 = m₃(1+e)u/(m₁+m₃). Insert into T = (m₁m₂/(m₁+m₂))·v_rel²/l. If m₃, (1+e), u ≠0 then T≠0, disproving the claim that tension is zero.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "bdd4becb6dae97220bd69eeebd564f42cbe986127a4dcd6afd1a282cf8bfe407",
+        "request.json": "6ab8aa7bf1834651a8216e99e04fc918e5da8e93f477827f9279103938a1ac6e",
+        "response.json": "535aa3a23e13abe2f7d0536ef5f83d9ba98802b8ed37ede057e779976356e3b0",
+        "visible.json": "a8874ce001deddd1d7a9f8a62689195fcdcb807e6e95ff44c807356eb39bce92"
+      },
+      "key": "S23.E1",
+      "note": "Retained the student's zero‑tension assumption and the reviewer’s transverse‑velocity tension formula to form the test; omitted narrative exposition.",
+      "prompt": "ef1d3ca9ca226a498db24e385872ffa9b5f0e6269489777428d5fedfe8e8e406",
+      "usage": {
+        "completion_tokens": 530,
+        "prompt_tokens": 563,
+        "prompt_tokens_details": null,
+        "total_tokens": 1093
+      }
+    },
+    {
+      "arm": "B",
+      "card": "Check the kinematic link: for a no‑slip string on the pulley rim the spring extension must be x_spring = 2 y (i.e. y = x_spring/2, θ = y/(2R)). Measure the spring length change for a known pulley travel y; if ΔL = y the student's x_spring = y is wrong, otherwise the reviewer’s relation holds and the period follows T = 2π√(3m/(8k)).",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "2f91fb30b5e93fcdfbe1056440d1f3ccbd2555397b92bcc3644b924dd8cbeb42",
+        "request.json": "27cb80e506b59e9e7028204eb2deda162f224942db68c00d2751c60cbc0641db",
+        "response.json": "46d9df3e22464c3d93abf2cbc6ce60bf61865808a40d33cf096503a49d9f3030",
+        "visible.json": "d9bb98cfe7d9d4ce3ddaef00359d2d0f138900dcc539be724ffb9fc7d60b3998"
+      },
+      "key": "S24.E1",
+      "note": "Retained reviewer’s correction (x_spring = 2y and resulting T) and student’s mistaken constraint; omitted extraneous narrative.",
+      "prompt": "10af2798b1a34bbbaacfc01a5e6542b59ae94ba4b6733ff1d99b364d4a9736d3",
+      "usage": {
+        "completion_tokens": 732,
+        "prompt_tokens": 453,
+        "prompt_tokens_details": null,
+        "total_tokens": 1185
+      }
+    },
+    {
+      "arm": "C",
+      "card": "Check the kinematic constraint by measuring spring extension x_spring versus pulley translation y. The no‑slip condition requires x_spring = 2 y (i.e. x_spring / y = 2). A ratio of 1 would indicate the student's y = Rθ error.",
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "ecf734a49e34a5d5bfd1c0ba33d7328b246edf340ad439bd5eb20ceb08051481",
+        "request.json": "46a2af6b9e9a7d3b3c2357561107e0966f925ff922c110508192caf04c0386bb",
+        "response.json": "1debb7b57f484f73754028d8bf4328e1d666022a88b12e3d0cfb0e5f3551a80c",
+        "visible.json": "ba351aad55587fd589d8f3dd858a35b6820566e2c9826f1ec0bdc258b8c0c09f"
+      },
+      "key": "S24.E1",
+      "note": "Retained reviewer’s relation x_spring = 2 y as the test; omitted the student's incorrect y = Rθ.",
+      "prompt": "507017f44c8bafbd25c58c67ada6b04219ca3ae11146651f921cb6b6f1c4ea20",
+      "usage": {
+        "completion_tokens": 610,
+        "prompt_tokens": 501,
+        "prompt_tokens_details": null,
+        "total_tokens": 1111
+      }
+    }
+  ],
+  "seal": {
+    "abstained": 0,
+    "calls": 42,
+    "failures": 0,
+    "freeze": "110df7ee9304b92ea69305fc8946f1d0236cc8f77045cacef90186d8c89146c3",
+    "results": "23b8846b13e817ef9a8770b0817468ffc68201b2f6048d19f97f6868fd3f48aa"
+  }
+}

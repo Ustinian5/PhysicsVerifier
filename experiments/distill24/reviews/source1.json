@@ -1,0 +1,454 @@
+{
+  "S01.E1": {
+    "ok": [
+      [
+        "instead of equating it to m R θ̇²",
+        "对半径 R、角速度 θ̇ 的圆弧运动，沿向心方向列式，径向合力应等于 mRθ̇²，运动时不能直接置零。"
+      ],
+      [
+        "N = m R θ̇² + m g cosθ + m R ω² sin²θ",
+        "若 N 向内且重力、离心力向外的投影分别为 mg cosθ、mRω²sin²θ，解出 N 时两项都应与向心项相加。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "N – m g cosθ – m R ω² sin²θ",
+        "缺少转轴、角度零点和支承面方位，无法独立核定这两个投影与 N 的相对符号。"
+      ]
+    ]
+  },
+  "S01.E2": {
+    "ok": [
+      [
+        "relating it to m R θ̈",
+        "沿半径 R 的圆弧取 θ 增大方向为切向正向，核对切向合力是否等于 mRθ̈，不能只列出各力的和。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "m R ω² sinθ cosθ – m g sinθ – f k N",
+        "缺少角度基准、转轴方位及相对滑动方向，无法确认各力的切向投影和摩擦项的负号。"
+      ]
+    ]
+  },
+  "S02.E1": {
+    "ok": [
+      [
+        "the landing point is free.",
+        "若只要求越网后在可选位置落下，核查是否误把对侧远端 (2d,0) 固定为必经点。"
+      ],
+      [
+        "The minimal speed is obtained by optimizing the launch angle for this single point.",
+        "若网顶 (d,h) 是唯一限制且发射角可选，检查是否对恰好到达网顶的轨迹优化角度以求最低初速。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "The legal serve only requires the ball to clear the net and to bounce somewhere beyond the net",
+        "未给出落点的允许范围，无法从本条核实对侧台面边界是否还会限制最优轨迹。"
+      ]
+    ]
+  },
+  "S02.E2": {
+    "ok": [
+      [
+        "served at table level; the launch angle is free and must be chosen to minimise speed",
+        "若题设只给发球高度且允许选方向，核查是否把 θ 作为优化变量，发球点在台面高度不能推出 θ=0。"
+      ],
+      [
+        "y = x tanθ ‑ (gx²)/(2v²cos²θ)",
+        "对仅受恒定重力的斜抛，以发射点为原点消去时间，轨迹应为 y=x tanθ−gx²/(2v²cos²θ)。"
+      ],
+      [
+        "minimise v with respect to θ, yielding tanθ = h/d + √[(h/d)² + 1]",
+        "斜抛须到达前方 (d,h) 且发射角自由时，检查最小初速对应的解是否满足 tanθ=h/d+√[(h/d)²+1]。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "v_min ≈ 2.75 m/s",
+        "未给出 d、h 的数值，无法核对最低初速的数值。"
+      ]
+    ]
+  },
+  "S05.E1": {
+    "ok": [
+      [
+        "M^{4/3-2/3}",
+        "从给定等式解出 dΩ/dt 时，核对右侧 M 的幂减去左侧同底数的幂后应为 4/3−2/3=2/3。"
+      ],
+      [
+        "\\frac{96}{5}\\frac{G^{7/3-2/3}\\mu^{2-1}M^{4/3-2/3}}{c^{5}}\\Omega^{10/3+1/3}",
+        "消去 dΩ/dt 前的 (1/3)μ(GM)^(2/3)Ω^(−1/3) 时，检查系数变为 96/5，G、μ、Ω 的幂依次为 5/3、1、11/3。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": []
+  },
+  "S06.E1": {
+    "ok": [
+      [
+        "Define θ as the angle between the normal to the loop and the vertical (z‑axis). The short‑circuit occurs at θ=θ₁.",
+        "按本条线圈角度约定，核对 θ 是否从竖直轴量到线圈法线，θ₁ 是否取短路瞬间的 θ。"
+      ],
+      [
+        "The subsequent small rotation α is the additional angle the loop turns while the induced current damps the motion",
+        "求短路后阻尼阶段的 α 时，应量取自 θ₁ 起继续转过的角度，不能用 θ₁ 与 π−θ₁ 中较小者代替。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": []
+  },
+  "S06.E2": {
+    "ok": [
+      [
+        "Use the torque M = –(B²l⁴/R) sin²θ · θ̇. Write the rotational equation I θ̈ = M",
+        "按所给电磁阻尼模型列 Iθ̈=M，核对力矩为 −(B²l⁴/R)sin²θ·θ̇，非零阻尼力矩应与转向相反。"
+      ],
+      [
+        "the minimum α when sin²θ₁ is maximal (θ₁ = π/2)",
+        "若 α 只通过正因子乘 1/sin²θ₁ 随 θ₁ 变化，核对最小值是否在 sin²θ₁=1 时取得，π/2 即为一解。"
+      ]
+    ],
+    "bad": [
+      [
+        "equate the mechanical work ∫M dθ to the electrical energy dissipated ∫I²R dt",
+        "所列阻尼力矩做负功，而焦耳热非负，发生耗散时应以阻尼功的相反数与热量相等。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "integrate over the small angle α assuming θ̇ varies slowly",
+        "未给出角速度的初末条件或变化尺度，小转角本身不能保证角速度变化缓慢。"
+      ],
+      [
+        "α = (R θ₀)/(B l² sin²θ₁) √(m I/(6B))",
+        "缺少 θ₀、m 的定义及短路瞬间角速度与它们的关系，无法从所列方程核定该系数，若 θ₀ 为角、m 为质量、I 为转动惯量，右侧量纲也不符。"
+      ]
+    ]
+  },
+  "S10.E1": {
+    "ok": [
+      [
+        "must equal the energy dissipated",
+        "纯滑动周期稳态下若移动端是唯一供能端，核对同一周期的输入功是否等于总耗散能。"
+      ],
+      [
+        "ω=√(k/m)",
+        "对质量 m、刚度 k 的单自由度弹簧振子，核查所用固有角频率是否为 √(k/m)。"
+      ]
+    ],
+    "bad": [
+      [
+        "work done by the moving end per period (≈ k u A)",
+        "kA 是力，乘速度 u 得到功率，缺少对时间的积分，不能直接作为每周期的功。"
+      ],
+      [
+        "This gives A ∝ u/η",
+        "所列两端都正比于 A，非零振幅会约掉，且等式中没有 η，推不出该振幅关系。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "energy dissipated (≈ 4 μ_k mg A)",
+        "未说明相对滑动路径，无法确认一周期相对滑动总距离为 4A。"
+      ]
+    ]
+  },
+  "S10.E2": {
+    "ok": [
+      [
+        "the maximum spring force during pure‑slip just reaches the static‑friction threshold",
+        "若粘着临界由静摩擦恰好平衡最大弹簧力决定，检查是否用该力与静摩擦上限 μ_s mg 比较。"
+      ],
+      [
+        "kinetic friction reduces the net restoring force by μ_k mg, the effective force that can build up is (μ_s‑μ_k) mg",
+        "若以动摩擦力 μ_k mg 为基准，核算到静摩擦上限 μ_s mg 的力差，应为 (μ_s−μ_k)mg。"
+      ]
+    ],
+    "bad": [
+      [
+        "giving the critical condition k A = (μ_s‑μ_k) mg",
+        "前文已将同一 kA 定为 μ_s mg，若 μ_k 非零且不改变振幅基准，两式不能同时成立。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "Substituting the correct A(u) yields u_c = (μ_s‑μ_k) g √[m/(2k η)]",
+        "没有给出 A(u)、振幅的测量基准或 η 的定义，无法核实临界速度。"
+      ]
+    ]
+  },
+  "S14.E1": {
+    "ok": [
+      [
+        "the attractive AB and AC forces follow f = k r^a; the repulsive BC force must be left unspecified or treated as an independent unknown",
+        "若幂律只给了 AB、AC 的吸引力，检查 BC 斥力大小是否保留为独立未知量，不能直接套用同一幂律。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": []
+  },
+  "S14.E2": {
+    "ok": [
+      [
+        "The repulsive force on B points away from C",
+        "确定 BC 斥力的 y 分量时，沿 C 指向 B 投影，B 受力的该分量应与 y_B−y_C 同号或同时为零。"
+      ],
+      [
+        "The opposite sign must be used for the force on C.",
+        "在同一坐标轴上分别列 B、C 的受力方程时，检查相互斥力的投影是否等大反号。"
+      ]
+    ],
+    "bad": [
+      [
+        "causing the terms to cancel incorrectly in the summed force‑balance equations",
+        "若相加的是 B、C 沿同一 y 轴的受力方程，内力对本来就应抵消，抵消本身不能证明符号有误。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "its y‑component is +k d^{a-1}(r_2 sinφ_2 − r_1 sinφ_1)",
+        "未说明两组坐标各对应哪个物体及 BC 斥力的大小规律，不能核定具体表达式。"
+      ],
+      [
+        "whose solution gives a < 0 or a > 2",
+        "缺少完整平衡方程和几何限制，无法复核指数范围。"
+      ]
+    ]
+  },
+  "S14.E3": {
+    "ok": [
+      [
+        "treat separately: if x>1, then p must be negative enough; if 0<x<1, p must be positive enough.",
+        "解 (d/r)^(a−1)<1/2 时按 d/r 大于或小于 1 分支，前者要求 a−1 为负，后者要求 a−1 为正。"
+      ],
+      [
+        "Apply the correct sign change when dividing by a negative logarithm.",
+        "对正底数的幂不等式取对数后，检查除以 ln(d/r) 时是否在其为负时反向、为正时保持方向。"
+      ]
+    ],
+    "bad": [
+      [
+        "When solving x^{p} < c with x>0, treat separately: if x>1, then p must be negative enough",
+        "将针对 c=1/2 的指数符号要求推广到任意 c 不成立，例如 c=3、x=2、p=1 也满足不等式。"
+      ]
+    ],
+    "uncertain": []
+  },
+  "S16.E1": {
+    "ok": [
+      [
+        "Use the constraint x²+(y‑Y)²=a² and its time derivative to relate the components of the m‑balls’ velocity.",
+        "绳长固定为 a 时，对 x²+(y−Y)²=a² 求时间导数并核对沿绳的相对速度为零，不能据此令两球速率相等。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "v_⊥ = √(v_M² – (a·ṙ/a)²)",
+        "未定义 ṙ、投影方向和参考系，无法确认从中心球速率扣除该分量便得到所需横向速度。"
+      ],
+      [
+        "v_m = (V₀/(M+2m))√[2M/(M+m)]",
+        "未给 V₀ 定义及碰撞条件，若 V₀ 是初速度，右侧量纲为速度除以质量，不能作为速率。"
+      ]
+    ]
+  },
+  "S16.E2": {
+    "ok": [
+      [
+        "the centripetal force required for the circular motion of each m‑ball, i.e. T = m v_⊥² / a",
+        "若半径为 a 的圆周运动仅靠张力提供向心力，检查是否用相对圆心的横向速率计算 T=mv_⊥²/a。"
+      ]
+    ],
+    "bad": [
+      [
+        "v_⊥ = (M V₀)/(M+2m)·√[2/(M+m)] into T = m v_⊥² / a, giving T = (m M² V₀²)/((M+2m)² a)",
+        "按所列速度平方后还应有因子 2/(M+m)，给出的张力式漏掉了它。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "The tension must be based on the centripetal force required for the circular motion of each m‑ball",
+        "没有说明圆心加速度及其余径向受力，无法核定此处是否只有张力提供所需向心力。"
+      ],
+      [
+        "the correct perpendicular speed v_⊥ = (M V₀)/(M+2m)·√[2/(M+m)]",
+        "未给该速率的推导和 V₀ 定义，若 V₀ 是速度，额外的质量负半次幂会使量纲不符。"
+      ]
+    ]
+  },
+  "S18.E1": {
+    "ok": [
+      [
+        "Start the energy balance for the return motion from the leftmost turning point x=‑b (where K=0).",
+        "若物体先向左再折返，单列返程能量方程时检查起点是否取左转折点 −b 且动能为零。"
+      ],
+      [
+        "including friction work over the total distance (b + x_max)",
+        "从 −b 滑到正向转折点 x_max 时，核对摩擦负功是否按总路程 b+x_max 计算，尤其不能漏掉到平衡点前的 b。"
+      ],
+      [
+        "k(d‑b)=2μmg, b = d‑2μmg/k, and finally x_max = d‑4μmg/k",
+        "若从 d 到 −b 再到 x_max 的两段滑动各使振幅减少 2μmg/k，核对右转折点应为 x_max=d−4μmg/k。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "This yields k(d‑b)=2μmg",
+        "本条没有定义 d 或给出它与初动能的关系，单靠从 −b 到 x_max 的返程能量式无法核实去程的 d−b。"
+      ]
+    ]
+  },
+  "S19.E1": {
+    "ok": [
+      [
+        "the magnetic field between two parallel strips of width b separated by distance a is approximately uniform with magnitude B = μ₀ I / b",
+        "宽平行带作往返导体且忽略边缘效应时，核查带间场是否近似均匀并取 B=μ₀I/b，不能直接套用单根细导线的场。"
+      ],
+      [
+        "Φ = B·(D·a) = μ₀ I D a / b, giving L = Φ/I = μ₀ D a / b",
+        "若带间均匀场垂直穿过长 D、间距 a 的回路面，按 Φ=BDa 和 L=Φ/I 核算，应保留间距因子 a 并得 L=μ₀Da/b。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "from Ampère’s law applied to a rectangular Amperian loop of width a and length D",
+        "未说明安培环路的方位和所包围的电流，若取下文计算磁通的 D×a 回路，场垂直于回路面，沿该回路积分不能求出场强。"
+      ]
+    ]
+  },
+  "S21.E1": {
+    "ok": [
+      [
+        "net torque = T r – f r",
+        "若张力和摩擦力对圆心的力臂均为 r 且力矩反向，取张力矩为正，核对合力矩为 (T−f)r。"
+      ],
+      [
+        "The friction force is limited by |f| ≤ μ m g.",
+        "法向力为 mg、静摩擦系数为 μ 时，检查静摩擦力大小是否不超过 μmg。"
+      ],
+      [
+        "cos θ_c = 1 – 2μ m g/T, which requires T ≥ μ m g",
+        "若临界角确实满足 cosθ_c=1−2μmg/T 且 T、μmg 均为正，检查余弦值域给出的比值下界是否为 T/(μmg)≥1。"
+      ]
+    ],
+    "bad": [
+      [
+        "A local maximum of θ(t) occurs when the friction reaches its static limit and the net torque can become zero or change sign.",
+        "力矩控制角加速度，达到静摩擦上限或力矩变号不能保证角速度在该处由正转负，因而不足以判定角度极大。"
+      ],
+      [
+        "the correct condition is T ≥ μ m g",
+        "按所给力矩和摩擦上界，T≥μmg 时 (T−f)r 始终非负，不能据此得到角度先增后减的极大值。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "This gives the critical angle condition cos θ_c = 1 – 2μ m g/T",
+        "未给出力、速度或位移随角度的关系，无法由所列力矩与摩擦上限核实该临界角等式。"
+      ]
+    ]
+  },
+  "S21.E2": {
+    "ok": [
+      [
+        "Combine the translational and rotational equations with the kinematic constraint x = r θ (for rolling without slip)",
+        "半径 r 的轮无滑动滚动且位移和转角从同一起点同向计量时，检查平动与转动方程是否联用 x=rθ。"
+      ],
+      [
+        "cos θ_c = 1 – 2μ m g/T, from which the minimum T/(μ m g) can be extracted",
+        "若采用给定临界角方程，核对所取张力比是否使 1−2μmg/T 落在实角余弦的值域内。"
+      ]
+    ],
+    "bad": [
+      [
+        "when slipping begins, use the condition that the relative velocity at the contact point becomes zero at θ_c",
+        "纯滚动期间接触点相对速度一直为零，开始打滑时它将离开零，不能用变为零来定位起滑。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "This yields the implicit relation cos θ_c = 1 – 2μ m g/T",
+        "缺少具体受力、初始状态和随角度变化的动力学方程，无法核定这条角度关系。"
+      ]
+    ]
+  },
+  "S22.E1": {
+    "ok": [
+      [
+        "ground friction μ₁ (M+m) g acting backward and the kinetic‑friction force from the sliding object μ₂ m g acting forward",
+        "水平制动时若地面承担车货总重且货物相对车向前滑，核查车受地面摩擦 μ₁(M+m)g 向后、货物摩擦 μ₂mg 向前。"
+      ],
+      [
+        "The net force is –[μ₁ (M+m) – μ₂ m] g, giving a_T = –[μ₁ (M+m) – μ₂ m] g / M",
+        "仅对质量 M 的车列牛顿第二定律且取前向为正时，核查两摩擦力的代数和只除以 M，得 a_T=−[μ₁(M+m)−μ₂m]g/M。"
+      ],
+      [
+        "t_T = (M /[μ₁ M + (μ₁–μ₂) m])·v₀/g and s_T = (M /[μ₁ M + (μ₁–μ₂) m])·v₀²/(2g)",
+        "若给定 a_T<0 且恒定至停车，检查停车时间和距离分别为 v₀/|a_T| 和 v₀²/(2|a_T|)，代入时应保留相应的质量项。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "Using these correct expressions in the relative‑motion analysis gives the official no‑collision condition.",
+        "未给出初始间距、相对运动分段和最终不碰撞条件，无法核对这一结论。"
+      ]
+    ]
+  },
+  "S23.E1": {
+    "ok": [
+      [
+        "Even when the relative velocity along the string is zero, the masses can have transverse velocities that cause them to rotate about their centre of mass.",
+        "碰撞后沿绳相对速度为零时，仍应检查横向相对速度是否非零，不能单凭纵向速度约束判张力为零。"
+      ],
+      [
+        "T = \\frac{m_1 m_2}{m_1+m_2}\\frac{v_{rel}^2}{l}, where v_{rel}=v_1 - v_2 is the relative transverse speed",
+        "若绷紧的长 l 轻绳独自提供两质点相对运动所需的向心力，核查张力是否为约化质量 m₁m₂/(m₁+m₂) 乘横向相对速度平方再除以 l。"
+      ],
+      [
+        "Substituting v_1 = \\frac{m_3(1+e)}{m_1+m_3}u and v_2 = 0",
+        "若两横向速度分别为 m₃(1+e)u/(m₁+m₃) 和零，代入张力式时检查相对速度平方是否完整保留 m₃²(1+e)²u²/(m₁+m₃)²。"
+      ]
+    ],
+    "bad": [],
+    "uncertain": [
+      [
+        "v_1 = \\frac{m_3(1+e)}{m_1+m_3}u and v_2 = 0",
+        "缺少碰撞方向、初速度和绳冲量条件，无法确认这两个数就是实际碰后的横向速度。"
+      ]
+    ]
+  },
+  "S24.E1": {
+    "ok": [
+      [
+        "This makes the effective spring constant 4k",
+        "若线性弹簧伸长量确为 2y，按坐标 y 表示弹性势能时检查等效刚度是否为 4k。"
+      ]
+    ],
+    "bad": [
+      [
+        "For a string attached to the outer edge of a pulley with no slip, the length of string that unwinds equals 2 y",
+        "无滑动只约束接触处的相对运动，单凭这一条件不能推出放绳长度为滑轮位移的两倍，倍率取决于绳路和端点约束。"
+      ]
+    ],
+    "uncertain": [
+      [
+        "x_spring = 2 y (equivalently y = x_spring/2 or θ = y/(2R))",
+        "缺少绕绳方式、有效半径及固定端位置，无法核实二倍关系在此装置中是否成立或是否等价于 θ=y/(2R)。"
+      ],
+      [
+        "T = 2π√(3m/(8k))",
+        "缺少滑轮转动惯量及平动和转动的速度关系，无法由等效刚度独立核定周期。"
+      ]
+    ]
+  }
+}
