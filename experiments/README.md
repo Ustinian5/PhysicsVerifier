@@ -2,14 +2,10 @@
 
 结论与口径见[实验结果总表](../docs/项目进展.md)。以下按研究问题索引原件。
 
-研究 120B 如何自动标注规则的检查位置，先看 [node14 输入、代码与复算入口](position33.md)。
+小规模经验库研究已暂停，详见[阶段结论](../docs/项目进展.md#小规模经验库阶段结论)与[选题到选点的归档](archive/small-library-20261218/README.md)。此前的[专家规则定位交接](position33.md)沿用自己的题单、材料和计分版本。
 
 | 问题 | 结果与依据 |
 |---|---|
-| 同样选两处，经验能否让 120B 选中更多真错 | [24 题首审原文与无材料选点结果](points24/README.md) · [冻结设计](points24/protocol.md) · [提示](../scripts/select_points24.py) · [盲审与复算](../scripts/review_points24.py) |
-| 120B 能否自行提炼并保留补漏依据 | [24 题三组结果](distill24/results.md) · [生成前设计](distill24/README.md) · [提示与计分规则](../scripts/distill_sources24.py) · [复算](../scripts/review_distill24.py) |
-| 经验怎样压缩才保得住检查依据 | [24 题平铺、归并与结构化对照](source_org24/README.md) · [原始判据](source_org24/flat.json) · [提炼与归并](source_org24/merge.json) · [逐条判决](source_org24/results.json) |
-| 能否按相近题建精简经验库 | [同题量混合选题](source_mix33/README.md) · [原始三种选题与三档覆盖](source_selection33/README.md) · [逐对首审依据](source_selection33/evidence.json) · [选题前的既有证据](../docs/项目进展.md#选题前的既有证据) · [历史分批计数](experience_reuse.json) |
 | 完整题源能否改善固定 33 卷的错因标注 | [新版终审标注](bench33_v2_annotations.json) · [新旧匿名对照](bench33_v2_results.json) · [还原与校验](../scripts/README.md#固定-33-卷新版步骤标注) |
 | 完整参考三库是否提高 120B 首检 | [99 题步骤](aligned_step_checker_result.json) · [467 份终答](aligned_final_checker_result.json) · [人工选材、BM25F、双读者](aligned_checker_derivatives.json) |
 | 旧 99 题与固定 33 题为何分数不同 | [裁判与分母](../docs/效果测评.md#纯组首检的裁判复核) · [同卷分歧与复核记录](direct_judge_comparison.json) · [原件复算](../scripts/replay_direct_judges.py) |
@@ -37,6 +33,7 @@ Gemini 直投的[输入和生成](../scripts/gemini_direct20.py)与[盲裁和计
 
 同一协议扩大题量后，扩展版在盲判和计分核验完成时接替小规模版。小规模版归入历史入口，保留冻结证据；重复使用的题目及答卷在扩展版中只计一次。更换材料来源或生成流程的对照单独登记。
 
+- [小规模经验库的选题、组织、120B 提炼和同预算选点](archive/small-library-20261218/README.md)
 - [120B 检查阶段的材料改写、补查与归因](archive/checker-iterations-20261208/README.md)
 - [直接解题早期探索及未完成扩样](archive/solver-transfer-20261208/README.md)
 - [独立题族中断实验](archive/independent-20261207/README.md)
