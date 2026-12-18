@@ -110,8 +110,12 @@ def display(cards):
     return {k: f"[K{i:02}] {cards[k]}" for i, k in enumerate(sorted(cards), 1)}
 
 
+def material(cards):
+    return "\n\n".join(display(cards).values())
+
+
 def describe(cards):
-    text = "\n\n".join(display(cards).values())
+    text = material(cards)
     return dict(cards=len(cards), characters=len(text), utf8=len(text.encode()), digest=digest(text))
 
 
@@ -158,8 +162,22 @@ def freeze():
     print("lock", sha(OUT/"lock.json"))
 
 
+def export(arm):
+    """Recreate exactly the source-only library for inspection or downstream use."""
+    lock = read(OUT/"lock.json")
+    for path in ("flat.json", "merge.json", "index.json", "lengths.json"):
+        require(sha(OUT/path) == lock[path], f"Changed source artifact {path}")
+    _, arms = rendering(read(OUT/"flat.json"), read(OUT/"merge.json"), read(OUT/"index.json"))
+    require(describe(arms[arm]) == read(OUT/"lengths.json")[arm], "Length or content drift")
+    print(material(arms[arm]), end="")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     actions = {"sources": sources, "organize": organize, "freeze": freeze}
-    parser.add_argument("stage", choices=actions)
-    actions[parser.parse_args().stage]()
+    parser.add_argument("stage", choices=[*actions, *ARMS])
+    key = parser.parse_args().stage
+    if key in actions:
+        actions[key]()
+    else:
+        export(key)
