@@ -1,0 +1,149 @@
+{
+  "S01.E1": {
+    "guard": "The tangential signs assume the stated friction direction.",
+    "links": [],
+    "obj": "Force balance",
+    "when": "Projecting forces radially and tangentially on a rotating circular path."
+  },
+  "S02.E1": {
+    "guard": "Leave the launch angle and landing point free.",
+    "links": [],
+    "obj": "Minimum serve speed",
+    "when": "A table-level serve must clear the net and bounce anywhere beyond it."
+  },
+  "S05.E1": {
+    "guard": "",
+    "links": [],
+    "obj": "Mass exponent in dΩ/dt",
+    "when": "Dividing the given powers of M to isolate dΩ/dt."
+  },
+  "S06.E1": {
+    "guard": "Exclude the smaller geometric angle as a measure of the damped motion.",
+    "links": [],
+    "obj": "Post-short-circuit loop rotation",
+    "when": "Identifying α relative to the loop orientation at short circuit."
+  },
+  "S06.E2": {
+    "guard": "Check work signs and the two meanings of I. Treat the quoted α and minimum as unverified.",
+    "links": [
+      [
+        "requires",
+        "S06.E1"
+      ]
+    ],
+    "obj": "Post-short-circuit loop rotation",
+    "when": "Deriving small α from torque or dissipation."
+  },
+  "S10.E1": {
+    "guard": "The proposed balance cancels A and lacks η.",
+    "links": [],
+    "obj": "Driven spring with friction",
+    "when": "Inferring amplitude from work per period in steady pure slip."
+  },
+  "S10.E2": {
+    "guard": "Reconcile the two spring-force thresholds and justify A(u).",
+    "links": [
+      [
+        "requires",
+        "S10.E1"
+      ]
+    ],
+    "obj": "Driven spring with friction",
+    "when": "Finding the critical drive speed at disappearance of sticking."
+  },
+  "S14.E1": {
+    "guard": "Apply that law to BC only if explicitly given.",
+    "links": [],
+    "obj": "BC repulsion",
+    "when": "A power law is specified only for attractions AB and AC."
+  },
+  "S14.E2": {
+    "guard": "Component signs alone establish neither the BC law nor the exponent range.",
+    "links": [
+      [
+        "requires",
+        "S14.E1"
+      ]
+    ],
+    "obj": "BC repulsion",
+    "when": "Projecting the forces on B and C before adding their balances."
+  },
+  "S14.E3": {
+    "guard": "The direction depends on the base. Division is undefined at unity.",
+    "links": [],
+    "obj": "Power-law inequality",
+    "when": "Bounding a by dividing the logarithmic inequality by ln(d/r)."
+  },
+  "S16.E1": {
+    "guard": "The circular constraint alone cannot establish equal speeds.",
+    "links": [],
+    "obj": "String-constrained motion",
+    "when": "Relating end-mass velocities to the central mass's vertical motion at collision."
+  },
+  "S16.E2": {
+    "guard": "The quoted transverse speed fails to reproduce the claimed tension.",
+    "links": [
+      [
+        "related",
+        "S16.E1"
+      ],
+      [
+        "contrast",
+        "S23.E1"
+      ]
+    ],
+    "obj": "String-constrained motion",
+    "when": "Tension supplies the centripetal force for each end mass on a circular arc."
+  },
+  "S18.E1": {
+    "guard": "Starting at equilibrium with the original kinetic energy omits part of the loss.",
+    "links": [],
+    "obj": "Frictional energy loss",
+    "when": "The mass first moves left and returns to the right turning point."
+  },
+  "S19.E1": {
+    "guard": "The thin-wire field spuriously removes the separation dependence.",
+    "links": [],
+    "obj": "Parallel-strip inductance",
+    "when": "Wide parallel strips are modeled with rectangular field lines."
+  },
+  "S21.E1": {
+    "guard": "Restrict x = rθ to rolling without slip. Verify the maximum independently.",
+    "links": [
+      [
+        "contrast",
+        "S24.E1"
+      ]
+    ],
+    "obj": "No-slip kinematics",
+    "when": "Testing the hoop's critical slip angle or a proposed local maximum."
+  },
+  "S22.E1": {
+    "guard": "Ground friction alone at −μ₁g omits both load terms.",
+    "links": [],
+    "obj": "Force balance",
+    "when": "Finding truck deceleration while the load slides forward during braking."
+  },
+  "S23.E1": {
+    "guard": "Zero relative speed along the string can coexist with tension.",
+    "links": [
+      [
+        "contrast",
+        "S16.E2"
+      ]
+    ],
+    "obj": "String-constrained motion",
+    "when": "Finding tension just after impact as a pair rotates about its centre of mass."
+  },
+  "S24.E1": {
+    "guard": "The quoted angle relation and period need separate justification.",
+    "links": [
+      [
+        "contrast",
+        "S21.E1"
+      ]
+    ],
+    "obj": "No-slip kinematics",
+    "when": "Inferring spring extension or stiffness from outer-rim pulley travel."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "declined": [
+    "S06.E1 与 S06.E2 分别核查角度定义和阻尼动力学。后者的功与耗散符号、I 的含义存疑，不能由前者的几何定义推出。",
+    "S10.E1 与 S10.E2 分别核查稳态振幅和粘着消失阈值。前者的收支式消去 A，后者对同一个 A 给出不同阈值，不能串成一条临界速度推导。",
+    "S14.E1 与 S14.E2 分别核查力的大小定律是否给定和排斥力分量方向。后一条的显式系数预设了前一条要求核实的 BC 幂律。S14.E3 另查取对数时不等号的方向。",
+    "S16.E1 与 S16.E2 分别核查约束微分和向心力代入，给出的横向速度关系没有可靠衔接。S16.E2 与 S23.E1 虽都涉及横向运动和张力，单个端球绕半径 a 的速率与两体绕质心的相对速率、质量因子不同，不可互换。"
+  ],
+  "drafts": {
+    "S01.E1": "For the rotating circular path, check the radial projection including centripetal acceleration and both force signs: mRθ̇² = N − mg cosθ − mRω² sin²θ. Setting the radial sum to zero omits mRθ̇².",
+    "S01.E2": "For the rotating circular path with the stated friction direction, check the tangential projection including acceleration: mRθ̈ = mRω² sinθ cosθ − mg sinθ − f_k N. A force sum alone leaves out mRθ̈.",
+    "S02.E1": "For a serve that must clear the net and bounce somewhere beyond it, leave the landing point free. At minimum speed use the single limiting point (d,h) and optimize the launch angle. Do not also require passage through (2d,0).",
+    "S02.E2": "A table-level launch leaves θ free. For the minimum-speed serve, use y = x tanθ − gx²/(2v² cos²θ) at (d,h) and minimize v over θ. Check tanθ = h/d + √[(h/d)² + 1] (v_min ≈ 2.75 m/s for the cited case). Setting θ = 0 imposes a horizontal launch.",
+    "S05.E1": "When isolating dΩ/dt, divide (32/5)G^(7/3)μ²M^(4/3)Ω^(10/3)/c⁵ by (1/3)μ(GM)^(2/3)Ω^(−1/3). Check M^(4/3−2/3) = M^(2/3), not M^(1/3), in dΩ/dt = (96/5)G^(5/3)μM^(2/3)Ω^(11/3)/c⁵.",
+    "S06.E1": "Measure θ between the loop normal and the vertical z-axis. At short circuit θ = θ₁. Check that α measures the small additional rotation during subsequent electromagnetic damping. The geometric angle min(θ₁, π−θ₁) does not measure that motion.",
+    "S06.E2": "For the small post-short-circuit rotation α, check Iθ̈ = M with M = −(B²l⁴/R)sin²θ θ̇, or an equivalent dissipation argument. Verify any slow-variation assumption for θ̇. The stated equality of signed ∫M dθ and ∫I²R dt has a sign conflict and I denotes both inertia and current. Do not rely directly on the quoted α = [Rθ₀/(Bl² sin²θ₁)]√[mI/(6B)] or its stated minimum at θ₁ = π/2.",
+    "S10.E1": "In steady pure slip, check how the driving speed u enters A through the work per period before accepting A = 4μ_k mg/(kη). The proposed balance kuA ≈ 4μ_k mgA cancels A and contains no η. It cannot establish the proposed A = (2μ_k mg/k)u/(ηω), ω = √(k/m), or a critical speed.",
+    "S10.E2": "At disappearance of sticking, check which spring force is compared with μ_s mg and how kinetic friction μ_k mg enters. The proposed kA = μ_s mg and kA = (μ_s−μ_k)mg use the same A without reconciling the two thresholds. Do not apply either as a complete criterion or rely on the quoted u_c = (μ_s−μ_k)g√[m/(2kη)] without that justification and a supported A(u).",
+    "S14.E1": "If f = kr^a is specified only for the attractions AB and AC, keep the magnitude of the repulsion BC as an independent unknown. Apply k|BC|^a to BC only if explicitly given.",
+    "S14.E2": "Check that the repulsion on B points away from C and that the y-components on B and C have opposite signs before summing the balances. In the stated coordinates the quoted B component +k d^(a−1)(r₂ sinφ₂ − r₁ sinφ₁) presupposes the BC power law. Do not import that law or the claimed range a < 0 or a > 2 from the sign check alone.",
+    "S14.E3": "For (d/r)^(a−1) < 1/2, set x = d/r > 0. Dividing (a−1) ln x < ln(1/2) by ln x preserves the inequality for x > 1 and reverses it for 0 < x < 1. At x = 1 this division is undefined. Do not infer a > 1 without checking the base.",
+    "S16.E1": "At collision, differentiate x² + (y−Y)² = a² to relate each end mass’s velocity components to the central mass’s vertical motion. The circular constraint does not by itself give v_m = v_M. The quoted v_⊥ = √[v_M² − (a·ṙ/a)²] and v_m = [V₀/(M+2m)]√[2M/(M+m)] lack a clear derivation here. Do not use them as given.",
+    "S16.E2": "Where tension supplies the centripetal force for each end mass m on a circular arc of radius a, check T = m v_⊥²/a using the speed component perpendicular to the string. The quoted v_⊥ = [M V₀/(M+2m)]√[2/(M+m)] does not square to give the claimed T = mM²V₀²/[(M+2m)²a]. Do not use that substitution as a result.",
+    "S18.E1": "If the mass first goes left, start the rightward return at x = −b with K = 0. Count friction over b + x_max through the right turning point, including the return to equilibrium. Check k(d−b) = 2μmg, b = d−2μmg/k and x_max = d−4μmg/k. Starting at x = 0 with the original K₀ misses part of the loss.",
+    "S19.E1": "For wide parallel strips of width b, length D and separation a under the rectangular-field-line approximation, check the approximately uniform gap field B = μ₀I/b and flux Φ = BDa. Then L = Φ/I = μ₀Da/b. A thin-wire field μ₀I/(2πd) times area Dd spuriously cancels the separation.",
+    "S21.E1": "For the hoop, check centre torque Tr − fr and |f| ≤ μmg. If cosθ_c = 1 − 2μmg/T is established, its range requires T ≥ μmg for positive T, with limiting T/(μmg) = 1. Verify the local maximum separately. Friction saturation or zero torque alone does not establish it.",
+    "S21.E2": "For the hoop, check the derivation of cosθ_c = 1 − 2μmg/T from translation, rotation and the friction limit before inferring a minimum T/(μmg). Use x = rθ only during rolling without slip. If zero contact-relative velocity is used at θ_c, justify its connection to the slip transition. A ratio of 1/2 lacks support from this relation.",
+    "S22.E1": "While the load m slides forward on the braking truck M, include backward ground friction μ₁(M+m)g and forward load friction μ₂mg on the truck. Set Q = μ₁(M+m) − μ₂m and check Ma_T = −Qg. For braking under these forces, use t_T = Mv₀/(Qg) and s_T = Mv₀²/(2Qg) in the relative-motion collision check. Taking a_T = −μ₁g loses both load terms.",
+    "S23.E1": "Immediately after impact, zero relative speed along the string need not mean zero tension. For rotation of the pair about its centre of mass with string length l, use the transverse difference v_rel = v₁ − v₂ and check T = [m₁m₂/(m₁+m₂)]v_rel²/l. With v₁ = m₃(1+e)u/(m₁+m₃) and v₂ = 0, this gives T = m₁m₂m₃²(1+e)²u²/[l(m₁+m₂)(m₁+m₃)²].",
+    "S24.E1": "For the stated no-slip outer-rim pulley arrangement, verify from the string geometry that displacement y unwinds 2y and hence x_spring = 2y before using an effective stiffness 4k. Do not assume x_spring = y. The claimed equivalence to θ = y/(2R) and the quoted period T = 2π√[3m/(8k)] need separate justification."
+  },
+  "groups": [
+    {
+      "members": [
+        "S01.E1",
+        "S01.E2"
+      ],
+      "text": "For the rotating circular path, check each projected force sum against its corresponding mass times acceleration. Radially, mRθ̇² = N − mg cosθ − mRω² sin²θ, so retain centripetal acceleration and both minus signs. Tangentially, with the stated friction direction, mRθ̈ = mRω² sinθ cosθ − mg sinθ − f_k N.",
+      "why": "两条均核查同一旋转圆轨道上合力投影是否等于对应的质量乘加速度。按径向和切向分列，分别保留向心项、力的正负号和摩擦方向。"
+    },
+    {
+      "members": [
+        "S02.E1",
+        "S02.E2"
+      ],
+      "text": "For a table-level serve that must clear the net and bounce somewhere beyond it, optimize the launch angle θ using the single limiting point (d,h). Neither θ = 0 nor a landing at (2d,0) is imposed. Set y = x tanθ − gx²/(2v² cos²θ) at (d,h) and minimize v over θ. Check tanθ = h/d + √[(h/d)² + 1] (v_min ≈ 2.75 m/s for the cited case).",
+      "why": "两条都要求在同一过网临界点对发射角优化，分别排除固定落点和固定发射角的额外约束。合并后保留落点范围、轨迹式和极值条件。"
+    },
+    {
+      "members": [
+        "S21.E1",
+        "S21.E2"
+      ],
+      "text": "For the hoop, check the derivation of cosθ_c = 1 − 2μmg/T from translation, centre torque Tr − fr and |f| ≤ μmg. Use x = rθ only in rolling without slip. Justify any zero contact-relative velocity condition at the slip transition. If the angle relation holds for positive T, the cosine range requires T ≥ μmg, with limiting T/(μmg) = 1, excluding 1/2. Verify a local maximum separately. Saturated friction or zero torque alone does not establish one.",
+      "why": "两条均以同一圆环的临界角关系核查张力与摩擦上限之比。先核查滚动或临界接触条件对该式的支持，再核查余弦取值域，仅把下界作为条件性结论。"
+    }
+  ]
+}

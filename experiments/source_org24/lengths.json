@@ -1,0 +1,26 @@
+{
+  "drafts": {
+    "cards": 21,
+    "characters": 5983,
+    "digest": "c0d548dd112737fe145584780f15ee1474ae403a94e1a3c9883af3e5bb7e778f",
+    "utf8": 6294
+  },
+  "flat": {
+    "cards": 21,
+    "characters": 10900,
+    "digest": "1408e268e713091ae1535982611c4c64b8fb123634ddd4c65e9d28e7c59e9680",
+    "utf8": 11753
+  },
+  "merged": {
+    "cards": 18,
+    "characters": 5586,
+    "digest": "8a86efd355d9cc67756a22c9a2f42c165cf86e77d0e64f651edf83cc75784518",
+    "utf8": 5886
+  },
+  "structured": {
+    "cards": 18,
+    "characters": 8576,
+    "digest": "6607b1eebf3fd24d3c7d4c7fc8850eb13ec82b6fa627d038556d6effaa61006c",
+    "utf8": 8888
+  }
+}
