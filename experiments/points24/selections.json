@@ -1,0 +1,2755 @@
+{
+  "answers": [
+    {
+      "arm": "plain",
+      "elapsed": 28.71825361251831,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "18fd368578b0c18367d8e0f66324e6e61f0d10c66cf2d588e7138754ec8f28c9",
+        "request.json": "58cae4e0e48533dd174d532951aa3a29e1dfb5862654b55ca8375983f2144494",
+        "response.json": "71303cef34b84e4373cc2bbb39d38fff0e18592119b38cedd476d3cdab87e06c",
+        "visible.json": "1795abd6d60f85621c38100e14d3ec847eaac760f65d2d661d0b8e639d1806c5"
+      },
+      "i": 1,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "1781cc01a7ab1751697acca10f5954c3d53621335a6adf3e61f3d3e8dce9b329",
+      "points": [
+        null,
+        {
+          "end": 562,
+          "occurrence": 1,
+          "quote": "\\langle I^2 \\rangle = \\frac{4 k_B T}{R} \\cdot \\Delta f",
+          "start": 508
+        }
+      ],
+      "prompt": "a2804c1484d7cba710c6f1ff2ff694eaca7c07c645fe5983f72c4e131991c317",
+      "usage": {
+        "completion_tokens": 1184,
+        "prompt_tokens": 2131,
+        "prompt_tokens_details": null,
+        "total_tokens": 3315
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 24.712915658950806,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "f3702f6f926e1602c0705b7bc784169f8b13b0c950235b700850412e4d38323c",
+        "request.json": "fd0e8c67ac3871dfb225442d28370be058a4cefcd35957094f1322cc67c0cb26",
+        "response.json": "f5b0046188539e97df812842da51954c6ab21a40e52804f38304fc9968d00784",
+        "visible.json": "5a93202d4f1a26d07d3e8b886d9bb8a6438cf64152ae4ecb5bef72833db58ddd"
+      },
+      "i": 1,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "6ff750b8b894d77660bacc64f466b9b44dc702ba418e0a436c13a84568789527",
+      "points": [
+        {
+          "end": 562,
+          "occurrence": 1,
+          "quote": "\\langle I^2 \\rangle = \\frac{4 k_B T}{R} \\cdot \\Delta f",
+          "start": 508
+        },
+        null
+      ],
+      "prompt": "60610cf4a43d239e0ccdd175c163533593bb58998d8b79efcb2eedf971968c49",
+      "usage": {
+        "completion_tokens": 1052,
+        "prompt_tokens": 5502,
+        "prompt_tokens_details": null,
+        "total_tokens": 6554
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 23.65748143196106,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "59e7c06534c5a173cb44335e1e34773efd3259e149e963ef709ee8ee078cb0bf",
+        "request.json": "a36a07a22153398dbb2f0e23f73f87d6f09273ff7379355ab04770345a8d38f2",
+        "response.json": "9fd65c67a5e8d5abe8985f3004720a9cf5207f7b4bbcffd211f09ba4131907ec",
+        "visible.json": "539ad09c25c2b8096779a45ca221635888baef41b8c328d53f0245e13e5e6c57"
+      },
+      "i": 2,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "d4ca54a39b03041280f74d39d6ecc49c46a0fbfaffa693ec74d924058225f7a8",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "f052ceb7a2ff73e55310653cd75979d05bc6c0a134b15d526eacb289d9824d23",
+      "usage": {
+        "completion_tokens": 921,
+        "prompt_tokens": 9632,
+        "prompt_tokens_details": null,
+        "total_tokens": 10553
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 27.6169912815094,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "12295b058d8ff60c5838b0e337e9fdafc71bab511b94290a0e508e8e5166a35e",
+        "request.json": "4fece1474fb8b803acdc617f29bcc7d72d41acdaee82a4368927d56634f76c47",
+        "response.json": "ed924aa190508981761ebc44f3a6a4427303fa3a0ba9983c52756ce2bcab8dcb",
+        "visible.json": "1d8e1fb453f05cfb4103d2d3dbe0498db14ff815c67ea8eb87793c488237656b"
+      },
+      "i": 2,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "069590cdcc11f4740b640ed2aabac4558e921f71babe631c885c4278340ce9e9",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "12583409f06840c9e5d55cb51b47fd8b93ded320a2ca53649a09e56187da4dd4",
+      "usage": {
+        "completion_tokens": 1120,
+        "prompt_tokens": 6261,
+        "prompt_tokens_details": null,
+        "total_tokens": 7381
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 25.081505298614502,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "44f300993f3481288b736c7b6eb3505373988b2c8527550562f053b7e6cfd9b7",
+        "request.json": "05d4e900f07dcc00928a4e2d64afecca3b0773ecd7d6300077ba15d4da4ff942",
+        "response.json": "3bab93ec644e3dcb4f4ef6944bf096388c7bd23c269a286ccb78a77324c37518",
+        "visible.json": "c7ec2570a79611288e67bed68190c989ebfbba95937bc9213bc55120cf247ebe"
+      },
+      "i": 3,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "0f18a331cfac85cc2119857fe7a2e52b0c87be70b69feba53202c7a3437723fe",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "2f356c6c11837c44ea2a1565a544561fef6ed8bf984a9dbaf870e0950c5166ea",
+      "usage": {
+        "completion_tokens": 1053,
+        "prompt_tokens": 9060,
+        "prompt_tokens_details": null,
+        "total_tokens": 10113
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 102.46931982040405,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "af2f820044b8d03d2ceae30f46fbdc9cfc22c7d7c79d292a9f55f470616c0e56",
+        "request.json": "cacf877502baddc5eaff38bd864c9c150fda5b24ddcb19be94da1b83fd20f49a",
+        "response.json": "29052aab338b30baa547ec1984554cff0195bed55ee068da37c8cab0d21dee80",
+        "visible.json": "10ee5997863b0ed14db6f668029d57dd4825098a596c76362293c59666eb6bc0"
+      },
+      "i": 3,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "18c3b3199154323ffda4d778f432c3dffc4b7d54bf732ddec2ec1ea0c9d90fc0",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "22fe60f9aff8b77b79f7c248c722545e7b4fdeb75f129ab03b0842907153a207",
+      "usage": {
+        "completion_tokens": 4150,
+        "prompt_tokens": 12431,
+        "prompt_tokens_details": null,
+        "total_tokens": 16581
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 36.52158164978027,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "4cf273598c87a9ce2c17a7eb75ef18f689b35af1bda2f2dc64f1b4d0440bd76e",
+        "request.json": "e82006d03b1b1ef914a43c9df4d21f1d1309d398441813f28e8b9b5906f1d66e",
+        "response.json": "9043e56d1a0a8d1bd9be33c865ef7ed25682de3d0ad8e1177117a7f845f0b116",
+        "visible.json": "0e22434de198cd522293720fba0db3243b7757eb907a6e754a1aad01791f01b4"
+      },
+      "i": 4,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "946b7e26f31a3bc53c0a8ffcfa240e7e86afa8a38181e58c94bdc1f168cff6d2",
+      "points": [
+        {
+          "end": 3812,
+          "occurrence": 1,
+          "quote": "v_{f/L} \\cdot \\Delta t = R",
+          "start": 3786
+        },
+        null
+      ],
+      "prompt": "28752cdfe78a755407ecb7c0e36315572c1ca2d18eb4639490d5b993d2f2a501",
+      "usage": {
+        "completion_tokens": 1578,
+        "prompt_tokens": 14237,
+        "prompt_tokens_details": null,
+        "total_tokens": 15815
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 11.102834939956665,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "c52ef72892c1fd065452e0a9b53c8fd0ff783137dc2e6b5f02b785274fdfc011",
+        "request.json": "c7b10caabee5dc5bc2bd834f76659872a433ab193d247c14156557d0e9adc041",
+        "response.json": "ba6024d5288680f67c393ac8b0835cf2f4861cb580d5266edd796a53b537d9c0",
+        "visible.json": "fe1a90397a500834cc87a2950986b1c6dd25a6325b69e12d9bf7c99b701fcbe8"
+      },
+      "i": 4,
+      "invalid": [],
+      "pin": "e042969ab46b9d28de113f506a195440c8f8f1fa87c89b1a217f5a8b093e8aef",
+      "points": [
+        {
+          "end": 2999,
+          "occurrence": 1,
+          "quote": "v_L = \\frac{m}{M} v_f",
+          "start": 2978
+        },
+        {
+          "end": 23462,
+          "occurrence": 1,
+          "quote": "\\boxed{0}",
+          "start": 23453
+        }
+      ],
+      "prompt": "0e555c285ba7dc29db4a94c9ecb6c5b48eec70927406d42c6294dd05e7607415",
+      "usage": {
+        "completion_tokens": 415,
+        "prompt_tokens": 10866,
+        "prompt_tokens_details": null,
+        "total_tokens": 11281
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 87.03312921524048,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "d789b06f0160672263d6bedde5cf20d236d28590289fc4201d9b32b225ac6995",
+        "request.json": "f8ba64dc2736174b2f0731755d14b68381ac336ae91aaa8e6cbdf71c0abceb6f",
+        "response.json": "64e7960c060f3b798e21f50885429e7e740455f31470b75309099ea2bda655fe",
+        "visible.json": "9b900a123f01277833448a8b8340f14d8a91b5cc70bb9dbd9011c0aec60aac6f"
+      },
+      "i": 5,
+      "invalid": [],
+      "pin": "41ee7a6517216e7c02e24abeb2773bf2857eb02c90334663ca6e00ebbdfaa732",
+      "points": [
+        {
+          "end": 6402,
+          "occurrence": 1,
+          "quote": "-\\frac{1}{2}mg(x_{\\text{max}} + h) = mg h - \\frac{1}{2}k x_{\\text{max}}^2",
+          "start": 6329
+        },
+        {
+          "end": 1002,
+          "occurrence": 1,
+          "quote": "We assume the block **does not lose contact** with the track, so friction acts **opposite** to the direction of motion.",
+          "start": 883
+        }
+      ],
+      "prompt": "6706135a28c9be1355390a5b00b29ec9eb03654eaa90d28e90225854ab40be63",
+      "usage": {
+        "completion_tokens": 3515,
+        "prompt_tokens": 4307,
+        "prompt_tokens_details": null,
+        "total_tokens": 7822
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 79.83125424385071,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "76c003bb9f1ad63a5d61a1331c957967980fb3164ed18a69e5839e51f12e0ee5",
+        "request.json": "6b6368a81cf2da46d25998c441c36128ddbd15707e1a2f650c4ca3b80bf040e5",
+        "response.json": "95ded91799565344dec3f4fd8da269761aa79ed2a42c2391466ac9479817582d",
+        "visible.json": "12094ad6d41ba19bce2cf2a30b8bb3596b50a539d4fae740e26611a2e87255d7"
+      },
+      "i": 5,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "d7acac8e3092e5b406801a03b98ed3978bc3f89429f0ecc7fb7e6cfc31e42012",
+      "points": [
+        {
+          "end": 6131,
+          "occurrence": 1,
+          "quote": "Change in gravitational potential energy: $ +mg h $ (rises height $ h $)",
+          "start": 6059
+        },
+        null
+      ],
+      "prompt": "fce162a3af6067809a96ca3ce64bda8b2ee5e1b32b6b599f8820dc05716790e2",
+      "usage": {
+        "completion_tokens": 3412,
+        "prompt_tokens": 7678,
+        "prompt_tokens_details": null,
+        "total_tokens": 11090
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 43.00650906562805,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "67644fd74a9a21a81907c903a156b0a19d33261d2bbbcbfa03963c13d2710f49",
+        "request.json": "e32085e525bc1525d7f7b039186d7977c70b8a34710a96e888bb76ff974fbebd",
+        "response.json": "aad6f2ebab5dd749f4be36dc02001380a7cc507f10d55e74460ae0f8d2156847",
+        "visible.json": "594be712a7924e784c8d874ab9ca4b54219263db151d5c47b38ac0d43fe34e0a"
+      },
+      "i": 6,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "810d7be649ad3aa1d4fe19155ed16233cc5597b40c2c147639b0877c68cf84c0",
+      "points": [
+        null,
+        {
+          "end": 860,
+          "occurrence": 1,
+          "quote": "The spring is attached to the **center** of the cylinder",
+          "start": 804
+        }
+      ],
+      "prompt": "17b4aac4ff204cb819385f92ad1cca0e59ff91b476c6530822ef3d923611d127",
+      "usage": {
+        "completion_tokens": 1854,
+        "prompt_tokens": 5451,
+        "prompt_tokens_details": null,
+        "total_tokens": 7305
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 24.502082586288452,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "704a97a1af4d5fe28c17a960c2e91c125de9f9e121fc4c3d2b03a62a0fcb6e87",
+        "request.json": "631351dc124ec4ba6b1db3c3679b532aac8aa20751f7daae6f91a588781be84f",
+        "response.json": "238c2be7f6d5af8987b4bc4e5df74346d075076d72ed99c633a3e1b88e3a5b3c",
+        "visible.json": "3596e2532bf699c733621da25df8344c47e959172410a009f7f141c0fabc9e32"
+      },
+      "i": 6,
+      "invalid": [],
+      "pin": "f586fcd8d0f956a97b355bce98b7bf756f0e6991fea77cb9ce9a618f53687481",
+      "points": [
+        {
+          "end": 1790,
+          "occurrence": 1,
+          "quote": "M a = -kx + f",
+          "start": 1777
+        },
+        {
+          "end": 2623,
+          "occurrence": 1,
+          "quote": "a = -\\frac{2k}{M} x",
+          "start": 2604
+        }
+      ],
+      "prompt": "76bdb3d10da0a9fce8cdcfe4669684ecdcd5fec9dabc8a03d4d0550c9af8f6a2",
+      "usage": {
+        "completion_tokens": 844,
+        "prompt_tokens": 2080,
+        "prompt_tokens_details": null,
+        "total_tokens": 2924
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 47.049073457717896,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "e3069566e7a309ced03814b980ab0030b17ca1ca0dd4e52e0130c9083bf65e1b",
+        "request.json": "5ea3ba8a6fa822debec3d2760b6e49d6195abcd6ac8c13c806bde1745b5e4eca",
+        "response.json": "cc32dc597907e44289429cd18969c2a6cab2867f5aa09ab70a7499cce245c6e8",
+        "visible.json": "3d96ce01395c7a050c631c4ab506b8bb65205819b4bbda4d66002612d1b63253"
+      },
+      "i": 7,
+      "invalid": [],
+      "pin": "b4b735027799b3cd39881783e42ad50fddb5177c48f7a22cdfd0cfc8a5999273",
+      "points": [
+        {
+          "end": 2724,
+          "occurrence": 1,
+          "quote": "ma \\cos\\theta",
+          "start": 2711
+        },
+        {
+          "end": 4837,
+          "occurrence": 1,
+          "quote": "a \\leq \\frac{ -g (\\sin\\theta - \\mu_s \\cos\\theta) }{ \\cos\\theta - \\mu_s \\sin\\theta }",
+          "start": 4754
+        }
+      ],
+      "prompt": "f459abbf25657b17a02b064ed2edbe377d0c70f38b415102423a6fb07bc9cbe7",
+      "usage": {
+        "completion_tokens": 1984,
+        "prompt_tokens": 2965,
+        "prompt_tokens_details": null,
+        "total_tokens": 4949
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 95.91948080062866,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "edc1b3a99ad4eb7f85a4208e2290ab85702c467fc389edf5def3381df5422a72",
+        "request.json": "251241c292cc08da1b9c8818458c244a99b8dfbb493323827c42dac7422b547a",
+        "response.json": "b6584d08e127645484f05224634a83ef96af9b514dee44dde495084b7dbfca9a",
+        "visible.json": "6ee6bd3d35872fb94ebb789a015fce6711eb606166b7d995f6c10ab9b27e5db7"
+      },
+      "i": 7,
+      "invalid": [],
+      "pin": "e641d274c4ea1ba02a45fd4fbb49477203201390a7ee1b693bde32a216021e21",
+      "points": [
+        {
+          "end": 3579,
+          "occurrence": 1,
+          "quote": "N = mg \\cos\\theta + ma \\sin\\theta",
+          "start": 3546
+        },
+        {
+          "end": 5747,
+          "occurrence": 1,
+          "quote": "a \\leq g \\cdot \\frac{ \\mu_s - \\tan\\theta }{ 1 - \\mu_s \\tan\\theta }",
+          "start": 5681
+        }
+      ],
+      "prompt": "665b82c59272f4e4333035c1766181a1f786ca930f7bac0ee62f05c04be40e85",
+      "usage": {
+        "completion_tokens": 3887,
+        "prompt_tokens": 6336,
+        "prompt_tokens_details": null,
+        "total_tokens": 10223
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 23.58495783805847,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "08b7e3d66be636eedd3a21e677b8a77d409e71341abfeb661246253eb41f2a80",
+        "request.json": "f677e818adf7f5a7d2264c6a5b39b79b60a65b95b8185d5c1ae8a7b07d2e2ce2",
+        "response.json": "18831679629f5ea6838c12d7cd4f2db289173b14d3b63494f4906049a54281b0",
+        "visible.json": "dbff404b83afab476b738dc3e736e6915fbe7c77ab2219474a3054c14502b527"
+      },
+      "i": 8,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "a915730f2d2d6fa3028fe2e16054ec6cc4fa2253ab7e11e4bbb86619a0aab2e4",
+      "points": [
+        null,
+        {
+          "end": 2729,
+          "occurrence": 1,
+          "quote": "\\Delta t = T_{\\text{CCW}} - T_{\\text{CW}} = \\frac{4\\pi R^2 \\Omega N}{c \\mu}",
+          "start": 2654
+        }
+      ],
+      "prompt": "25c2dcf85162cc330506871ca5c1878b47027f2a57518d9af1eea4f104461642",
+      "usage": {
+        "completion_tokens": 667,
+        "prompt_tokens": 6810,
+        "prompt_tokens_details": null,
+        "total_tokens": 7477
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 20.031475067138672,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "2884965cc0ba677364181d3564f94d645d41054055e9ed8372b8819d61b40e4e",
+        "request.json": "af52ca354070e1f099e3a66a4cd7ffa4d6fc8986c814c009a43f535824f72df9",
+        "response.json": "a7934ee978f98622c4e3691287b9996f960c2517a935adcfc51c8b1392e04f0a",
+        "visible.json": "df05c7c5d9000579ad3e8c05181ce566e61e8ec32d4c6fa73026e370e4176458"
+      },
+      "i": 8,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "8231237015159fd041bfe49fbecf4bbf14921d466075fc2ccb9497ad094ff7b4",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "3059fee5934cf4927cb8ce966a27a35c2c793c0f8f5bec238373b89f910f909a",
+      "usage": {
+        "completion_tokens": 854,
+        "prompt_tokens": 3439,
+        "prompt_tokens_details": null,
+        "total_tokens": 4293
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 13.50424313545227,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "d74d92fb1eeec256021391c6c4795b0c4f7f6a474b36dde2bbecc3ab80accf59",
+        "request.json": "b6a30f7758a714dc7c95514e5711975c1016a9631844ded446d6399519264c69",
+        "response.json": "5d3a336ef21344829d6039469aacc3d6c4b3d8389ad8a06f4a3ffb3bef6b0b8b",
+        "visible.json": "fc054538085647471303a128e7032ca2ef77921b3f1d73e19e05fc88f63459f4"
+      },
+      "i": 9,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "aa7c9141b44dc744b12042eb5ff886fa26538273f9f708397d515d0785f38b72",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "cfa6a784e3fc81541710c6b5e2b8af93e63bdb1e829542964dbd3d1a1e68e16e",
+      "usage": {
+        "completion_tokens": 452,
+        "prompt_tokens": 11780,
+        "prompt_tokens_details": null,
+        "total_tokens": 12232
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 31.767796993255615,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "5d9fa430509d6d5ba26b47ec44bfbee0f98f66c6258777e0b63b07327791ebff",
+        "request.json": "aadd943ce47eed0116958ae8f20d7a5c8a3ca2ce590bbe3d12fe554771d1274f",
+        "response.json": "75c9e18060987e975693d60da803d56a5206a1953485fc8b1d6510b5b6417118",
+        "visible.json": "4f3744ad83fe5e17b3a5c4a398b72c7fbb8c77ae073987c165b64ae8f7602b63"
+      },
+      "i": 9,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "3d85de523bf759787e34e2620971fd4c7e87226e11c49a87d09126a193030897",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "cbeb192566a0539d0767cf288146dd50bf99f74e5a6b770bde340737eae587ac",
+      "usage": {
+        "completion_tokens": 1242,
+        "prompt_tokens": 15151,
+        "prompt_tokens_details": null,
+        "total_tokens": 16393
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 109.4678111076355,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "00ba978a1b96639d40f121fd89e57d39a098c6a1f4a0789602a5adcc5fe4e210",
+        "request.json": "6b43749d91c01c9db870512a58e1a7c60bbff68c6b569f9e5e170bfc71048438",
+        "response.json": "4bf06f5eff63ab8d2f633aed252b0b70b76e78b922e06cb0f72a74262c55c644",
+        "visible.json": "54e0966613cb15663050de54595b06adba3e7550e6be254453d9192a640e0bac"
+      },
+      "i": 10,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "3368833b4b2aa4981b65771b1d3bd82a8a54a05436d92cdb28dd5bfb97091928",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "66b648eaa572b0dee47132c0bdcdcd83f72459789df3aaf78f0d6cc13ae50aab",
+      "usage": {
+        "completion_tokens": 4493,
+        "prompt_tokens": 9953,
+        "prompt_tokens_details": null,
+        "total_tokens": 14446
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 132.4450078010559,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6ec4f038833c73212942059f790762abe9515c8c0dedb0efbd4788865fb8aa6f",
+        "request.json": "53bc2275aa22969ac5f0d7a563d4dac60dcc4fa7ce5f0ededd068c4745e02324",
+        "response.json": "cd5fc41c3915ab4d9d80a30b33f5eb74f6f3c9022bf09b2ef842199c8e0ddbeb",
+        "visible.json": "daad07a506c8febba557d07d5c3534b5e3f9f382bb0e6bf92e419b22c8b7a005"
+      },
+      "i": 10,
+      "invalid": [],
+      "pin": "af6464fcf6b82ffe27ee8d823b394c7b6b0c3932c17d4a614f5a3d64fe97e690",
+      "points": [
+        {
+          "end": 2910,
+          "occurrence": 1,
+          "quote": "= 2 \\Phi_{\\text{out}}",
+          "start": 2889
+        },
+        {
+          "end": 9686,
+          "occurrence": 1,
+          "quote": "0.02507\\,\\text{s}^{-1}",
+          "start": 9664
+        }
+      ],
+      "prompt": "312e03c4ba225d2629a6f70a776a715f08ed9b03351b4553720d1a2baa5d4aa0",
+      "usage": {
+        "completion_tokens": 5360,
+        "prompt_tokens": 6582,
+        "prompt_tokens_details": null,
+        "total_tokens": 11942
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 32.561938524246216,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "1b3d5d61de9eb9f9802138399b7639df4a57a9d67575ee43558bb5f3de17ee78",
+        "request.json": "65fc6b417209df72c180123a590e9151f598a9a1b6dc869bfa7c070d0f7c20ba",
+        "response.json": "5a2576bf9fce58fda075e139683eb887852846bf10be2d0fba0bb4c8c814f4df",
+        "visible.json": "6cf7ab308cf6d55eccac5b243cb7581c17efd8b7f4330bd01fda4b6d78582baa"
+      },
+      "i": 11,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "55025a42f5a6cb634ef4d5ac8c668ea1a7a69e6311bd2ce6a21b3759565306b9",
+      "points": [
+        {
+          "end": 5496,
+          "occurrence": 1,
+          "quote": "m \\ddot{x} = -k x - \\mu_2 N",
+          "start": 5469
+        },
+        null
+      ],
+      "prompt": "faf1dc1dc6406237cfbc9750127bb2221c396804028e4913e27495daec7cd2f1",
+      "usage": {
+        "completion_tokens": 1238,
+        "prompt_tokens": 4953,
+        "prompt_tokens_details": null,
+        "total_tokens": 6191
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 51.23877811431885,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "c71d5edb5015d2c92d9c2db4de3ce2479241af8ebe4ba11e1c1cea1e34cf8d1c",
+        "request.json": "514973fe5f8b59d5fcbead51f45596fa6de4218a9e8f7b5b0580b0c1df07295a",
+        "response.json": "ab37d949395ceb6980b40d7a0c3755a777fb6ab678ffc526ac849b7b7226a12f",
+        "visible.json": "87dcfb7440b2a0779b33263181d21c8c3a4a043910eaa1a9e2ba369ac9462886"
+      },
+      "i": 11,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "57e9a61074b0a2f633d93cca269e3a9cadf60a4e8b69c3e8b5be9c454b95ddcd",
+      "points": [
+        {
+          "end": 5320,
+          "occurrence": 1,
+          "quote": "f = -\\mu_2 N",
+          "start": 5308
+        },
+        null
+      ],
+      "prompt": "6a0b9d16f4c9c87b7ad733dfe54c4747f8e2aa8371ce90a4f0a7fbff24fa9cbc",
+      "usage": {
+        "completion_tokens": 2098,
+        "prompt_tokens": 8324,
+        "prompt_tokens_details": null,
+        "total_tokens": 10422
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 10.90442180633545,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6141a7aaff6cdc619683bad189ceb6ed28106a29803d7b6f672e3c6df5c94571",
+        "request.json": "4b503031c36ea8ac685f517761b31639bc03e210a0b257259f8729e41ca5f335",
+        "response.json": "1fd325b1c965c0b08f495066755e5472b891bd012df37b9fd35a33a6d9c8487b",
+        "visible.json": "5c7c36e9f6ecebb1057356170331b8070b6a238b792b7503cb6f196f98eb37db"
+      },
+      "i": 12,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "78e15fe9bc5c2ecb125217b5294603bc76cf66bf8a0969977e9e27421d9678e6",
+      "points": [
+        {
+          "end": 6063,
+          "occurrence": 6,
+          "quote": "rolls without slipping",
+          "start": 6041
+        },
+        null
+      ],
+      "prompt": "07bd4944fb5de4b09269513df67e54acf325e0be5406a838856af3e7fee883ba",
+      "usage": {
+        "completion_tokens": 372,
+        "prompt_tokens": 16064,
+        "prompt_tokens_details": null,
+        "total_tokens": 16436
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 9.909591436386108,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "61a4c37a9e8cd9fad62c8f8e78bb5750d725daa98297f0ceda3985bc5ecdd8a7",
+        "request.json": "657044f8c5eb35d07ed85b8cfe6596d87472912af592991421fa02a36686e666",
+        "response.json": "18e349f9529448861ff46b19ce663731b4528cf4ba7a6c2b09c343a4ba9cace9",
+        "visible.json": "eb40195379c008c6c61a432fec4d25122387c08b3ef3fb31dea26dd093d7a896"
+      },
+      "i": 12,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "6ec0264b5c0a746ebce9c34875c198a7503804925fbcf819113f63bd28651fa0",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "930028cc3e3968a1b2b6e9c5583402a2cb99efb9e5a4e98f7b79b08a1beb0a53",
+      "usage": {
+        "completion_tokens": 378,
+        "prompt_tokens": 12693,
+        "prompt_tokens_details": null,
+        "total_tokens": 13071
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 61.435569047927856,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "e9223ffc0b739d6624f5eab949cb53f5d59b2db6a63d471eb4a5d308747d9688",
+        "request.json": "ec07b4a58812ddc37f872133a154278831869459f3c6025fab80d2fd7da4b40c",
+        "response.json": "5fff69cf220b7ef39ad9fc6651c730424c65e944e6e1f590af76c5b2cf4145fd",
+        "visible.json": "caec1edb3c13d8951cb4f20be4b8f0cffd8e02ab125e47bc6e0f8451948b6558"
+      },
+      "i": 13,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "8cb2f9224eb11627d2adee08601c7ff8eb66ed9d048a02c79848aa65594b5ff2",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "e5f3136cfd2a8c8467062ebf8571dbaf18f343b2259654106f6633c27554e7c9",
+      "usage": {
+        "completion_tokens": 2523,
+        "prompt_tokens": 7459,
+        "prompt_tokens_details": null,
+        "total_tokens": 9982
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 52.838770151138306,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "14ac16f71bc6a8dc0cf2fcb6c3f71309f4c5617575a253452fc79a25a1926044",
+        "request.json": "bd587c56cb54da8e50fc6e4d95cc6bfcd42dfcb38b44a93aeb4f52275e990f07",
+        "response.json": "7287349d25341f9ce5b71534b48994f1ca47903df9f437f9d8248eba369e8f34",
+        "visible.json": "d7e954d0f51b4a704f6fdf2a30ee659797eccf34c6326b8b84f439dbe16d4132"
+      },
+      "i": 13,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "15f551b183918b47bd6942463d864d3dc9133650586548ea823d9bf5a5611f83",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "210774157a6b8daf22ae52ca29efc3d669bfe2e1a25d036206e15589b35568e3",
+      "usage": {
+        "completion_tokens": 2397,
+        "prompt_tokens": 10830,
+        "prompt_tokens_details": null,
+        "total_tokens": 13227
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 30.836958646774292,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "1fdbc00ca2c196535b51cf1e33de14b626e06e4a107d581e486c84f42b503f29",
+        "request.json": "148649bff98fd3258748bf243353cc4ef447af3c090550d184ad1c698c51f200",
+        "response.json": "dd02cd9c10aaf1cbc23b4ce27757874d92ee0fa92c17185973969d5d9435e5a8",
+        "visible.json": "183993f24033e0441806083fb539a79a4788b7b2e189da01e4fbae40ef179ee6"
+      },
+      "i": 14,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "ffbdfece4294b4cda65c6b6ea00354c37d2cab8d010720ffbe236d76d9628ac6",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "482ce9de0a8d8771385c0954dbdaf8543da03995cb74532039d925f9d0dd117f",
+      "usage": {
+        "completion_tokens": 1265,
+        "prompt_tokens": 15005,
+        "prompt_tokens_details": null,
+        "total_tokens": 16270
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 32.72826790809631,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "8322fe2dbd5367aeb0f350eab14d83d0c6a0eb5554e91a2d0092d79b6eb68527",
+        "request.json": "0f2bc95a42a17dbfd1001ee8a9271ba89cb07341369877026a246e76fadf2c52",
+        "response.json": "506f6673cc382d1713e9eb42a9f22cba66f97600f1cd49ca7cb3647fe17604af",
+        "visible.json": "6628d6e7213e43fcb33a64689fef69f5639e4b0036079a38403a7c1bfa5afb2b"
+      },
+      "i": 14,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "e2e23389c22fa54dc259e047a679869e236a30d9824a7dc7d221e4ac97c4145c",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "c39b2d6c2117bb64bdaf0d041d221e35f3690bcd903edb9ca4ec47006c39b3ff",
+      "usage": {
+        "completion_tokens": 1347,
+        "prompt_tokens": 11634,
+        "prompt_tokens_details": null,
+        "total_tokens": 12981
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 22.80342698097229,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "d5c79748b2a0481744cfca08bf4a5a30206b6dfb8ab5ec99985ba78bce52d97f",
+        "request.json": "130351678801cc35670b2730706f940d21a6e88445c59b3088cb6c93284e9db8",
+        "response.json": "f460a7e7bb6f151958e34cb2bbd98a22100b422a9b71867bbc95b91242e68ff6",
+        "visible.json": "4fd20728521a989056935df4ec17894f9f7e9c2b380d35fa4614088ac16abd0b"
+      },
+      "i": 15,
+      "invalid": [],
+      "pin": "86bcfaa8adf9bcd6265d53d3d9a1c9f5655a44b08072a27b74218d0486c2f342",
+      "points": [
+        {
+          "end": 14838,
+          "occurrence": 1,
+          "quote": "x_B - x_A = L \\quad \\text{(if spring is stretched and plate moves down)}",
+          "start": 14766
+        },
+        {
+          "end": 19016,
+          "occurrence": 1,
+          "quote": "after many oscillations, the plate will stop at the equilibrium position for mass $ m $",
+          "start": 18929
+        }
+      ],
+      "prompt": "6351be94e9bb97f62b1ac29382219a6fe557421c2697712c3ecb4d31440e551f",
+      "usage": {
+        "completion_tokens": 928,
+        "prompt_tokens": 9693,
+        "prompt_tokens_details": null,
+        "total_tokens": 10621
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 16.2328040599823,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "fdd1111b5774535c0828c37fd654adc1dec9770a2aa0aa7fadd60ace24c6729e",
+        "request.json": "0cca41198d89c6745e0c528b5350e24408477ecb96cb341e756a5497e3cbb9fc",
+        "response.json": "492b6907bd4d1964d7a8792c2d36e48ad8a1297e897763bb8603cfb5037c726a",
+        "visible.json": "652daa1342561d7b22dd326fd72e6d0fbfcaaa1a33818c995b5204dfb1d7c7c3"
+      },
+      "i": 15,
+      "invalid": [],
+      "pin": "2475a4df2630521a3b96ee8495052c4f69d93d683869fbbfedbad5dcf98ea1e8",
+      "points": [
+        {
+          "end": 15018,
+          "occurrence": 1,
+          "quote": "x_B = x_A + L",
+          "start": 15005
+        },
+        {
+          "end": 19001,
+          "occurrence": 1,
+          "quote": "stop at the equilibrium position",
+          "start": 18969
+        }
+      ],
+      "prompt": "9e3a37aa2dcaeace031e6078c96738cf5bacf91c3327d2f324f642fac60896ed",
+      "usage": {
+        "completion_tokens": 689,
+        "prompt_tokens": 13064,
+        "prompt_tokens_details": null,
+        "total_tokens": 13753
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 36.02893924713135,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "694ec3502135d284ba653ff649666582599f569161375ee198ce3667b919d452",
+        "request.json": "d74987f794b586990913fd9c5307cd3d188cac8c5585508fe2041030918803aa",
+        "response.json": "a01d78d6ffd27e58ae8d830d735cabbdd283c0557a47b7f0f5377807cabb57f4",
+        "visible.json": "321ae2a1a90838e89733d39830178ac23d30dbb6dc4c3dbf54fecd9de58eb3ad"
+      },
+      "i": 16,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "af00e141324e7c00c62c09ff9ecfb7685c41ccffa36f1cf20ced9ed93d90f979",
+      "points": [
+        null,
+        {
+          "end": 9372,
+          "occurrence": 1,
+          "quote": "N - mg = \\frac{4m v^2}{R}",
+          "start": 9347
+        }
+      ],
+      "prompt": "132845a2a5ddc38e884177bcf46121fb35b55f6b5aacc6fd2e2486e31bbefc12",
+      "usage": {
+        "completion_tokens": 1572,
+        "prompt_tokens": 7334,
+        "prompt_tokens_details": null,
+        "total_tokens": 8906
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 74.53943133354187,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "5f6c9b92dcfcf21df88e87919543add97adde5d0dbce02c0a2e2187577efea03",
+        "request.json": "5ea3da9074f183b78c62c2b74473e250cc3fed37f69054c79490c0828450055f",
+        "response.json": "840a0408454b7883df7fe0e8eb570eba8f0e6d94ad35a17cfc1cdb176df4722e",
+        "visible.json": "b630641b3c15765b25fcfb81001d09018988a1bd360b97a1635e7e5597288679"
+      },
+      "i": 16,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "00744c2cc9ed8f801be91decfd599f9c97892f4634571f39c4ed2e18ac10f8e1",
+      "points": [
+        null,
+        {
+          "end": 9372,
+          "occurrence": 1,
+          "quote": "N - mg = \\frac{4m v^2}{R}",
+          "start": 9347
+        }
+      ],
+      "prompt": "a09c58f5731ece6e71aa45b76e2169313d590156e0aa201e9f2a59a62fc94d03",
+      "usage": {
+        "completion_tokens": 3108,
+        "prompt_tokens": 3963,
+        "prompt_tokens_details": null,
+        "total_tokens": 7071
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 65.43527936935425,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "d997760671008ac7756d5ea3998ed5f88070651ff1005168aba90aa54b52fafd",
+        "request.json": "daf459dca19d2665eb812b770152cb4365839f60ed4e7f488ac649631708d4a3",
+        "response.json": "df14783ff64b3ed59698cdbfbc85b1ed182d67ddda40080fb539b6547f014178",
+        "visible.json": "cb15753061ceb701cbccb58cbd66f1e1b2a6292239493130ee7a14cc56f6611e"
+      },
+      "i": 17,
+      "invalid": [],
+      "pin": "2d95409986133156068cce4594268a00d3164820e9864bfd1fb23b0f9a43a083",
+      "points": [
+        {
+          "end": 3228,
+          "occurrence": 1,
+          "quote": "-\\ell^2 r + \\frac{3 G M \\ell^2}{c^2} + G M m r^2 = 0",
+          "start": 3176
+        },
+        {
+          "end": 3927,
+          "occurrence": 1,
+          "quote": "\\ell^2 > 12 \\frac{G^2 M^2 m}{c^2}",
+          "start": 3894
+        }
+      ],
+      "prompt": "09ff1fb3ba117890d25d3c622ddd51811c2adeb37a799f3b0c1810ccd71a234c",
+      "usage": {
+        "completion_tokens": 2795,
+        "prompt_tokens": 6298,
+        "prompt_tokens_details": null,
+        "total_tokens": 9093
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 65.14950919151306,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "2e5ce3487f5597d15409a5f6b7a59927c7e2a98698eb2f98f56a04d5948c3776",
+        "request.json": "0c3cfd5e8f7fc46b1821c54d8ac2571c13ad28e3ce183bcea9cb67aabc22ace5",
+        "response.json": "1ee88d8a1c8c33a52ad1e350cc97b00aae10b6a0998173eb5c07ca99eb0b5992",
+        "visible.json": "030a8febda342db95fb10481a61cb13fa1fcaa684dbfb1dbc28b32247507c0ed"
+      },
+      "i": 17,
+      "invalid": [],
+      "pin": "99c31f20650309ab47414ceb5a7108c2e9e714c25ee416a35dddeda06a528c92",
+      "points": [
+        {
+          "end": 3228,
+          "occurrence": 1,
+          "quote": "-\\ell^2 r + \\frac{3 G M \\ell^2}{c^2} + G M m r^2 = 0",
+          "start": 3176
+        },
+        {
+          "end": 3927,
+          "occurrence": 1,
+          "quote": "\\ell^2 > 12 \\frac{G^2 M^2 m}{c^2}",
+          "start": 3894
+        }
+      ],
+      "prompt": "65269d63cbec1a65050a3c4b38cdedc360ae383a9f471036bb19a74d091c9671",
+      "usage": {
+        "completion_tokens": 2821,
+        "prompt_tokens": 9669,
+        "prompt_tokens_details": null,
+        "total_tokens": 12490
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 17.325171947479248,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "373bea3a8fbfac030df02d92bea1f4a8ef875dfafe08b768da5f92c6fc503d41",
+        "request.json": "fde79979c3f4a5f3a6cdc2d0424691b16ca1575c2a37d0c81b638bf4c1d1e989",
+        "response.json": "6ab241933639c2dbde549db22dcca872ef292de430e56da8c05daf25782ed79e",
+        "visible.json": "88e30192a0d6db5289237fa7b17a88b8b04126a0559f546ca745184e209371a6"
+      },
+      "i": 18,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "cf8877e36811728f6a11a7d858cc4477550d7dcc5ffb1c6da20148e56946c672",
+      "points": [
+        null,
+        {
+          "end": 1999,
+          "occurrence": 1,
+          "quote": "\\Delta v = v_{\\text{top}} - v_{\\text{bottom}} = \\omega (R + h) - \\omega R = \\omega h",
+          "start": 1915
+        }
+      ],
+      "prompt": "ee8def9544566f3269305994d3b7f297eb320c2c668561eb2d6094e71d2f102e",
+      "usage": {
+        "completion_tokens": 790,
+        "prompt_tokens": 4922,
+        "prompt_tokens_details": null,
+        "total_tokens": 5712
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 42.528093099594116,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "35f468822ec5b73cddb9bd8bcc1e242993f68aae5d56d26369cb3b3ed953ce28",
+        "request.json": "34c64edc9ec2705823b6709607df977c56f454bbe50f2535a85744afa0d03b15",
+        "response.json": "e3c47f57760764c30438ebb174596311f146e446bc06eaa660f3b5d25b1fe5c7",
+        "visible.json": "cf858a6cf247cd3b67dea7ecad3c586add6d55d48c6c11786a594c13d876860a"
+      },
+      "i": 18,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "274b55597c48e2e8157f7f2272c8d5ea9289780129d6be1d02029e78d41995a6",
+      "points": [
+        null,
+        {
+          "end": 1999,
+          "occurrence": 1,
+          "quote": "= \\omega h",
+          "start": 1989
+        }
+      ],
+      "prompt": "f71a8ed3ea061076370c1c341601592ae4d732165b24d6d3538722cd8cd0450b",
+      "usage": {
+        "completion_tokens": 1761,
+        "prompt_tokens": 1551,
+        "prompt_tokens_details": null,
+        "total_tokens": 3312
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 24.569082498550415,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "3ac5f792200cafb6ee0d600a4ab836f2983eee4080be4c6e79643f728434bec4",
+        "request.json": "e165e39069f44fe301b82aecdfc22752f29e1afb55cbdde6e0913b785ad654d0",
+        "response.json": "84a668a00f58651a1f627c1c002c2fbdcfb7c0ffbb37e8cc5860469c88076cc1",
+        "visible.json": "c74b5725f69d7bf5bc0a0c12a0181270e495908eed4301b12f51f0c1e97a3ee4"
+      },
+      "i": 19,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "c97e8005f1352f42f82a7d65feace55da790db238c3cdfc895eaba849a70f3e0",
+      "points": [
+        null,
+        {
+          "end": 3165,
+          "occurrence": 1,
+          "quote": "both fields are in the **same direction**",
+          "start": 3124
+        }
+      ],
+      "prompt": "7eb9af4bb599d57824f7a330b251f2ee49f4d5fd98ce4a5a5a0b61ff203cf116",
+      "usage": {
+        "completion_tokens": 1117,
+        "prompt_tokens": 3422,
+        "prompt_tokens_details": null,
+        "total_tokens": 4539
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 28.448322534561157,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "b7253410bc781a8cce951a724e8f16681156a960cf0dbd31a09b5317273310b1",
+        "request.json": "169d4fc7b50bce2506ddc2195c689780a824dfe18c61779cc13bb4701033c355",
+        "response.json": "a7277ab647a82cae26dd220b0cf6203888cb4f00a571fb9565744d848761185a",
+        "visible.json": "a6248037d87830a234d8a0c11ba641914e860e9eb391400dd59c2105d6839e13"
+      },
+      "i": 19,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "2befe0ad3caadc78bd1801d0a56fae9e8c506b304a2f133d947a376c7db6f9df",
+      "points": [
+        null,
+        {
+          "end": 3165,
+          "occurrence": 1,
+          "quote": "both fields are in the **same direction**",
+          "start": 3124
+        }
+      ],
+      "prompt": "ed6c09c4c9bc867b77329610684b060b9e5b3f10cca0290da399fbd112d7c078",
+      "usage": {
+        "completion_tokens": 1211,
+        "prompt_tokens": 6793,
+        "prompt_tokens_details": null,
+        "total_tokens": 8004
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 53.726749658584595,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "68faeb84de90c89655e29e586357d156dfa7aa63a313ba598f6522e3fb822e01",
+        "request.json": "d7bfd759f33517b63f724baaa26fc3a84df1aa7ce76c76e9deafe4a1a797e7e8",
+        "response.json": "3a446b6c8386831ff8fcbfcdcdaf301dd0e9936f0d1ad2266eea500b81516ddd",
+        "visible.json": "527160effa2acfb3a0fb7d53caf1da491c3d7790c47dcd6c358b21aedce1919d"
+      },
+      "i": 20,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "cfb83aca66f593a737af38653f8635880d21e01636dfbc4aae520a3414284a9d",
+      "points": [
+        null,
+        {
+          "end": 10196,
+          "occurrence": 1,
+          "quote": "-\\Delta Q = \\frac{2}{3}\\pi (n e) R^2 \\cdot \\left( \\frac{3\\varepsilon_0 E_0}{n e} \\right)",
+          "start": 10108
+        }
+      ],
+      "prompt": "5436510a6225b6f8f100269b9d07970f541fd5f2b47c851279155cf2308d4f47",
+      "usage": {
+        "completion_tokens": 2227,
+        "prompt_tokens": 10242,
+        "prompt_tokens_details": null,
+        "total_tokens": 12469
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 66.76823592185974,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "b621f1bd6c5d55c27aab81957d94a7fb2a4c0771f0895f269b1fb35d5c636ae1",
+        "request.json": "05b79f9408917bc34d39b15af1ca37e04cf99b083f384cb347a7a7b0d709aa6f",
+        "response.json": "a3d14bb3a8e47c234d2338124f980cec7317a53b859634accf20bfaa674a5a0e",
+        "visible.json": "9db3995279088da7c5d5a047a99203e28bceef631d014f2718985a2aa24dba8c"
+      },
+      "i": 20,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "bdb1f02ce4c94eca24a0d9d26ae8d83ab632b69cea062998ef2b10ab161c2d51",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "94f784c1a39000570f1ae4ee2fb291565b562abed1cba0b9502ebdef837c6269",
+      "usage": {
+        "completion_tokens": 2806,
+        "prompt_tokens": 6871,
+        "prompt_tokens_details": null,
+        "total_tokens": 9677
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 19.91624927520752,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6c2ba212b89b4af183a419e1199eee27576664bc3516621743eb40eb43be624c",
+        "request.json": "a708a0adf0108b1df9bf6311ebb9374c1da7535078c2b3f75d5b2e70d787db02",
+        "response.json": "6705dd70509d66e99e02bb71b7cbc938f4479d7cfc81566c78fc91f74fcf979e",
+        "visible.json": "d4c8cc7856c7e4d8ee744fbe7d89a3070fbd3ae0a100f52a94b90a99ff4b9619"
+      },
+      "i": 21,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "ad23568e9e6b253f3e5789bef76ecccc0fbe53b16c0f297007da7890a4b6f971",
+      "points": [
+        {
+          "end": 4434,
+          "occurrence": 1,
+          "quote": "total charge may not be zero",
+          "start": 4406
+        },
+        null
+      ],
+      "prompt": "068ee4629071cdbeb955ec9c5d4b9957880181c170b180cb8d04ee7efdd51221",
+      "usage": {
+        "completion_tokens": 891,
+        "prompt_tokens": 9840,
+        "prompt_tokens_details": null,
+        "total_tokens": 10731
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 26.089896202087402,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a2da439763418056f1d71e2ecd606d8acc5e283392e345f12ad5494fd0682882",
+        "request.json": "6d49cae157cab74b10c85ea84b3e059e3602fe18360579e870b4eaa63e787dee",
+        "response.json": "52d7c74126e56e572a5ec48e599df5f97621dbef5727a170b27f369a101b8d94",
+        "visible.json": "17f81877f1ca0d22806f70f414b0531e5bb6918f558bc1a96df40244ecbb2a76"
+      },
+      "i": 21,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "8ec5c6800f6b7290dec4d64ac61d82c5bc8f529c067fb101498587a24669cb24",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "0bf1433a15b6584bef9f3f939940e7f083877cd3958d909176a36c42b2cacf89",
+      "usage": {
+        "completion_tokens": 945,
+        "prompt_tokens": 13211,
+        "prompt_tokens_details": null,
+        "total_tokens": 14156
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 52.3713276386261,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "d0e73db1a5f66f86447b50ffe6d6a5439ee45cb1a957d26f5fef91d1ac0c6826",
+        "request.json": "cc7690dd52b6f993e6e58c60306e81ac3f084df2ba108295e0c290ba8888707c",
+        "response.json": "3ad4908965b2be40307248677b8c5159d7959d975188f4e49544331b4b5b10eb",
+        "visible.json": "4e9950ef1f29e8ef6a682c4529b51b562df56c4530e2de38586900805c53364d"
+      },
+      "i": 22,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "de90670496f5e2ca43d0b1b1cc5b14e8f52f21123d637c29b76601c6fc9c040f",
+      "points": [
+        {
+          "end": 3946,
+          "occurrence": 1,
+          "quote": "f = N_w = \\frac{mg}{2} \\tan\\theta",
+          "start": 3913
+        },
+        null
+      ],
+      "prompt": "58ee6276b05cdf0dfffbdb236b436edb5e6517eb3ae97e341d3ff2951f671077",
+      "usage": {
+        "completion_tokens": 2112,
+        "prompt_tokens": 12144,
+        "prompt_tokens_details": null,
+        "total_tokens": 14256
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 32.88184952735901,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "3f848bb1adad7527da495856ea6017b01cba28ebc0bda35e05542a65170249e2",
+        "request.json": "378d87aba93051ab23e95927644ce4806cf22884441b8a4e8fee5ffb123c0347",
+        "response.json": "865b628a923cf49f8ebb2fc4407e3e03d6447f5529c4b18be876cc34de696258",
+        "visible.json": "f2887678a0578322e2f84ae542e9721db8bd9142af1f32806fee203806abd39b"
+      },
+      "i": 22,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "f7f0618f121fabdf2e49a5209595d5367a7dcd545867a06f6d4581e8f8de0a54",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "5188906f8648cb34f41ad43a1f20a24ecea593724c60780770d7a5f455c70920",
+      "usage": {
+        "completion_tokens": 1317,
+        "prompt_tokens": 8773,
+        "prompt_tokens_details": null,
+        "total_tokens": 10090
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 17.043436527252197,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "43458cace31245356c5907a26354e4e7d638e57f7099ab5cee1104e7cb601fb8",
+        "request.json": "366b161c38ab2ffc13459dd05834369bb56b4d6a4ddbea10b8ff82ca3897d562",
+        "response.json": "cfd2f2f62b1a1e821863d4f551e158e229c71594ab575a30fad6c2637dbd570c",
+        "visible.json": "69ee1fd3beb0bad6ee841d6d1035e43d5dc6f26d7649526a0255062219df7d19"
+      },
+      "i": 23,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "7a4a7441d521740f30d427755ac91f437026f7d9afd85a66be3b7f2bd6476da2",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "afd16cb39db04b5562138f9a07e1b0817ae8b6bc570c07236a22edeab51281b2",
+      "usage": {
+        "completion_tokens": 664,
+        "prompt_tokens": 12928,
+        "prompt_tokens_details": null,
+        "total_tokens": 13592
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 14.215514183044434,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a95718aa5f287c9a791ffbcdb961728b924859eaa60d9e5813701ddddb26f60d",
+        "request.json": "4e3148aa8d9801a598289ed7e1d91268939bb4876dbe289fa2f202c6cd5a72d9",
+        "response.json": "16297fe63089f0ce8976fa517a863e908245cadfa2d3c987d0b44f017ccbd678",
+        "visible.json": "68007a73c3e4fcda95644cb949b7a3efb0a4f9d52fe05799e138d3cd233cd5c9"
+      },
+      "i": 23,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "39c1983093a7fd23856dbba0b7e992ce47726de4b7141a5f01dfaf96ead4bcbe",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "edb173dd6223a8bce1cbb2f812f95e26cf801d114fbbcb8d0639b1a061f387bc",
+      "usage": {
+        "completion_tokens": 582,
+        "prompt_tokens": 16299,
+        "prompt_tokens_details": null,
+        "total_tokens": 16881
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 28.155762195587158,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "4fcc97ac9b998d1dcdfede76a8e831bbb01ccc26e7990b4e498a425d4d691bc8",
+        "request.json": "73fcacd9b13994026dfac1a7245ad7cae0a768353abbd367ca0bd3ebac68eca2",
+        "response.json": "dbbd1a1f8c85e4c7a40b9a52fcba01359cac1e6a988658c1f7ae94ad44ded717",
+        "visible.json": "f36173c0b55ac73bdc16908118e265581a97ad7ef612422a4d4ad44a40c5d51c"
+      },
+      "i": 24,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "adb6ec071933475d6cb14931d28e7a5a090b104aaee99436eda7842d061dcf4d",
+      "points": [
+        null,
+        {
+          "end": 3636,
+          "occurrence": 1,
+          "quote": "The **cross-sectional area** for a star to come within distance $ \\sim a $ of the binary is roughly $ \\pi a^2 $",
+          "start": 3525
+        }
+      ],
+      "prompt": "c0daace8aeee2f1d03b8df0a20220c07462e6db52bc1a83205fc9cc71f4775ac",
+      "usage": {
+        "completion_tokens": 1190,
+        "prompt_tokens": 8359,
+        "prompt_tokens_details": null,
+        "total_tokens": 9549
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 30.266736268997192,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "da7179d43c706d5e9700ea2f6eed9ccaa7c380fce795852f9b48642b111c74f0",
+        "request.json": "d794667f0e1d2c5b10337c9c87b55a5c8de985ed51e4d6cf04f07531069d9b31",
+        "response.json": "747f13771482d3666f62b13ec6e1031ccf98d68c1d394e48fc6ec396cb99a52c",
+        "visible.json": "75450ccaf0295d1dca122d1f542983586d8596eb2848603c6365d8538b911ca3"
+      },
+      "i": 24,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "0cd3db42458f20bb46eea3a0131edf47082721ec25db945740da0a6b7d20572b",
+      "points": [
+        null,
+        {
+          "end": 2094,
+          "occurrence": 1,
+          "quote": "\\Delta E_{\\text{star}} \\approx \\frac{1}{2} m (v_{\\text{bin}}^2 - \\sigma^2) \\approx \\frac{1}{2} m v_{\\text{bin}}^2",
+          "start": 1981
+        }
+      ],
+      "prompt": "82680fe787cd8970515b0be2bf3930479b4f3c11550f27fd1367be8f42989109",
+      "usage": {
+        "completion_tokens": 1409,
+        "prompt_tokens": 4988,
+        "prompt_tokens_details": null,
+        "total_tokens": 6397
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 19.98820447921753,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "9b57d6b0071d0d700f554355b7ba70dfb425950c743670c80f74fa1fff28788e",
+        "request.json": "16b330a5940163caa19483b95b36dc5b6d0ee262a50c721d800bd955f9980213",
+        "response.json": "e1c3b7d2f69fc53b253bd901d957e927496546e5c4643984d2df5decffd0db43",
+        "visible.json": "ec516bcc3cf81da2573f0ee3cde35ea2252a6b40cd69610d5c728e8da0d8746c"
+      },
+      "i": 25,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "c3c495d73cac53a6326a46d21d9572c38a6119eeddd61e42338e367120023d46",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "4e9445de057268dc9a8725cd5d53d654cfb970cf48e3549c2bff02d2a6fd055f",
+      "usage": {
+        "completion_tokens": 929,
+        "prompt_tokens": 4897,
+        "prompt_tokens_details": null,
+        "total_tokens": 5826
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 27.719106435775757,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "a2357ce780377ebfbcc7ef2df7aed898bb303a17c913f4e503d72fd9eee01baa",
+        "request.json": "877f1348a76e0d60cac72f5487e78d0990e4c91673c0c11b0fc724f1480eb919",
+        "response.json": "56e2bedde6ea7a1426e87b8908868bc909310f351938255e4eabf251c6a00788",
+        "visible.json": "6d61ca344804f4a1c568a22e8a8739bdad39b4ca86fc60b503e919bf667dd013"
+      },
+      "i": 25,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "03eed22fdd01f29c580c50f0bd618a742c9cbc51b993c20f02a470b0d727621a",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "5aba0fb9411b4083f0fe42f52ea9d0bd29ad4179f49313898336d23269b2c34e",
+      "usage": {
+        "completion_tokens": 1159,
+        "prompt_tokens": 8268,
+        "prompt_tokens_details": null,
+        "total_tokens": 9427
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 16.86393713951111,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "5ef78455175a51dcef84a1a9797988d8efe5cd6af00b1c383b7941c19e26aa11",
+        "request.json": "4f8f851485b6a9025a4c3636cd4d48b2a439345c209b1ec8d80144b06d1bb0cd",
+        "response.json": "d24c8afee76c4b004061357a4671ac16b3df8c4f1da273dc3af03fb10fd0ea33",
+        "visible.json": "ef275388cdfbee1768c8257e2ef5e3d7027d05feeec82036af271fa8f4f880b9"
+      },
+      "i": 26,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "c7194e63ed2c5d9020f6bbc4e03d816476fab212d8c37a7f1db1dc7c8923fbfc",
+      "points": [
+        {
+          "end": 3631,
+          "occurrence": 1,
+          "quote": "Condition 1: No tangential impulse → tangential velocities unchanged",
+          "start": 3563
+        },
+        null
+      ],
+      "prompt": "6d55fbde641b67d490c17a5659cfe21d9739098721987b5da48479705d027f34",
+      "usage": {
+        "completion_tokens": 706,
+        "prompt_tokens": 7591,
+        "prompt_tokens_details": null,
+        "total_tokens": 8297
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 46.06941866874695,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "021ad15146f02a1647862280ee673b12c292f53d9d1f137847801091ea4a39f4",
+        "request.json": "ce6fe38a14e73607d8671654a2c1ae90b7698227635f0c83b97b47a4798d5240",
+        "response.json": "348babc5b4d5b9ead417084e4bf1525ba56533aaacbec38e5e099733e4503230",
+        "visible.json": "3db1470e62ada5851fabb218be5ea86001621b9387a218ed775ddbc9b4c0ffd8"
+      },
+      "i": 26,
+      "invalid": [],
+      "pin": "b3fdba616572cc36a88e6048dd471faa8c6e1b6594189973e628d5c050f9b1e5",
+      "points": [
+        {
+          "end": 3631,
+          "occurrence": 1,
+          "quote": "Condition 1: No tangential impulse → tangential velocities unchanged",
+          "start": 3563
+        },
+        {
+          "end": 4314,
+          "occurrence": 1,
+          "quote": "Also, **conservation of linear momentum in normal direction**:",
+          "start": 4252
+        }
+      ],
+      "prompt": "f38f94878c100f5bbb9136eeef0a33be7c66039f80725cac48f1bc200a0f0de6",
+      "usage": {
+        "completion_tokens": 1843,
+        "prompt_tokens": 4220,
+        "prompt_tokens_details": null,
+        "total_tokens": 6063
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 96.7339015007019,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "1295cdeaf950878241b14a8fe18c6497daae50a27d974e182f28d17c4ea45cd0",
+        "request.json": "ae1281634ed1cf3602139bf60fd043252fa55d6bbee5e604547d14dd852c07e8",
+        "response.json": "e28131bcd2a3ed5e89cbe5fe5b52bd1f5d935a7172bac3e136922c7a05c9bb8b",
+        "visible.json": "b73dd3d552875e421aa2a9b071b0b7e1bfd054f79dde0db668604044bbb600cb"
+      },
+      "i": 27,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "4bd9ebe427502d092a17660b69be73dac3baad2ef3fddad47094d2171292d532",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "d9dbee702cdcbe0a01a71dacb0f40e824ffc0b116fdf9863d93def3492c941fc",
+      "usage": {
+        "completion_tokens": 4412,
+        "prompt_tokens": 4038,
+        "prompt_tokens_details": null,
+        "total_tokens": 8450
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 12.519389629364014,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "259b11584203a0d9134e897308f19c37963d11973bc5e171a6dbfbb37e99ce38",
+        "request.json": "249a07a388a58ad07bf47a50f50ea7404f69b73b995be6a40783ab02dd63c0d1",
+        "response.json": "b0915a058278338150324e7e185aa363ca7d22f270dc1748dd5b036f34c3bf13",
+        "visible.json": "46825b27ebc30a7a364b4c444a21697f0da00eeca06440defea2671a042ed433"
+      },
+      "i": 27,
+      "invalid": [],
+      "pin": "49799701ec8df5c20fcedbd78ad7691c6bc740f3fe237575415abbba89f3442c",
+      "points": [
+        {
+          "end": 2775,
+          "occurrence": 1,
+          "quote": "a' = \\frac{d^2 x}{d t'^2} \\quad \\text{(but this is not correct — proper acceleration is not the second derivative in proper time)}",
+          "start": 2645
+        },
+        {
+          "end": 1410,
+          "occurrence": 1,
+          "quote": "x(t) = \\frac{c^2}{a'} \\cosh\\left( \\frac{a' t'}{c} \\right), \\quad t = \\frac{c}{a'} \\sinh\\left( \\frac{a' t'}{c} \\right)",
+          "start": 1293
+        }
+      ],
+      "prompt": "71d880055d57dfb8bf788886f40f13e4ed88937ced0affa41e76b3d277181b3c",
+      "usage": {
+        "completion_tokens": 1167,
+        "prompt_tokens": 7409,
+        "prompt_tokens_details": null,
+        "total_tokens": 8576
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 42.67431616783142,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "7e41a38547e8b8e7300162f55379806b6e78699a432909dd8069a66a61354836",
+        "request.json": "9fadfdd14a9db5763e22fb7cd396504775cd565104e4dfbba207da014bca9cc8",
+        "response.json": "68df54345b3c4d9aa385acb5b55c7c1a8141c40164ab2e69f9cc238e5ca39495",
+        "visible.json": "5146ece88afb18cb0724f73d90c6c73b4ce3c4e82371165113f4ada0bbbc76ae"
+      },
+      "i": 28,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "6e4ca8514691eae7d3735fd068027f66fcb2d381431d2b2b35621a9266b87bf5",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "3495ab7fcf8f02e1ec2a00a65bd82ebe88b8e2290cd883acdad64050feb9df70",
+      "usage": {
+        "completion_tokens": 1506,
+        "prompt_tokens": 14255,
+        "prompt_tokens_details": null,
+        "total_tokens": 15761
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 27.5269558429718,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "2c4ac1169dacae9494ad294d099b8aaeb4492b66bdb40546eb94b4de327fc632",
+        "request.json": "663b651f900df381e4ddbd2b79948db86c90cf21e4856019bbc1c7dd9443fa01",
+        "response.json": "ee8a5e29f12bb03447eb91a070c8fe8fa9941874cd2b5dc392526b28472ae4d4",
+        "visible.json": "7cbaa3cf0a30987d99f5f4f6a4274e47a810365c4a1352b4cd7c921fb634e8eb"
+      },
+      "i": 28,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "6db1e412628d4bf8d7e1c464bcf2a619906407bb2a0130305896ac2485c1d0c6",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "052031628f75e3cf1d4343e9f8b42906e431919173965ff3df354a1660ab3f56",
+      "usage": {
+        "completion_tokens": 1319,
+        "prompt_tokens": 10884,
+        "prompt_tokens_details": null,
+        "total_tokens": 12203
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 19.39413285255432,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6d692c0d820439700c5df1426c695933a4c21b01af44326594ab01901f0a4569",
+        "request.json": "8cde7740d7c1764961199e60e339923813f9afb90b3e37270c6f759d40b60546",
+        "response.json": "7a64b7dc38497455c75446d520508ec0f1a71b952372e0b8dc8c58b118db4d0e",
+        "visible.json": "b802bc1fc7ffd9eb776c68277cc194e6db5e325c755d0e6dd33fdfbb7868890e"
+      },
+      "i": 29,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "8fb2830e395d0ffe81b22c9136b62a6651954199e501df80f6a08f01eb38a4eb",
+      "points": [
+        {
+          "end": 5363,
+          "occurrence": 1,
+          "quote": "From geometry: the distance between $ C_1 $ and $ C_2 $ is $ 2 \\times 7 \\sin\\theta = 14 \\sin\\theta $",
+          "start": 5263
+        },
+        null
+      ],
+      "prompt": "b660f154f849fe2d62ecb6dddc4cb57d3995e24885f8d951b8396a6399c1e378",
+      "usage": {
+        "completion_tokens": 667,
+        "prompt_tokens": 10604,
+        "prompt_tokens_details": null,
+        "total_tokens": 11271
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 16.393966674804688,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "4aabcb9fae9e69ff0fa36f9c9acce78acedc48f518b5dc144c4926219fe05d4b",
+        "request.json": "77f77a2cef2463ece50cd25e71a9ba89b410ac6a9379e059fe87cf248ea735c6",
+        "response.json": "d0127d60d3d7e3cef2a643554d83461dbbaf83e610ef2ed2a3f7e2f95ad3584c",
+        "visible.json": "a90cfa7bc5c981d1e5f8fed4512e3101515fb35edbff1a5326a7261f1f456a1f"
+      },
+      "i": 29,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "c323e87b1bdbd4963478755355ae21172b325dd843699cf5849442353bf43759",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "8edf318c05e07356817c9c2c0a294ad975bf2d7e39c66f085e3cc43d4667203f",
+      "usage": {
+        "completion_tokens": 592,
+        "prompt_tokens": 13975,
+        "prompt_tokens_details": null,
+        "total_tokens": 14567
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 26.602389812469482,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "89094818356299cde76562c2f3eba5678e4ecae750b473795cd4f45c70197945",
+        "request.json": "6221e398acda8ca230ed591d0d990078f998cfb186ea0467f4b8e17cb901a84e",
+        "response.json": "177ca3237e3b38463a45eeb4d6f497070d1053d358342c8f0d1bbfbc0bd37957",
+        "visible.json": "a7039a695da2fc252294015455d4e5a1dd2f6208179ac37902571f37672df0c0"
+      },
+      "i": 30,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "d24fa8d2d1539c821d5d78e8e616fd69265b58d26c3386b82088bfec2d1f1eee",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "d117d37add39e048682a1b3351c82c4b99b5a337752478956019073ba3fefc43",
+      "usage": {
+        "completion_tokens": 948,
+        "prompt_tokens": 16968,
+        "prompt_tokens_details": null,
+        "total_tokens": 17916
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 32.7266480922699,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "b2f271cbb03d9fc825cce4ec987b2660a86e12175f60a0ee40bbedc6f3e40c15",
+        "request.json": "4e85ccc41c36574efef7072f22c58444b975fc582e899c9882506490ac3d7d76",
+        "response.json": "851b9ba04e0f2716cf817acb34d890d7fcc34cea838abe674c40d1551e17bbde",
+        "visible.json": "d77bf02c05026a0d5d4c440f33676edf079f73f4283a6e149fd1eb607597e666"
+      },
+      "i": 30,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "c20eb7cbfd97db6d4260487cd759d83a87f36523eb06ae019b58c63ad3b51e19",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "8a35c22f9a801908d4e028d035ccebb241888e4efe2e781112a1000af192c093",
+      "usage": {
+        "completion_tokens": 1437,
+        "prompt_tokens": 13597,
+        "prompt_tokens_details": null,
+        "total_tokens": 15034
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 32.0571448802948,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6adf54744f763f66190a580b2dad7b6de15f5982bc4b0755f63c1977677dbc3c",
+        "request.json": "903a30f00514372dd9da89d73e066dff550016718957656d2f082bef56a50504",
+        "response.json": "fe9e0634ce24fe97771df66367347ee42623f19504d0d91831ac7db31db8700b",
+        "visible.json": "f13a70ba1a83b9e9e62cf0019ac26c639618562f168fbddfa7164d598e89e33f"
+      },
+      "i": 31,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "c9a2b7b4171bed98dd4b9c3b02aad557bcda36ca3d8f3a7e94c247154865f851",
+      "points": [
+        {
+          "end": 2047,
+          "occurrence": 1,
+          "quote": "2V - V_0",
+          "start": 2039
+        },
+        null
+      ],
+      "prompt": "7a19235ad17e6c0e6135758c9352641833a54619c2811319a5c22d3d4f8e64ac",
+      "usage": {
+        "completion_tokens": 1246,
+        "prompt_tokens": 4431,
+        "prompt_tokens_details": null,
+        "total_tokens": 5677
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 24.97498345375061,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "38990780b1aa6920eca3be8bb64cd79adbdbe19cf8a70d46029f4115b89841ff",
+        "request.json": "f0e6d93574aa0fc7d942d3d4b20dbd0435e02e0a6f05cf2c905d203b7c9cba7c",
+        "response.json": "78a80165f284bd36b71adf4191ab4a68a4e472ef4135e5dae9315e487e355ae9",
+        "visible.json": "f8e4d77e2ef5716085c301348783b9039167c3ecee36ba085dc1109963eb14cc"
+      },
+      "i": 31,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "d01192436c8b937aa66757f786de83af8d2fb259ec273d2e01004006b18aced8",
+      "points": [
+        {
+          "end": 2049,
+          "occurrence": 1,
+          "quote": "volume of **upper chamber** is $ 2V - V_0 $",
+          "start": 2006
+        },
+        null
+      ],
+      "prompt": "e4930fba3ced67f39bcdb551a2a8b987501a2a7efabbf3759748a9baf00301e2",
+      "usage": {
+        "completion_tokens": 1133,
+        "prompt_tokens": 7802,
+        "prompt_tokens_details": null,
+        "total_tokens": 8935
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 33.56056189537048,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6206b050bb56359e980af6f410beb0e0fa6f686bf78938cf0495c686bf3debdd",
+        "request.json": "8a4bcb32e294d1a422cdd3a0233374f5e79746b94207f4572370f0d8f56a8976",
+        "response.json": "642c4c091957151bc3ebba7ad8513d43b2bf7610b2bce30ad8079bf74bb8c956",
+        "visible.json": "d126ec86b523251498b2f00286282ba528eb2be26fe521aea4a800d26dccaf8e"
+      },
+      "i": 32,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "88d0cf5b76a8cebd5d8ee77ace2719545fb6f2c8d059df1f27a59fdf10b1cf63",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "256beaf5b46f77c8c1a3fa6fa938dc3f61dc41226d56a112c5fe124a4759d5ae",
+      "usage": {
+        "completion_tokens": 1271,
+        "prompt_tokens": 16221,
+        "prompt_tokens_details": null,
+        "total_tokens": 17492
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 28.491406202316284,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "995960ccfc64efdf4e8618da9da12ad5a9a3c27c50853236f8fb605dd61fbd11",
+        "request.json": "c93c4d953779e196557036c4411c6a1f4c67a1abfa9887485f4c9911d3dbc9c7",
+        "response.json": "9af2b098c7f026d8e7330fc16d38843b00a0debd685eab2fb6852d42726bb7fd",
+        "visible.json": "e61b62b75005d19c68bfd64436cccbbc00c1bd65cf660bde30f56ab804a4eebe"
+      },
+      "i": 32,
+      "invalid": [
+        [
+          1,
+          "Fragment missing or ambiguous"
+        ],
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "7071c35634ec9ded404fab2010c35fc0ff08bef2768edc4603256295a2455bc2",
+      "points": [
+        null,
+        null
+      ],
+      "prompt": "d46b2a43e5669060afd969b8bd852485025c7476d52fe38493a46381e05fb06e",
+      "usage": {
+        "completion_tokens": 1506,
+        "prompt_tokens": 12850,
+        "prompt_tokens_details": null,
+        "total_tokens": 14356
+      }
+    },
+    {
+      "arm": "plain",
+      "elapsed": 20.72663712501526,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "34d384be17890dd06cdb4bc194ba33dc5cf691b393ca89c382f9306d1caf61af",
+        "request.json": "ea471577a91950393d709e5495654814f939a0b50bf32336086c1bc98dea1b16",
+        "response.json": "8f5fed15188a1b49d67a787d28149bc8291a100001a98d814f53be99f50c61be",
+        "visible.json": "915f8db1765bd535d10e3998ac780c1bca0da5b6aa5f7113f0351d634aac6698"
+      },
+      "i": 33,
+      "invalid": [],
+      "pin": "419a38b73e8fae1e0c5b2caff51d94556a0fb56e27821fdf3fe1170934506839",
+      "points": [
+        {
+          "end": 2344,
+          "occurrence": 1,
+          "quote": "\\frac{q_1 q_3}{l_1^2} = \\frac{q_2 q_3}{l_2^2}",
+          "start": 2299
+        },
+        {
+          "end": 14495,
+          "occurrence": 1,
+          "quote": "\\boxed{\\frac{\\mu_1}{\\mu_2} = \\frac{l_1^3}{l_2^3}}",
+          "start": 14446
+        }
+      ],
+      "prompt": "45f92c37c5649693daf4ce9b3afb355a5f9d76cc7eca47ed05ae10a7bc9c8384",
+      "usage": {
+        "completion_tokens": 776,
+        "prompt_tokens": 8790,
+        "prompt_tokens_details": null,
+        "total_tokens": 9566
+      }
+    },
+    {
+      "arm": "history",
+      "elapsed": 31.15164089202881,
+      "failure": null,
+      "files": {
+        "endpoint.json": "20d23fc440aab63ffa0cea970059a5a26910d11eae19acc2e25da80187c8f742",
+        "raw.json": "6f5b0c025ff8a091eb346087f449fb2adeb07b84732342cddea28f4ab99734f0",
+        "request.json": "55f9d63e269389be646e1c4e46784ddde1945f92c76be7fa9c6043a798243b51",
+        "response.json": "05b4a27eafb48fcad0001a42be35eb8d03a97faa786a9a24a01a84e154ee5592",
+        "visible.json": "30a3f2badbbfd15b3f6a3ea719b922ee1b16b8ce56fe8e0bffbef8ea9fa25f09"
+      },
+      "i": 33,
+      "invalid": [
+        [
+          2,
+          "Fragment missing or ambiguous"
+        ]
+      ],
+      "pin": "31e25e7c335020b80503c08cae31a510bd9935315f374bc068a61de9272b1dd9",
+      "points": [
+        {
+          "end": 1324,
+          "occurrence": 1,
+          "quote": "Let’s assume $ A_1 $ and $ A_2 $ are on **opposite sides** of $ A_3 $",
+          "start": 1255
+        },
+        null
+      ],
+      "prompt": "91118239799dc9413f5450ffe727c7c8639e4f940cdc70cc8025e9c040814a51",
+      "usage": {
+        "completion_tokens": 1905,
+        "prompt_tokens": 12161,
+        "prompt_tokens_details": null,
+        "total_tokens": 14066
+      }
+    }
+  ],
+  "gold": "107d6427a79cb5e03d0f4989bf0a94eaea9df016b5c986ce89975eaf51444585",
+  "papers": [
+    {
+      "family": "0030dab99985cd1f8a248c40a8a3911f3b20cbe8d0fe7f7f9a584ba651273df3",
+      "i": 1,
+      "partial": false,
+      "public": "0916f9e004757028d7a04e8640fbc3726f31bdf87d04e6bc6221a9a519310f31",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "f91fa3f90f053c569fe6275f71f11be2e68e46865ec0312c4b4a06ad87d895ca",
+      "i": 2,
+      "partial": true,
+      "public": "eefc7906c13eecc63260541d204caf4c2fa8356bac2e9788cf0ce57dd9130218",
+      "roots": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "family": "01ccc7ad36ad23ccaa429507426122defedcedfc39805f35b1a7d759324da627",
+      "i": 3,
+      "partial": false,
+      "public": "748301a4dfe102d07ea0de4ebcfd09c44b90e3d63a574611bc977438aa4785b3",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "9e1fde9e2be2ec3a6d72db8fc6eaad55937c9bcfd89cbb6d4b7a3ca656e3fc11",
+      "i": 4,
+      "partial": false,
+      "public": "75b4118bb9a847cfb09b9ff703b26570c847e35148dfec81fe19a36de80d4077",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "7ea0e4c49030e074049390491deebdf6c122e20db6386779de61898b2075ff77",
+      "i": 5,
+      "partial": false,
+      "public": "3c103dbbc2a538028e2e7e30387fbad67fcb125c6ceb2f4110e1ebab68e6d1bd",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "38c5ea4071e50cef0ec10b4c42186b55d5ee2bf9c638410a991a175eeaa3b8dc",
+      "i": 6,
+      "partial": true,
+      "public": "23afdb09a43847c6ef1f58866d4e2f56e4fccc9eb1b3c4ec1bb77bd5c95101d3",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "cd1c6292bb3d9f945d40d45e50a8e426355713b825b530e2bb7762364f62d31a",
+      "i": 7,
+      "partial": true,
+      "public": "e00f09152a6377a65d4a3e89ad323f3cd667c08e9836723121ffed35af5becad",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "22049b39d3963f4c709073334702f86cbaecb8d8e711822dcc9158c3a1de4227",
+      "i": 8,
+      "partial": true,
+      "public": "50f6224f94171226fdf86cc20a0f0a19ef542c4eee7955d620bcf3ab50a9933b",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "009623f8df1465a593a4ed9c24fe15c52dd980701fff0415089f1e347a793136",
+      "i": 9,
+      "partial": true,
+      "public": "d1fb9979091aed3209d2579ec89814140525c2c4ac6c0374ff257f51b2da26eb",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "family": "2a1e8f10fa476699e162d1005bccd32f72a20868b300222c8d7b70f7c7394ff2",
+      "i": 10,
+      "partial": false,
+      "public": "b55ec548abe4f2a124f132bcd1ca4b4483bfdde2733e6249a105eda6769e4b46",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "3d6fcecf8f45d4307e9761765df4f469e310c445460afd8a7e8daa84ce172692",
+      "i": 11,
+      "partial": false,
+      "public": "4ba698d0ec8937d1c35d8d6028f28dcb7d1812df6e70b7cc9bcc6c8698678d65",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "45fc85f4a9fd88bfb35616c2c605dacad4ed5611d20df59dba21f27435c62295",
+      "i": 12,
+      "partial": false,
+      "public": "cdaf3227e7b5c35cc127c13f0e2b8b4afc87c1a8a05a7726ebd4212d872fdcc4",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "family": "975abc792584d6b7086364633ab86c9fb729baf32d341272bb545993beb29ab3",
+      "i": 13,
+      "partial": false,
+      "public": "916356cbddf2dcc2dde60f78568756c2ad7666c59d084a1a5ccbc4a5646b03bf",
+      "roots": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "family": "cbf4a5104d8ebb1d62f948047ef4785b0751fb6841a191f9d5ea713f16f0fbf0",
+      "i": 14,
+      "partial": true,
+      "public": "7963eb41b046af111429137c144e690414b7d3caa4630afbef408015b4f40b97",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "f86a77982d084c4a63832efd445efbb92b142129eb307c90ff1d286803b58547",
+      "i": 15,
+      "partial": true,
+      "public": "1a95e30b4dbac0c1f5bb5ce7ad8a671ae998bfc7a2fc4e0665ea9ad02bcf8266",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "caa3b1ab2efdccee2a37cf946e88c633f22f5f81018fbd85b21a9eb4c7c1b151",
+      "i": 16,
+      "partial": true,
+      "public": "1706407004e459e8701ede1b6eea8d9033b158f6498910169d46431a618383a2",
+      "roots": [
+        "E1"
+      ]
+    },
+    {
+      "family": "768e9750727a9bfedc057e7aaf75392391945c9dd35e984785551f0a0159f066",
+      "i": 17,
+      "partial": false,
+      "public": "7f767e6cfe035fc56926668d73ee8676bc8f56d1a05d403c4a54619459d12a1c",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ]
+    },
+    {
+      "family": "1d51c1a11593de4db2f647149dfe5984174916f58b309108c5ddccfa3f9f22b6",
+      "i": 18,
+      "partial": false,
+      "public": "9092a49a263ad23537e0f6cd819d7114608588f2858acc87bde0002603dd5e29",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "a41b4d2f2d0784a6aff8720ddb2379abb103504297eb650a95c31d410486a386",
+      "i": 19,
+      "partial": false,
+      "public": "025d7298f7cf12ef6c33fbc65ecdb7a868212003c40f0a360293c84b7f8509ce",
+      "roots": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "family": "797f09440aec6bc95b9b00c1c05598bb96708a63e223e2a181f414c19466af95",
+      "i": 20,
+      "partial": false,
+      "public": "a84e945857b6057992b63901c029b408c25fc76de768864b840f746ff298841b",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "2ed02786d974d8a51dc63a80c52687c851a2d7d034c92e2592754f6db674f0ca",
+      "i": 21,
+      "partial": false,
+      "public": "382b4342f142b9f368a6e51b457f3ab0497e79790f5f9c268dbe9bff4a69d2ed",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "family": "4b5765b7aefde35ba3f9b97117f2df98f00d085bba32d8af32f7bee127f0ff9f",
+      "i": 22,
+      "partial": false,
+      "public": "848a47697e890147264efc623e4fe1d04e9a5987fd492458b5cb436ea2552b1b",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "4270e16e37da3176c63140c58fbe4f1e78240b4cbe9ba382480f969f9c71e11f",
+      "i": 23,
+      "partial": false,
+      "public": "01afc337270dfd4e41641e368f1cfcb1d2c8eb1bfb9e9f6d16338898656c2224",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "family": "c1286c5ab205fa3cce5d386c75eaba5b71aaeeabfc8abea7a07fbc33de1a9914",
+      "i": 24,
+      "partial": false,
+      "public": "1237be3b5c1103af908d6c0a67c946f86591afc88cc398099f547f7f27277e63",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "ac32f75776c1686c1475cbcfcfe55ce453ff451bd1b1edefce04e9d2b2c71169",
+      "i": 25,
+      "partial": true,
+      "public": "a5ddbc10bbcf3e6b31d70dabc4d2ef2b2dfda00d3e75ba8ea5519d92737c559c",
+      "roots": [
+        "E1"
+      ]
+    },
+    {
+      "family": "b03300780c21ceb7adcd5d3fefb52ba2054a322620eead56b8ca8facfdbec219",
+      "i": 26,
+      "partial": false,
+      "public": "64634e4711274e500bf01432f7d4fb38bc979fc57771951eb2ce1b3bdabdc42d",
+      "roots": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    },
+    {
+      "family": "2a6a5ed60f2edc8d6dc27d4bc73f8770bd0472ecfd3b68f181ef6dc78a16fcd9",
+      "i": 27,
+      "partial": false,
+      "public": "e927891907b2a7a3dbed97f5d83a58e9f056598147100c299c0c3bda04a60f18",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    {
+      "family": "8eff18615a69451813a4f71e3b8df1df4987f8e18c4c91ccc4c969ef62a1f176",
+      "i": 28,
+      "partial": false,
+      "public": "c6074963a124d1271fc4080b2aa2636478add98f65ff4fdefac40b13a8d71e0e",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    {
+      "family": "4dca59e6bdefdad5e4d1572ff9c63718ca860ab658aee42ca2668fdcf1c7656b",
+      "i": 29,
+      "partial": false,
+      "public": "9bae7fa7f1c39fd305254f0fa3795cca44103cd8575d5af1b98a8a6a997ed54f",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "family": "10bb8bedcb9cb29d10fad1f276e2036584d978951709c552ae2e1d6136f4af26",
+      "i": 30,
+      "partial": false,
+      "public": "be21ab83ee4ce7f03cabbf75cba808a2746dd605a653b380338bc3eac9ea27c6",
+      "roots": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "family": "5568436ecd091d5268de8acf1f08fc5d4c661405c0f1ee3713169b8cd96c53a2",
+      "i": 31,
+      "partial": false,
+      "public": "9a018f2edd47add89435c4c432a9d44e2df327989a372f8161e8990d81e2e68d",
+      "roots": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "family": "5916176596a653cbdf87aea5605a0929c7085c99840757781e40c6f66b588ed1",
+      "i": 32,
+      "partial": true,
+      "public": "9ef28411a9a6ffe737aaf6bf0bd878a2b06c249a080e0dcb9d8b011969a14347",
+      "roots": [
+        "E1"
+      ]
+    },
+    {
+      "family": "e2ab9289e466e2fbce4198fed065ce66604fafacf470d18a0baf9fbe092e75ef",
+      "i": 33,
+      "partial": true,
+      "public": "fb16ac4ec28dbcebcfac40152a6b87ccfb55f93d329626317277919d7de8e307",
+      "roots": [
+        "E1",
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "seal": {
+    "addressed": 51,
+    "bad_addresses": 81,
+    "calls": 66,
+    "failures": 0,
+    "freeze": "7982069d772fb4e59f1caaa12986c7b638950c070251ce86719a626613e526e0",
+    "inputs": "ddc03090f92495149593f02e393d6a41e43c567c787af0a107ed74837b8dcbd5",
+    "results": "16e0427ca96d0b5040a68410b1d8836b08bed04a28f50dc0a68d6076cf733fa5"
+  }
+}

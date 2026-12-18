@@ -1,0 +1,62 @@
+{
+  "groups": {
+    "other": {
+      "added": [
+        "T07.E1",
+        "T12.E1",
+        "T24.E1"
+      ],
+      "denominator": 100,
+      "history": [
+        "T05.E3",
+        "T07.E1",
+        "T12.E1",
+        "T19.E2",
+        "T24.E1",
+        "T26.E1",
+        "T31.E1"
+      ],
+      "lost": [
+        "T21.E1"
+      ],
+      "plain": [
+        "T05.E3",
+        "T19.E2",
+        "T21.E1",
+        "T26.E1",
+        "T31.E1"
+      ],
+      "shared": [
+        "T05.E3",
+        "T19.E2",
+        "T26.E1",
+        "T31.E1"
+      ]
+    },
+    "supported": {
+      "added": [],
+      "denominator": 27,
+      "history": [
+        "T11.E3",
+        "T15.E4",
+        "T17.E1"
+      ],
+      "lost": [
+        "T04.E1"
+      ],
+      "plain": [
+        "T04.E1",
+        "T11.E3",
+        "T15.E4",
+        "T17.E1"
+      ],
+      "shared": [
+        "T11.E3",
+        "T15.E4",
+        "T17.E1"
+      ]
+    }
+  },
+  "previous": "f150c486e6d15ccbe7735cdc15c65c2fafb5d3246112c1cb1fe4ee0df663834d",
+  "results": "7a43eb4ea387e207c1b334b7a547c785f156f7bf17b81f558a0bc235d9ece591"
+}

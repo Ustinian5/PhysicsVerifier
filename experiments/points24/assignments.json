@@ -1,0 +1,1304 @@
+{
+  "packets": {
+    "one": [
+      {
+        "aliases": {
+          "P8eb2aefe8b": {
+            "end": 562,
+            "occurrence": 1,
+            "quote": "\\langle I^2 \\rangle = \\frac{4 k_B T}{R} \\cdot \\Delta f",
+            "start": 508
+          }
+        },
+        "file": "01.json",
+        "i": 1,
+        "packet": "99663dbfe4681ad7bf0e4bb1c47c0595826d1c089f1901dcbe4aedb93e2c1d92"
+      },
+      {
+        "aliases": {
+          "P376b4840b8": {
+            "end": 2775,
+            "occurrence": 1,
+            "quote": "a' = \\frac{d^2 x}{d t'^2} \\quad \\text{(but this is not correct — proper acceleration is not the second derivative in proper time)}",
+            "start": 2645
+          },
+          "P8095e3bc7a": {
+            "end": 1410,
+            "occurrence": 1,
+            "quote": "x(t) = \\frac{c^2}{a'} \\cosh\\left( \\frac{a' t'}{c} \\right), \\quad t = \\frac{c}{a'} \\sinh\\left( \\frac{a' t'}{c} \\right)",
+            "start": 1293
+          }
+        },
+        "file": "02.json",
+        "i": 27,
+        "packet": "6219e7666b3f47d62328bce1ebffd85a264cb4758fa0cd55616c87ca45e2fe6b"
+      },
+      {
+        "aliases": {
+          "P9c79614a04": {
+            "end": 3636,
+            "occurrence": 1,
+            "quote": "The **cross-sectional area** for a star to come within distance $ \\sim a $ of the binary is roughly $ \\pi a^2 $",
+            "start": 3525
+          },
+          "Pcec10fde34": {
+            "end": 2094,
+            "occurrence": 1,
+            "quote": "\\Delta E_{\\text{star}} \\approx \\frac{1}{2} m (v_{\\text{bin}}^2 - \\sigma^2) \\approx \\frac{1}{2} m v_{\\text{bin}}^2",
+            "start": 1981
+          }
+        },
+        "file": "03.json",
+        "i": 24,
+        "packet": "a8a60d030134fecbf74292cd2003a1c1d6fe77b43aecab5e6ed55cab49e8bf91"
+      },
+      {
+        "aliases": {
+          "P4610941e28": {
+            "end": 3165,
+            "occurrence": 1,
+            "quote": "both fields are in the **same direction**",
+            "start": 3124
+          }
+        },
+        "file": "04.json",
+        "i": 19,
+        "packet": "fa7e2a20eef6b1ec539fe11ef721e70bfc1043c178ade7466527a6aecb444c16"
+      },
+      {
+        "aliases": {
+          "Pb78ee9f3fd": {
+            "end": 2729,
+            "occurrence": 1,
+            "quote": "\\Delta t = T_{\\text{CCW}} - T_{\\text{CW}} = \\frac{4\\pi R^2 \\Omega N}{c \\mu}",
+            "start": 2654
+          }
+        },
+        "file": "05.json",
+        "i": 8,
+        "packet": "f8194c6a80115d37f471e01e877fbb9c9b76020888a5d19bfa8af71a6a6bb87f"
+      },
+      {
+        "aliases": {
+          "Pb6383a55e1": {
+            "end": 2049,
+            "occurrence": 1,
+            "quote": "volume of **upper chamber** is $ 2V - V_0 $",
+            "start": 2006
+          },
+          "Pfc6a6aa9ca": {
+            "end": 2047,
+            "occurrence": 1,
+            "quote": "2V - V_0",
+            "start": 2039
+          }
+        },
+        "file": "06.json",
+        "i": 31,
+        "packet": "0c92b41164cbcde84f9ad5980f8bc8b033cb1ea56c8020eefdc7ecffdd70084f"
+      },
+      {
+        "aliases": {
+          "Pcc1df6dc66": {
+            "end": 3946,
+            "occurrence": 1,
+            "quote": "f = N_w = \\frac{mg}{2} \\tan\\theta",
+            "start": 3913
+          }
+        },
+        "file": "07.json",
+        "i": 22,
+        "packet": "2cce124b9c4275f8dd88ebe4933720453cdc218833165849ed8bd06e004d4432"
+      },
+      {
+        "aliases": {
+          "P233505a314": {
+            "end": 4837,
+            "occurrence": 1,
+            "quote": "a \\leq \\frac{ -g (\\sin\\theta - \\mu_s \\cos\\theta) }{ \\cos\\theta - \\mu_s \\sin\\theta }",
+            "start": 4754
+          },
+          "P737ddef0ab": {
+            "end": 2724,
+            "occurrence": 1,
+            "quote": "ma \\cos\\theta",
+            "start": 2711
+          },
+          "P7ff83139f3": {
+            "end": 5747,
+            "occurrence": 1,
+            "quote": "a \\leq g \\cdot \\frac{ \\mu_s - \\tan\\theta }{ 1 - \\mu_s \\tan\\theta }",
+            "start": 5681
+          },
+          "Pa9e7b7111e": {
+            "end": 3579,
+            "occurrence": 1,
+            "quote": "N = mg \\cos\\theta + ma \\sin\\theta",
+            "start": 3546
+          }
+        },
+        "file": "08.json",
+        "i": 7,
+        "packet": "83b9965cb4a6fa018545e00fa83b309b398c40284556d5d449dc13fb70cb2e55"
+      },
+      {
+        "aliases": {
+          "P2c7476583b": {
+            "end": 9372,
+            "occurrence": 1,
+            "quote": "N - mg = \\frac{4m v^2}{R}",
+            "start": 9347
+          }
+        },
+        "file": "09.json",
+        "i": 16,
+        "packet": "83ff9310915d964cfef84ff3e3bd74cb1567f984da62834a99e947a870c4eaab"
+      },
+      {
+        "aliases": {
+          "Pa39874e180": {
+            "end": 2910,
+            "occurrence": 1,
+            "quote": "= 2 \\Phi_{\\text{out}}",
+            "start": 2889
+          },
+          "Pc3e0198f4e": {
+            "end": 9686,
+            "occurrence": 1,
+            "quote": "0.02507\\,\\text{s}^{-1}",
+            "start": 9664
+          }
+        },
+        "file": "10.json",
+        "i": 10,
+        "packet": "fb116fe5a985d0123a181d3d5428d805fea49701ed625dc31953d1d30099fa1b"
+      },
+      {
+        "aliases": {
+          "P477e3fc468": {
+            "end": 3812,
+            "occurrence": 1,
+            "quote": "v_{f/L} \\cdot \\Delta t = R",
+            "start": 3786
+          },
+          "P673493307e": {
+            "end": 2999,
+            "occurrence": 1,
+            "quote": "v_L = \\frac{m}{M} v_f",
+            "start": 2978
+          },
+          "Pe45e6141a8": {
+            "end": 23462,
+            "occurrence": 1,
+            "quote": "\\boxed{0}",
+            "start": 23453
+          }
+        },
+        "file": "11.json",
+        "i": 4,
+        "packet": "cf9397779edee1a5a23a3701600f08859e90522e549332966784532a5b2c84dd"
+      },
+      {
+        "aliases": {
+          "P398a080f04": {
+            "end": 5496,
+            "occurrence": 1,
+            "quote": "m \\ddot{x} = -k x - \\mu_2 N",
+            "start": 5469
+          },
+          "P5bfa0fa653": {
+            "end": 5320,
+            "occurrence": 1,
+            "quote": "f = -\\mu_2 N",
+            "start": 5308
+          }
+        },
+        "file": "12.json",
+        "i": 11,
+        "packet": "e7fd3d5ae2778bf69d47dbd99238d336506f533606490fc344dd65fa0bde36cd"
+      },
+      {
+        "aliases": {
+          "P214c975983": {
+            "end": 1002,
+            "occurrence": 1,
+            "quote": "We assume the block **does not lose contact** with the track, so friction acts **opposite** to the direction of motion.",
+            "start": 883
+          },
+          "Pd7b0d969e1": {
+            "end": 6402,
+            "occurrence": 1,
+            "quote": "-\\frac{1}{2}mg(x_{\\text{max}} + h) = mg h - \\frac{1}{2}k x_{\\text{max}}^2",
+            "start": 6329
+          },
+          "Pdb1c5d784f": {
+            "end": 6131,
+            "occurrence": 1,
+            "quote": "Change in gravitational potential energy: $ +mg h $ (rises height $ h $)",
+            "start": 6059
+          }
+        },
+        "file": "13.json",
+        "i": 5,
+        "packet": "0f301659a943e92a7e41697fa5a228f6c24852fe99892c770db4e0b91c4443f1"
+      },
+      {
+        "aliases": {
+          "P2b4271540d": {
+            "end": 860,
+            "occurrence": 1,
+            "quote": "The spring is attached to the **center** of the cylinder",
+            "start": 804
+          },
+          "P6b4579414e": {
+            "end": 2623,
+            "occurrence": 1,
+            "quote": "a = -\\frac{2k}{M} x",
+            "start": 2604
+          },
+          "Pb6eec4c3d7": {
+            "end": 1790,
+            "occurrence": 1,
+            "quote": "M a = -kx + f",
+            "start": 1777
+          }
+        },
+        "file": "14.json",
+        "i": 6,
+        "packet": "c0409b956f4ecb24f14bf5ffb4b14dc26926536f87c20fdc80c012d4514e27c1"
+      },
+      {
+        "aliases": {
+          "P398a4749b3": {
+            "end": 6063,
+            "occurrence": 6,
+            "quote": "rolls without slipping",
+            "start": 6041
+          }
+        },
+        "file": "15.json",
+        "i": 12,
+        "packet": "456b95589bc7fd5919eb580c48b09260aa55dd9dc6e67149078adb6015440187"
+      },
+      {
+        "aliases": {
+          "P4dc05198e1": {
+            "end": 1324,
+            "occurrence": 1,
+            "quote": "Let’s assume $ A_1 $ and $ A_2 $ are on **opposite sides** of $ A_3 $",
+            "start": 1255
+          },
+          "P50c61f579f": {
+            "end": 14495,
+            "occurrence": 1,
+            "quote": "\\boxed{\\frac{\\mu_1}{\\mu_2} = \\frac{l_1^3}{l_2^3}}",
+            "start": 14446
+          },
+          "P63c98e2b28": {
+            "end": 2344,
+            "occurrence": 1,
+            "quote": "\\frac{q_1 q_3}{l_1^2} = \\frac{q_2 q_3}{l_2^2}",
+            "start": 2299
+          }
+        },
+        "file": "16.json",
+        "i": 33,
+        "packet": "da4f2f36f4846b6dd77d22d7d2499d0ac20a7217701595a79c957d9bc60ecdcc"
+      },
+      {
+        "aliases": {
+          "P4ae879eed8": {
+            "end": 4314,
+            "occurrence": 1,
+            "quote": "Also, **conservation of linear momentum in normal direction**:",
+            "start": 4252
+          },
+          "Pea2bf1391b": {
+            "end": 3631,
+            "occurrence": 1,
+            "quote": "Condition 1: No tangential impulse → tangential velocities unchanged",
+            "start": 3563
+          }
+        },
+        "file": "17.json",
+        "i": 26,
+        "packet": "0e9e582ebe11b05c927ed5c42379af95fcc5112c48482f352d9209b77eebfa69"
+      },
+      {
+        "aliases": {
+          "P3d0288529e": {
+            "end": 15018,
+            "occurrence": 1,
+            "quote": "x_B = x_A + L",
+            "start": 15005
+          },
+          "P42079d1eb4": {
+            "end": 19001,
+            "occurrence": 1,
+            "quote": "stop at the equilibrium position",
+            "start": 18969
+          },
+          "P82c5c765d3": {
+            "end": 19016,
+            "occurrence": 1,
+            "quote": "after many oscillations, the plate will stop at the equilibrium position for mass $ m $",
+            "start": 18929
+          },
+          "Pa57c654949": {
+            "end": 14838,
+            "occurrence": 1,
+            "quote": "x_B - x_A = L \\quad \\text{(if spring is stretched and plate moves down)}",
+            "start": 14766
+          }
+        },
+        "file": "18.json",
+        "i": 15,
+        "packet": "3d358ab3417a5bd6864c46fe7d5c2fe016e9fb5c95127c4d565c02dd65a00507"
+      },
+      {
+        "aliases": {
+          "Ped7b720691": {
+            "end": 5363,
+            "occurrence": 1,
+            "quote": "From geometry: the distance between $ C_1 $ and $ C_2 $ is $ 2 \\times 7 \\sin\\theta = 14 \\sin\\theta $",
+            "start": 5263
+          }
+        },
+        "file": "19.json",
+        "i": 29,
+        "packet": "2e03d8d34132bba5448fa1ebd447ffbcb2144132546ec8e839718a97e27f45ad"
+      },
+      {
+        "aliases": {
+          "P3052aeb845": {
+            "end": 1999,
+            "occurrence": 1,
+            "quote": "= \\omega h",
+            "start": 1989
+          },
+          "Pfee2be1eb9": {
+            "end": 1999,
+            "occurrence": 1,
+            "quote": "\\Delta v = v_{\\text{top}} - v_{\\text{bottom}} = \\omega (R + h) - \\omega R = \\omega h",
+            "start": 1915
+          }
+        },
+        "file": "20.json",
+        "i": 18,
+        "packet": "3a50fa4d813160d20d322685371b1ea2a78c0d29c20d262d2fe22ba580dbc0bd"
+      },
+      {
+        "aliases": {
+          "Pfb64b9deb1": {
+            "end": 4434,
+            "occurrence": 1,
+            "quote": "total charge may not be zero",
+            "start": 4406
+          }
+        },
+        "file": "21.json",
+        "i": 21,
+        "packet": "d4166960012123f7794634b4010141a1f9a61a083a9a479916e32241439e04f0"
+      },
+      {
+        "aliases": {
+          "P4cf4c257e9": {
+            "end": 10196,
+            "occurrence": 1,
+            "quote": "-\\Delta Q = \\frac{2}{3}\\pi (n e) R^2 \\cdot \\left( \\frac{3\\varepsilon_0 E_0}{n e} \\right)",
+            "start": 10108
+          }
+        },
+        "file": "22.json",
+        "i": 20,
+        "packet": "ea407fe0c4e2999adae186dd1cd51f6bb6339774a28c7db07b86ca31d60603bb"
+      },
+      {
+        "aliases": {
+          "P520518cb84": {
+            "end": 3927,
+            "occurrence": 1,
+            "quote": "\\ell^2 > 12 \\frac{G^2 M^2 m}{c^2}",
+            "start": 3894
+          },
+          "P8805ebf1fb": {
+            "end": 3228,
+            "occurrence": 1,
+            "quote": "-\\ell^2 r + \\frac{3 G M \\ell^2}{c^2} + G M m r^2 = 0",
+            "start": 3176
+          }
+        },
+        "file": "23.json",
+        "i": 17,
+        "packet": "382db7ed015423e86212f1824f9126ccef41497bf4614ac5665ae46cb6baaaad"
+      }
+    ],
+    "three": [
+      {
+        "aliases": {
+          "Pba486c4a4c": {
+            "end": 9372,
+            "occurrence": 1,
+            "quote": "N - mg = \\frac{4m v^2}{R}",
+            "start": 9347
+          }
+        },
+        "file": "01.json",
+        "i": 16,
+        "packet": "06e28d2881fd0061ccb809466a3225640ffb3b2026f8d09cf6b646ad4db17eb7"
+      },
+      {
+        "aliases": {
+          "Pc43a8d9caf": {
+            "end": 3946,
+            "occurrence": 1,
+            "quote": "f = N_w = \\frac{mg}{2} \\tan\\theta",
+            "start": 3913
+          }
+        },
+        "file": "02.json",
+        "i": 22,
+        "packet": "55f6c0873f8731c9f0b1135edbc0940c082f677e4a5c7ed84db311eadb95b56b"
+      },
+      {
+        "aliases": {
+          "P051e12a313": {
+            "end": 2623,
+            "occurrence": 1,
+            "quote": "a = -\\frac{2k}{M} x",
+            "start": 2604
+          },
+          "P3ea21e834b": {
+            "end": 860,
+            "occurrence": 1,
+            "quote": "The spring is attached to the **center** of the cylinder",
+            "start": 804
+          },
+          "P66dccb08ee": {
+            "end": 1790,
+            "occurrence": 1,
+            "quote": "M a = -kx + f",
+            "start": 1777
+          }
+        },
+        "file": "03.json",
+        "i": 6,
+        "packet": "4ff35a8a96a76e93df2ab8be9e53c9c754dec1045c1dcf4a1a3390844379ed2b"
+      },
+      {
+        "aliases": {
+          "P0f04e8fddd": {
+            "end": 6131,
+            "occurrence": 1,
+            "quote": "Change in gravitational potential energy: $ +mg h $ (rises height $ h $)",
+            "start": 6059
+          },
+          "P3ab364bf3f": {
+            "end": 1002,
+            "occurrence": 1,
+            "quote": "We assume the block **does not lose contact** with the track, so friction acts **opposite** to the direction of motion.",
+            "start": 883
+          },
+          "P89f6608713": {
+            "end": 6402,
+            "occurrence": 1,
+            "quote": "-\\frac{1}{2}mg(x_{\\text{max}} + h) = mg h - \\frac{1}{2}k x_{\\text{max}}^2",
+            "start": 6329
+          }
+        },
+        "file": "04.json",
+        "i": 5,
+        "packet": "c9a4e63c2534ead92ad163efafe64bb192192b66b431413122b18d395d3d0aab"
+      },
+      {
+        "aliases": {
+          "Pa822bde2c1": {
+            "end": 1999,
+            "occurrence": 1,
+            "quote": "\\Delta v = v_{\\text{top}} - v_{\\text{bottom}} = \\omega (R + h) - \\omega R = \\omega h",
+            "start": 1915
+          },
+          "Pb7ae0131a0": {
+            "end": 1999,
+            "occurrence": 1,
+            "quote": "= \\omega h",
+            "start": 1989
+          }
+        },
+        "file": "05.json",
+        "i": 18,
+        "packet": "f005d66706ae59347cb4a2a492e604d04b51fec721fe3a83f17163dfc9e65bc1"
+      },
+      {
+        "aliases": {
+          "P081872c529": {
+            "end": 5320,
+            "occurrence": 1,
+            "quote": "f = -\\mu_2 N",
+            "start": 5308
+          },
+          "P3b22cbf6d7": {
+            "end": 5496,
+            "occurrence": 1,
+            "quote": "m \\ddot{x} = -k x - \\mu_2 N",
+            "start": 5469
+          }
+        },
+        "file": "06.json",
+        "i": 11,
+        "packet": "d84cd38aec59cf7de0460bf7ae2d64b047dc5f574336f458c583d7151328f704"
+      },
+      {
+        "aliases": {
+          "P1b2ef2c99f": {
+            "end": 14495,
+            "occurrence": 1,
+            "quote": "\\boxed{\\frac{\\mu_1}{\\mu_2} = \\frac{l_1^3}{l_2^3}}",
+            "start": 14446
+          },
+          "P2c28d77ee0": {
+            "end": 2344,
+            "occurrence": 1,
+            "quote": "\\frac{q_1 q_3}{l_1^2} = \\frac{q_2 q_3}{l_2^2}",
+            "start": 2299
+          },
+          "Paa0922fb1a": {
+            "end": 1324,
+            "occurrence": 1,
+            "quote": "Let’s assume $ A_1 $ and $ A_2 $ are on **opposite sides** of $ A_3 $",
+            "start": 1255
+          }
+        },
+        "file": "07.json",
+        "i": 33,
+        "packet": "fe546188dab8be42490accd783db0b2d90e49482a69df435e5deedacada5c7e5"
+      },
+      {
+        "aliases": {
+          "P841f7732e8": {
+            "end": 10196,
+            "occurrence": 1,
+            "quote": "-\\Delta Q = \\frac{2}{3}\\pi (n e) R^2 \\cdot \\left( \\frac{3\\varepsilon_0 E_0}{n e} \\right)",
+            "start": 10108
+          }
+        },
+        "file": "08.json",
+        "i": 20,
+        "packet": "ecc4afa297abc8a8c576d6f5e2f19f9d79f91bcc49cc6d38ab3413c783f6ed0d"
+      },
+      {
+        "aliases": {
+          "P3ba48eb384": {
+            "end": 19016,
+            "occurrence": 1,
+            "quote": "after many oscillations, the plate will stop at the equilibrium position for mass $ m $",
+            "start": 18929
+          },
+          "P8f41fa5efa": {
+            "end": 19001,
+            "occurrence": 1,
+            "quote": "stop at the equilibrium position",
+            "start": 18969
+          },
+          "Pdf340fa643": {
+            "end": 15018,
+            "occurrence": 1,
+            "quote": "x_B = x_A + L",
+            "start": 15005
+          },
+          "Pec95b99764": {
+            "end": 14838,
+            "occurrence": 1,
+            "quote": "x_B - x_A = L \\quad \\text{(if spring is stretched and plate moves down)}",
+            "start": 14766
+          }
+        },
+        "file": "09.json",
+        "i": 15,
+        "packet": "1aec8a6f139674b1a956c31d5f93446fd20bc658a5fe8dfd0ac3732a433963ae"
+      },
+      {
+        "aliases": {
+          "P5b4cd538a4": {
+            "end": 2094,
+            "occurrence": 1,
+            "quote": "\\Delta E_{\\text{star}} \\approx \\frac{1}{2} m (v_{\\text{bin}}^2 - \\sigma^2) \\approx \\frac{1}{2} m v_{\\text{bin}}^2",
+            "start": 1981
+          },
+          "P805a8990bd": {
+            "end": 3636,
+            "occurrence": 1,
+            "quote": "The **cross-sectional area** for a star to come within distance $ \\sim a $ of the binary is roughly $ \\pi a^2 $",
+            "start": 3525
+          }
+        },
+        "file": "10.json",
+        "i": 24,
+        "packet": "a3c2bbce6133bd092277c57dc561443537ea0d09478acdcdcd72e2d61a021cfb"
+      },
+      {
+        "aliases": {
+          "Pb96c7f6dda": {
+            "end": 2049,
+            "occurrence": 1,
+            "quote": "volume of **upper chamber** is $ 2V - V_0 $",
+            "start": 2006
+          },
+          "Pd5d3b272b1": {
+            "end": 2047,
+            "occurrence": 1,
+            "quote": "2V - V_0",
+            "start": 2039
+          }
+        },
+        "file": "11.json",
+        "i": 31,
+        "packet": "9129e8b15ae3e4b6a6f79d8efa58ddcb7b6b192c20d62458f0f5803fed2307b0"
+      },
+      {
+        "aliases": {
+          "P0de6a0a4a7": {
+            "end": 5747,
+            "occurrence": 1,
+            "quote": "a \\leq g \\cdot \\frac{ \\mu_s - \\tan\\theta }{ 1 - \\mu_s \\tan\\theta }",
+            "start": 5681
+          },
+          "P2cd43e6b19": {
+            "end": 2724,
+            "occurrence": 1,
+            "quote": "ma \\cos\\theta",
+            "start": 2711
+          },
+          "Pa0e19b73c8": {
+            "end": 3579,
+            "occurrence": 1,
+            "quote": "N = mg \\cos\\theta + ma \\sin\\theta",
+            "start": 3546
+          },
+          "Pbbee33ad79": {
+            "end": 4837,
+            "occurrence": 1,
+            "quote": "a \\leq \\frac{ -g (\\sin\\theta - \\mu_s \\cos\\theta) }{ \\cos\\theta - \\mu_s \\sin\\theta }",
+            "start": 4754
+          }
+        },
+        "file": "12.json",
+        "i": 7,
+        "packet": "c77970061d8214f53c0329f473a1aa81ab4352647de897e67273eded8ccbb7c8"
+      },
+      {
+        "aliases": {
+          "P3da05536ad": {
+            "end": 23462,
+            "occurrence": 1,
+            "quote": "\\boxed{0}",
+            "start": 23453
+          },
+          "P55005b0548": {
+            "end": 3812,
+            "occurrence": 1,
+            "quote": "v_{f/L} \\cdot \\Delta t = R",
+            "start": 3786
+          },
+          "Pc53f87de86": {
+            "end": 2999,
+            "occurrence": 1,
+            "quote": "v_L = \\frac{m}{M} v_f",
+            "start": 2978
+          }
+        },
+        "file": "13.json",
+        "i": 4,
+        "packet": "acc0340f3620739d97b0842decfd33cf529465e95f22a730adc6fa2597c9e24b"
+      },
+      {
+        "aliases": {
+          "P2bf879165f": {
+            "end": 562,
+            "occurrence": 1,
+            "quote": "\\langle I^2 \\rangle = \\frac{4 k_B T}{R} \\cdot \\Delta f",
+            "start": 508
+          }
+        },
+        "file": "14.json",
+        "i": 1,
+        "packet": "d4bf433f6357b9915f3b382e112740eb3dd22b37a8cedd36b89083c349463f8a"
+      },
+      {
+        "aliases": {
+          "P869faf1441": {
+            "end": 4434,
+            "occurrence": 1,
+            "quote": "total charge may not be zero",
+            "start": 4406
+          }
+        },
+        "file": "15.json",
+        "i": 21,
+        "packet": "ab57e5f2a923ed72c30bed72eff3faca77392ac5a823ba51635db46d933dbe32"
+      },
+      {
+        "aliases": {
+          "Pc2d585f1c6": {
+            "end": 3927,
+            "occurrence": 1,
+            "quote": "\\ell^2 > 12 \\frac{G^2 M^2 m}{c^2}",
+            "start": 3894
+          },
+          "Pc9b710141e": {
+            "end": 3228,
+            "occurrence": 1,
+            "quote": "-\\ell^2 r + \\frac{3 G M \\ell^2}{c^2} + G M m r^2 = 0",
+            "start": 3176
+          }
+        },
+        "file": "16.json",
+        "i": 17,
+        "packet": "0c52e17191ea1695d57bb0c57e5064cdc41dadc1c5d838effee9e5b22b79d399"
+      },
+      {
+        "aliases": {
+          "P4bb0bda3a7": {
+            "end": 4314,
+            "occurrence": 1,
+            "quote": "Also, **conservation of linear momentum in normal direction**:",
+            "start": 4252
+          },
+          "Pc4744cdac6": {
+            "end": 3631,
+            "occurrence": 1,
+            "quote": "Condition 1: No tangential impulse → tangential velocities unchanged",
+            "start": 3563
+          }
+        },
+        "file": "17.json",
+        "i": 26,
+        "packet": "ec0e2780f9e4f9c1649d6b390c1a6c92180d2f275a373e4a6f29879cd2e41090"
+      },
+      {
+        "aliases": {
+          "Pc31ac9bab8": {
+            "end": 6063,
+            "occurrence": 6,
+            "quote": "rolls without slipping",
+            "start": 6041
+          }
+        },
+        "file": "18.json",
+        "i": 12,
+        "packet": "9a2bfca5afdcbcfd73d2674b926a0beb7563c466fca5dc620dfdec900560d26e"
+      },
+      {
+        "aliases": {
+          "Pf7cbf9b2a3": {
+            "end": 5363,
+            "occurrence": 1,
+            "quote": "From geometry: the distance between $ C_1 $ and $ C_2 $ is $ 2 \\times 7 \\sin\\theta = 14 \\sin\\theta $",
+            "start": 5263
+          }
+        },
+        "file": "19.json",
+        "i": 29,
+        "packet": "6e7ddb721e7bfb33a72cbc72257b2d95728eb5cf7bb139e5b7b38704984702ba"
+      },
+      {
+        "aliases": {
+          "P7f35088a30": {
+            "end": 2729,
+            "occurrence": 1,
+            "quote": "\\Delta t = T_{\\text{CCW}} - T_{\\text{CW}} = \\frac{4\\pi R^2 \\Omega N}{c \\mu}",
+            "start": 2654
+          }
+        },
+        "file": "20.json",
+        "i": 8,
+        "packet": "8ef4b5386a064e69143ed3cface49d81b45643f3ce7bf1be7b38e5cc652649aa"
+      },
+      {
+        "aliases": {
+          "P0ff7b0eec4": {
+            "end": 3165,
+            "occurrence": 1,
+            "quote": "both fields are in the **same direction**",
+            "start": 3124
+          }
+        },
+        "file": "21.json",
+        "i": 19,
+        "packet": "1f2efeff64f91f5e33816ad0c44f62c08acbe5c2706726a5454c079d622a3575"
+      },
+      {
+        "aliases": {
+          "P361901c555": {
+            "end": 1410,
+            "occurrence": 1,
+            "quote": "x(t) = \\frac{c^2}{a'} \\cosh\\left( \\frac{a' t'}{c} \\right), \\quad t = \\frac{c}{a'} \\sinh\\left( \\frac{a' t'}{c} \\right)",
+            "start": 1293
+          },
+          "P73e6e3af21": {
+            "end": 2775,
+            "occurrence": 1,
+            "quote": "a' = \\frac{d^2 x}{d t'^2} \\quad \\text{(but this is not correct — proper acceleration is not the second derivative in proper time)}",
+            "start": 2645
+          }
+        },
+        "file": "22.json",
+        "i": 27,
+        "packet": "889d88fdb9a3426a0a29e4e87540bf06f102238c361352d8cc08dc44ec30584d"
+      },
+      {
+        "aliases": {
+          "P2c2f332693": {
+            "end": 2910,
+            "occurrence": 1,
+            "quote": "= 2 \\Phi_{\\text{out}}",
+            "start": 2889
+          },
+          "Pa24a931949": {
+            "end": 9686,
+            "occurrence": 1,
+            "quote": "0.02507\\,\\text{s}^{-1}",
+            "start": 9664
+          }
+        },
+        "file": "23.json",
+        "i": 10,
+        "packet": "e5672b949a41f422342f3d635e6403d551159c2143855e7feda61b27c7397072"
+      }
+    ],
+    "two": [
+      {
+        "aliases": {
+          "P4f79e12e42": {
+            "end": 3165,
+            "occurrence": 1,
+            "quote": "both fields are in the **same direction**",
+            "start": 3124
+          }
+        },
+        "file": "01.json",
+        "i": 19,
+        "packet": "83132e1346b4133ba1bc757527256b2d6ed88e6be6f8b13f15b228aa38594e9d"
+      },
+      {
+        "aliases": {
+          "P05128e6d2a": {
+            "end": 5363,
+            "occurrence": 1,
+            "quote": "From geometry: the distance between $ C_1 $ and $ C_2 $ is $ 2 \\times 7 \\sin\\theta = 14 \\sin\\theta $",
+            "start": 5263
+          }
+        },
+        "file": "02.json",
+        "i": 29,
+        "packet": "2bd72da827e46ce5e88a7d3198d9e025141fa6050fa44c3ee17d2e33e9ef2312"
+      },
+      {
+        "aliases": {
+          "P6b1a74c4ba": {
+            "end": 2094,
+            "occurrence": 1,
+            "quote": "\\Delta E_{\\text{star}} \\approx \\frac{1}{2} m (v_{\\text{bin}}^2 - \\sigma^2) \\approx \\frac{1}{2} m v_{\\text{bin}}^2",
+            "start": 1981
+          },
+          "Pc4466895c0": {
+            "end": 3636,
+            "occurrence": 1,
+            "quote": "The **cross-sectional area** for a star to come within distance $ \\sim a $ of the binary is roughly $ \\pi a^2 $",
+            "start": 3525
+          }
+        },
+        "file": "03.json",
+        "i": 24,
+        "packet": "f50ddce233badd2b65325719aa0adbd68a4e9857ec885c382cda5ab9b773e10c"
+      },
+      {
+        "aliases": {
+          "Pa05eb81dec": {
+            "end": 1410,
+            "occurrence": 1,
+            "quote": "x(t) = \\frac{c^2}{a'} \\cosh\\left( \\frac{a' t'}{c} \\right), \\quad t = \\frac{c}{a'} \\sinh\\left( \\frac{a' t'}{c} \\right)",
+            "start": 1293
+          },
+          "Ped617affbf": {
+            "end": 2775,
+            "occurrence": 1,
+            "quote": "a' = \\frac{d^2 x}{d t'^2} \\quad \\text{(but this is not correct — proper acceleration is not the second derivative in proper time)}",
+            "start": 2645
+          }
+        },
+        "file": "04.json",
+        "i": 27,
+        "packet": "4bfaf937889c1d6ef7bea739d7c68e00cc5517b19ba1c286cacf4463af833834"
+      },
+      {
+        "aliases": {
+          "Pa5da8568c2": {
+            "end": 4434,
+            "occurrence": 1,
+            "quote": "total charge may not be zero",
+            "start": 4406
+          }
+        },
+        "file": "05.json",
+        "i": 21,
+        "packet": "7a3eec79fd9d946911d11669d04ab9e219c7dedbabb5a5d5294b1658189378d2"
+      },
+      {
+        "aliases": {
+          "Pbd63ed75d3": {
+            "end": 3946,
+            "occurrence": 1,
+            "quote": "f = N_w = \\frac{mg}{2} \\tan\\theta",
+            "start": 3913
+          }
+        },
+        "file": "06.json",
+        "i": 22,
+        "packet": "b2d735118820e5889aa6dca26d86f8c9f7257a387a9c39f336b354809d4448a0"
+      },
+      {
+        "aliases": {
+          "P4beab36d56": {
+            "end": 6131,
+            "occurrence": 1,
+            "quote": "Change in gravitational potential energy: $ +mg h $ (rises height $ h $)",
+            "start": 6059
+          },
+          "P8c8cbca6d4": {
+            "end": 1002,
+            "occurrence": 1,
+            "quote": "We assume the block **does not lose contact** with the track, so friction acts **opposite** to the direction of motion.",
+            "start": 883
+          },
+          "P923000d5d4": {
+            "end": 6402,
+            "occurrence": 1,
+            "quote": "-\\frac{1}{2}mg(x_{\\text{max}} + h) = mg h - \\frac{1}{2}k x_{\\text{max}}^2",
+            "start": 6329
+          }
+        },
+        "file": "07.json",
+        "i": 5,
+        "packet": "c4a753a8d3c0742b8a1f9478fae6f44a17af97a828c8d3a3859053a8bdf22b42"
+      },
+      {
+        "aliases": {
+          "P5d34642805": {
+            "end": 2729,
+            "occurrence": 1,
+            "quote": "\\Delta t = T_{\\text{CCW}} - T_{\\text{CW}} = \\frac{4\\pi R^2 \\Omega N}{c \\mu}",
+            "start": 2654
+          }
+        },
+        "file": "08.json",
+        "i": 8,
+        "packet": "ebba7c9c509c909b1ab89a5bd3fe6f9dedc1c129e4ec3bbe8899ac50fbf51bcd"
+      },
+      {
+        "aliases": {
+          "P0cb3b704cf": {
+            "end": 2724,
+            "occurrence": 1,
+            "quote": "ma \\cos\\theta",
+            "start": 2711
+          },
+          "P1c4d7420e0": {
+            "end": 5747,
+            "occurrence": 1,
+            "quote": "a \\leq g \\cdot \\frac{ \\mu_s - \\tan\\theta }{ 1 - \\mu_s \\tan\\theta }",
+            "start": 5681
+          },
+          "P2b0900682d": {
+            "end": 3579,
+            "occurrence": 1,
+            "quote": "N = mg \\cos\\theta + ma \\sin\\theta",
+            "start": 3546
+          },
+          "P2e77fa6909": {
+            "end": 4837,
+            "occurrence": 1,
+            "quote": "a \\leq \\frac{ -g (\\sin\\theta - \\mu_s \\cos\\theta) }{ \\cos\\theta - \\mu_s \\sin\\theta }",
+            "start": 4754
+          }
+        },
+        "file": "09.json",
+        "i": 7,
+        "packet": "40f407bd8fe86ee932d108a1938c3b241cd41fbee273858f4c1e68707ac73666"
+      },
+      {
+        "aliases": {
+          "P99dab46022": {
+            "end": 1324,
+            "occurrence": 1,
+            "quote": "Let’s assume $ A_1 $ and $ A_2 $ are on **opposite sides** of $ A_3 $",
+            "start": 1255
+          },
+          "Pe29891b37e": {
+            "end": 2344,
+            "occurrence": 1,
+            "quote": "\\frac{q_1 q_3}{l_1^2} = \\frac{q_2 q_3}{l_2^2}",
+            "start": 2299
+          },
+          "Pf34eec391f": {
+            "end": 14495,
+            "occurrence": 1,
+            "quote": "\\boxed{\\frac{\\mu_1}{\\mu_2} = \\frac{l_1^3}{l_2^3}}",
+            "start": 14446
+          }
+        },
+        "file": "10.json",
+        "i": 33,
+        "packet": "fa41309da72e1368c437eeec4c44aff2b78e2d5ca277e7f4545b2fbe76bac32a"
+      },
+      {
+        "aliases": {
+          "P0fdf1a824c": {
+            "end": 9372,
+            "occurrence": 1,
+            "quote": "N - mg = \\frac{4m v^2}{R}",
+            "start": 9347
+          }
+        },
+        "file": "11.json",
+        "i": 16,
+        "packet": "ff84bfbaddc2e5a3fec8465e875f0dab536633f88d2c2534178ccaa81f2ce7bf"
+      },
+      {
+        "aliases": {
+          "P04c5343c28": {
+            "end": 1999,
+            "occurrence": 1,
+            "quote": "= \\omega h",
+            "start": 1989
+          },
+          "P78e7d991dc": {
+            "end": 1999,
+            "occurrence": 1,
+            "quote": "\\Delta v = v_{\\text{top}} - v_{\\text{bottom}} = \\omega (R + h) - \\omega R = \\omega h",
+            "start": 1915
+          }
+        },
+        "file": "12.json",
+        "i": 18,
+        "packet": "e95e84f257ae8b295688891e73bf54a0b58a37f3370143d15ef4e5e2f8d90588"
+      },
+      {
+        "aliases": {
+          "P7200c6cec6": {
+            "end": 562,
+            "occurrence": 1,
+            "quote": "\\langle I^2 \\rangle = \\frac{4 k_B T}{R} \\cdot \\Delta f",
+            "start": 508
+          }
+        },
+        "file": "13.json",
+        "i": 1,
+        "packet": "60560bf591989f4ff93dda53f0c8ed6084be37771e60889ffb0d794ea8f726fd"
+      },
+      {
+        "aliases": {
+          "P581450da81": {
+            "end": 2047,
+            "occurrence": 1,
+            "quote": "2V - V_0",
+            "start": 2039
+          },
+          "Pb1b4c67890": {
+            "end": 2049,
+            "occurrence": 1,
+            "quote": "volume of **upper chamber** is $ 2V - V_0 $",
+            "start": 2006
+          }
+        },
+        "file": "14.json",
+        "i": 31,
+        "packet": "881da5937e689bd8df8ab6eeb69c081623761939a1158055ad5d956c04e7ec5a"
+      },
+      {
+        "aliases": {
+          "P4d0a7a8b30": {
+            "end": 15018,
+            "occurrence": 1,
+            "quote": "x_B = x_A + L",
+            "start": 15005
+          },
+          "P70cdd11afd": {
+            "end": 14838,
+            "occurrence": 1,
+            "quote": "x_B - x_A = L \\quad \\text{(if spring is stretched and plate moves down)}",
+            "start": 14766
+          },
+          "P72a487240d": {
+            "end": 19001,
+            "occurrence": 1,
+            "quote": "stop at the equilibrium position",
+            "start": 18969
+          },
+          "Pb8e4c64a70": {
+            "end": 19016,
+            "occurrence": 1,
+            "quote": "after many oscillations, the plate will stop at the equilibrium position for mass $ m $",
+            "start": 18929
+          }
+        },
+        "file": "15.json",
+        "i": 15,
+        "packet": "9578ba90563d8e8496fc0d16ffe7159021f884c912318ba4c6f5be3b4c33ab40"
+      },
+      {
+        "aliases": {
+          "P3a436cec9c": {
+            "end": 10196,
+            "occurrence": 1,
+            "quote": "-\\Delta Q = \\frac{2}{3}\\pi (n e) R^2 \\cdot \\left( \\frac{3\\varepsilon_0 E_0}{n e} \\right)",
+            "start": 10108
+          }
+        },
+        "file": "16.json",
+        "i": 20,
+        "packet": "f91215c5e7b4fe9e283e8241bc532dfc53c383439d54ebe4c129c71626e750b8"
+      },
+      {
+        "aliases": {
+          "P05d7cc4c2a": {
+            "end": 3228,
+            "occurrence": 1,
+            "quote": "-\\ell^2 r + \\frac{3 G M \\ell^2}{c^2} + G M m r^2 = 0",
+            "start": 3176
+          },
+          "P29308f10f7": {
+            "end": 3927,
+            "occurrence": 1,
+            "quote": "\\ell^2 > 12 \\frac{G^2 M^2 m}{c^2}",
+            "start": 3894
+          }
+        },
+        "file": "17.json",
+        "i": 17,
+        "packet": "7d1f8a72ef7892f9de37b856debc5e856e7940a028bb5f41c73510cf0418ac1f"
+      },
+      {
+        "aliases": {
+          "P286cdfefec": {
+            "end": 5320,
+            "occurrence": 1,
+            "quote": "f = -\\mu_2 N",
+            "start": 5308
+          },
+          "Pdff9fa1b15": {
+            "end": 5496,
+            "occurrence": 1,
+            "quote": "m \\ddot{x} = -k x - \\mu_2 N",
+            "start": 5469
+          }
+        },
+        "file": "18.json",
+        "i": 11,
+        "packet": "d000adaa897d507e0b70e3cb051c5bd910d0fc96286752ede8eb9d306260365f"
+      },
+      {
+        "aliases": {
+          "Pb7ea536b4f": {
+            "end": 3631,
+            "occurrence": 1,
+            "quote": "Condition 1: No tangential impulse → tangential velocities unchanged",
+            "start": 3563
+          },
+          "Peec5117162": {
+            "end": 4314,
+            "occurrence": 1,
+            "quote": "Also, **conservation of linear momentum in normal direction**:",
+            "start": 4252
+          }
+        },
+        "file": "19.json",
+        "i": 26,
+        "packet": "a74f992189050d2cca3a770bde0e35e60879e56f54fc57d7d22b03b3f04d4bc7"
+      },
+      {
+        "aliases": {
+          "P4dc48df7d1": {
+            "end": 6063,
+            "occurrence": 6,
+            "quote": "rolls without slipping",
+            "start": 6041
+          }
+        },
+        "file": "20.json",
+        "i": 12,
+        "packet": "1abb881a3f9d090884ec2e598582f8e7cf91cf0ebc50e6b0296f166f41b4c166"
+      },
+      {
+        "aliases": {
+          "P20e669dc5b": {
+            "end": 1790,
+            "occurrence": 1,
+            "quote": "M a = -kx + f",
+            "start": 1777
+          },
+          "P38df7a4ce1": {
+            "end": 2623,
+            "occurrence": 1,
+            "quote": "a = -\\frac{2k}{M} x",
+            "start": 2604
+          },
+          "P888ec8636a": {
+            "end": 860,
+            "occurrence": 1,
+            "quote": "The spring is attached to the **center** of the cylinder",
+            "start": 804
+          }
+        },
+        "file": "21.json",
+        "i": 6,
+        "packet": "d9bc5f2cad681526237bdcf8f6002ad1d6f549b12c73f3f908870eb37d854901"
+      },
+      {
+        "aliases": {
+          "P0de9c1e097": {
+            "end": 23462,
+            "occurrence": 1,
+            "quote": "\\boxed{0}",
+            "start": 23453
+          },
+          "P0e87e24ff5": {
+            "end": 2999,
+            "occurrence": 1,
+            "quote": "v_L = \\frac{m}{M} v_f",
+            "start": 2978
+          },
+          "P4b3ebe9aa0": {
+            "end": 3812,
+            "occurrence": 1,
+            "quote": "v_{f/L} \\cdot \\Delta t = R",
+            "start": 3786
+          }
+        },
+        "file": "22.json",
+        "i": 4,
+        "packet": "c473e651f3fbf7ba2213ff3d7c0a5af3efbc269b28c462b374a858628c5e5313"
+      },
+      {
+        "aliases": {
+          "Pa00d35816b": {
+            "end": 9686,
+            "occurrence": 1,
+            "quote": "0.02507\\,\\text{s}^{-1}",
+            "start": 9664
+          },
+          "Pbc262f106f": {
+            "end": 2910,
+            "occurrence": 1,
+            "quote": "= 2 \\Phi_{\\text{out}}",
+            "start": 2889
+          }
+        },
+        "file": "23.json",
+        "i": 10,
+        "packet": "0bbadbbe3464ce26460fe676637321cca1a728adadcd754d0d6e5f58947551bb"
+      }
+    ]
+  },
+  "selections": "45371f8de77c105fb3ea4953ffbe4ad5e48375276dbab46ad1ca9c3a183d4389"
+}

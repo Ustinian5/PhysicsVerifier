@@ -6,7 +6,7 @@
 
 | 问题 | 结果与依据 |
 |---|---|
-| 同样选两处，经验能否让 120B 选中更多真错 | [24 题首审原文与无材料选点设计，未执行](points24/protocol.md) · [提示与计分](../scripts/select_points24.py) |
+| 同样选两处，经验能否让 120B 选中更多真错 | [24 题首审原文与无材料选点结果](points24/README.md) · [冻结设计](points24/protocol.md) · [提示](../scripts/select_points24.py) · [盲审与复算](../scripts/review_points24.py) |
 | 120B 能否自行提炼并保留补漏依据 | [24 题三组结果](distill24/results.md) · [生成前设计](distill24/README.md) · [提示与计分规则](../scripts/distill_sources24.py) · [复算](../scripts/review_distill24.py) |
 | 经验怎样压缩才保得住检查依据 | [24 题平铺、归并与结构化对照](source_org24/README.md) · [原始判据](source_org24/flat.json) · [提炼与归并](source_org24/merge.json) · [逐条判决](source_org24/results.json) |
 | 能否按相近题建精简经验库 | [同题量混合选题](source_mix33/README.md) · [原始三种选题与三档覆盖](source_selection33/README.md) · [逐对首审依据](source_selection33/evidence.json) · [选题前的既有证据](../docs/项目进展.md#选题前的既有证据) · [历史分批计数](experience_reuse.json) |
