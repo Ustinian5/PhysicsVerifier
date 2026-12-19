@@ -1,0 +1,738 @@
+{
+  "entries": {
+    "D001": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U62.0",
+      "source": "U62",
+      "text": "Check friction against relative slip\nTwo surfaces slide tangentially against each other with nonzero kinetic friction.\nCompute the tangential contact velocity u of A relative to B. Friction on A must oppose u and friction on B must be equal and opposite. Flag a force on A with nonnegative dot product with u. For two translating blocks with friction as the only tangential force, also flag a relative acceleration that increases the slip speed, even if squaring velocities yields the expected stopping distance."
+    },
+    "D002": {
+      "errors": [
+        "E3"
+      ],
+      "original": "U38.0",
+      "source": "U38",
+      "text": "Check axial dipole projections by symmetry\nAn exterior point at cylindrical radius rho and axial offset s is observed relative to a dipole m0 aligned with the axis.\nWith R² = rho²+s², project the vector field onto the axis and radius. After removing mu0 m0/(4 pi R^5), the numerators must be 2s²-rho² and 3 rho s respectively. Flag an odd axial field, a nonzero radial field at s = 0, or a component lacking the overall inverse-cube scaling at fixed angle."
+    },
+    "D003": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U04.1",
+      "source": "U04",
+      "text": "Check radial dominance from true anomaly\nA solution compares radial and transverse speeds on a Kepler ellipse with eccentricity e and true anomaly theta.\nCompute |v_r|/|v_transverse| = e |sin theta|/(1+e cos theta). Flag claims of radial dominance when this ratio is at most one, or transverse dominance when it is at least one. At either apsis the ratio vanishes."
+    },
+    "D004": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U52.0",
+      "source": "U52",
+      "text": "Check simultaneous arrival at a specified meeting point\nAn interceptor starts immediately and travels straight at fixed speed u without waiting, while a target follows a known trajectory P(t).\nFor a meeting at t require distance(B,P(t)) = ut. Flag a strict distance shortfall treated as a meeting there. For continuous paths with positive initial separation, a shortfall guarantees an earlier equality if the interceptor can choose the corresponding heading."
+    },
+    "D005": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U55.0",
+      "source": "U55",
+      "text": "Distinguish complex wave dispersion from the squared norm\nA plane wave with a complex wave vector obeys the isotropic Helmholtz equation.\nSubstitute the plane wave into the equation to obtain k dot k = (n omega/c)^2. Evaluate the squared Euclidean norm separately as the sum of component moduli squared. Flag an identification of these two quantities when any component has a nonzero imaginary part."
+    },
+    "D006": {
+      "errors": [
+        "E2",
+        "E3"
+      ],
+      "original": "U90.1",
+      "source": "U90",
+      "text": "Separate the direction and position of a pressure resultant\nTwo flat faces transmit compressive normal pressure across a planar patch.\nUse the common surface normal for the force direction and the pressure-weighted position integral divided by total load for its point of application. Check moments using that line of action. Flag a tilted normal inferred from offset centers or an imposed geometric symmetry unsupported by a pressure law."
+    },
+    "D007": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U54.1",
+      "source": "U54",
+      "text": "Carry dimensions through numerical square roots\nA coefficient appears directly as a speed in one regime and under a square root with another speed in a second regime.\nFor u = C and u = sqrt(C v), C must have speed units. Verify the numerical substitution in each branch and flag squared-speed units for C or a standalone sqrt(C) reported as a speed."
+    },
+    "D008": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U51.1",
+      "source": "U51",
+      "text": "Determine travel along a translating incline from relative acceleration\nA body and a nonrotating inclined support start with equal velocities and have constant accelerations along the slope.\nChoose downhill positive and compute the change in relative position as (a_body − a_support)t²/2. On a smooth face under gravity alone along the slope, a_body = g sin θ. Flag a claim of uphill relative motion when the difference is positive, or a claim of relative travel when it is zero."
+    },
+    "D009": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U70.0",
+      "source": "U70",
+      "text": "Distinguish steady heat flow from global thermal equilibrium\nA solution describes a body with finite positive thermal conductivity and a time-independent temperature field as being in thermal equilibrium.\nCheck the heat current within the body. Steady state permits ∂T/∂t = 0 with q = −k∇T nonzero. Flag a claim of global thermal equilibrium if a sustained conductive flux is specified or required by energy balance. Local equilibrium remains compatible with a spatial gradient."
+    },
+    "D010": {
+      "errors": [
+        "E3",
+        "E4"
+      ],
+      "original": "U81.1",
+      "source": "U81",
+      "text": "Test a moving angular momentum projection under contact torque\nAn axisymmetric rigid body has center-of-mass torque a × F and a proposed conserved L·v with v a constant linear combination of a fixed direction and the symmetry axis e3.\nEvaluate (a × F)·v + L·dv/dt in the inertial frame. Since L lies in the span of omega and e3, and de3/dt = omega × e3, the second term vanishes separately. Require F·(v × a) = 0 for all admissible contact forces. Reject a coefficient if any allowed force gives a nonzero projection. Constant multiples of a pass when a has the stated form."
+    },
+    "D011": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U05.1",
+      "source": "U05",
+      "text": "Check accessible extrema of a bounded response\nA physical response f(x) = C x/(a^2 + b^2 x^2) with positive constants is maximized over 0 <= x <= X.\nThe derivative changes from positive to negative at a/b. Check whether a/b exceeds X. If it does, the maximum occurs at X. Flag an unconditional stationary-point answer when allowed parameters can put that point outside the interval."
+    },
+    "D012": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U49.1",
+      "source": "U49",
+      "text": "Check the Rutherford half-angle coefficient\nClassical repulsive scattering with potential α/r, positive impact parameter b and a fixed-center or relative-motion deflection angle θ.\nIdentify M as the projectile mass for a fixed center or the reduced mass for relative motion. With the corresponding asymptotic speed v, verify α cot(θ/2) = 2Eb = Mv²b. Flag a residual factor of two after converting from energy to speed."
+    },
+    "D013": {
+      "errors": [
+        "E7"
+      ],
+      "original": "U65.1",
+      "source": "U65",
+      "text": "Compare energy at successive turns\nA rotating position vector is used to infer energy change per revolution.\nChoose successive times separated by 2π of angular advance and evaluate E(t_N) − E(t_{N−1}). Check whether the energy-relevant state repeats or an independent balance enforces equal energies. Flag zero inferred solely from the angle repeating when radius, speed or spin may evolve."
+    },
+    "D014": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U20.0",
+      "source": "U20",
+      "text": "Check the coefficient in Kepler's period law\nA solution relates the orbital period T and semimajor axis a under Newtonian two-body gravity with gravitational parameter mu.\nVerify that a^3/T^2 = mu/(4 pi^2), with dimensions of length cubed per time squared. Flag an inverted coefficient when solving for a^3. A ratio of orbits with the same mu cancels this coefficient and can be valid independently."
+    },
+    "D015": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U52.1",
+      "source": "U52",
+      "text": "Minimize speed using the available travel time\nThe target moves uniformly along a line from the origin and the proposed interception point x > 0 determines the available travel time x/v.\nFor an interceptor starting at (a,b), minimize the squared speed ratio ((x-a)^2+b^2)/x^2 over allowed points. For a > 0 the unconstrained minimum is at (a^2+b^2)/a. Check interval bounds and flag use of the nearest point x = a when it gives a larger ratio than another allowed point."
+    },
+    "D016": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U92.1",
+      "source": "U92",
+      "text": "Match the angular interval to the synodic rate\nAn apparent motion interval for two uniform coplanar circular orbits is timed using their orbital angular speed difference.\nCompute the span of the heliocentric longitude difference over the selected interval, accounting for wraparound. Its magnitude must equal the absolute orbital rate difference times elapsed time. Flag direct use of a sky arc or observer-centered elongation with that rate unless an equivalent phase conversion is established."
+    },
+    "D017": {
+      "errors": [
+        "E3"
+      ],
+      "original": "U75.1",
+      "source": "U75",
+      "text": "Keep the horizontal projection distinct from its shallow-arc expansion\nSliding is monotone in horizontal position on a fixed curved track with constant kinetic friction coefficient and N approximated by mg cos phi for local slope angle phi.\nIntegrate cos phi ds to obtain the horizontal span X and check W_f = -mu mg X. For a circle ending directly below its center, verify X^2 + (R-h)^2 = R^2. Flag an asserted exact span that fails this identity. Accept sqrt(2Rh) as an explicit leading approximation for h/R much less than one, checking the neglected correction before inferring a sign near cancellation."
+    },
+    "D018": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U59.1",
+      "source": "U59",
+      "text": "Tension directions at opposite ends of an arc\nAn isolated minor circular arc subtending angle δ is pulled tangentially at both ends by equal tensions T.\nOrient both force arrows away from the arc. Their included angle is π − δ and their resultant is 2T sin(δ/2) inward. Flag identification of the tangent rotation δ with the angle between the force arrows or a resultant that fails to vanish as δ approaches zero at fixed T."
+    },
+    "D019": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U05.0",
+      "source": "U05",
+      "text": "Preserve the sign of axial magnetic torque\nA reversing loop current produces torque about a chosen axis and the calculation uses an oriented coil normal.\nCompute the axial projection NA I(t) (n cross B) dot e_axis with signed current. Check phases where current and the geometric projection have opposite signs. Flag a magnitude equated to a negative component or an average that discards such negative contributions."
+    },
+    "D020": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U92.0",
+      "source": "U92",
+      "text": "Distinguish stationary bearing from stationary range\nA planar observer and target have nonzero separation and the solution seeks a reversal of the apparent direction against fixed axes.\nForm the relative position r and relative velocity v in nonrotating axes. Verify that (r x v)_z/|r|^2 passes through zero at the reversal. Flag a criterion based only on r dot v = 0, which tests the range rate."
+    },
+    "D021": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U28.0",
+      "source": "U28",
+      "text": "Track the direction of charge separation\nA dipole is computed from the relative displacement of two opposite charges of equal magnitude q.\nCompute p = q(r_positive - r_negative). If x measures the negative charge relative to the positive one along a fixed axis, require p_x = -q x and separation = |x|. Flag a reversed signed moment or a signed coordinate used as a distance without a sign restriction. Accept q|X| for the dipole amplitude."
+    },
+    "D022": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U66.0",
+      "source": "U66",
+      "text": "Check the time information behind a burst flux bound\nA solution uses a total radiated energy limit to claim a maximum received power per area.\nFor isotropic spreading without losses, the integral of flux over time equals E/(4 pi d^2) in J/m^2. A bound on mean flux in W/m^2 requires a specified averaging interval or a justified minimum duration. A peak bound additionally needs a constraint on temporal concentration. Flag a claimed maximum obtained by dividing by a guessed characteristic time or treating a mean as a peak."
+    },
+    "D023": {
+      "errors": [
+        "E4"
+      ],
+      "original": "U38.1",
+      "source": "U38",
+      "text": "Compute azimuthal induction from loop flux\nA stationary circular conducting loop of radius b experiences an axisymmetric changing magnetic field.\nRequire 2 pi b E_phi = -dPhi/dt with Phi the flux through the loop. For a rigid field translating axially at speed v with negligible self-induction, this gives E_phi = -v B_rho at the rim by flux conservation. Flag replacing E_phi directly by a local time derivative of B, which has units of electric field per length, or predicting nonzero circulation when the flux is stationary."
+    },
+    "D024": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U16.1",
+      "source": "U16",
+      "text": "Compare signed electric work and potential energy change\nA body carries a fixed charge Q during a flight in an electrostatic field with no other work.\nCompute ΔU = Q(V_f - V_i) with signed quantities and require ΔK = W_field = -ΔU. Flag a nonzero potential energy increase paired with a kinetic energy gain or any failure of ΔK + ΔU = 0. A magnitude formula is valid when the direction establishes the sign."
+    },
+    "D025": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U37.1",
+      "source": "U37",
+      "text": "Verify tangency to a fixed-radius path\nA solution assigns velocity component directions to a point at constant distance from a fixed center.\nMeasure position from the center and require x v_x + y v_y = 0 in planar motion. Reject directions for which the two terms cannot cancel, such as both components negative at positive x and y."
+    },
+    "D026": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U81.0",
+      "source": "U81",
+      "text": "Check generalized forces for cyclic coordinates\nA solution invokes a cyclic coordinate to claim momentum conservation with friction or other forces outside the Lagrangian.\nCompute the generalized force by virtual work. For a cyclic coordinate q, dp_q/dt = Q_q. Reject conservation from symmetry alone if an allowed force gives nonzero Q_q, even when the force law is rotationally invariant."
+    },
+    "D027": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U90.0",
+      "source": "U90",
+      "text": "Test each supported substack separately\nRigid bodies are stacked under gravity with horizontal unilateral supports and no external couples.\nCut the stack at each interface and project the mass-weighted center of everything above the cut onto the support plane. It must lie in the convex hull of that contact patch. Keep horizontal offsets as vectors until their relative directions are justified. Flag a proposed equilibrium that fails any cut or a symmetry restriction that excludes feasible improvements."
+    },
+    "D028": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U21.1",
+      "source": "U21",
+      "text": "Distinguish peak tangential load from the limiting friction ratio\nStatic friction must prevent sliding over a range of states with varying positive normal force N.\nAt each state the required tangential contact force F must satisfy |F| <= mu_s N. The least sufficient coefficient is max(|F|/N). Check any claim about peak |F| separately using its own extrema and boundaries. Flag an attribution of the ratio maximum to the force when another admissible state has a larger |F|, or vice versa."
+    },
+    "D029": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U89.0",
+      "source": "U89",
+      "text": "Recover propagation speed from energy and impulse\nA collinear force drives a dissipationless excitation along a differentiable branch U(P), with all input power going into that branch.\nUse dP/dt=F and dU/dt=Fv to obtain v=dU/dP. For a branch parameter R, compare the proposed speed with (dU/dR)/(dP/dR) at the evolving R. Flag a constant-mass law v=P/m if the branch does not yield that derivative, especially if the predicted sign of dv/dt differs from F d²U/dP²."
+    },
+    "D030": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U48.0",
+      "source": "U48",
+      "text": "Distinguish an edge launch from spontaneous detachment\nA body leaves a smooth unilateral constraint and begins ballistic motion.\nIdentify whether the supporting surface continues. At spontaneous separation the required normal reaction reaches zero. At a physical endpoint the limiting reaction on the supported side can remain positive. Flag equating it to zero solely because the reaction vanishes during flight."
+    },
+    "D031": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U55.1",
+      "source": "U55",
+      "text": "Check the evanescent branch by its spatial envelope\nAn evanescent field extends into a passive semi-infinite medium with no source at infinity.\nLet s increase into the medium. Insert the selected normal wave number into the adopted phasor and extract the real exponent. For positive attenuation constant kappa the envelope must scale as exp(-kappa s). Flag a branch giving exponential growth after accounting for the coordinate direction and phasor convention."
+    },
+    "D032": {
+      "errors": [
+        "E1",
+        "E9"
+      ],
+      "original": "U83.0",
+      "source": "U83",
+      "text": "Evaluate two-state reflection contrast in the complex plane\nA measurement compares reflected voltage phasors at the same reference plane on a line of real positive impedance Z0.\nCompute Gamma_s = (Z_s-Z0)/(Z_s+Z0) with each complex load and take the magnitude only after subtracting the coefficients. Flag replacing a nonreal load by its magnitude or inferring an optimal match from unit contrast alone. A match gives distance one from a unit phasor, while opposite unit phasors give distance two if accessible."
+    },
+    "D033": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U94.0",
+      "source": "U94",
+      "text": "Check elastic restitution at a constrained contact\nA free projectile strikes a constrained target in a perfectly elastic head-on impact.\nCompute the target contact velocity from its constrained impulse response and the projectile velocity from its momentum change. Along the impact normal, the relative separation speed must equal the approach speed. Reject a proposed velocity exchange or impulse if these speeds differ, even for equal nominal masses."
+    },
+    "D034": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U04.0",
+      "source": "U04",
+      "text": "Check numerical orbital speed against bound energy\nA speed is evaluated at radius r on a Newtonian elliptical orbit of semimajor axis a about a mass with gravitational parameter mu.\nRecompute v^2/2 = (mu/r)(1-r/(2a)) in consistent units. Flag a discrepancy beyond rounding, especially if v reaches or exceeds sqrt(2 mu/r), which would imply nonnegative specific energy."
+    },
+    "D035": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U16.0",
+      "source": "U16",
+      "text": "Check charge polarity against launch direction\nA particle starts from rest between oppositely charged parallel plates under electrostatic forces alone.\nThe field points from higher to lower potential and the force is Q times the field. Flag a positive charge accelerating toward higher potential or a negative charge accelerating toward lower potential. Distinguish a stated magnitude from a signed charge."
+    },
+    "D036": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U28.1",
+      "source": "U28",
+      "text": "Check mixed terms when eliminating harmonic phase\nA solution squares the quadratures A cos phi - B sin phi and A sin phi + B cos phi, allowing an overall sign on either equation.\nThe first square has mixed term -2AB sin phi cos phi and the second has +2AB sin phi cos phi. Verify each sign against its factors and check that the sum reduces to A^2 + B^2 after removing any common squared amplitude. Flag a reversed mixed term or residual phase dependence."
+    },
+    "D037": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U47.0",
+      "source": "U47",
+      "text": "Volume sharing at common pressure and temperature\nFixed amounts of ideal gases occupy separate chambers in thermal and mechanical equilibrium throughout a quasistatic process.\nUse V_i = n_i RT/P at each state. Each ΔV_i must equal n_i divided by the total mole number times ΔV_total. Flag opposite signs for nonzero changes or a fixed total volume when the sole moving outer face sweeps a nonzero volume."
+    },
+    "D038": {
+      "errors": [
+        "E4"
+      ],
+      "original": "U31.1",
+      "source": "U31",
+      "text": "Integrate linear drag over the distances where it acts\nA body moves in one direction under constant driving force F and opposing force k v limited to known portions of the path, with initial and final speeds specified or derivable.\nFor total active distance D, check m(v_f-v_i) = F t - k D because the integral of speed over the active intervals equals D. A constant-speed final interval fixes v_f = F/k. Flag a proposed time that violates the impulse balance or treats the final speed as constant through earlier intervals with nonzero acceleration."
+    },
+    "D039": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U80.1",
+      "source": "U80",
+      "text": "Include translation when shifting the torque origin\nA planar rigid body has zero angular acceleration and moments are evaluated away from its center of mass C.\nCompute the resultant external force and its moment r_OC cross m a_C about the chosen point O. This equals the net moment about O because the moment about C vanishes. Flag a zero-moment assumption if this cross product is nonzero and no equivalent inertial correction is included."
+    },
+    "D040": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U48.1",
+      "source": "U48",
+      "text": "Project the inner-track reaction toward the center\nA particle slides along the inside of a circular track under gravity, with possible kinetic friction.\nUse N+F_gravity,in=mv²/R with N≥0 and friction magnitude μN opposing sliding. Check the bottom of a vertical circle where N=m(v²/R+g). Flag an outward reaction or a negative friction magnitude from reversing the projection."
+    },
+    "D041": {
+      "errors": [
+        "E2",
+        "E4"
+      ],
+      "original": "U65.0",
+      "source": "U65",
+      "text": "Check rolling at the moving contact point\nA rigid sphere rolls without slip at a point on a moving surface.\nLet n point from the support toward the center and u be the local support velocity. Substitute the proposed spin into v_CM + ω × (−rn) − u. Flag a nonzero residual or any claim that this equation fixes ω · n, since adding a spin parallel to n leaves the residual unchanged."
+    },
+    "D042": {
+      "errors": [
+        "E10"
+      ],
+      "original": "U83.1",
+      "source": "U83",
+      "text": "Recompute the port impedance after opening a device branch\nAn insulating switch or transistor is shunted by a capacitance and driven through a series inductance at finite frequency.\nRemove only the conducting branch. With ideal elements the remaining load is j(omega L - 1/(omega C)). At omega squared times L times C equal to one, the port is a short and the voltage reflection coefficient is -1. Flag assigning +1 solely because the device is open."
+    },
+    "D043": {
+      "errors": [
+        "E3"
+      ],
+      "original": "U89.1",
+      "source": "U89",
+      "text": "Check the dimensions of a proposed line density\nA solution builds mass per unit length from a bulk mass density and geometric factors.\nReduce all ratios and logarithms of dimensionless arguments to dimensionless factors. The ratio of line density to bulk density must have dimensions of area. Flag any expression that leaves the line density in mass per volume or makes its product with length differ dimensionally from mass."
+    },
+    "D044": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U54.0",
+      "source": "U54",
+      "text": "Limit the conducting depth by the film thickness\nA quasistatic conducting sheet has thickness d and a frequency-dependent skin depth delta, and the response depends on sheet conductance.\nCompare delta with d. For delta much larger than d, sheet conductance tends to sigma d. In the skin-limited approximation it scales as sigma delta for delta much smaller than d. Flag a calculation that extends current beyond the film or switches branches without satisfying the depth comparison."
+    },
+    "D045": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U80.0",
+      "source": "U80",
+      "text": "Check signed planar moments about a common origin\nSeveral coplanar forces contribute to a torque balance about a specified point.\nMeasure each application vector from that point. With x right, y up and counterclockwise positive, compute x F_y - y F_x for each force. Reverse all signs together if clockwise is positive. Flag any term inconsistent with the common convention."
+    },
+    "D046": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U20.1",
+      "source": "U20",
+      "text": "Use the angular rate measured in the requested rotating frame\nA point moves on a circle of radius R about the common origin of two frames whose axes rotate relative to one another about the circle's normal.\nUse signed angular rates measured from the same axes. In axes rotating at Omega, the angle changes at omega - Omega, so the speed must equal R |omega - Omega|. Compare the reported speed divided by R with this relative rate in consistent time units. Flag a discrepancy even if the forces producing the motion are unchanged."
+    },
+    "D047": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U21.0",
+      "source": "U21",
+      "text": "Check the direction of the radial weight component\nA body moves in a vertical circle under gravity and the solution specifies a positive radial direction.\nProject the weight onto the stated unit vector. For inward positive and angle measured from the downward vertical, the projection is -mg cos(theta), equal to -mg at the bottom. Flag a claimed inward direction or signed component that conflicts with this projection, allowing an unsigned magnitude when the direction is accounted for separately."
+    },
+    "D048": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U51.0",
+      "source": "U51",
+      "text": "Separate normal loading from the force needed to prevent slip\nAn initially stationary support of mass M on a rough incline carries a freely sliding mass m on a smooth parallel face, with no other loads or normal acceleration.\nUse N = (M + m)g cos θ at the lower contact. Isolate the support along the slope and compare Mg sin θ with μs N. Flag a slip test that adds mg sin θ to the required friction without a tangential coupling or predicts spontaneous slip below the limit."
+    },
+    "D049": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U02.0",
+      "source": "U02",
+      "text": "Distinguish standing-wave labels from the full Brillouin zone\nA solution identifies a range of standing-wave numbers with the first Brillouin zone of a one-dimensional lattice of primitive period a.\nCompare the stated interval with the zone bounded by the midpoints to the nearest reciprocal lattice sites, at -pi/a and pi/a. For sine modes, k and -k give profiles differing only by an overall sign. Accept positive k for counting these modes, but flag a claim that the interval from 0 to pi/a alone spans the full zone of width 2 pi/a."
+    },
+    "D050": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U59.0",
+      "source": "U59",
+      "text": "Magnetic field acting on a surface current\nA thin current sheet in vacuum or a nonmagnetic medium experiences a magnetic force in a field that jumps across the sheet.\nCompare the force per area with K × [(B₊ + B₋)/2], using the limiting total fields on both sides. Flag use of one side alone if it changes the force. Accept equivalent integration through the current layer or magnetic stress balance. When one side has zero field, using the entire opposite field doubles the force."
+    },
+    "D051": {
+      "errors": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "original": "U47.1",
+      "source": "U47",
+      "text": "Signed work at each moving gas boundary\nPressure work is calculated for a gas with moving faces or for several gases separated by movable partitions.\nFor each face take its area times its displacement along the outward normal of the chosen gas. This signed volume contributes minus the applied pressure times that volume to work on the gas. A shared face gives opposite volumes and cancelling work at equal pressures. Check that an inward face gives positive input and that piston work uses only the piston sweep, which equals the combined volume change if all other outer walls are fixed. Flag a reversed sign or substitution of one chamber's net change when a moving partition also changes that chamber's volume."
+    },
+    "D052": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U94.1",
+      "source": "U94",
+      "text": "Bound slider coordinates before interpreting signs\nA result depends on the distance of a slider from one end of a finite straight guide.\nIntersect the stated position conditions with 0 <= distance <= guide length and any end stops. Flag any sign branch presented as physically possible when its interval has no overlap with that domain."
+    },
+    "D053": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U74.0",
+      "source": "U74",
+      "text": "Include weight in the vertical balance of a horizontal orbit\nA free charged particle moves at constant height under gravity and electric and magnetic forces, with a vertical magnetic field.\nTake y upward. Since the magnetic force is perpendicular to the field, its vertical component vanishes. Check that qE_y - mg = 0 at the proposed height. Flag a solution that equates qE_y alone to zero or predicts a height with a nonzero vertical force residual when gravity is present."
+    },
+    "D054": {
+      "errors": [
+        "E2"
+      ],
+      "original": "U75.0",
+      "source": "U75",
+      "text": "Check the stopping condition against the gravitational energy drop\nA body descends a height h under gravity and dissipative forces and must arrive at rest, with prescribed energy loss D independent of initial speed.\nUse K_initial = D - mgh and require D/(mgh) >= 1 for h > 0. For D = mu mg X the threshold is h/X. Evaluate this ratio in the stated limit and flag a reversed inequality, reciprocal threshold or claim that large friction is required when X greatly exceeds h."
+    },
+    "D055": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U49.0",
+      "source": "U49",
+      "text": "Normalize the radial energy equation\nA Newtonian central-force scattering integral uses impact parameter b, asymptotic speed v, effective mass M and potential energy V vanishing at infinity.\nDivide the radial kinetic energy by Mv²/2. The normalized squared radial speed must equal 1 − b²/r² − 2V/(Mv²). Flag an uncancelled mass dimension or an inconsistent potential term after accounting for any use of potential per unit mass."
+    },
+    "D056": {
+      "errors": [
+        "E1",
+        "E2"
+      ],
+      "original": "U31.0",
+      "source": "U31",
+      "text": "Track both edges of a translating loop\nA rectangular loop translates without rotation normally across parallel field boundaries separated by h, with span d < h along the motion and span w along the boundaries.\nIdentify d and w from geometry or state the orientation conditionally. Measure displacement s from first contact. The leading and trailing coordinates are s and s-d. Overlap changes only for 0 < s < d and h < s < h+d, with area rate of magnitude w times speed. Flag reversed edge order, an orientation inferred solely from the direction of translation, an inconsistent active length, or completion at s=h instead of h+d."
+    },
+    "D057": {
+      "errors": [
+        "E1"
+      ],
+      "original": "U37.0",
+      "source": "U37",
+      "text": "Check angular progression against height\nA solution specifies how an angle changes during ascent or descent on a circular arc.\nWrite height using the stated angular origin and orientation. For y = y0 + R sin(theta), vertical velocity is R cos(theta) times the angular rate. Flag a claimed angle change that produces a rise during descent or a fall during ascent on the relevant arc."
+    }
+  },
+  "states": {
+    "U02": {
+      "rules": [
+        "D049"
+      ],
+      "sha256": "11bd6e61da226be3c6dce3121936c4384d6d6647219aeaeaadcf2d76ccc905d9",
+      "status": "error_found"
+    },
+    "U04": {
+      "rules": [
+        "D003",
+        "D034"
+      ],
+      "sha256": "8c293b33e5613a98bfeaa5f2c9a7c342ff318474b63326633db99c22ac48acb8",
+      "status": "error_found"
+    },
+    "U05": {
+      "rules": [
+        "D011",
+        "D019"
+      ],
+      "sha256": "de922760ffd4d81d31d8883baf6e0b39dd00f75f0e5b90e35e0491d0b1ad0d04",
+      "status": "error_found"
+    },
+    "U12": {
+      "rules": [],
+      "sha256": "5b7be4fd7c9c061cd09eccb02d2e679417792e16d35c12269cd13b65a0eb019e",
+      "status": "no_error_found"
+    },
+    "U16": {
+      "rules": [
+        "D024",
+        "D035"
+      ],
+      "sha256": "c11c0a62576aec324e8e6df084c2ced3e9f73215afbb4c713f45f7e2360b0e36",
+      "status": "error_found"
+    },
+    "U19": {
+      "rules": [],
+      "sha256": "47faeca83c6b9f9370c8471912051ab7c7b3c637fcabbed44b9209845a748655",
+      "status": "no_error_found"
+    },
+    "U20": {
+      "rules": [
+        "D014",
+        "D046"
+      ],
+      "sha256": "0869df1d896904af35153bbbf08b4bbbf55fd4c843acbe33511fe6f7ad0ef70c",
+      "status": "error_found"
+    },
+    "U21": {
+      "rules": [
+        "D028",
+        "D047"
+      ],
+      "sha256": "bae3f44a279ed7b56d2a03a1199d24619920f1c51f0ead8be84e98c33e08dd53",
+      "status": "error_found"
+    },
+    "U28": {
+      "rules": [
+        "D021",
+        "D036"
+      ],
+      "sha256": "069c3a341cc52ecfa28bc6bd43ccf2e49bb25142480fc2c37940095d7734f75c",
+      "status": "error_found"
+    },
+    "U31": {
+      "rules": [
+        "D038",
+        "D056"
+      ],
+      "sha256": "3e27ab8d8f8d706f5443f1d15985c9a29077c21de44eddf57f1861e32e836b75",
+      "status": "error_found"
+    },
+    "U37": {
+      "rules": [
+        "D025",
+        "D057"
+      ],
+      "sha256": "40eb74e069fc5eeee61b8fdd3c00c8e48a4096392e19bd7cc96049169e3c6659",
+      "status": "error_found"
+    },
+    "U38": {
+      "rules": [
+        "D002",
+        "D023"
+      ],
+      "sha256": "665a4c381f5f2bd54eb8859c28a07f7635cc817ab2e6ad91cbefb37e9ef72b60",
+      "status": "error_found"
+    },
+    "U47": {
+      "rules": [
+        "D037",
+        "D051"
+      ],
+      "sha256": "2252415cdce2a75eb2b0e454a5c62f8c25f02ec2a77b8220af5d450bdc9365ec",
+      "status": "error_found"
+    },
+    "U48": {
+      "rules": [
+        "D030",
+        "D040"
+      ],
+      "sha256": "0bfe5de4d3161551084426f5ef504a45388556f9c4536620b02b1b525c82a3a6",
+      "status": "error_found"
+    },
+    "U49": {
+      "rules": [
+        "D012",
+        "D055"
+      ],
+      "sha256": "c13f1130de2726ea74d83a7d7cf37b04c00f3ce9cf1c6d4fc4bb89ffa2cf662b",
+      "status": "error_found"
+    },
+    "U51": {
+      "rules": [
+        "D008",
+        "D048"
+      ],
+      "sha256": "0ba44546b6d3d9e34dec5fe43ea5f2e940f214ec5e6fee2bc5bb69a4a5adc6db",
+      "status": "error_found"
+    },
+    "U52": {
+      "rules": [
+        "D004",
+        "D015"
+      ],
+      "sha256": "98eb5644dd4b874a14ea55489edec9732907a480ef17a47dcc6f81b008e9910b",
+      "status": "error_found"
+    },
+    "U54": {
+      "rules": [
+        "D007",
+        "D044"
+      ],
+      "sha256": "a400e69e2ac163ed374b275454f052c5df52f327027ab5cb075d691b0a557f7f",
+      "status": "error_found"
+    },
+    "U55": {
+      "rules": [
+        "D005",
+        "D031"
+      ],
+      "sha256": "bd1f69b69ac5b7afb1faa009b9869f0f0aa5ded164e07f4266dbdb11e13ed488",
+      "status": "error_found"
+    },
+    "U59": {
+      "rules": [
+        "D018",
+        "D050"
+      ],
+      "sha256": "9cfe41d4aa70efc9e1264c1b7436d8f32c1cde5aa2ee0600825843b5068f5ecd",
+      "status": "error_found"
+    },
+    "U60": {
+      "rules": [],
+      "sha256": "dbafa6f2b006bdad5aca34139092d77c032388f263429b9a54ca6bd12e7e1c94",
+      "status": "no_error_found"
+    },
+    "U62": {
+      "rules": [
+        "D001"
+      ],
+      "sha256": "3700e7496dff84211bb21ff43b61a1814317efcf9730b53752ff04901bac7228",
+      "status": "error_found"
+    },
+    "U65": {
+      "rules": [
+        "D013",
+        "D041"
+      ],
+      "sha256": "a68d78e140431f06f396aac93aaad2fd4edea0f15d56d9aa005fb4785ed5dd7a",
+      "status": "error_found"
+    },
+    "U66": {
+      "rules": [
+        "D022"
+      ],
+      "sha256": "cad63520a87c5eeec02d50c1886c94f6912a494db75bacf6285aed140d4c1579",
+      "status": "error_found"
+    },
+    "U69": {
+      "rules": [],
+      "sha256": "5fdcbfdd245067eda8777888cc056cbf4ba95011b49b062a4ecf3ba35a17a648",
+      "status": "no_error_found"
+    },
+    "U70": {
+      "rules": [
+        "D009"
+      ],
+      "sha256": "b5b4380d408c2c7c3d765178448fc51a04b62932af37f51a2155276fda0416b9",
+      "status": "error_found"
+    },
+    "U74": {
+      "rules": [
+        "D053"
+      ],
+      "sha256": "c48c3619cfdbaf192b9e1175f594af4e5e90568076729c17ca6f424b42602420",
+      "status": "error_found"
+    },
+    "U75": {
+      "rules": [
+        "D017",
+        "D054"
+      ],
+      "sha256": "c9233a191fa3258d3f6e8d28ab1766a4bc5c521a458cc62d32ba35e62097ab2e",
+      "status": "error_found"
+    },
+    "U80": {
+      "rules": [
+        "D039",
+        "D045"
+      ],
+      "sha256": "1d21e4f9552e58b97b97f4fe8278396657d19a0267f5b9c623c031f82b38ba39",
+      "status": "error_found"
+    },
+    "U81": {
+      "rules": [
+        "D010",
+        "D026"
+      ],
+      "sha256": "435a8c296a0c04291f27900ce22ffb8cfd2587106bb6aab0bc74bbc2c473804d",
+      "status": "error_found"
+    },
+    "U83": {
+      "rules": [
+        "D032",
+        "D042"
+      ],
+      "sha256": "2ea380a606a66d6f732e953b1f0095e654e51b07b795cef5b1051e776aa8ed5f",
+      "status": "error_found"
+    },
+    "U89": {
+      "rules": [
+        "D029",
+        "D043"
+      ],
+      "sha256": "9c278180491c5886251410afd7a980c4ed62ed9e1e54d2378efbf96e99501a09",
+      "status": "error_found"
+    },
+    "U90": {
+      "rules": [
+        "D006",
+        "D027"
+      ],
+      "sha256": "ea29689dcdf25a91590c72947df2db6252b667edcef449d95c4df8ecd2284ef9",
+      "status": "error_found"
+    },
+    "U91": {
+      "rules": [],
+      "sha256": "46e8f680bf8f057434505d5314e671f450169d3e53e92dab98c2d056890194eb",
+      "status": "no_error_found"
+    },
+    "U92": {
+      "rules": [
+        "D016",
+        "D020"
+      ],
+      "sha256": "02bdbb0e321523a15937ada3103a012a6d4ab68b64f5239942d8534b521b066b",
+      "status": "error_found"
+    },
+    "U94": {
+      "rules": [
+        "D033",
+        "D052"
+      ],
+      "sha256": "2fd46d362b01a9b7fb0b25669309f9ef56498929a274155eaa3313b1a6eb44dc",
+      "status": "error_found"
+    }
+  },
+  "stops": "174fcfd2e4a21c97e0f295839c3fbe2d21557c04f02090464021340f2e44b388"
+}
