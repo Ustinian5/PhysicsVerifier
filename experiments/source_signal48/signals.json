@@ -1,0 +1,1336 @@
+{
+  "extractor": "310f444dc5b4533985e21e245a8a62ccf0cbb5ff232dc613c9be360c699142fb",
+  "input": "73f6feaf587c7d6a67ab1e5b7ffd8c5f8427d93ff6cb66409384d1746f226e4b",
+  "protocol": "aa6b5a2cb09d589f3c7bc6e5cf6b887f8c7224b24c3e8d01e525269397707d47",
+  "retrieved": {
+    "C001": [
+      "T23"
+    ],
+    "C002": [
+      "T15"
+    ],
+    "C003": [
+      "T03"
+    ],
+    "C004": [
+      "T28"
+    ],
+    "C005": [
+      "T25"
+    ],
+    "C006": [
+      "T08"
+    ],
+    "C007": [
+      "T30",
+      "T32"
+    ],
+    "C008": [
+      "T01"
+    ],
+    "C009": [
+      "T25"
+    ],
+    "C011": [
+      "T17"
+    ],
+    "C012": [
+      "T25"
+    ],
+    "C013": [
+      "T04"
+    ],
+    "C014": [
+      "T28"
+    ],
+    "C015": [
+      "T31"
+    ],
+    "C016": [
+      "T11"
+    ],
+    "C017": [
+      "T09"
+    ],
+    "C018": [
+      "T05",
+      "T06",
+      "T15",
+      "T23"
+    ],
+    "C019": [
+      "T31"
+    ],
+    "C020": [
+      "T21"
+    ],
+    "C021": [
+      "T01"
+    ],
+    "C022": [
+      "T02"
+    ],
+    "C023": [
+      "T29"
+    ],
+    "C024": [
+      "T01"
+    ],
+    "C025": [
+      "T33"
+    ],
+    "C026": [
+      "T21"
+    ],
+    "C027": [
+      "T13"
+    ],
+    "C028": [
+      "T08"
+    ],
+    "C029": [
+      "T13"
+    ],
+    "C030": [
+      "T11"
+    ],
+    "C031": [
+      "T23"
+    ],
+    "C032": [
+      "T33"
+    ],
+    "C033": [
+      "T18",
+      "T27"
+    ],
+    "C034": [
+      "T16"
+    ],
+    "C035": [
+      "T04",
+      "T33"
+    ],
+    "C036": [
+      "T14"
+    ],
+    "C037": [
+      "T25"
+    ],
+    "C038": [
+      "T17",
+      "T24"
+    ],
+    "C039": [
+      "T20"
+    ],
+    "C040": [
+      "T14"
+    ],
+    "C041": [
+      "T13",
+      "T30"
+    ],
+    "C042": [
+      "T26"
+    ],
+    "C043": [
+      "T14"
+    ],
+    "C044": [
+      "T10"
+    ],
+    "C045": [
+      "T10"
+    ],
+    "C046": [
+      "T12"
+    ],
+    "C047": [
+      "T11",
+      "T15"
+    ],
+    "C048": [
+      "T06"
+    ],
+    "C049": [
+      "T25"
+    ],
+    "C050": [
+      "T25"
+    ],
+    "C051": [
+      "T06"
+    ],
+    "C052": [
+      "T11"
+    ],
+    "C053": [
+      "T04"
+    ],
+    "C054": [
+      "T10"
+    ],
+    "C055": [
+      "T18"
+    ],
+    "C056": [
+      "T31"
+    ],
+    "C057": [
+      "T24"
+    ],
+    "C058": [
+      "T33"
+    ],
+    "C059": [
+      "T06"
+    ],
+    "C061": [
+      "T14"
+    ],
+    "C062": [
+      "T07"
+    ],
+    "C063": [
+      "T15"
+    ],
+    "C064": [
+      "T16"
+    ],
+    "C065": [
+      "T22"
+    ],
+    "C066": [
+      "T02",
+      "T09",
+      "T19",
+      "T21"
+    ],
+    "C067": [
+      "T22"
+    ],
+    "C068": [
+      "T26"
+    ],
+    "C069": [
+      "T22"
+    ],
+    "C070": [
+      "T17"
+    ],
+    "C071": [
+      "T15",
+      "T16"
+    ],
+    "C072": [
+      "T05",
+      "T16"
+    ],
+    "C073": [
+      "T04"
+    ],
+    "C074": [
+      "T14"
+    ],
+    "C075": [
+      "T20"
+    ],
+    "C076": [
+      "T22"
+    ],
+    "C077": [
+      "T20"
+    ],
+    "C078": [
+      "T12",
+      "T14"
+    ],
+    "C079": [
+      "T05"
+    ],
+    "C080": [
+      "T13"
+    ],
+    "C081": [
+      "T08",
+      "T21"
+    ],
+    "C082": [
+      "T27"
+    ],
+    "C083": [
+      "T02"
+    ],
+    "C084": [
+      "T07"
+    ],
+    "C085": [
+      "T07"
+    ],
+    "C086": [
+      "T28"
+    ],
+    "C087": [
+      "T19"
+    ],
+    "C088": [
+      "T27"
+    ],
+    "C089": [
+      "T10"
+    ],
+    "C090": [
+      "T02",
+      "T03"
+    ],
+    "C091": [
+      "T27"
+    ],
+    "C093": [
+      "T32"
+    ],
+    "C094": [
+      "T27"
+    ],
+    "C095": [
+      "T33"
+    ],
+    "C096": [
+      "T31"
+    ],
+    "C097": [
+      "T06"
+    ],
+    "C098": [
+      "T29"
+    ],
+    "C099": [
+      "T20"
+    ],
+    "C100": [
+      "T15"
+    ],
+    "C101": [
+      "T08"
+    ],
+    "C102": [
+      "T30",
+      "T32"
+    ],
+    "C103": [
+      "T11"
+    ],
+    "C104": [
+      "T03",
+      "T12"
+    ],
+    "C105": [
+      "T05",
+      "T26"
+    ],
+    "C106": [
+      "T19"
+    ],
+    "C107": [
+      "T09",
+      "T19"
+    ],
+    "C108": [
+      "T12"
+    ],
+    "C109": [
+      "T03"
+    ],
+    "C110": [
+      "T26"
+    ],
+    "C111": [
+      "T31"
+    ],
+    "C112": [
+      "T01"
+    ],
+    "C113": [
+      "T29"
+    ],
+    "C114": [
+      "T07",
+      "T11"
+    ],
+    "C115": [
+      "T28"
+    ],
+    "C116": [
+      "T05",
+      "T07"
+    ],
+    "C117": [
+      "T01"
+    ],
+    "C118": [
+      "T18"
+    ],
+    "C119": [
+      "T23"
+    ],
+    "C120": [
+      "T02",
+      "T21"
+    ],
+    "C121": [
+      "T17"
+    ],
+    "C122": [
+      "T28"
+    ],
+    "C123": [
+      "T01",
+      "T13"
+    ],
+    "C124": [
+      "T26"
+    ],
+    "C125": [
+      "T23"
+    ],
+    "C126": [
+      "T29"
+    ],
+    "C127": [
+      "T19"
+    ],
+    "C128": [
+      "T22"
+    ],
+    "C130": [
+      "T30"
+    ],
+    "C131": [
+      "T22"
+    ],
+    "C132": [
+      "T32"
+    ],
+    "C133": [
+      "T26"
+    ],
+    "C134": [
+      "T29"
+    ],
+    "C135": [
+      "T04"
+    ],
+    "C136": [
+      "T18"
+    ],
+    "C137": [
+      "T17"
+    ],
+    "C138": [
+      "T31"
+    ],
+    "C139": [
+      "T32",
+      "T33"
+    ],
+    "C140": [
+      "T30"
+    ],
+    "C141": [
+      "T10"
+    ],
+    "C142": [
+      "T24"
+    ],
+    "C143": [
+      "T28"
+    ],
+    "C144": [
+      "T16"
+    ],
+    "C145": [
+      "T13"
+    ],
+    "C146": [
+      "T09"
+    ],
+    "C147": [
+      "T24",
+      "T27"
+    ],
+    "C148": [
+      "T08"
+    ],
+    "C149": [
+      "T24"
+    ],
+    "C150": [
+      "T04"
+    ],
+    "C151": [
+      "T06"
+    ],
+    "C152": [
+      "T20"
+    ],
+    "C153": [
+      "T21"
+    ],
+    "C154": [
+      "T17"
+    ],
+    "C155": [
+      "T09"
+    ],
+    "C156": [
+      "T19"
+    ],
+    "C157": [
+      "T30"
+    ],
+    "C158": [
+      "T07"
+    ],
+    "C159": [
+      "T18"
+    ],
+    "C160": [
+      "T32"
+    ],
+    "C161": [
+      "T23"
+    ],
+    "C162": [
+      "T03",
+      "T05",
+      "T12",
+      "T18"
+    ],
+    "C163": [
+      "T08"
+    ],
+    "C164": [
+      "T20"
+    ],
+    "C165": [
+      "T10"
+    ],
+    "C166": [
+      "T24"
+    ]
+  },
+  "scores": {
+    "C001": {
+      "lexical": 309,
+      "mean": 313,
+      "physical": 0
+    },
+    "C002": {
+      "lexical": 283,
+      "mean": 283,
+      "physical": 0
+    },
+    "C003": {
+      "lexical": 319,
+      "mean": 530,
+      "physical": 255
+    },
+    "C004": {
+      "lexical": 303,
+      "mean": 525,
+      "physical": 309
+    },
+    "C005": {
+      "lexical": 275,
+      "mean": 586,
+      "physical": 311
+    },
+    "C006": {
+      "lexical": 285,
+      "mean": 546,
+      "physical": 311
+    },
+    "C007": {
+      "lexical": 317,
+      "mean": 473,
+      "physical": 259
+    },
+    "C008": {
+      "lexical": 161,
+      "mean": 296,
+      "physical": 275
+    },
+    "C009": {
+      "lexical": 293,
+      "mean": 293,
+      "physical": 0
+    },
+    "C011": {
+      "lexical": 287,
+      "mean": 573,
+      "physical": 294
+    },
+    "C012": {
+      "lexical": 291,
+      "mean": 586,
+      "physical": 309
+    },
+    "C013": {
+      "lexical": 307,
+      "mean": 562,
+      "physical": 309
+    },
+    "C014": {
+      "lexical": 297,
+      "mean": 323,
+      "physical": 0
+    },
+    "C015": {
+      "lexical": 305,
+      "mean": 608,
+      "physical": 303
+    },
+    "C016": {
+      "lexical": 279,
+      "mean": 517,
+      "physical": 281
+    },
+    "C017": {
+      "lexical": 307,
+      "mean": 549,
+      "physical": 304
+    },
+    "C018": {
+      "lexical": 321,
+      "mean": 605,
+      "physical": 294
+    },
+    "C019": {
+      "lexical": 309,
+      "mean": 624,
+      "physical": 315
+    },
+    "C020": {
+      "lexical": 301,
+      "mean": 530,
+      "physical": 321
+    },
+    "C021": {
+      "lexical": 307,
+      "mean": 502,
+      "physical": 268
+    },
+    "C022": {
+      "lexical": 317,
+      "mean": 632,
+      "physical": 317
+    },
+    "C023": {
+      "lexical": 301,
+      "mean": 301,
+      "physical": 0
+    },
+    "C024": {
+      "lexical": 309,
+      "mean": 628,
+      "physical": 323
+    },
+    "C025": {
+      "lexical": 299,
+      "mean": 299,
+      "physical": 0
+    },
+    "C026": {
+      "lexical": 301,
+      "mean": 494,
+      "physical": 303
+    },
+    "C027": {
+      "lexical": 311,
+      "mean": 630,
+      "physical": 319
+    },
+    "C028": {
+      "lexical": 297,
+      "mean": 562,
+      "physical": 294
+    },
+    "C029": {
+      "lexical": 273,
+      "mean": 458,
+      "physical": 309
+    },
+    "C030": {
+      "lexical": 307,
+      "mean": 612,
+      "physical": 311
+    },
+    "C031": {
+      "lexical": 297,
+      "mean": 566,
+      "physical": 311
+    },
+    "C032": {
+      "lexical": 281,
+      "mean": 468,
+      "physical": 309
+    },
+    "C033": {
+      "lexical": 309,
+      "mean": 614,
+      "physical": 319
+    },
+    "C034": {
+      "lexical": 309,
+      "mean": 629,
+      "physical": 319
+    },
+    "C035": {
+      "lexical": 321,
+      "mean": 491,
+      "physical": 301
+    },
+    "C036": {
+      "lexical": 283,
+      "mean": 570,
+      "physical": 307
+    },
+    "C037": {
+      "lexical": 271,
+      "mean": 580,
+      "physical": 309
+    },
+    "C038": {
+      "lexical": 315,
+      "mean": 585,
+      "physical": 281
+    },
+    "C039": {
+      "lexical": 301,
+      "mean": 598,
+      "physical": 299
+    },
+    "C040": {
+      "lexical": 309,
+      "mean": 560,
+      "physical": 295
+    },
+    "C041": {
+      "lexical": 313,
+      "mean": 622,
+      "physical": 315
+    },
+    "C042": {
+      "lexical": 311,
+      "mean": 545,
+      "physical": 298
+    },
+    "C043": {
+      "lexical": 311,
+      "mean": 578,
+      "physical": 289
+    },
+    "C044": {
+      "lexical": 301,
+      "mean": 556,
+      "physical": 306
+    },
+    "C045": {
+      "lexical": 309,
+      "mean": 313,
+      "physical": 0
+    },
+    "C046": {
+      "lexical": 311,
+      "mean": 531,
+      "physical": 302
+    },
+    "C047": {
+      "lexical": 317,
+      "mean": 588,
+      "physical": 297
+    },
+    "C048": {
+      "lexical": 293,
+      "mean": 293,
+      "physical": 0
+    },
+    "C049": {
+      "lexical": 307,
+      "mean": 561,
+      "physical": 305
+    },
+    "C050": {
+      "lexical": 293,
+      "mean": 609,
+      "physical": 316
+    },
+    "C051": {
+      "lexical": 265,
+      "mean": 551,
+      "physical": 294
+    },
+    "C052": {
+      "lexical": 309,
+      "mean": 614,
+      "physical": 318
+    },
+    "C053": {
+      "lexical": 295,
+      "mean": 559,
+      "physical": 294
+    },
+    "C054": {
+      "lexical": 291,
+      "mean": 605,
+      "physical": 314
+    },
+    "C055": {
+      "lexical": 305,
+      "mean": 605,
+      "physical": 314
+    },
+    "C056": {
+      "lexical": 233,
+      "mean": 552,
+      "physical": 319
+    },
+    "C057": {
+      "lexical": 303,
+      "mean": 568,
+      "physical": 300
+    },
+    "C058": {
+      "lexical": 255,
+      "mean": 440,
+      "physical": 289
+    },
+    "C059": {
+      "lexical": 297,
+      "mean": 524,
+      "physical": 300
+    },
+    "C061": {
+      "lexical": 295,
+      "mean": 560,
+      "physical": 280
+    },
+    "C062": {
+      "lexical": 303,
+      "mean": 571,
+      "physical": 285
+    },
+    "C063": {
+      "lexical": 315,
+      "mean": 606,
+      "physical": 295
+    },
+    "C064": {
+      "lexical": 279,
+      "mean": 506,
+      "physical": 258
+    },
+    "C065": {
+      "lexical": 291,
+      "mean": 593,
+      "physical": 309
+    },
+    "C066": {
+      "lexical": 321,
+      "mean": 640,
+      "physical": 321
+    },
+    "C067": {
+      "lexical": 309,
+      "mean": 616,
+      "physical": 309
+    },
+    "C068": {
+      "lexical": 283,
+      "mean": 477,
+      "physical": 285
+    },
+    "C069": {
+      "lexical": 307,
+      "mean": 602,
+      "physical": 319
+    },
+    "C070": {
+      "lexical": 307,
+      "mean": 307,
+      "physical": 0
+    },
+    "C071": {
+      "lexical": 321,
+      "mean": 632,
+      "physical": 320
+    },
+    "C072": {
+      "lexical": 317,
+      "mean": 609,
+      "physical": 305
+    },
+    "C073": {
+      "lexical": 285,
+      "mean": 526,
+      "physical": 323
+    },
+    "C074": {
+      "lexical": 299,
+      "mean": 617,
+      "physical": 313
+    },
+    "C075": {
+      "lexical": 303,
+      "mean": 614,
+      "physical": 317
+    },
+    "C076": {
+      "lexical": 313,
+      "mean": 620,
+      "physical": 309
+    },
+    "C077": {
+      "lexical": 311,
+      "mean": 622,
+      "physical": 319
+    },
+    "C078": {
+      "lexical": 321,
+      "mean": 499,
+      "physical": 295
+    },
+    "C079": {
+      "lexical": 311,
+      "mean": 616,
+      "physical": 309
+    },
+    "C080": {
+      "lexical": 309,
+      "mean": 540,
+      "physical": 317
+    },
+    "C081": {
+      "lexical": 319,
+      "mean": 321,
+      "physical": 0
+    },
+    "C082": {
+      "lexical": 311,
+      "mean": 572,
+      "physical": 312
+    },
+    "C083": {
+      "lexical": 295,
+      "mean": 611,
+      "physical": 313
+    },
+    "C084": {
+      "lexical": 311,
+      "mean": 612,
+      "physical": 320
+    },
+    "C085": {
+      "lexical": 297,
+      "mean": 565,
+      "physical": 307
+    },
+    "C086": {
+      "lexical": 175,
+      "mean": 175,
+      "physical": 0
+    },
+    "C087": {
+      "lexical": 311,
+      "mean": 615,
+      "physical": 314
+    },
+    "C088": {
+      "lexical": 311,
+      "mean": 495,
+      "physical": 270
+    },
+    "C089": {
+      "lexical": 311,
+      "mean": 612,
+      "physical": 317
+    },
+    "C090": {
+      "lexical": 315,
+      "mean": 613,
+      "physical": 313
+    },
+    "C091": {
+      "lexical": 307,
+      "mean": 558,
+      "physical": 277
+    },
+    "C093": {
+      "lexical": 307,
+      "mean": 558,
+      "physical": 267
+    },
+    "C094": {
+      "lexical": 305,
+      "mean": 600,
+      "physical": 321
+    },
+    "C095": {
+      "lexical": 297,
+      "mean": 510,
+      "physical": 303
+    },
+    "C096": {
+      "lexical": 307,
+      "mean": 616,
+      "physical": 309
+    },
+    "C097": {
+      "lexical": 281,
+      "mean": 333,
+      "physical": 293
+    },
+    "C098": {
+      "lexical": 307,
+      "mean": 585,
+      "physical": 309
+    },
+    "C099": {
+      "lexical": 299,
+      "mean": 557,
+      "physical": 294
+    },
+    "C100": {
+      "lexical": 309,
+      "mean": 584,
+      "physical": 303
+    },
+    "C101": {
+      "lexical": 301,
+      "mean": 533,
+      "physical": 277
+    },
+    "C102": {
+      "lexical": 321,
+      "mean": 595,
+      "physical": 287
+    },
+    "C103": {
+      "lexical": 303,
+      "mean": 573,
+      "physical": 294
+    },
+    "C104": {
+      "lexical": 319,
+      "mean": 640,
+      "physical": 321
+    },
+    "C105": {
+      "lexical": 319,
+      "mean": 555,
+      "physical": 316
+    },
+    "C106": {
+      "lexical": 305,
+      "mean": 598,
+      "physical": 309
+    },
+    "C107": {
+      "lexical": 319,
+      "mean": 630,
+      "physical": 313
+    },
+    "C108": {
+      "lexical": 297,
+      "mean": 587,
+      "physical": 316
+    },
+    "C109": {
+      "lexical": 307,
+      "mean": 578,
+      "physical": 303
+    },
+    "C110": {
+      "lexical": 309,
+      "mean": 606,
+      "physical": 311
+    },
+    "C111": {
+      "lexical": 303,
+      "mean": 616,
+      "physical": 313
+    },
+    "C112": {
+      "lexical": 309,
+      "mean": 606,
+      "physical": 307
+    },
+    "C113": {
+      "lexical": 273,
+      "mean": 493,
+      "physical": 295
+    },
+    "C114": {
+      "lexical": 319,
+      "mean": 602,
+      "physical": 308
+    },
+    "C115": {
+      "lexical": 199,
+      "mean": 399,
+      "physical": 314
+    },
+    "C116": {
+      "lexical": 315,
+      "mean": 612,
+      "physical": 311
+    },
+    "C117": {
+      "lexical": 307,
+      "mean": 596,
+      "physical": 323
+    },
+    "C118": {
+      "lexical": 281,
+      "mean": 578,
+      "physical": 319
+    },
+    "C119": {
+      "lexical": 301,
+      "mean": 606,
+      "physical": 312
+    },
+    "C120": {
+      "lexical": 317,
+      "mean": 582,
+      "physical": 311
+    },
+    "C121": {
+      "lexical": 311,
+      "mean": 626,
+      "physical": 309
+    },
+    "C122": {
+      "lexical": 305,
+      "mean": 570,
+      "physical": 311
+    },
+    "C123": {
+      "lexical": 317,
+      "mean": 581,
+      "physical": 302
+    },
+    "C124": {
+      "lexical": 303,
+      "mean": 569,
+      "physical": 298
+    },
+    "C125": {
+      "lexical": 289,
+      "mean": 504,
+      "physical": 281
+    },
+    "C126": {
+      "lexical": 311,
+      "mean": 626,
+      "physical": 319
+    },
+    "C127": {
+      "lexical": 309,
+      "mean": 616,
+      "physical": 317
+    },
+    "C128": {
+      "lexical": 287,
+      "mean": 600,
+      "physical": 309
+    },
+    "C130": {
+      "lexical": 291,
+      "mean": 564,
+      "physical": 319
+    },
+    "C131": {
+      "lexical": 285,
+      "mean": 584,
+      "physical": 299
+    },
+    "C132": {
+      "lexical": 313,
+      "mean": 583,
+      "physical": 298
+    },
+    "C133": {
+      "lexical": 305,
+      "mean": 502,
+      "physical": 309
+    },
+    "C134": {
+      "lexical": 307,
+      "mean": 554,
+      "physical": 265
+    },
+    "C135": {
+      "lexical": 253,
+      "mean": 253,
+      "physical": 0
+    },
+    "C136": {
+      "lexical": 301,
+      "mean": 539,
+      "physical": 318
+    },
+    "C137": {
+      "lexical": 307,
+      "mean": 613,
+      "physical": 305
+    },
+    "C138": {
+      "lexical": 267,
+      "mean": 574,
+      "physical": 307
+    },
+    "C139": {
+      "lexical": 313,
+      "mean": 579,
+      "physical": 312
+    },
+    "C140": {
+      "lexical": 309,
+      "mean": 549,
+      "physical": 286
+    },
+    "C141": {
+      "lexical": 303,
+      "mean": 616,
+      "physical": 313
+    },
+    "C142": {
+      "lexical": 283,
+      "mean": 283,
+      "physical": 0
+    },
+    "C143": {
+      "lexical": 311,
+      "mean": 311,
+      "physical": 0
+    },
+    "C144": {
+      "lexical": 311,
+      "mean": 596,
+      "physical": 316
+    },
+    "C145": {
+      "lexical": 295,
+      "mean": 582,
+      "physical": 315
+    },
+    "C146": {
+      "lexical": 311,
+      "mean": 599,
+      "physical": 298
+    },
+    "C147": {
+      "lexical": 315,
+      "mean": 563,
+      "physical": 294
+    },
+    "C148": {
+      "lexical": 307,
+      "mean": 416,
+      "physical": 255
+    },
+    "C149": {
+      "lexical": 317,
+      "mean": 574,
+      "physical": 312
+    },
+    "C150": {
+      "lexical": 301,
+      "mean": 552,
+      "physical": 309
+    },
+    "C151": {
+      "lexical": 295,
+      "mean": 605,
+      "physical": 319
+    },
+    "C152": {
+      "lexical": 297,
+      "mean": 578,
+      "physical": 308
+    },
+    "C153": {
+      "lexical": 307,
+      "mean": 599,
+      "physical": 306
+    },
+    "C154": {
+      "lexical": 309,
+      "mean": 588,
+      "physical": 314
+    },
+    "C155": {
+      "lexical": 313,
+      "mean": 612,
+      "physical": 308
+    },
+    "C156": {
+      "lexical": 311,
+      "mean": 624,
+      "physical": 315
+    },
+    "C157": {
+      "lexical": 305,
+      "mean": 305,
+      "physical": 0
+    },
+    "C158": {
+      "lexical": 299,
+      "mean": 572,
+      "physical": 315
+    },
+    "C159": {
+      "lexical": 309,
+      "mean": 507,
+      "physical": 321
+    },
+    "C160": {
+      "lexical": 311,
+      "mean": 620,
+      "physical": 311
+    },
+    "C161": {
+      "lexical": 307,
+      "mean": 307,
+      "physical": 0
+    },
+    "C162": {
+      "lexical": 323,
+      "mean": 590,
+      "physical": 309
+    },
+    "C163": {
+      "lexical": 307,
+      "mean": 307,
+      "physical": 0
+    },
+    "C164": {
+      "lexical": 287,
+      "mean": 558,
+      "physical": 304
+    },
+    "C165": {
+      "lexical": 303,
+      "mean": 600,
+      "physical": 312
+    },
+    "C166": {
+      "lexical": 309,
+      "mean": 603,
+      "physical": 301
+    }
+  },
+  "selection": "4711ebd382064cd7f23cd8f2328bf31fc66512ab3f57f86fa82185e0280cd225"
+}

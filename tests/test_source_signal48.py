@@ -2,9 +2,21 @@
 from unittest import TestCase
 
 from scripts import source_signal48 as signal
+from scripts.physics_relation_cues import features, similarity
+from scripts.select_sources33 import words
 
 
 class TestSignal(TestCase):
+    def test_explicit_opposite_conditions_with_same_bm25_terms(self):
+        slide = "A wheel of radius R rolls with slipping. Find its angular speed."
+        stick = slide.replace("with slipping", "without slipping")
+        self.assertEqual(words(slide), words(stick))
+        a, b = features(slide), features(stick)
+        self.assertEqual(similarity(a,b), 0)
+        self.assertEqual(similarity(a,b), similarity(b,a))
+        self.assertGreater(similarity(b,b),0)
+        self.assertEqual(similarity(features(""),a),0)
+
     def test_zero_match_and_percentile_ties(self):
         self.assertEqual(signal.midranks(dict(a=1,b=1,c=0,d=2)),dict(a=4,b=4,c=0,d=7))
         self.assertEqual(signal.midranks(dict(a=0,b=0)),dict(a=0,b=0))

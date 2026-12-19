@@ -2,7 +2,7 @@
 
 结论与口径见[实验结果总表](../docs/项目进展.md)。以下按研究问题索引原件。
 
-小规模经验库当前对照见[混合 48 题的覆盖与建库成本](expert_mix48/README.md)、[阶段结论](../docs/项目进展.md#小规模经验库阶段结论)与[选题到选点的归档](archive/small-library-20261218/README.md)。此前的[专家规则定位交接](position33.md)沿用自己的题单、材料和计分版本。
+小规模经验库见[混合 48 题的覆盖与建库成本](expert_mix48/README.md)、[低成本选材与来源命中](source_signal48/README.md)、[阶段结论](../docs/项目进展.md#小规模经验库阶段结论)与[选题到选点的归档](archive/small-library-20261218/README.md)。此前的[专家规则定位交接](position33.md)沿用自己的题单、材料和计分版本。
 
 | 问题 | 结果与依据 |
 |---|---|

@@ -187,7 +187,7 @@ def report():
                            outside_48=discrimination(unused,multi & unused.keys()))
     by_source = {}
     measures = {}
-    for policy, accept in [("majority",lambda v:sum(v)>=2), ("initial_agreement",lambda v:all(v[:2])),
+    for policy, accept in [("majority",lambda v:sum(v)>=2), ("first_two",lambda v:all(v[:2])),
                            ("unanimous",all)]:
         reached = {s:set() for s in order}
         for vote in previous["confirmed"]:
