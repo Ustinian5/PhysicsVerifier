@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import product
 
 from rule_framework.verified_resume import read, sha
-from scripts import expert_sources33 as base, score_expert_mix48 as larger
+from scripts import score_expert_mix48 as larger
 from scripts import score_expert_sources33 as grade, source_pairs20 as design
 from scripts.source_pairs20 import ROOT, WORK, require, save
 

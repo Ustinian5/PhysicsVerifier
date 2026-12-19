@@ -57,3 +57,13 @@ class Recount(unittest.TestCase):
         self.assertEqual(primary["delta"],{"effective":-2,"added":0})
         strict = policy_result("unanimous",selection,bank,votes,old)
         self.assertEqual(strict["delta"],{"effective":-1,"added":-1})
+
+    def test_release(self):
+        from scripts.score_source_pairs20 import score
+        from rule_framework.verified_resume import read
+        result = score()
+        self.assertEqual(result, read(design.ROOT/"results.json"))
+        self.assertEqual((result["rules"], result["comparisons"], result["third"]),(31,3937,107))
+        row = result["policies"]["majority"]
+        self.assertEqual((row["baseline"],row["delta"]),(41,{"effective":2,"added":2}))
+        self.assertTrue(all(min(s.values())>0 for s in row["drop_one_pair"]))
