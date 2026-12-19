@@ -1,0 +1,1431 @@
+{
+  "features": "075ebc720269a12fa233f8018e5029de41e7ec2ceef1a5ab62df40d75db40ccd",
+  "old": "fb85eccb1bc65cdfb208466da1ec785bc60a7543f6a18c4c08ca6f1244ed0dd2",
+  "paired": "0beaf41c8993161f2cc715d1352c4b49de5bec8d0d9e8d2778837750caf6735b",
+  "policies": {
+    "first_two": {
+      "12": {
+        "groups": {
+          "continuation": {
+            "added": 2,
+            "added_roots": [
+              "T19.E1",
+              "T33.E1"
+            ],
+            "distinct": 5,
+            "effective": 4,
+            "hits": 7,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T19",
+              "T33"
+            ],
+            "proxy": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T33.E1"
+              ],
+              "no_gap": 6,
+              "no_gap_useful": 1
+            },
+            "repeat": 3,
+            "tokens": 1461504,
+            "total": 31
+          },
+          "control": {
+            "added": 0,
+            "added_roots": [],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 0,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [],
+              "no_gap": 10,
+              "no_gap_useful": 0
+            },
+            "repeat": 6,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 29
+          },
+          "strong": {
+            "added": 2,
+            "added_roots": [
+              "T11.E1",
+              "T30.E7"
+            ],
+            "distinct": 13,
+            "effective": 6,
+            "hits": 20,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T30"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T30.E7"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 2
+            },
+            "repeat": 11,
+            "standardized": 6.8702,
+            "tokens": 1011966,
+            "total": 31
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T30.E7"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 2
+        },
+        "prior": 29,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 8
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 2,
+            "control": 0,
+            "strong": 2
+          },
+          "prior": 29
+        }
+      },
+      "24": {
+        "groups": {
+          "continuation": {
+            "added": 3,
+            "added_roots": [
+              "T05.E4",
+              "T09.E2",
+              "T30.E1"
+            ],
+            "distinct": 3,
+            "effective": 2,
+            "hits": 3,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T09",
+              "T30"
+            ],
+            "proxy": {
+              "gap": 7,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T05.E4",
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 3,
+              "no_gap_useful": 2
+            },
+            "repeat": 0,
+            "tokens": 1253572,
+            "total": 35
+          },
+          "control": {
+            "added": 0,
+            "added_roots": [],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 0,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [],
+              "no_gap": 10,
+              "no_gap_useful": 0
+            },
+            "repeat": 6,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 32
+          },
+          "strong": {
+            "added": 2,
+            "added_roots": [
+              "T11.E1",
+              "T30.E7"
+            ],
+            "distinct": 13,
+            "effective": 6,
+            "hits": 20,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T30"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T30.E7"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 2
+            },
+            "repeat": 11,
+            "standardized": 6.8702,
+            "tokens": 1011966,
+            "total": 34
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T30.E7"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 2
+        },
+        "prior": 32,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 8
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 3,
+            "control": 0,
+            "strong": 2
+          },
+          "prior": 32
+        }
+      },
+      "48": {
+        "groups": {
+          "control": {
+            "added": 0,
+            "added_roots": [],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 0,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [],
+              "no_gap": 10,
+              "no_gap_useful": 0
+            },
+            "repeat": 6,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 38
+          },
+          "strong": {
+            "added": 1,
+            "added_roots": [
+              "T11.E1"
+            ],
+            "distinct": 13,
+            "effective": 6,
+            "hits": 20,
+            "incremental_sources": 1,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 1
+            },
+            "repeat": 12,
+            "standardized": 6.8702,
+            "tokens": 1011966,
+            "total": 39
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 1
+        },
+        "prior": 38,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 1
+        },
+        "without_C131": {
+          "added": {
+            "control": 0,
+            "strong": 1
+          },
+          "prior": 38
+        }
+      },
+      "6": {
+        "groups": {
+          "continuation": {
+            "added": 19,
+            "added_roots": [
+              "T03.E1",
+              "T06.E1",
+              "T07.E1",
+              "T07.E3",
+              "T12.E2",
+              "T12.E4",
+              "T19.E1",
+              "T22.E1",
+              "T22.E4",
+              "T26.E3",
+              "T28.E1",
+              "T28.E2",
+              "T28.E4",
+              "T29.E10",
+              "T29.E3",
+              "T29.E4",
+              "T29.E5",
+              "T29.E7",
+              "T29.E8"
+            ],
+            "distinct": 23,
+            "effective": 6,
+            "hits": 24,
+            "incremental_sources": 5,
+            "new_papers": [
+              "T03",
+              "T06",
+              "T07",
+              "T19",
+              "T22",
+              "T26",
+              "T28",
+              "T29"
+            ],
+            "proxy": {
+              "gap": 7,
+              "gap_useful": 5,
+              "lost_without_zero": [],
+              "no_gap": 3,
+              "no_gap_useful": 0
+            },
+            "repeat": 4,
+            "tokens": 1416309,
+            "total": 30
+          },
+          "control": {
+            "added": 5,
+            "added_roots": [
+              "T03.E1",
+              "T07.E3",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3"
+            ],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 4,
+            "new_papers": [
+              "T03",
+              "T07",
+              "T26"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T03.E1",
+                "T07.E3",
+                "T12.E2",
+                "T12.E4",
+                "T26.E3"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 4
+            },
+            "repeat": 1,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 16
+          },
+          "strong": {
+            "added": 10,
+            "added_roots": [
+              "T03.E1",
+              "T06.E1",
+              "T11.E1",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3",
+              "T29.E4",
+              "T29.E5",
+              "T29.E7",
+              "T30.E7"
+            ],
+            "distinct": 13,
+            "effective": 6,
+            "hits": 20,
+            "incremental_sources": 6,
+            "new_papers": [
+              "T03",
+              "T06",
+              "T26",
+              "T29",
+              "T30"
+            ],
+            "proxy": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T03.E1",
+                "T06.E1",
+                "T12.E2",
+                "T12.E4",
+                "T26.E3",
+                "T29.E5",
+                "T30.E7"
+              ],
+              "no_gap": 6,
+              "no_gap_useful": 4
+            },
+            "repeat": 3,
+            "standardized": 6.8702,
+            "tokens": 1011966,
+            "total": 21
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 4,
+          "gap_useful": 2,
+          "lost_without_zero": [
+            "T03.E1",
+            "T06.E1",
+            "T07.E3",
+            "T12.E2",
+            "T12.E4",
+            "T26.E3",
+            "T29.E5",
+            "T30.E7"
+          ],
+          "no_gap": 16,
+          "no_gap_useful": 8
+        },
+        "prior": 11,
+        "same_b": {
+          "higher": 4,
+          "lower": 6,
+          "rate": 0.4643,
+          "tied": 18
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 19,
+            "control": 5,
+            "strong": 10
+          },
+          "prior": 11
+        }
+      }
+    },
+    "majority": {
+      "12": {
+        "groups": {
+          "continuation": {
+            "added": 2,
+            "added_roots": [
+              "T19.E1",
+              "T33.E1"
+            ],
+            "distinct": 6,
+            "effective": 4,
+            "hits": 8,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T19",
+              "T33"
+            ],
+            "proxy": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T33.E1"
+              ],
+              "no_gap": 6,
+              "no_gap_useful": 1
+            },
+            "repeat": 4,
+            "tokens": 1461504,
+            "total": 33
+          },
+          "control": {
+            "added": 1,
+            "added_roots": [
+              "T26.E2"
+            ],
+            "distinct": 7,
+            "effective": 5,
+            "hits": 11,
+            "incremental_sources": 1,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T26.E2"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 1
+            },
+            "repeat": 6,
+            "standardized": 7.0,
+            "tokens": 949971,
+            "total": 32
+          },
+          "strong": {
+            "added": 4,
+            "added_roots": [
+              "T11.E1",
+              "T26.E1",
+              "T26.E2",
+              "T30.E7"
+            ],
+            "distinct": 17,
+            "effective": 7,
+            "hits": 26,
+            "incremental_sources": 3,
+            "new_papers": [
+              "T30"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T26.E1",
+                "T26.E2",
+                "T30.E7"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 3
+            },
+            "repeat": 13,
+            "standardized": 9.2654,
+            "tokens": 1011966,
+            "total": 35
+          }
+        },
+        "matched_hits": 11,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T26.E1",
+            "T26.E2",
+            "T30.E7"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 4
+        },
+        "prior": 31,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 19
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 2,
+            "control": 1,
+            "strong": 4
+          },
+          "prior": 31
+        }
+      },
+      "24": {
+        "groups": {
+          "continuation": {
+            "added": 4,
+            "added_roots": [
+              "T05.E4",
+              "T09.E2",
+              "T18.E1",
+              "T30.E1"
+            ],
+            "distinct": 4,
+            "effective": 2,
+            "hits": 4,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T09",
+              "T18",
+              "T30"
+            ],
+            "proxy": {
+              "gap": 7,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T05.E4",
+                "T09.E2",
+                "T18.E1",
+                "T30.E1"
+              ],
+              "no_gap": 3,
+              "no_gap_useful": 2
+            },
+            "repeat": 0,
+            "tokens": 1253572,
+            "total": 38
+          },
+          "control": {
+            "added": 1,
+            "added_roots": [
+              "T26.E2"
+            ],
+            "distinct": 7,
+            "effective": 5,
+            "hits": 11,
+            "incremental_sources": 1,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T26.E2"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 1
+            },
+            "repeat": 6,
+            "standardized": 7.0,
+            "tokens": 949971,
+            "total": 35
+          },
+          "strong": {
+            "added": 4,
+            "added_roots": [
+              "T11.E1",
+              "T26.E1",
+              "T26.E2",
+              "T30.E7"
+            ],
+            "distinct": 17,
+            "effective": 7,
+            "hits": 26,
+            "incremental_sources": 3,
+            "new_papers": [
+              "T30"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T26.E1",
+                "T26.E2",
+                "T30.E7"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 3
+            },
+            "repeat": 13,
+            "standardized": 9.2654,
+            "tokens": 1011966,
+            "total": 38
+          }
+        },
+        "matched_hits": 11,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T26.E1",
+            "T26.E2",
+            "T30.E7"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 4
+        },
+        "prior": 34,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 19
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 4,
+            "control": 1,
+            "strong": 4
+          },
+          "prior": 34
+        }
+      },
+      "48": {
+        "groups": {
+          "control": {
+            "added": 1,
+            "added_roots": [
+              "T26.E2"
+            ],
+            "distinct": 7,
+            "effective": 5,
+            "hits": 11,
+            "incremental_sources": 1,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T26.E2"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 1
+            },
+            "repeat": 6,
+            "standardized": 7.0,
+            "tokens": 949971,
+            "total": 42
+          },
+          "strong": {
+            "added": 3,
+            "added_roots": [
+              "T11.E1",
+              "T26.E1",
+              "T26.E2"
+            ],
+            "distinct": 17,
+            "effective": 7,
+            "hits": 26,
+            "incremental_sources": 3,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T26.E1",
+                "T26.E2"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 3
+            },
+            "repeat": 14,
+            "standardized": 9.2654,
+            "tokens": 1011966,
+            "total": 44
+          }
+        },
+        "matched_hits": 11,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T26.E1",
+            "T26.E2"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 4
+        },
+        "prior": 41,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 19
+        },
+        "without_C131": {
+          "added": {
+            "control": 1,
+            "strong": 3
+          },
+          "prior": 41
+        }
+      },
+      "6": {
+        "groups": {
+          "continuation": {
+            "added": 17,
+            "added_roots": [
+              "T03.E1",
+              "T06.E1",
+              "T07.E1",
+              "T07.E3",
+              "T12.E2",
+              "T12.E4",
+              "T19.E1",
+              "T22.E4",
+              "T28.E1",
+              "T28.E2",
+              "T28.E4",
+              "T29.E10",
+              "T29.E3",
+              "T29.E4",
+              "T29.E5",
+              "T29.E7",
+              "T29.E8"
+            ],
+            "distinct": 24,
+            "effective": 6,
+            "hits": 25,
+            "incremental_sources": 5,
+            "new_papers": [
+              "T03",
+              "T06",
+              "T07",
+              "T19",
+              "T28",
+              "T29"
+            ],
+            "proxy": {
+              "gap": 7,
+              "gap_useful": 5,
+              "lost_without_zero": [],
+              "no_gap": 3,
+              "no_gap_useful": 0
+            },
+            "repeat": 7,
+            "tokens": 1416309,
+            "total": 32
+          },
+          "control": {
+            "added": 5,
+            "added_roots": [
+              "T03.E1",
+              "T07.E3",
+              "T12.E2",
+              "T12.E4",
+              "T26.E2"
+            ],
+            "distinct": 7,
+            "effective": 5,
+            "hits": 11,
+            "incremental_sources": 4,
+            "new_papers": [
+              "T03",
+              "T07"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T03.E1",
+                "T07.E3",
+                "T12.E2",
+                "T12.E4",
+                "T26.E2"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 4
+            },
+            "repeat": 2,
+            "standardized": 7.0,
+            "tokens": 949971,
+            "total": 20
+          },
+          "strong": {
+            "added": 13,
+            "added_roots": [
+              "T03.E1",
+              "T06.E1",
+              "T07.E3",
+              "T11.E1",
+              "T12.E2",
+              "T12.E4",
+              "T26.E1",
+              "T26.E2",
+              "T29.E3",
+              "T29.E4",
+              "T29.E5",
+              "T29.E7",
+              "T30.E7"
+            ],
+            "distinct": 17,
+            "effective": 7,
+            "hits": 26,
+            "incremental_sources": 7,
+            "new_papers": [
+              "T03",
+              "T06",
+              "T07",
+              "T29",
+              "T30"
+            ],
+            "proxy": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T03.E1",
+                "T06.E1",
+                "T07.E3",
+                "T12.E2",
+                "T12.E4",
+                "T26.E1",
+                "T26.E2",
+                "T29.E5",
+                "T30.E7"
+              ],
+              "no_gap": 6,
+              "no_gap_useful": 5
+            },
+            "repeat": 4,
+            "standardized": 9.2654,
+            "tokens": 1011966,
+            "total": 28
+          }
+        },
+        "matched_hits": 11,
+        "paired": {
+          "gap": 4,
+          "gap_useful": 2,
+          "lost_without_zero": [
+            "T03.E1",
+            "T06.E1",
+            "T07.E3",
+            "T12.E2",
+            "T12.E4",
+            "T26.E1",
+            "T26.E2",
+            "T29.E5",
+            "T30.E7"
+          ],
+          "no_gap": 16,
+          "no_gap_useful": 9
+        },
+        "prior": 15,
+        "same_b": {
+          "higher": 3,
+          "lower": 8,
+          "rate": 0.4074,
+          "tied": 16
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 17,
+            "control": 5,
+            "strong": 13
+          },
+          "prior": 15
+        }
+      }
+    },
+    "unanimous": {
+      "12": {
+        "groups": {
+          "continuation": {
+            "added": 2,
+            "added_roots": [
+              "T19.E1",
+              "T33.E1"
+            ],
+            "distinct": 5,
+            "effective": 4,
+            "hits": 7,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T19",
+              "T33"
+            ],
+            "proxy": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T33.E1"
+              ],
+              "no_gap": 6,
+              "no_gap_useful": 1
+            },
+            "repeat": 3,
+            "tokens": 1461504,
+            "total": 28
+          },
+          "control": {
+            "added": 0,
+            "added_roots": [],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 0,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [],
+              "no_gap": 10,
+              "no_gap_useful": 0
+            },
+            "repeat": 6,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 26
+          },
+          "strong": {
+            "added": 3,
+            "added_roots": [
+              "T11.E1",
+              "T29.E4",
+              "T30.E7"
+            ],
+            "distinct": 12,
+            "effective": 6,
+            "hits": 19,
+            "incremental_sources": 3,
+            "new_papers": [
+              "T30"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 3
+            },
+            "repeat": 9,
+            "standardized": 6.7479,
+            "tokens": 1011966,
+            "total": 29
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T29.E4",
+            "T30.E7"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 3
+        },
+        "prior": 26,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 13
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 2,
+            "control": 0,
+            "strong": 3
+          },
+          "prior": 26
+        }
+      },
+      "24": {
+        "groups": {
+          "continuation": {
+            "added": 3,
+            "added_roots": [
+              "T05.E4",
+              "T09.E2",
+              "T30.E1"
+            ],
+            "distinct": 3,
+            "effective": 2,
+            "hits": 3,
+            "incremental_sources": 2,
+            "new_papers": [
+              "T09",
+              "T30"
+            ],
+            "proxy": {
+              "gap": 7,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T05.E4",
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 3,
+              "no_gap_useful": 2
+            },
+            "repeat": 0,
+            "tokens": 1253572,
+            "total": 31
+          },
+          "control": {
+            "added": 0,
+            "added_roots": [],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 0,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [],
+              "no_gap": 10,
+              "no_gap_useful": 0
+            },
+            "repeat": 6,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 28
+          },
+          "strong": {
+            "added": 3,
+            "added_roots": [
+              "T11.E1",
+              "T29.E4",
+              "T30.E7"
+            ],
+            "distinct": 12,
+            "effective": 6,
+            "hits": 19,
+            "incremental_sources": 3,
+            "new_papers": [
+              "T30"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 3
+            },
+            "repeat": 9,
+            "standardized": 6.7479,
+            "tokens": 1011966,
+            "total": 31
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T29.E4",
+            "T30.E7"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 3
+        },
+        "prior": 28,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 13
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 3,
+            "control": 0,
+            "strong": 3
+          },
+          "prior": 28
+        }
+      },
+      "48": {
+        "groups": {
+          "control": {
+            "added": 0,
+            "added_roots": [],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 0,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [],
+              "no_gap": 10,
+              "no_gap_useful": 0
+            },
+            "repeat": 6,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 36
+          },
+          "strong": {
+            "added": 2,
+            "added_roots": [
+              "T11.E1",
+              "T29.E4"
+            ],
+            "distinct": 12,
+            "effective": 6,
+            "hits": 19,
+            "incremental_sources": 2,
+            "new_papers": [],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T11.E1",
+                "T29.E4"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 2
+            },
+            "repeat": 10,
+            "standardized": 6.7479,
+            "tokens": 1011966,
+            "total": 38
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 0,
+          "gap_useful": 0,
+          "lost_without_zero": [
+            "T11.E1",
+            "T29.E4"
+          ],
+          "no_gap": 20,
+          "no_gap_useful": 2
+        },
+        "prior": 36,
+        "same_b": {
+          "higher": 0,
+          "lower": 0,
+          "rate": 0.5,
+          "tied": 8
+        },
+        "without_C131": {
+          "added": {
+            "control": 0,
+            "strong": 2
+          },
+          "prior": 36
+        }
+      },
+      "6": {
+        "groups": {
+          "continuation": {
+            "added": 17,
+            "added_roots": [
+              "T03.E1",
+              "T06.E1",
+              "T07.E1",
+              "T07.E3",
+              "T12.E2",
+              "T12.E4",
+              "T19.E1",
+              "T22.E1",
+              "T22.E4",
+              "T26.E3",
+              "T28.E1",
+              "T28.E2",
+              "T28.E4",
+              "T29.E3",
+              "T29.E5",
+              "T29.E7",
+              "T29.E8"
+            ],
+            "distinct": 21,
+            "effective": 6,
+            "hits": 22,
+            "incremental_sources": 5,
+            "new_papers": [
+              "T03",
+              "T06",
+              "T07",
+              "T19",
+              "T22",
+              "T26",
+              "T28",
+              "T29"
+            ],
+            "proxy": {
+              "gap": 7,
+              "gap_useful": 5,
+              "lost_without_zero": [],
+              "no_gap": 3,
+              "no_gap_useful": 0
+            },
+            "repeat": 4,
+            "tokens": 1416309,
+            "total": 27
+          },
+          "control": {
+            "added": 5,
+            "added_roots": [
+              "T03.E1",
+              "T07.E3",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3"
+            ],
+            "distinct": 6,
+            "effective": 5,
+            "hits": 8,
+            "incremental_sources": 4,
+            "new_papers": [
+              "T03",
+              "T07",
+              "T26"
+            ],
+            "proxy": {
+              "gap": 0,
+              "gap_useful": 0,
+              "lost_without_zero": [
+                "T03.E1",
+                "T07.E3",
+                "T12.E2",
+                "T12.E4",
+                "T26.E3"
+              ],
+              "no_gap": 10,
+              "no_gap_useful": 4
+            },
+            "repeat": 1,
+            "standardized": 6.0,
+            "tokens": 949971,
+            "total": 15
+          },
+          "strong": {
+            "added": 9,
+            "added_roots": [
+              "T03.E1",
+              "T06.E1",
+              "T11.E1",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3",
+              "T29.E4",
+              "T29.E5",
+              "T30.E7"
+            ],
+            "distinct": 12,
+            "effective": 6,
+            "hits": 19,
+            "incremental_sources": 6,
+            "new_papers": [
+              "T03",
+              "T06",
+              "T26",
+              "T29",
+              "T30"
+            ],
+            "proxy": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T03.E1",
+                "T06.E1",
+                "T12.E2",
+                "T12.E4",
+                "T26.E3",
+                "T29.E5",
+                "T30.E7"
+              ],
+              "no_gap": 6,
+              "no_gap_useful": 4
+            },
+            "repeat": 3,
+            "standardized": 6.7479,
+            "tokens": 1011966,
+            "total": 19
+          }
+        },
+        "matched_hits": 8,
+        "paired": {
+          "gap": 4,
+          "gap_useful": 2,
+          "lost_without_zero": [
+            "T03.E1",
+            "T06.E1",
+            "T07.E3",
+            "T12.E2",
+            "T12.E4",
+            "T26.E3",
+            "T29.E5",
+            "T30.E7"
+          ],
+          "no_gap": 16,
+          "no_gap_useful": 8
+        },
+        "prior": 10,
+        "same_b": {
+          "higher": 4,
+          "lower": 6,
+          "rate": 0.4643,
+          "tied": 18
+        },
+        "without_C131": {
+          "added": {
+            "continuation": 17,
+            "control": 5,
+            "strong": 9
+          },
+          "prior": 10
+        }
+      }
+    }
+  },
+  "pool": {
+    "12": {
+      "gap_families": 24,
+      "remaining_families": 135,
+      "strong_needs": 24
+    },
+    "24": {
+      "gap_families": 18,
+      "remaining_families": 123,
+      "strong_needs": 30
+    },
+    "48": {
+      "gap_families": 0,
+      "remaining_families": 99,
+      "strong_needs": 37
+    },
+    "6": {
+      "gap_families": 39,
+      "remaining_families": 141,
+      "strong_needs": 15
+    }
+  },
+  "protocol": "ceb93d00190846e38d434dbc7f07c7abc4bff9d0c495625807f8d92c347c95b2",
+  "strata": {
+    "multi_families": 26,
+    "multi_papers": 16,
+    "multi_sources": 27
+  }
+}
