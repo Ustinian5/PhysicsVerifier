@@ -12,6 +12,7 @@ BASE = diag.graded.ROOT
 PRIOR = "823f52379ffc9de8675c33879d738dbb4f342f96792474d43d8521f9817616b8"
 MODEL = "gpt-6.3-astra"
 EFFORT = "max"
+LOCK = "3dfe5bb5be7cc56ee1e6c13a73423f0d59fb0acddc05de86c3a9409d85cf29ed"
 
 
 def prepare():
@@ -46,9 +47,6 @@ def prepare():
                 previous=sha(pick.RELEASE/"selection.json"), usage=sha(BASE/"usage.json"), packets=packets)
     save(ROOT/"lock.json",lock)
     return lock
-
-
-LOCK = "3dfe5bb5be7cc56ee1e6c13a73423f0d59fb0acddc05de86c3a9409d85cf29ed"
 
 
 def parse(text, ids, needs):
@@ -155,9 +153,16 @@ def score():
     same_papers = multiple(shared_papers)
     same_needs = multiple(shared_relations)
     require(same_needs <= same_papers <= (first & second), "Retention mismatch")
+    changed = first - second
+    downgraded = {(c,t) for c,t in a-b if rows[c]["hits"].get(t)==1}
+    new_alerts = {c for c,_ in new_risk} & eligible
+    original_useful = {trial["candidate"] for trial in inherited.values() if trial["observed"]}
     return dict(lock=LOCK, responses=files, receipts=sha(ROOT/"usage.json"),
                 cost=costs(read(ROOT/"usage.json")), eligible=len(eligible),
                 source=compare(first,second),
+                lost_to_one=sorted(c for c in changed if len(right[c])==1),
+                lost_to_none=sorted(c for c in changed if not right[c]),
+                strong_to_partial=len(downgraded), strong_to_zero=len(a-b-downgraded),
                 unchanged_papers_at_least_two=sorted(same_papers),
                 unchanged_needs_on_two_papers=sorted(same_needs),
                 source_detail={c:dict(before=sorted(left[c]), after=sorted(right[c]))
@@ -167,8 +172,10 @@ def score():
                 all_positive=compare(*(positive(r,eligible,False) for r in (before,rows))),
                 risks=compare(old_risk,new_risk),
                 risk_sources=compare(*({s for s,_ in p} for p in (old_risk,new_risk))),
+                excluding_new_alerts=compare(first-new_alerts,second-new_alerts),
                 reviewed_48=dict(before=valid_sources(inherited,left),
-                                 after=valid_sources(inherited,right)))
+                                 after=valid_sources(inherited,right),
+                                 effective_multi=compare(first&original_useful,second&original_useful)))
 
 
 def main():

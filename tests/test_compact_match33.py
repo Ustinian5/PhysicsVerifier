@@ -32,7 +32,13 @@ class CompactMatchTests(unittest.TestCase):
         self.assertEqual(summary["source"]["before"],27)
         self.assertEqual(summary["risk_sources"]["before"],4)
         self.assertEqual(summary["strong_paper"]["before"],111)
-        for group in summary["reviewed_48"].values():
+        self.assertEqual(set(summary["lost_to_one"] + summary["lost_to_none"]),
+                         set(summary["source"]["lost"]))
+        self.assertEqual(summary["strong_to_partial"] + summary["strong_to_zero"],
+                         len(summary["strong_relation"]["lost"]))
+        self.assertEqual(summary["reviewed_48"]["effective_multi"]["before"],12)
+        for label in ("before","after"):
+            group = summary["reviewed_48"][label]
             self.assertEqual(sum(row["n"] for row in group.values()),48)
             self.assertEqual(sum(row["effective"] for row in group.values()),22)
             self.assertEqual(sum(row["novel_roots"] for row in group.values()),41)
