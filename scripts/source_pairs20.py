@@ -125,7 +125,9 @@ def frozen():
 def prepare():
     selection = frozen()
     candidates = roster()[0]
-    audit = read(WORK/"isolation_review.json")
+    # The signed decision, not subsequent wording edits to the private note, governs enrollment.
+    snapshot = ROOT/"isolation.json"
+    audit = read(snapshot)["assessment"] if snapshot.exists() else read(WORK/"isolation_review.json")
     require(audit["counts"]==[20,48,33] and audit["checks"].keys()==selection["codes"].keys()
             and not audit["conflicts"], "Check variant risk before review")
     review = dict(visible=sha(WORK/"isolation.json"), assessment=audit)

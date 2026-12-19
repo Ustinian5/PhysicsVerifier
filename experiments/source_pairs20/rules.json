@@ -1,0 +1,405 @@
+{
+  "entries": {
+    "Y001": {
+      "errors": [
+        "E6"
+      ],
+      "original": "W03.1",
+      "source": "W03",
+      "text": "Check rolling velocity against both dynamics and initial data\nA sphere of isotropic inertia I rolls on a horizontal moving plane with static friction as its sole horizontal force and sole torque about its center.\nEvaluate surface velocity u along the moving contact location. Combining the contact torque with no slip gives (I + mr²)a = I du/dt. Differentiate the proposed velocity along the trajectory and check this identity, then substitute the initial data to verify v(0) = v0. Flag failure of either test. Equivalently, v − Iu/(I + mr²) must retain its initial vector value."
+    },
+    "Y002": {
+      "errors": [
+        "E1",
+        "E2"
+      ],
+      "original": "W05.0",
+      "source": "W05",
+      "text": "Resolve each contact in its own normal and tangent directions\nA rolling body touches multiple surfaces, with sustained contact and possible sliding at different interfaces.\nCompute the relative contact velocity using v_center + omega cross r minus the surface velocity. Sustained contact requires zero normal relative velocity. Impose zero tangential relative velocity only where sticking or pure rolling is specified. At a sliding interface apply friction of magnitude mu_k N opposite the tangential slip and include its reaction in the other body's force balance. Flag transferred rolling constraints, interchanged force directions or support loads inconsistent with vertical balance."
+    },
+    "Y003": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W17.0",
+      "source": "W17",
+      "text": "Sum vertical tension components at both ends of a suspended span\nA static flexible span is supported only by its two ends under gravity.\nUse the local upward tangent angles from horizontal. Require T1 sin(theta1) + T2 sin(theta2) = W and cancellation of horizontal components. Under symmetry require 2T sin(theta) = W. Flag missing endpoints or use of the full tension as a vertical component at an oblique end."
+    },
+    "Y004": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W11.1",
+      "source": "W11",
+      "text": "Use signed radius components for planar rotation\nA solution selects a point's quadrant from one velocity component during planar rigid motion.\nSubtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y). Check whether reflecting y changes the measured delta v_y. If both signs of y satisfy the constraints, flag any claim that delta v_y establishes which side of the horizontal contains the point."
+    },
+    "Y005": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W04.1",
+      "source": "W04",
+      "text": "Verify travel before accepting a first stopping point\nA work-energy equation equates kinetic energies at rest before and after a proposed unidirectional sliding segment.\nCheck that motion can begin and that displacement has the strict sign of the assumed sliding direction. If the second root merges with zero displacement at a threshold, check the initial dynamics. Flag a stationary solution reported as a later stop and distinguish any limiting endpoint from an attained stop."
+    },
+    "Y006": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W02.1",
+      "source": "W02",
+      "text": "Check equilibrium on each isolated body\nA solution infers a contact load from translational equilibrium of one member of a system.\nSum the signed components acting directly on that body along the chosen axis. They must add to zero. Flag any claim that a sole nonzero component can be in equilibrium, even if the numerical load would be correct after restoring an omitted opposing force."
+    },
+    "Y007": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W16.1",
+      "source": "W16",
+      "text": "Separate central driving forces from contact torques\nA rigid body's translational and rotational equations about its center of mass include a drive through that center and a contact force.\nSum all external forces for translation and use each force's perpendicular moment arm about the center for rotation. Flag a nonzero moment assigned to the central drive or the omission of a nonzero contact force from the corresponding translational balance."
+    },
+    "Y008": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W04.0",
+      "source": "W04",
+      "text": "Retain all admissible starting positions after choosing a common pull\nA horizontal spring and static friction hold a block at an unspecified position, and one pull must work for all starts before a range of outcomes is requested.\nUse |k x_0| <= mu_s N for the unloaded equilibrium. For a rightward pull with restoring force -k x_0, maximize k x_0 + mu_s N over this interval. Hold the selected pull fixed and vary x_0 across the allowed starts when finding subsequent outcomes. Flag a range inferred solely from the maximizing start unless independence of x_0 is proved."
+    },
+    "Y009": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W15.0",
+      "source": "W15",
+      "text": "Distinguish geometric clearance from scale separation\nA body of radius r moves inside a surface of radius R and the problem specifies only R > r.\nThe condition guarantees a positive clearance R-r and allows r/R to approach one. Flag a claim that R >> r is given or a replacement of R-r by R without independent justification for r/R being small. Check separately whether the derivation retains the exact clearance and thus remains valid over the full range."
+    },
+    "Y010": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W01.1",
+      "source": "W01",
+      "text": "Verify the contact radius against the inclined surface\nA circular cross section touches a straight incline from above in a vertical plane.\nConstruct an upward unit normal n orthogonal to the downhill tangent t. The radius from center to contact must equal -R n. Flag any nonzero dot product with t or a radius directed away from the plane."
+    },
+    "Y011": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W10.0",
+      "source": "W10",
+      "text": "Match torque orientation to the rolling constraint\nA circular rigid body rolls on a fixed horizontal surface under off-center forces.\nWith rightward x and upward y, compute tau_z = sum(x F_y - y F_x) about the center. Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R. If clockwise angular acceleration is positive, reverse every z torque component before using a_x = R alpha. Flag any nonzero imbalance after converting conventions."
+    },
+    "Y012": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W08.0",
+      "source": "W08",
+      "text": "Check centripetal components against the pivot displacement\nA point moves in a circle about a fixed pivot and its radial acceleration is resolved along Cartesian axes.\nFor displacement R from pivot to point, compare each radial acceleration component with -omega^2 R_i. Flag any nonzero component pointing away from the pivot or having the wrong projected magnitude."
+    },
+    "Y013": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W06.0",
+      "source": "W06",
+      "text": "Identify where rope tension acts\nA rope pulls one end of a rigid body while the other end rests on a rough surface.\nTrace the rope to its stated attachment. The tension acts there along the rope, with moment about the contact equal to the attachment position vector relative to the contact crossed with the tension. The ground supplies normal and frictional reactions at the contact. Flag a claim that the rope restrains the contact end unless the setup specifies such an attachment."
+    },
+    "Y014": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W17.1",
+      "source": "W17",
+      "text": "Reverse the tension force across a rope cut\nAdjacent rope segments are isolated at a smooth junction with no concentrated external force, and one segment rests on an incline.\nDraw each tension along the tangent toward the adjoining segment and verify the two forces sum to zero. For a free upper end and a continuation pulling downhill at the lower end, require uphill friction F = mg sin(theta) + T <= mu N. Flag an uphill lower-end pull or subtraction of T from the required friction."
+    },
+    "Y015": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W02.0",
+      "source": "W02",
+      "text": "Match force directions to the contact plane\nA solution describes a planar contact and assigns directions to the normal reaction or friction.\nIdentify the plane implied by the stated geometry. The normal must be perpendicular to it and friction tangent to it. Flag a nonzero component assigned in an incompatible direction if the solution retains that geometry."
+    },
+    "Y016": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W07.1",
+      "source": "W07",
+      "text": "Determine outgoing stream velocity independently of target equilibrium\nA steady stream strikes a supported target and the solution chooses between loss and reversal of normal velocity.\nFor an isolated impact contribution, use F_target,n = mass flow rate times (v_in,n - v_out,n). Check for a stated flow assumption, boundary condition or other evidence fixing v_out,n. Flag an inference of zero or reversed outgoing normal velocity solely from the target remaining stationary."
+    },
+    "Y017": {
+      "errors": [
+        "E4"
+      ],
+      "original": "W03.0",
+      "source": "W03",
+      "text": "Separate normal spin from rolling motion\nA spherically symmetric ball rolls without slip at a point on a moving plane with unit normal n toward the center.\nWrite v − u = r ω × n using the local surface velocity u. Add any multiple of n to ω and verify that the relation is unchanged. Flag a normal spin inferred from no slip alone or purely normal spin paired with nonzero v − u. For fixed n and no torque about n, the normal spin is constant."
+    },
+    "Y018": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W16.0",
+      "source": "W16",
+      "text": "Use one angular sign convention for rolling and friction torque\nA circular body rolls without slipping on a horizontally translating support, with signed friction f positive to the right at the bottom contact.\nFor clockwise-positive rotation, the horizontal constraint is a_cm - R alpha = a_support and the friction contribution to torque is -R f. For counterclockwise-positive rotation both rotational signs reverse. Flag any pairing that gives a rightward bottom force clockwise torque or otherwise mixes the two conventions."
+    },
+    "Y019": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W19.0",
+      "source": "W19",
+      "text": "Check approach before a repeated collision\nTwo bodies moving along one track meet again after separating and reversing direction.\nUse a fixed coordinate increasing to the right. Just before a nonzero relative-speed impact, the gap x_right - x_left must decrease, so u_right - u_left < 0. For a conservative round trip to the same point with one reversal, each returning velocity equals the negative of its departure velocity. Flag incoming signs that imply separation or contradict the return directions."
+    },
+    "Y020": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W14.1",
+      "source": "W14",
+      "text": "Apply sticking to the moving material at an elastic contact\nAn impact permits local deformation and a solution infers sliding or a required spin from rigid-body velocities.\nFor sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact. Check whether local deformation velocity has been included or its tangential component justified as negligible. Flag a conclusion of unavoidable slip or a mandatory rigid rolling relation based solely on translation and rotation when local motion remains unconstrained."
+    },
+    "Y021": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W09.0",
+      "source": "W09",
+      "text": "Distinguish impulse from impact force\nA solution infers impulse or average force from a brief collision.\nUse J_net = delta p = F_avg,net times duration. A short duration implies a large average force for a fixed nonzero momentum change. Flag an impulse magnitude inferred solely from duration without force or momentum information supporting that inference."
+    },
+    "Y022": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W20.0",
+      "source": "W20",
+      "text": "Match the velocity and displacement reference points\nA rigid body's point velocity is related to its translation and rotation during impact.\nFor any body point O, require v_P = v_O + omega cross (r_P - r_O). Project this entire expression onto the contact normal. Flag use of a displacement from one point with the velocity of another unless the omitted relative velocity vanishes in the relevant component."
+    },
+    "Y023": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W09.1",
+      "source": "W09",
+      "text": "Check for another impact after sliding ceases\nA load and carrier reach equal velocities after the carrier rebounds from a wall, and totals over all subsequent motion are requested.\nProject the common motion to the next boundary. With no horizontal external force, a gap d and common speed w toward the wall imply another impact after d/w. If only the carrier rebounds, sliding resumes. Flag totals ending at velocity matching if they omit the return path or renewed slip. For repeated returns to the same wall with one turn per trip, each trip contributes twice the maximum gap to the carrier path."
+    },
+    "Y024": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W10.1",
+      "source": "W10",
+      "text": "Test necessity of a proposed rolling threshold\nA minimum geometric parameter is inferred from static friction while the applied load may vary.\nDerive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range. For existence of a feasible load, any admissible smaller parameter with one allowed load satisfying the inequality refutes the minimum. For a guarantee over all loads, test the entire load range. Flag a threshold inferred solely from vanishing friction without checking the required load condition."
+    },
+    "Y025": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W14.0",
+      "source": "W14",
+      "text": "Orient the contact radius consistently with the normal reaction\nA sphere strikes a plane and a point-contact model is used to compute torque or rotational surface velocity.\nLet n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r. Flag a radius parallel to the reaction or inconsistent signs between these expressions after any axis change."
+    },
+    "Y026": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W11.0",
+      "source": "W11",
+      "text": "Check spin independently of slip\nA translating wheel or disk is said to slip on a stationary surface.\nSlip requires nonzero tangential velocity at contact. Test whether zero angular velocity still permits slip. If it does, flag any inference of nonzero spin from slip alone. A measured velocity difference between two points on a rigid body can establish spin independently."
+    },
+    "Y027": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W01.0",
+      "source": "W01",
+      "text": "Anchor the rolling angle to stable equilibrium\nAn eccentric circular body rolls from stable rest on level ground, with rotation measured from that position in the laboratory.\nThe offset of magnitude b starts vertically downward from the geometric center. Rotate this vector by the measured angle. Its horizontal component must vanish at zero rotation and have magnitude b |sin(phi)| thereafter. Flag a nonzero initial projection or a cosine projection without an angular origin shift."
+    },
+    "Y028": {
+      "errors": [
+        "E4"
+      ],
+      "original": "W20.1",
+      "source": "W20",
+      "text": "Compare first contacts using signed gaps\nSeveral points on a moving body can reach a boundary and the order of impact is requested.\nUse the motion valid up to the next contact. At a proposed first hit, its gap must first reach zero while competing gaps remain positive through that instant for strict priority. Check any initially touching point for separation or recontact. Flag conclusions based solely on initial distances or existence of a later root, and exclude simultaneous hits from strict ordering."
+    },
+    "Y029": {
+      "errors": [
+        "E3",
+        "E5"
+      ],
+      "original": "W05.1",
+      "source": "W05",
+      "text": "Use one angular sign convention for torque and rolling\nA rolling body's angular acceleration is inferred from contact forces and a no-slip relation.\nChoose an angular positive direction. Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha. Derive the rolling constraint with the same angular convention and the actual surface velocity. Flag omitted nonzero moments or signs that require opposite conventions in the two equations."
+    },
+    "Y030": {
+      "errors": [
+        "E1"
+      ],
+      "original": "W07.0",
+      "source": "W07",
+      "text": "Identify the bodies in a third-law pair\nA solution invokes Newton's third law to explain equal and opposite forces.\nLabel each force by its source and recipient. Third-law partners exchange those roles in the same interaction. Flag a claimed pair acting on one recipient. For that body, check the component sum against mass times acceleration before equating opposing magnitudes."
+    },
+    "Y031": {
+      "errors": [
+        "E2"
+      ],
+      "original": "W08.1",
+      "source": "W08",
+      "text": "Derive the tangent from the chosen positive angle\nA point in planar rotation has fixed radius and a signed angular acceleration expressed in a specified angle convention.\nWrite its pivot-relative position R(theta) in the stated axes. The tangential acceleration must equal (d²theta/dt²) dR/dtheta. Flag a component whose sign or magnitude differs from this derivative after accounting for the chosen angle convention."
+    }
+  },
+  "lock": "84222be3edc2c18b5fc0b65df0f48cae5991cfff057dc2bf3a2a8fca46277c7b",
+  "states": {
+    "W01": {
+      "rules": [
+        "Y010",
+        "Y027"
+      ],
+      "sha256": "0fd8932569e8ec72306d037e25853e218ed9d5c79238a079af314e37703da31c",
+      "status": "error_found"
+    },
+    "W02": {
+      "rules": [
+        "Y006",
+        "Y015"
+      ],
+      "sha256": "d5407164897ffd5bbb45d10364e8ca308d46c4c259363e860186945bee04ca9b",
+      "status": "error_found"
+    },
+    "W03": {
+      "rules": [
+        "Y001",
+        "Y017"
+      ],
+      "sha256": "f7320af1b0347cec7e93e75c4b52b6bbf1cafd099879e68d67ce7706b5da9bc1",
+      "status": "error_found"
+    },
+    "W04": {
+      "rules": [
+        "Y005",
+        "Y008"
+      ],
+      "sha256": "11a68f1c920d96c6bec74634dab8871ce4ae54963b4181c0790fb2e41c315d99",
+      "status": "error_found"
+    },
+    "W05": {
+      "rules": [
+        "Y002",
+        "Y029"
+      ],
+      "sha256": "aa9bd83ae1b7da69b5f2da0d31d61db8aa54d3f79eceb36b5d9782789484cc7f",
+      "status": "error_found"
+    },
+    "W06": {
+      "rules": [
+        "Y013"
+      ],
+      "sha256": "86338aa2b01412f1e06e5dbcfd23333dc5637542b38af66433623a444003a9a8",
+      "status": "error_found"
+    },
+    "W07": {
+      "rules": [
+        "Y016",
+        "Y030"
+      ],
+      "sha256": "61075fde12b503cc11b290dd8b31db1f491a8700d45c36fc22140a0f6dc1f25a",
+      "status": "error_found"
+    },
+    "W08": {
+      "rules": [
+        "Y012",
+        "Y031"
+      ],
+      "sha256": "50dd7ba422a2f6de0bf7ece1be9c16a20c8efd78f587fd7d7b94d48f114825a3",
+      "status": "error_found"
+    },
+    "W09": {
+      "rules": [
+        "Y021",
+        "Y023"
+      ],
+      "sha256": "bae5feb8141b9ca558e7927ba48176e85be7392ed5f0cf2acfd8175a81c0e28d",
+      "status": "error_found"
+    },
+    "W10": {
+      "rules": [
+        "Y011",
+        "Y024"
+      ],
+      "sha256": "33ea1bc1bf3ef507fe201ea1a55a062cef508db9ffc1d2a8f465f7c67bbd5862",
+      "status": "error_found"
+    },
+    "W11": {
+      "rules": [
+        "Y004",
+        "Y026"
+      ],
+      "sha256": "e8b8706c4b675374cd6c4b0ac44facdeeea51118bcd43f19b90ccd1403bf5360",
+      "status": "error_found"
+    },
+    "W12": {
+      "rules": [],
+      "sha256": "77065d4a657a055b6df80ea0ec85d28940d87b6a26949a099f81c02cca988620",
+      "status": "no_error_found"
+    },
+    "W13": {
+      "rules": [],
+      "sha256": "94ce7b85ad0f8714d72ba893f65a5b6d26291b20af51dcf9a93b4d9ad445bd1e",
+      "status": "no_error_found"
+    },
+    "W14": {
+      "rules": [
+        "Y020",
+        "Y025"
+      ],
+      "sha256": "546e9161b728c91ee15b0518f842bdbe7c718bedfdbd72e78c665d31dfcf13fc",
+      "status": "error_found"
+    },
+    "W15": {
+      "rules": [
+        "Y009"
+      ],
+      "sha256": "3c0c334c4f9e73782e31a6df233e8a429deacffb7fb2f12fc0153c644a60da32",
+      "status": "error_found"
+    },
+    "W16": {
+      "rules": [
+        "Y007",
+        "Y018"
+      ],
+      "sha256": "90a09025bbedd893215f03deb493200fe970383b5fb2d44ddb5f38aacccd8ef3",
+      "status": "error_found"
+    },
+    "W17": {
+      "rules": [
+        "Y003",
+        "Y014"
+      ],
+      "sha256": "b0817363952078e4bdf6c676ed991cda97ed6d619964876e1684157ca6f29566",
+      "status": "error_found"
+    },
+    "W18": {
+      "rules": [],
+      "sha256": "f348fdf4a057299116a0c114648c87122e12f84113ca994f957f3f9a9273eeae",
+      "status": "no_error_found"
+    },
+    "W19": {
+      "rules": [
+        "Y019"
+      ],
+      "sha256": "db2c3e6ffb4911aa0c642e21624bef400336b98f67c6deb8d494f1dbd83b031f",
+      "status": "error_found"
+    },
+    "W20": {
+      "rules": [
+        "Y022",
+        "Y028"
+      ],
+      "sha256": "0a18faf27edfe34706c91f7fc54a1cff173c28dd100a5273c68e88bc770e69f5",
+      "status": "error_found"
+    }
+  }
+}
