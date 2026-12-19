@@ -71,3 +71,31 @@ class Increment(TestCase):
             self.assertEqual(sum(len(coverage[k]) for k in ("kept","partial","absent")),predicted)
             self.assertEqual(row["outcomes"]["majority"]["paired"]["lost_without_zero"],
                              ["T26.E1","T30.E7"])
+
+
+class ExtensionDesign(TestCase):
+    def test_breadth_and_alternation(self):
+        from scripts.extend_source_mix import extensions
+        # A and E are variants. B and G are variants. Three needs on one paper count once.
+        families = dict(zip("ABCDEFGH","abcdafbh"))
+        hits = {c:{} for c in families}
+        hits["C"] = {"T1.1":2,"T1.2":2,"T1.3":2}
+        hits["G"] = {"T1.1":2,"T2.1":2}
+        hits["H"] = {"T1.2":2,"T2.1":2,"T3.1":1}
+        hits["E"] = {"T1.1":2,"T2.1":2,"T3.1":2}
+        baseline = list("ABCDF")
+        plan = extensions(baseline,families,hits,initial=1,count=4)
+        self.assertEqual(plan["base"],["A"])
+        self.assertEqual(plan["additions"]["original"],list("BCDF"))
+        self.assertEqual(plan["additions"]["breadth"],list("GHCD"))
+        self.assertEqual(plan["additions"]["alternate"],list("BHCD"))
+        self.assertEqual(plan["additions"]["reverse"],list("GCHD"))
+        self.assertEqual(plan["strength"]["C"],1)
+        self.assertNotIn("E",plan["lists"]["breadth"])
+
+    def test_missing_and_repeated(self):
+        from scripts.extend_source_mix import extensions
+        for families,hits in ((dict(A=1,B=2,C=3),dict(A={},B={})),
+                              (dict(A=1,B=2,C=1),dict(A={},B={},C={}))):
+            with self.assertRaises(ValueError):
+                extensions(list("ABC"),families,hits,initial=1,count=2)
