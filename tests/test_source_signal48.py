@@ -52,6 +52,8 @@ class TestSignal(TestCase):
         self.assertEqual([result[k] for k in ("multiple_strong","multiple_bm25","shared")],[27,24,6])
         self.assertEqual(result["tests"]["lexical"]["outside_48"]["n"],114)
         self.assertEqual(result["tests"]["lexical"]["outside_48"]["positive"],11)
+        self.assertEqual(result["unreviewed_families"], dict(
+            candidates=106, families=99, multiple_candidates=10, multiple_families=10))
         main = result["decisions"]["majority"]
         self.assertEqual((main["pairs_observed"],main["matched_on_nominated"]),(45,27))
         counts = main["sources"]["all"]["by_strong_count"]

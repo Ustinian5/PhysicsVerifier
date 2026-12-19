@@ -61,6 +61,8 @@ def extract():
     eligible = {c:s for c,s in ids.items() if s not in plan["blocked"]}
     require(len(eligible) == 162, "Risk exclusion drift")
     reverse = {s:c for c,s in eligible.items()}
+    merged = plan["merged_components"]
+    groups = {c:merged.get(families[s], families[s]) for c,s in eligible.items()}
     # Recover which individual questions made each original top six before exclusions.
     hits = {c:[] for c in eligible}
     for t,row in raw.items():
@@ -79,7 +81,7 @@ def extract():
     scores = compute_features(public,tgt,lexical)
     return dict(protocol=PLAN, selection=sha(pick.RELEASE/"selection.json"),
                 extractor=sha(Path("scripts/physics_relation_cues.py")),
-                input=digest([public,tgt,lexical]), retrieved=hits, scores=scores)
+                input=digest([public,tgt,lexical]), retrieved=hits, scores=scores, families=groups)
 
 
 def discrimination(scores, positive):
@@ -178,6 +180,13 @@ def report():
     strong = {c:{paper(t) for t,k in old["ratings"][c]["hits"].items() if k==2} for c in candidates}
     multi = {c for c in candidates if len(strong[c])>=2}
     repeat = {c for c,ts in retrieved.items() if len(ts)>=2}
+    groups = evidence["families"]
+    taken = {groups[c] for c in labels.values()}
+    require(groups.keys() == candidates.keys() and len(taken)==48, "Family audit changed")
+    unseen = {c for c in candidates if groups[c] not in taken}
+    unseen_multi = {groups[c] for c in unseen & multi}
+    audit = dict(candidates=len(unseen), families=len(set(groups.values()) - taken),
+                 multiple_candidates=len(unseen & multi), multiple_families=len(unseen_multi))
     tests = {}
     for name in SIGNALS:
         all_scores = {c:r[name] for c,r in candidates.items()}
@@ -221,6 +230,7 @@ def report():
                                     observed=sorted({paper(t) for t in reached[s]}), **rows[s])
             require(seen==set(previous["runs"]["48"]["roots_reached"]), "Different root IDs")
     return dict(results=RESULT, features=sha(feature_file), costs=cost_diagnostic(), by_source=by_source,
+                unreviewed_families=audit,
                 multiple_strong=len(multi), multiple_bm25=len(repeat), shared=len(repeat & multi),
                 tests=tests, decisions=measures)
 

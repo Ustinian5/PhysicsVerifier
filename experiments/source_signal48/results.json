@@ -1770,7 +1770,7 @@
       }
     }
   },
-  "features": "c9abc2740ec43aca1dbdbdbac883d53f7d3cbd99ac043bb96db6ce7f967d4587",
+  "features": "f81195a33029718964d189138fe5807a5c351be2ec9bb68f380ed537760aa40c",
   "multiple_bm25": 24,
   "multiple_strong": 27,
   "results": "fb85eccb1bc65cdfb208466da1ec785bc60a7543f6a18c4c08ca6f1244ed0dd2",
@@ -1884,5 +1884,11 @@
         }
       }
     }
+  },
+  "unreviewed_families": {
+    "candidates": 106,
+    "families": 99,
+    "multiple_candidates": 10,
+    "multiple_families": 10
   }
 }
