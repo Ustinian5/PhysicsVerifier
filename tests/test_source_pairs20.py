@@ -23,3 +23,22 @@ class Matching(unittest.TestCase):
         self.assertEqual(len({family[c] for c in s["codes"].values()}),20)
         self.assertEqual([s["codes"][r["strong"]] for r in s["pairs"]],strong)
         self.assertEqual(sum(not r["different"] for r in s["pairs"]),8)
+
+
+class Recount(unittest.TestCase):
+    def test_repeat_and_shared_novelty(self):
+        from scripts.score_source_pairs20 import compare
+        pairs = [("a","b"),("c","d"),("e","f")]
+        roots = {"a":{"old","shared"},"b":{"shared"},"c":{"shared","only"},
+                 "d":{"old"},"e":{"old"},"f":set()}
+        row = compare(pairs,roots,{"old"})
+        self.assertEqual(row["delta"],{"effective":1,"added":1})
+        self.assertEqual(row["pairs"],{"strong_only":1,"both":2})
+        self.assertEqual(row["drop_one_pair"][1]["added"],0)
+        self.assertEqual(row["absolute_at_least_observed"]["effective"],8)
+
+    def test_recompute_unions_in_swaps(self):
+        from scripts.score_source_pairs20 import compare
+        row = compare([("a","b"),("c","d")],{"a":{"x"},"b":set(),"c":{"x"},"d":set()},set())
+        self.assertEqual(row["delta"],{"effective":2,"added":1})
+        self.assertEqual(row["absolute_at_least_observed"],{"effective":2,"added":2})
