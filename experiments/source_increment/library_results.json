@@ -1,0 +1,2009 @@
+{
+  "budgets": {
+    "12": {
+      "j1": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T24.3",
+            "T33.2"
+          ],
+          "direct": 21,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T28.1",
+            "T28.2",
+            "T29.3"
+          ],
+          "partial": [
+            "T23.2",
+            "T26.2"
+          ],
+          "predicted": 24,
+          "unpredicted": [
+            "T05.2",
+            "T29.2",
+            "T30.2",
+            "T30.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 3,
+              "rate": 0.375,
+              "tied": 4
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 6,
+              "rate": 0.3077,
+              "tied": 6
+            }
+          }
+        },
+        "signals": {
+          "C003": [
+            1,
+            2
+          ],
+          "C009": [
+            1,
+            2
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C039": [
+            0,
+            0
+          ],
+          "C043": [
+            2,
+            1
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C080": [
+            0,
+            0
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C095": [
+            1,
+            2
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            2
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C117": [
+            1,
+            2
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C139": [
+            1,
+            2
+          ],
+          "C148": [
+            1,
+            2
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C153": [
+            0,
+            0
+          ],
+          "C158": [
+            2,
+            0
+          ],
+          "C165": [
+            0,
+            0
+          ]
+        }
+      },
+      "j2": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T24.3",
+            "T33.2"
+          ],
+          "direct": 22,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T28.1",
+            "T28.2",
+            "T29.3"
+          ],
+          "partial": [
+            "T23.2",
+            "T26.2"
+          ],
+          "predicted": 24,
+          "unpredicted": [
+            "T05.2",
+            "T11.3",
+            "T25.2",
+            "T29.2",
+            "T30.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 3,
+              "rate": 0.375,
+              "tied": 4
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 6,
+              "rate": 0.3077,
+              "tied": 6
+            }
+          }
+        },
+        "signals": {
+          "C003": [
+            1,
+            2
+          ],
+          "C009": [
+            1,
+            2
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C039": [
+            0,
+            0
+          ],
+          "C043": [
+            2,
+            1
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C080": [
+            0,
+            0
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C095": [
+            1,
+            2
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            2
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C117": [
+            1,
+            2
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C139": [
+            1,
+            2
+          ],
+          "C148": [
+            1,
+            2
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C153": [
+            0,
+            0
+          ],
+          "C158": [
+            2,
+            0
+          ],
+          "C165": [
+            0,
+            0
+          ]
+        }
+      },
+      "j3": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T24.3",
+            "T33.2"
+          ],
+          "direct": 20,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T28.1",
+            "T28.2",
+            "T29.3"
+          ],
+          "partial": [
+            "T23.2",
+            "T26.2"
+          ],
+          "predicted": 24,
+          "unpredicted": [
+            "T05.2",
+            "T29.2",
+            "T30.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 3,
+              "rate": 0.375,
+              "tied": 4
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 6,
+              "rate": 0.3077,
+              "tied": 6
+            }
+          }
+        },
+        "signals": {
+          "C003": [
+            1,
+            2
+          ],
+          "C009": [
+            1,
+            2
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C039": [
+            0,
+            0
+          ],
+          "C043": [
+            2,
+            1
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C080": [
+            0,
+            0
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C095": [
+            1,
+            2
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            2
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C117": [
+            1,
+            2
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C139": [
+            1,
+            2
+          ],
+          "C148": [
+            1,
+            2
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C153": [
+            0,
+            0
+          ],
+          "C158": [
+            2,
+            0
+          ],
+          "C165": [
+            0,
+            0
+          ]
+        }
+      },
+      "median": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T24.3",
+            "T33.2"
+          ],
+          "direct": 20,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T28.1",
+            "T28.2",
+            "T29.3"
+          ],
+          "partial": [
+            "T23.2",
+            "T26.2"
+          ],
+          "predicted": 24,
+          "unpredicted": [
+            "T05.2",
+            "T29.2",
+            "T30.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 3,
+              "rate": 0.375,
+              "tied": 4
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 5,
+              "gap_useful": 2,
+              "lost_without_zero": [],
+              "no_gap": 5,
+              "no_gap_useful": 0
+            },
+            "paired": {
+              "gap": 5,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 15,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 6,
+              "rate": 0.3077,
+              "tied": 6
+            }
+          }
+        },
+        "signals": {
+          "C003": [
+            1,
+            2
+          ],
+          "C009": [
+            1,
+            2
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C039": [
+            0,
+            0
+          ],
+          "C043": [
+            2,
+            1
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C080": [
+            0,
+            0
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C095": [
+            1,
+            2
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            2
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C117": [
+            1,
+            2
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C139": [
+            1,
+            2
+          ],
+          "C148": [
+            1,
+            2
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C153": [
+            0,
+            0
+          ],
+          "C158": [
+            2,
+            0
+          ],
+          "C165": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "24": {
+      "j1": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T07.1",
+            "T24.3"
+          ],
+          "direct": 28,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T14.1",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T25.1",
+            "T26.2",
+            "T28.1",
+            "T28.2",
+            "T29.3",
+            "T33.2"
+          ],
+          "partial": [
+            "T19.3",
+            "T23.2",
+            "T31.1",
+            "T32.2"
+          ],
+          "predicted": 30,
+          "unpredicted": [
+            "T05.2",
+            "T07.2",
+            "T25.2",
+            "T29.2",
+            "T30.2",
+            "T30.3",
+            "T33.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 2,
+              "rate": 0.4375,
+              "tied": 5
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T18.E1",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 4,
+              "rate": 0.3846,
+              "tied": 8
+            }
+          }
+        },
+        "signals": {
+          "C001": [
+            2,
+            3
+          ],
+          "C003": [
+            1,
+            2
+          ],
+          "C007": [
+            0,
+            0
+          ],
+          "C012": [
+            1,
+            0
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C031": [
+            2,
+            3
+          ],
+          "C043": [
+            2,
+            0
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C061": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C066": [
+            1,
+            2
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C078": [
+            2,
+            4
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            1
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C121": [
+            1,
+            0
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C156": [
+            1,
+            2
+          ],
+          "C161": [
+            1,
+            2
+          ]
+        }
+      },
+      "j2": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T07.1",
+            "T24.3",
+            "T32.2"
+          ],
+          "direct": 28,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T14.1",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T25.1",
+            "T26.2",
+            "T28.1",
+            "T28.2",
+            "T29.3",
+            "T33.2"
+          ],
+          "partial": [
+            "T19.3",
+            "T23.2",
+            "T31.1"
+          ],
+          "predicted": 30,
+          "unpredicted": [
+            "T05.2",
+            "T07.2",
+            "T11.3",
+            "T25.2",
+            "T29.2",
+            "T30.3",
+            "T33.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 2,
+              "rate": 0.4375,
+              "tied": 5
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T18.E1",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 4,
+              "rate": 0.3846,
+              "tied": 8
+            }
+          }
+        },
+        "signals": {
+          "C001": [
+            2,
+            3
+          ],
+          "C003": [
+            1,
+            2
+          ],
+          "C007": [
+            0,
+            0
+          ],
+          "C012": [
+            1,
+            0
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C031": [
+            2,
+            3
+          ],
+          "C043": [
+            2,
+            0
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C061": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C066": [
+            1,
+            1
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C078": [
+            2,
+            4
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            1
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C121": [
+            1,
+            0
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C156": [
+            1,
+            1
+          ],
+          "C161": [
+            1,
+            2
+          ]
+        }
+      },
+      "j3": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T07.1",
+            "T24.3"
+          ],
+          "direct": 27,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T14.1",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T25.1",
+            "T26.2",
+            "T28.1",
+            "T28.2",
+            "T29.3",
+            "T33.2"
+          ],
+          "partial": [
+            "T19.3",
+            "T23.2",
+            "T31.1",
+            "T32.2"
+          ],
+          "predicted": 30,
+          "unpredicted": [
+            "T05.2",
+            "T07.2",
+            "T25.2",
+            "T29.2",
+            "T30.3",
+            "T33.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 2,
+              "rate": 0.4375,
+              "tied": 5
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T18.E1",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 4,
+              "rate": 0.3846,
+              "tied": 8
+            }
+          }
+        },
+        "signals": {
+          "C001": [
+            2,
+            3
+          ],
+          "C003": [
+            1,
+            2
+          ],
+          "C007": [
+            0,
+            0
+          ],
+          "C012": [
+            1,
+            0
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C031": [
+            2,
+            3
+          ],
+          "C043": [
+            2,
+            0
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C061": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C066": [
+            1,
+            2
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C078": [
+            2,
+            4
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            1
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C121": [
+            1,
+            0
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C156": [
+            1,
+            2
+          ],
+          "C161": [
+            1,
+            2
+          ]
+        }
+      },
+      "median": {
+        "coverage": {
+          "absent": [
+            "T03.3",
+            "T06.2",
+            "T06.3",
+            "T07.1",
+            "T24.3"
+          ],
+          "direct": 27,
+          "kept": [
+            "T03.1",
+            "T03.2",
+            "T06.1",
+            "T07.3",
+            "T11.1",
+            "T11.2",
+            "T12.3",
+            "T14.1",
+            "T15.2",
+            "T15.3",
+            "T16.3",
+            "T18.2",
+            "T22.1",
+            "T22.2",
+            "T22.3",
+            "T25.1",
+            "T26.2",
+            "T28.1",
+            "T28.2",
+            "T29.3",
+            "T33.2"
+          ],
+          "partial": [
+            "T19.3",
+            "T23.2",
+            "T31.1",
+            "T32.2"
+          ],
+          "predicted": 30,
+          "unpredicted": [
+            "T05.2",
+            "T07.2",
+            "T25.2",
+            "T29.2",
+            "T30.3",
+            "T33.3"
+          ]
+        },
+        "outcomes": {
+          "first_two": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 1
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 2,
+              "rate": 0.4375,
+              "tied": 5
+            }
+          },
+          "majority": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T18.E1",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 2,
+              "lost_without_zero": [
+                "T26.E1",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 6,
+              "lower": 3,
+              "rate": 0.5789,
+              "tied": 10
+            }
+          },
+          "unanimous": {
+            "continuation": {
+              "gap": 6,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T09.E2",
+                "T30.E1"
+              ],
+              "no_gap": 4,
+              "no_gap_useful": 1
+            },
+            "paired": {
+              "gap": 4,
+              "gap_useful": 1,
+              "lost_without_zero": [
+                "T29.E4",
+                "T30.E7"
+              ],
+              "no_gap": 16,
+              "no_gap_useful": 2
+            },
+            "same_b": {
+              "higher": 1,
+              "lower": 4,
+              "rate": 0.3846,
+              "tied": 8
+            }
+          }
+        },
+        "signals": {
+          "C001": [
+            2,
+            3
+          ],
+          "C003": [
+            1,
+            2
+          ],
+          "C007": [
+            0,
+            0
+          ],
+          "C012": [
+            1,
+            0
+          ],
+          "C013": [
+            1,
+            0
+          ],
+          "C031": [
+            2,
+            3
+          ],
+          "C043": [
+            2,
+            0
+          ],
+          "C047": [
+            3,
+            2
+          ],
+          "C048": [
+            2,
+            2
+          ],
+          "C052": [
+            0,
+            0
+          ],
+          "C061": [
+            0,
+            0
+          ],
+          "C062": [
+            3,
+            0
+          ],
+          "C066": [
+            1,
+            2
+          ],
+          "C067": [
+            1,
+            0
+          ],
+          "C068": [
+            1,
+            0
+          ],
+          "C076": [
+            2,
+            0
+          ],
+          "C078": [
+            2,
+            4
+          ],
+          "C084": [
+            1,
+            0
+          ],
+          "C085": [
+            1,
+            0
+          ],
+          "C097": [
+            0,
+            0
+          ],
+          "C105": [
+            2,
+            1
+          ],
+          "C109": [
+            2,
+            0
+          ],
+          "C116": [
+            2,
+            0
+          ],
+          "C121": [
+            1,
+            0
+          ],
+          "C124": [
+            1,
+            0
+          ],
+          "C128": [
+            2,
+            0
+          ],
+          "C134": [
+            0,
+            0
+          ],
+          "C151": [
+            2,
+            0
+          ],
+          "C156": [
+            1,
+            2
+          ],
+          "C161": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "files": {
+    "j1": "669ca8c44526d2b9e78f0ab6d1be23f2373a802408b8be8c636ea17bd6d5c02e",
+    "j2": "f4629ba49d2e52cfa488ccba5c45a7e6fe863ca4ff6c1c206aaa774f2c099846",
+    "j3": "739913d3d698e6986a537e723b0d28967f7aa0fefd1e54b72f118ad6453fbd0c"
+  },
+  "lock": "4c9ef135c8cd21d76f77d39aaec11f65cce3f692ef9010a763cd00a731e0d073",
+  "prior": "9f3a37837452489c1f2ca139cb629a70b379fb65bcb3376d8e1c77b6310f418b",
+  "proceed": false
+}

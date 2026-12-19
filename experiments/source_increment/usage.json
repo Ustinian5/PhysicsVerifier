@@ -1,0 +1,26 @@
+{
+  "j1": {
+    "cached": 512753,
+    "effort": "max",
+    "input": 558743,
+    "model": "gpt-6.3-astra",
+    "ms": 325004,
+    "output": 14790
+  },
+  "j2": {
+    "cached": 904320,
+    "effort": "max",
+    "input": 964944,
+    "model": "gpt-6.3-astra",
+    "ms": 438810,
+    "output": 18367
+  },
+  "j3": {
+    "cached": 700139,
+    "effort": "max",
+    "input": 750713,
+    "model": "gpt-6.3-astra",
+    "ms": 488522,
+    "output": 19778
+  }
+}

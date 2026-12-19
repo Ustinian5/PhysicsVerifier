@@ -58,3 +58,16 @@ class Increment(TestCase):
         row["median"]["outcomes"]["majority"] = fixture(3,3,1)
         row["j1"]["outcomes"]["majority"] = fixture(1,2,3)
         self.assertFalse(library.useful(row))
+
+    def test_rule_support_release(self):
+        result = library.score()
+        self.assertEqual(result,inc.read(inc.ROOT/"library_results.json"))
+        self.assertFalse(result["proceed"])
+        for n,predicted,kept in (("12",24,17),("24",30,21)):
+            row = result["budgets"][n]["median"]
+            coverage = row["coverage"]
+            self.assertEqual(coverage["predicted"],predicted)
+            self.assertEqual(len(coverage["kept"]),kept)
+            self.assertEqual(sum(len(coverage[k]) for k in ("kept","partial","absent")),predicted)
+            self.assertEqual(row["outcomes"]["majority"]["paired"]["lost_without_zero"],
+                             ["T26.E1","T30.E7"])

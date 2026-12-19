@@ -1,0 +1,621 @@
+{
+  "K01": {
+    "scope": "绳与滑轮无滑动时，轮缘切点的平动与自转速度之和沿绳的分量等于绳速。刚体点速度可单独使用，活动端速度加倍还要求对侧绳固定。",
+    "hits": {
+      "T03.1": [
+        2,
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "把半径矢量取为从球心指向球底，平动速度加自转叉积即球底速度。此处只用速度合成，不要求球底静止。"
+      ],
+      "T06.1": [
+        2,
+        "For opposite vertical strands the velocities are v_C ± Rω. If one vanishes, the other is 2v_C.",
+        "将固定侧转到桌面接触处，切向速度为零，直接检验质心速度与轮缘自转线速度相抵。"
+      ],
+      "T18.2": [
+        2,
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "在惯性系取地轴为转轴，井口和井底用同一角速度，分别代入位置矢量即可核对切向速度差。"
+      ],
+      "T26.3": [
+        1,
+        "Project the center velocity plus ω × r onto each strand at tangency.",
+        "能核对两盘接触点的切向速度均含自转项，还缺切向冲量与两盘角速度的关系。"
+      ],
+      "T30.1": [
+        1,
+        "the center velocity plus ω × r",
+        "可分别得到杆两端电荷的瞬时速度，还需按两端电荷的符号计算磁力并求和。"
+      ]
+    }
+  },
+  "K02": {
+    "scope": "恒定动摩擦耗能按实际路程累计。过平衡点时若速度未变号，摩擦也不换向。重启要超过静摩擦上限，弹簧两侧转折量的递推式限于同一滑动段内载荷恒定。",
+    "hits": {
+      "T05.1": [
+        1,
+        "Compute friction work as -f times the sum of absolute segment lengths.",
+        "能核对摩擦功同时计入接触前的下落距离与接触后的压缩距离，还缺全程重力功与储存弹性势能的平衡。"
+      ],
+      "T05.2": [
+        2,
+        "check that the restoring force exceeds the static limit for each required restart.",
+        "最低点的向上回复合力是弹力扣除重力，只有它超过题给静摩擦上限才会回升。"
+      ],
+      "T15.1": [
+        1,
+        "Compute friction work as -f times the sum of absolute segment lengths.",
+        "能把各程摩擦功写成各自阻力乘负路程。还要区分载重与空载的正压力、重力功并与弹性势能差配平。"
+      ],
+      "T15.2": [
+        2,
+        "For a Hooke spring, consecutive opposite turning magnitudes A and B satisfy k(A^2 - B^2)/2 = f(A + B).",
+        "空载时以沿斜面的重力和弹力平衡处为原点，可逐个核对相对两侧的连续转折点能量差。"
+      ],
+      "T15.3": [
+        2,
+        "Locate each intervening stop and check that the restoring force exceeds the static limit for each required restart.",
+        "逐次用弹力与重力沿斜面分力的合力检验是否超过静摩擦限值，能排除不允许的再次起动。"
+      ]
+    }
+  },
+  "K03": {
+    "scope": "核对含万有引力常数幂的量纲时要保留质量指数。这个代数检验不给出引力聚焦截面、能量交换或束缚能随半径的变化。",
+    "hits": {}
+  },
+  "K04": {
+    "scope": "水平制动的载车还承受滑动物传给它的重量和向前摩擦。该法向力和加速度方程依赖水平路面、载荷向前滑动及制动达到极限，不能直接套到倾斜车厢的静止货箱。",
+    "hits": {}
+  },
+  "K05": {
+    "scope": "单边干摩擦接触的静平衡须逐体同时满足力与力矩平衡、接触力互反、法向力非负及各自的摩擦不等式。可行范围还要检查边界，静力可行本身不保证稳定性。",
+    "hits": {
+      "T05.2": [
+        2,
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N",
+        "在最低点尝试静止，所需摩擦须能抵消弹力与重力之差。向上的余力超过题给上限即无法静止。"
+      ],
+      "T07.3": [
+        2,
+        "N >= 0 with |T| <= mu N",
+        "对车厢系算出的切向需求取绝对值，与当前支持力所给的上限直接比较。"
+      ],
+      "T11.1": [
+        2,
+        "N >= 0 with |T| <= mu N",
+        "匀速随板运动时所需摩擦等于弹簧力，取静摩擦可行区间的边界可核对起滑位置。"
+      ],
+      "T12.2": [
+        1,
+        "N >= 0 with |T| <= mu N",
+        "代入分离时的零正压力可检验摩擦上限为零，题中动摩擦也等于此上限。还缺半球在水平方向的运动方程。"
+      ],
+      "T15.3": [
+        2,
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N",
+        "对空载板在转折点检验能否靠静摩擦平衡沿斜面的其余合力，可判定该处是否能停住。"
+      ],
+      "T22.2": [
+        2,
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N",
+        "光滑墙对应零摩擦限值，墙面无法提供竖直力。用力平衡直接核对地面支持力与杆重相等。"
+      ],
+      "T22.3": [
+        2,
+        "N >= 0 with |T| <= mu N in a compressive normal convention. Check boundaries, interior feasibility and degenerate configurations.",
+        "可逐角度检验地面反力的切向分量是否在静摩擦允许区间内，并检查极限角是否可取。"
+      ],
+      "T29.2": [
+        2,
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts",
+        "逐颗弹珠绕自身球心检验力矩平衡，同时保证球间摩擦在两球上等大反向。"
+      ],
+      "T29.3": [
+        2,
+        "Require a common set of reactions satisfying force and moment balance for each body, opposite forces at shared contacts, and N >= 0 with |T| <= mu N",
+        "在同一组平衡反力上分别代入球间和球碗间的摩擦系数，检验两类接触各自的上限。"
+      ]
+    }
+  },
+  "K06": {
+    "scope": "镜像运动的两粒子首次接触前，镜面法向速度互反、切向速度相同。仅在接触端点间距最小不足以推出法向速度为零，镜像前提也不提供碰后速度。",
+    "hits": {}
+  },
+  "K07": {
+    "scope": "恒速拉动弹簧时，以动摩擦平衡伸长为基准，由释放偏移和伸长速率求滑动段振幅。近一周期后能否再静止还要比较驱动速率与衰减后的伸长速率峰值。",
+    "hits": {
+      "T11.3": [
+        1,
+        "Measure extension from the kinetic equilibrium. For release offset d and extension rate u, the initial harmonic amplitude satisfies A_0^2 = d^2 + (u/omega)^2.",
+        "能检验起滑时平衡偏移和板速对滑动段振幅的贡献。还要把该振幅换成固定弹簧端参考系中木块首次达到的速率峰值。"
+      ]
+    }
+  },
+  "K08": {
+    "scope": "无角动量流穿过系统边界时，角动量变化等于外力矩的时间积分。固定支承可施加力矩，必须先明确系统和轴。",
+    "hits": {
+      "T09.3": [
+        1,
+        "For a system with no angular momentum flux through its boundary, the change in total angular momentum equals the external angular impulse.",
+        "以杆为系统可核对从静止起积累的角动量与外力矩积分的关系，还缺磁力矩随电流变化的规律和转动惯量。"
+      ],
+      "T26.3": [
+        1,
+        "For a system with no angular momentum flux through its boundary, the change in total angular momentum equals the external angular impulse.",
+        "对单盘绕其质心可检验接触冲量的力矩与自转角动量改变的关系，还须把角速度带入接触点切向速度。"
+      ]
+    }
+  },
+  "K09": {
+    "scope": "法向加速度所需合力扣去其余力的法向分量，可得带符号的约束力。只有双向约束能把反号反力直接改取大小作载荷，单边接触还需验算方向。",
+    "hits": {
+      "T07.2": [
+        2,
+        "Project the required acceleration and all other forces onto the chosen normal. Their difference m a_n - sum(F_other,n) gives the signed reaction component.",
+        "在地面系把随车加速度和重力投影到板的法向，即可检验支持力对列车加速度的依赖。"
+      ],
+      "T12.1": [
+        1,
+        "Their difference m a_n - sum(F_other,n) gives the signed reaction component.",
+        "可核对小球沿两球心连线所需的支持力，还要补入单边接触在支持力降至零时分离的判据。"
+      ],
+      "T22.2": [
+        2,
+        "Project the required acceleration and all other forces onto the chosen normal. Their difference m a_n - sum(F_other,n) gives the signed reaction component.",
+        "沿地面法向投影，杆静止且光滑墙反力水平，代入便可核对地面反力的竖直分量。"
+      ]
+    }
+  },
+  "K10": {
+    "scope": "平面力矩用各受力点相对同一支点的位置与力作叉积，必须保持力臂与转向符号一致。一次平面计算只给一个力矩分量。",
+    "hits": {
+      "T09.1": [
+        1,
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "可逐个核对杆上电流元相对转轴的力臂与力矩符号，仍缺螺线管自场及电流元在该场中的受力关系。"
+      ],
+      "T21.3": [
+        1,
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "能核查各边电场力绕同一中心的一个力矩分量。电场可倾出回路平面，还需对其余分量作矢量合成。"
+      ],
+      "T22.1": [
+        2,
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "取杆底为支点，重力用杆中点的水平偏距，墙反力用杆顶的竖直高度，可直接核对按墙面夹角写出的力臂。"
+      ],
+      "T29.2": [
+        2,
+        "A planar rigid-body moment balance is taken about a point O in a global coordinate system.\nRecompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "每颗弹珠取自身球心为支点即可检查两接触处摩擦力矩的大小、转向及能否相消。"
+      ],
+      "T30.2": [
+        2,
+        "Recompute each torque as (x_i - x_O) F_iy - (y_i - y_O) F_ix.",
+        "将两端磁力都对杆的质心取矩，可直接检验两项是否相消，给出保持角速度恒定所需的零合力矩检验。"
+      ]
+    }
+  },
+  "K11": {
+    "scope": "静态度规中由静止释放的类时测地线，可用初始四速度归一化确定 Killing 能量。给定非零恒定固有加速度的运动不满足这里的测地线前提。",
+    "hits": {}
+  },
+  "K12": {
+    "scope": "由局域分布算单向数通量须仅积向外半轴并乘法向速度，粒子数密度只计一次。通量积分还没有给出携带能量的平均值。",
+    "hits": {
+      "T10.1": [
+        1,
+        "For a normalized normal-velocity density f and volume number density c, J = c integral over v > 0 of v f(v) dv.",
+        "对两侧分别选穿孔方向为正，可检验抽样按正法向速度加权。还缺对三维动能作相同加权并除以相应通量的步骤。"
+      ]
+    }
+  },
+  "K13": {
+    "scope": "类时测地线上的四加速度由四速度协变导数给出，坐标导数与联络项相消。没有给出非零固有加速度与一维坐标加速度的速度因子或固有时间积分。",
+    "hits": {}
+  },
+  "K14": {
+    "scope": "消去轨道表达式分母中的乘积幂时，两个因子的指数须各减同一幂。规则只管代数约分，未建立束缚能与间距或轨道半径的关系。",
+    "hits": {}
+  },
+  "K15": {
+    "scope": "把每个出射粒子的速率指定为同一代表值时，均速平方与速率二阶矩相差方差。小孔逸出粒子按法向速度抽样，此处没有给出该抽样下的能量平均。",
+    "hits": {}
+  },
+  "K16": {
+    "scope": "细杆对给定轴的惯量按各质元到轴的垂距平方积分。中点穿轴和平行偏置是特殊情形，不能把中点穿轴的系数直接给端点穿轴的杆。",
+    "hits": {
+      "T09.2": [
+        1,
+        "Apply the integral of squared perpendicular distance over mass to each rod.",
+        "能检验转动动能中杆对螺线管轴的惯量系数，还需转动动能公式和线圈磁场能的守恒关系。"
+      ],
+      "T09.3": [
+        1,
+        "Apply the integral of squared perpendicular distance over mass to each rod.",
+        "能核对转动方程所用的杆绕端点的惯量，还需电磁力矩与电流的关系并从初始静止积分。"
+      ]
+    }
+  },
+  "K17": {
+    "scope": "相互作用只知吸引或排斥时，规定了方向和作用反作用，无法从对称性确定大小或把别的作用律移用过来。三电荷题各对均有明确库仑律，此处未给出电荷约束或合力平衡式。",
+    "hits": {}
+  },
+  "K18": {
+    "scope": "真空中静电场与静磁场重叠时，初始总角动量还要计入场角动量的体积分。该量不能替代线圈的磁场储能或运动电荷受力产生的力矩。",
+    "hits": {}
+  },
+  "K19": {
+    "scope": "准静态联动活塞须按各自压强变化规律逐位置检验两侧压力与外载的带符号合力。无额外载荷时的等压结论不能用于有重隔板。",
+    "hits": {
+      "T31.3": [
+        1,
+        "check the signed pressure forces plus all other forces throughout the proposed motion.",
+        "可核对隔板两侧压力方向相反且还须计入重量。还要识别台阶支持力刚好消失才是开始漏气的临界状态。"
+      ]
+    }
+  },
+  "K20": {
+    "scope": "宽薄电流带近场用横跨电流的矩形环路，两大面项同号，边缘影响要足够小。未给出圆导线内部包围电流的面积比例、外部场强公式或两根反向导线的场向。",
+    "hits": {}
+  },
+  "K21": {
+    "scope": "边界负载参数发散而频率趋近函数零点时，要沿有限负载根跟踪乘积极限。自由压电晶片的给定频率响应未要求这种负载极限。",
+    "hits": {}
+  },
+  "K22": {
+    "scope": "用同一系下接触双方的速度差判定滑动摩擦的方向。相对速度为零时要再检验维持粘住所需的切向力，驱动器速度或加速度变号不能单独决定摩擦换向。",
+    "hits": {
+      "T03.2": [
+        2,
+        "Compute w = v_body - v_surface in one frame. During sliding the friction on the body opposes w.",
+        "取球底接触点相对地面的速度，动摩擦与该矢量反向。"
+      ],
+      "T05.2": [
+        2,
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "最低点块与轨道相对静止，检验平衡弹力和重力之差所需的摩擦是否超过上限。"
+      ],
+      "T07.3": [
+        2,
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "箱与车板速度相同时，直接检验随车加速所需的切向摩擦是否在静摩擦限度内。"
+      ],
+      "T11.1": [
+        2,
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "木块随板匀速时所需摩擦抵消弹力，静摩擦可行边界即起滑位置的判据。"
+      ],
+      "T11.2": [
+        1,
+        "Compute w = v_body - v_surface in one frame. During sliding the friction on the body opposes w.",
+        "能按木块相对板的速度确定滑动摩擦方向，还须将动摩擦与弹簧力配平以得到偏移量。"
+      ],
+      "T15.3": [
+        2,
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "转折点相对斜面速度为零，须看抵消弹力和重力沿斜面合力所需的静摩擦是否可实现。"
+      ],
+      "T22.3": [
+        2,
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "杆底静止时，按所需水平反力是否落在地面静摩擦允许范围内筛选倾角。"
+      ],
+      "T29.3": [
+        2,
+        "At w = 0 check whether the required tangential force lies within the static limit.",
+        "对相对静止的球间和球碗接触分别使用该判据，可核对两处所需摩擦是否各在本处上限内。"
+      ]
+    }
+  },
+  "K23": {
+    "scope": "间距固定时相对速度与连线正交，相对加速度沿连线向内的分量等于横向相对速率平方除以间距。只约束径向分量，不要求两端中有一端固定。",
+    "hits": {
+      "T12.3": [
+        2,
+        "Flag a missing inward relative acceleration of magnitude |v_rel|^2/l",
+        "取两球心为端点，分离前间距是两半径之和，直接核对相对法向加速度。"
+      ],
+      "T16.3": [
+        2,
+        "Flag a missing inward relative acceleration of magnitude |v_rel|^2/l",
+        "间距取凹面半径，速度须取质点相对随木块移动的球心的速率。"
+      ],
+      "T25.2": [
+        1,
+        "Flag a missing inward relative acceleration of magnitude |v_rel|^2/l",
+        "给出地球相对太阳的向心加速度，还须将其与太阳引力提供的加速度相等才能求比较速率。"
+      ],
+      "T30.3": [
+        2,
+        "For displacement r and its time derivatives v_rel and a_rel, require r·v_rel = 0 and r·a_rel = -|v_rel|^2.",
+        "以候选圆心为固定端、质心为运动端，初始半径必须垂直初速度，且与初加速度的点积为负的速率平方，可检验圆心和半径。"
+      ],
+      "T33.3": [
+        1,
+        "Flag a missing inward relative acceleration of magnitude |v_rel|^2/l",
+        "两运动粒子到中心各自定距，能核查两者所需的向心加速度，尚须按电荷次序合成库仑力并与质量乘加速度对应。"
+      ]
+    }
+  },
+  "K24": {
+    "scope": "等高、等速且可选反弹方向时，前后两段各自要求最低速率，整程才对两个下界的较大者优化。末段定点抛射的速度下界可以单独检验。",
+    "hits": {
+      "T28.2": [
+        2,
+        "Check that the common squared speed meets both g b and g(h + sqrt(h^2 + (d-b)^2)).",
+        "末段从地面自由选角射到指定高度。把这段水平距离 d−b 换成球门距离 L，第二个速率平方下界乘 m/2 就是最低平动动能的检验式。"
+      ]
+    }
+  },
+  "K25": {
+    "scope": "线性谐波响应的峰幅等于复传递函数的模乘输入峰幅。它不涉及驻波中心约束、压电自由端条件或电极上电荷密度的积分。",
+    "hits": {}
+  },
+  "K26": {
+    "scope": "光滑运动段内部的动能极大点须满足合力功率由正转负。左滑时若合力为 −kx+f，经过 f/k 处才达到该段动能峰，单取某个重复经过位置的动能不足以判定全程最大值。",
+    "hits": {
+      "T11.2": [
+        2,
+        "For leftward sliding with force -kx + f, the peak occurs at x = f/k if reached.",
+        "取板向右运动，木块相对板左滑时，规则给出了向右动摩擦与回复力构成的合力及其平衡位置，代入动摩擦大小即可核对。"
+      ],
+      "T11.3": [
+        1,
+        "Separately test any claimed interior peak on a smooth moving segment using dK/dt = F_net dot v.",
+        "可定位滑动段速率峰值出现的平衡点，还须用该段振幅和振动频率算出峰值大小。"
+      ]
+    }
+  },
+  "K27": {
+    "scope": "开普勒椭圆在远小于远日距的位置且偏心率接近一时，速率可取近抛物线值。该处速度方向还决定近日距相对该处距离的比例。",
+    "hits": {
+      "T25.1": [
+        2,
+        "Use v² ≈ 2GM/r, h = rv|cos β| and r_p = h²/[GM(1+e)] with e approaching 1.",
+        "将 r 取为彗星近日距，第一项即所需近抛物线速率平方关系。"
+      ]
+    }
+  },
+  "K28": {
+    "scope": "有库仑摩擦的自由弹簧振子在每个速度零点都须检验回复力是否能克服最大静摩擦。位移从无摩擦平衡点量起，落在粘着区可永久停住。",
+    "hits": {
+      "T05.2": [
+        2,
+        "Compare k|x| with the maximum static friction F_s at each proposed restart. If k|x| ≤ F_s the mass can remain there indefinitely.",
+        "最低点仍在压簧段，以弹力与重力相等处为原点，向上回复力即弹力扣除重力，直接与静摩擦上限比较。"
+      ],
+      "T15.3": [
+        2,
+        "Compare k|x| with the maximum static friction F_s at each proposed restart. If k|x| ≤ F_s the mass can remain there indefinitely.",
+        "以空载时重力沿斜面分力与弹力平衡的位置为原点，逐转折点检验是否落入永久停住区间。"
+      ]
+    }
+  },
+  "K29": {
+    "scope": "前车停下后保持静止、后车继续追近至停车时，最大追近量为两车制动距离之差。青蛙和荷叶的相对位移、碰墙反射后的再相遇均无这样的制动阶段。",
+    "hits": {}
+  },
+  "K30": {
+    "scope": "无阻力且发射角可选时，对指定水平距离处的轨迹高度按发射角求最大值。该高度恰达目标时得到最低速率，若落点受限还须验算落点。",
+    "hits": {
+      "T28.1": [
+        2,
+        "At fixed speed v, maximize y(s) = s u - g s^2(1+u^2)/(2v^2) over u = tan(theta).",
+        "把水平距离换成 L，令轨迹高度等于横梁下沿高度，角度正切就是初速两分量之比。"
+      ],
+      "T28.2": [
+        2,
+        "The maximum occurs at u = v^2/(g s). Equating it to h gives v^2 = g(h + sqrt(h^2+s^2)).",
+        "门后落点自由，极大可达高度取横梁下沿高度后，给出的最小速率平方直接确定最小平动动能。"
+      ]
+    }
+  },
+  "K31": {
+    "scope": "粗糙面上的接触点速度要合并平动与自转。滑动时摩擦反向，零滑速时先求保持切向相对加速度为零所需的摩擦，再验其大小。粘着段的零相对加速度不能用于滑动段。",
+    "hits": {
+      "T03.1": [
+        2,
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+        "同为刚体底部与平面接触，直接要求球底速度同时计入质心平动和球体自转。"
+      ],
+      "T03.2": [
+        2,
+        "When sliding, friction opposes relative motion with the kinetic magnitude.",
+        "球底相对地面滑动时，动摩擦应与该处相对速度反向。"
+      ],
+      "T05.2": [
+        2,
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "最低点相对轨道速度为零，检验抵消弹力与重力之差所需的摩擦及其与静摩擦限值的关系。"
+      ],
+      "T06.1": [
+        2,
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation. At zero slip solve for the friction needed to maintain zero relative tangential acceleration",
+        "圆柱纯滚动时，桌面处由平动和自转合成的相对切向速度必须为零。"
+      ],
+      "T07.3": [
+        2,
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "木箱随车加速且相对板无切向加速度，直接检验所需摩擦的绝对值是否超过静摩擦上限。"
+      ],
+      "T11.1": [
+        2,
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "随板匀速时保持零相对加速度需要摩擦抵消弹力，可由上限检查粘着终点。"
+      ],
+      "T11.2": [
+        1,
+        "When sliding, friction opposes relative motion with the kinetic magnitude.",
+        "能检验动摩擦的方向与大小，仍需用弹力平衡该摩擦以确定偏移。"
+      ],
+      "T15.3": [
+        2,
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "在空载板的转折点，能按维持静止所需的摩擦与静摩擦上限比较，检验能否继续停住。"
+      ],
+      "T22.3": [
+        2,
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "已求得各角度下杆底保持静止所需的摩擦后，可直接将其大小与地面静摩擦上限比较。"
+      ],
+      "T26.3": [
+        1,
+        "Compute the tangential contact velocity relative to the surface using both translation and rotation.",
+        "能检验碰后相对切向速度是否包括两盘的平动和自转，还缺由切向冲量确定角速度的步骤。"
+      ],
+      "T29.3": [
+        2,
+        "At zero slip solve for the friction needed to maintain zero relative tangential acceleration and compare its magnitude with the static limit.",
+        "对两个静止接触分别比较所需摩擦大小与该处限值，可检查球间和球碗间是否都能维持无相对滑动。"
+      ]
+    }
+  },
+  "K32": {
+    "scope": "偏心绳力或弹力支持的静止刚体必须同时满足合力为零、关于质心的合矩为零。仅有两条对称竖直切向支承时才可直接均分重量。",
+    "hits": {
+      "T29.2": [
+        2,
+        "Substitute the proposed static tensions into both ΣF = 0 and Στ_C = 0, including support reactions and any applied couples.",
+        "以每颗弹珠为刚体，按包含全部接触反力的质心力矩平衡核对两处摩擦力矩，不能套用两竖直支承均分重力的特例。"
+      ]
+    }
+  },
+  "K33": {
+    "scope": "均匀线性介质的总偶极矩由极化强度体积分求得。银球题中自由电子云相对离子球位移，在相对介电常数给定为一时仍有电荷移动，不能用该介质偶极矩公式计算穿面电荷。",
+    "hits": {}
+  },
+  "K34": {
+    "scope": "实验室系中恒定方向的力作用于转动刚体的固定材料点时，应用转过相应角度的位置矢量求力矩。偶极子两端磁力随速度改变方向，回路题也未给出这样的材料点转动。",
+    "hits": {}
+  },
+  "K35": {
+    "scope": "固定半径运动仍有指向圆心的径向加速度。角速度须相对所选系定义，在加速系内径向力平衡还要计入相应惯性力。",
+    "hits": {
+      "T12.3": [
+        2,
+        "the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2, using angular speed relative to that frame",
+        "随半球选系，半径取两球心间距，直接核对相对运动法向加速度的大小与方向。"
+      ],
+      "T16.3": [
+        2,
+        "the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2, using angular speed relative to that frame",
+        "在木块系用质点相对凹面的角速度，最低点径向加速度沿凹面半径向内。"
+      ],
+      "T25.2": [
+        2,
+        "the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2",
+        "将太阳引力放在径向合力一侧，可直接检验地球圆轨道的向心条件。"
+      ],
+      "T30.3": [
+        1,
+        "the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2",
+        "提供质心作圆周运动时的径向加速度与半径关系，尚缺初始半径与初速度正交的几何条件。"
+      ],
+      "T33.3": [
+        2,
+        "With outward positive, the effective radial force sum must equal m(r_ddot - r theta_dot^2) = -mR theta_dot^2",
+        "对每颗运动粒子分别取其轨道半径，按连线上各力方向带符号相加，所得径向力必须等于给出的向心项。"
+      ]
+    }
+  },
+  "K36": {
+    "scope": "外场恒定、自感可忽略的电阻回路只受感应制动力矩，力矩随转速降到零。绕轴导电杆题依靠初始电流的自场、忽略电阻损耗，不满足该制动模型。",
+    "hits": {}
+  },
+  "K37": {
+    "scope": "保持相对构型的匀速转动各质点使用同一角速度，横向合力指向转轴。对具有非零轴向投影的力另需轴向平衡，后者的加权消去条件限于指定的吸引力模型。",
+    "hits": {
+      "T33.2": [
+        2,
+        "Resolve each net force into zero axial force and transverse force -m omega^2 times the transverse displacement vector, using one angular speed.",
+        "两运动粒子始终与中心共线且半径固定，属于保持构型的共同转动，可直接检验两者角速度相同。"
+      ],
+      "T33.3": [
+        2,
+        "transverse force -m omega^2 times the transverse displacement vector, using one angular speed.",
+        "对共线构型的每颗运动粒子，合成的库仑力须等于共用角速度下的横向向心力矢量。此检验只取横向关系。"
+      ]
+    }
+  },
+  "K38": {
+    "scope": "瞬时碰撞中有界力的冲量趋零，动量跃变要用碰撞冲量计算，碰后约束反力再由新状态求解。它没有规定恢复系数或碰后约束。",
+    "hits": {
+      "T14.1": [
+        1,
+        "Any bounded force contributes vanishing impulse over a shrinking time interval.",
+        "可检验瞬时接触时有界外磁力的冲量是否可忽略，还须用等质量弹性碰撞的法向关系确定速度交换。"
+      ],
+      "T23.2": [
+        1,
+        "Use the impulse integral to determine momentum jumps, then apply the post-impact equations of motion to the resulting state. Flag an inference that a vanishing impact impulse alone forces the subsequent reaction to vanish. Any bounded force contributes vanishing impulse over a shrinking time interval.",
+        "能检验碰撞瞬间弹簧力冲量可忽略、两块的动量跳变由碰撞冲量决定，还需弹性碰撞的相对速度反向关系。"
+      ],
+      "T26.2": [
+        1,
+        "Use the impulse integral to determine momentum jumps",
+        "可将法向冲量与法向动量改变量对应，还缺法向相对速度等大反向的判据。"
+      ]
+    }
+  },
+  "K39": {
+    "scope": "绷紧的不可伸长轻绳要求纵向相对速度为零，沿绳相对加速度含横向相对速率平方除以绳长。两端都可加速，负张力会否定持续绷紧的假设。",
+    "hits": {
+      "T12.3": [
+        2,
+        "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L and zero longitudinal relative speed.",
+        "接触阶段两球心的定距约束与该运动学等式相同，代入半径之和直接检验法向相对加速度，无须采用张力模型。"
+      ],
+      "T16.3": [
+        2,
+        "With n directed from A to B, require n dot (a_A - a_B) = |v_B - v_A|^2/L and zero longitudinal relative speed.",
+        "把两端换为凹面球心与质点，定距取凹面半径，等式直接检验最低点的相对向心加速度。"
+      ],
+      "T32.2": [
+        1,
+        "A negative required tension invalidates the taut assumption. Initial tautness alone does not establish continued contact with the length limit.",
+        "能检查末态用绳长作间距所需的绷紧假设，尚缺首末水平投影和等质量质心位置的换算。"
+      ]
+    }
+  },
+  "K40": {
+    "scope": "封闭气体的准静态体积功按气体对外做功取压强对体积的积分，内能变化为吸热减对外功。压缩时该功为负，不能直接把封闭系统公式用于有粒子进出的气箱。",
+    "hits": {
+      "T31.1": [
+        1,
+        "For a quasistatic gas, integral p dV is work by the gas and is negative in compression. Subtract work by the system or add work on it.",
+        "漏气前可核查下室绝热压缩时内能增加的功项，还缺单原子气体的内能与状态关系，无法单独给出压强随体积的幂律。"
+      ],
+      "T31.2": [
+        1,
+        "For a quasistatic gas, integral p dV is work by the gas and is negative in compression. Subtract work by the system or add work on it.",
+        "隔板抬起前上室封闭、定容、绝热，第一定律给出内能不变。还需气体内能与压强的关系。"
+      ]
+    }
+  },
+  "K41": {
+    "scope": "去回导体的总磁通按两者场的矢量和取法向面积分。宽平行薄片窄缝的近似场值限于该几何，不能给出圆线各场点的数值。",
+    "hits": {
+      "T19.3": [
+        1,
+        "Compute Phi = integral of (B_out + B_return) dot dA.",
+        "能核查两线之间局部场的叠加必须包含去、回两股电流，仍需依据各自环绕方向判定两场在连线上同向。"
+      ]
+    }
+  },
+  "K42": {
+    "scope": "等质量光滑球或圆盘完全弹性碰撞时，沿同一法线的速度和守恒、相对速度反向，因此交换法向分量。切向速度各自保持还要求没有切向冲量。",
+    "hits": {
+      "T14.1": [
+        2,
+        "Conservation of their sum and reversal of their difference require the outgoing normal projections to equal the opposite bodies' incoming projections, even for oblique impact.",
+        "两球等质量且碰撞光滑、完全弹性，直接检验碰后法向速度交换，适用于之后可能出现的斜碰。"
+      ],
+      "T26.2": [
+        2,
+        "Project both velocities onto the same contact normal. Conservation of their sum and reversal of their difference require the outgoing normal projections to equal the opposite bodies' incoming projections",
+        "两盘等质量，题给法向相对速率不变，法向动量守恒与相对速度反向足以检验法向冲量产生的速度交换。切向存在冲量，不使用切向速度各自保持的结论。"
+      ]
+    }
+  }
+}
