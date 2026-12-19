@@ -1,0 +1,144 @@
+{
+  "D007": {
+    "note": "只核验同一系数在直接给出速度和与另一速度相乘开方两种表达中的单位，目标缺少这对关系。",
+    "yes": {},
+    "close": {}
+  },
+  "D008": {
+    "note": "要求初速相同且沿斜面加速度恒定，不能据此确定加速车厢中惯性力的法向投影。",
+    "yes": {},
+    "close": {}
+  },
+  "D009": {
+    "note": "区分持续导热与整体热平衡，目标没有将非零热流判为整体平衡的主张。",
+    "yes": {},
+    "close": {}
+  },
+  "D012": {
+    "note": "适用于排斥势的散射偏角系数，不能给出引力作用下的近遇截面。",
+    "yes": {},
+    "close": {}
+  },
+  "D015": {
+    "note": "给定匀速靶和直线拦截路径时才能使用该速比，抛体到达定点还需要重力项。",
+    "yes": {},
+    "close": {}
+  },
+  "D018": {
+    "note": "仅检查圆弧两端沿切线外拉的等大张力，目标没有对应的受力组合。",
+    "yes": {},
+    "close": {}
+  },
+  "D019": {
+    "note": "适用于反向电流线圈的有符号磁力矩。",
+    "yes": {},
+    "close": {
+      "T09.E2": "径向导杆需判断局部电流与磁场的叉积，闭合线圈的磁矩公式不能隔离导杆受力。",
+      "T21.E6": "所求为电场力矩的模，规则核算的是反向电流引起的磁力矩分量，未处理带符号的电荷。"
+    }
+  },
+  "D022": {
+    "note": "检查由爆发总能量限制平均或峰值通量的时间条件，目标没有该推断。",
+    "yes": {},
+    "close": {}
+  },
+  "D026": {
+    "note": "只检查由循环坐标推断动量守恒时是否遗漏广义力，目标没有这类守恒论证。",
+    "yes": {},
+    "close": {}
+  },
+  "D028": {
+    "note": "逐状态检查静摩擦上限能识别临界等号和随载荷减小而失效的无滑动假定。",
+    "yes": {
+      "T07.E3": [
+        "At each state the required tangential contact force F must satisfy |F| <= mu_s N.",
+        "在原答的受力式取 a=0，所需摩擦为 mg sinθ，法向力为 mg cosθ，等号允许 μ_s=tanθ 时静止。"
+      ],
+      "T12.E1": [
+        "At each state the required tangential contact force F must satisfy |F| <= mu_s N.",
+        "沿球面滚动时须逐点检验所需摩擦，接近分离时 N 趋零，允许的摩擦也趋零，原答只检验 N=0 就沿用纯滚动，缺少这一必要条件。"
+      ]
+    },
+    "close": {
+      "T29.E8": "逐点不等式可约束摩擦，但没有给出倾斜构型下各接触的需求力，无法确定最高位置哪个接触先达极限。",
+      "T11.E2": "只给静摩擦力上限，未给重新粘住所需的接触速度相等条件。"
+    }
+  },
+  "D037": {
+    "note": "体积分配要求两腔始终同温同压。",
+    "yes": {},
+    "close": {
+      "T31.E1": "虽提及外活塞扫过体积，但隔热隔板受台阶支撑，两腔初态后不再保持同温同压，不能用该分配关系确定上腔体积。"
+    }
+  },
+  "D038": {
+    "note": "仅对分段线性阻力以路程计算冲量，不能用于库仑摩擦的往返做功。",
+    "yes": {},
+    "close": {}
+  },
+  "D039": {
+    "note": "平面刚体角加速度为零时质心力矩为零，换到其他点须计入平动项。",
+    "yes": {
+      "T12.E3": [
+        "Compute the resultant external force and its moment r_OC cross m a_C about the chosen point O. This equals the net moment about O because the moment about C vanishes.",
+        "半球只平移时质心偏离球心，水平加速使该偏移与合力的叉积非零，桌面光滑不足以推断球心力矩为零。"
+      ],
+      "T30.E7": [
+        "A planar rigid body has zero angular acceleration and moments are evaluated away from its center of mass C.\nCompute the resultant external force and its moment r_OC cross m a_C about the chosen point O. This equals the net moment about O because the moment about C vanishes.",
+        "刚性偶极子匀角速转动时，规则明示质心合力矩必须为零，直接排除原答同时接受非零质心力矩与恒定角速度。"
+      ]
+    },
+    "close": {}
+  },
+  "D042": {
+    "note": "开关断开后的串联 LC 端口反射关系没有给出热噪声谱或谐振线宽。",
+    "yes": {},
+    "close": {}
+  },
+  "D044": {
+    "note": "只核查集肤深度与导电薄膜厚度的比较，目标不涉及该有效导电厚度。",
+    "yes": {},
+    "close": {}
+  },
+  "D045": {
+    "note": "统一平面力矩参考点和正向后，可核查摩擦力矩及重力力臂。",
+    "yes": {
+      "T06.E1": [
+        "With x right, y up and counterclockwise positive, compute x F_y - y F_x for each force. Reverse all signs together if clockwise is positive.",
+        "接触点在质心下方，向右的 f 给逆时针矩 rf，原答 a=rα 取向右滚动的顺时针为正，力矩应改为 −rf。"
+      ],
+      "T22.E1": [
+        "Measure each application vector from that point. With x right, y up and counterclockwise positive, compute x F_y - y F_x for each force.",
+        "以杆脚为原点，重力始终为 (0,−mg)，变小的是中点水平力臂 ℓ sinθ/2，力矩来自 xF_y。"
+      ],
+      "T29.E5": [
+        "Measure each application vector from that point. With x right, y up and counterclockwise positive, compute x F_y - y F_x for each force.",
+        "以各球心为原点，两处摩擦均施于球面且沿切向，单项矩大小各为半径乘摩擦力，必须相互抵消。"
+      ]
+    },
+    "close": {
+      "T29.E10": "可查出无互接触时碗面摩擦矩必须为零，还需独立的平动力平衡及几何排除才能证明必须接触。",
+      "T12.E3": "逐项取矩没有说明平移时绕非质心点的合矩应等于什么。",
+      "T30.E5": "仅核查力臂与符号，缺少磁力随瞬时质心速度变化的关系。"
+    }
+  },
+  "D046": {
+    "note": "共用时间坐标下可比较转轴相同的相对角速率。",
+    "yes": {},
+    "close": {
+      "T08.E1": "相对角速度公式需要已有实验室光速，不能从光纤局部静止系光速给出实验室传播速度。"
+    }
+  },
+  "D055": {
+    "note": "归一化公式用于已知中心势的牛顿散射径向速度。",
+    "yes": {},
+    "close": {
+      "T24.E1": "仍须将双黑洞远场近似为中心势，并以近心点径向速度为零确定临界碰撞参数，规则未给出这一截面判据。"
+    }
+  },
+  "D056": {
+    "note": "适用于矩形回路平移跨过平行磁场边界，目标中的转动回路不具备该重叠面积关系。",
+    "yes": {},
+    "close": {}
+  }
+}
