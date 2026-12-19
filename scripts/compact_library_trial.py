@@ -101,3 +101,133 @@ def export(n, directory, mode="original"):
             "Mismatched export")
     save(directory/"provenance.json", dict(sources=background, **bundle["manifest"]))
     save(directory/"library.json", bundle["library"])
+
+
+RETENTION = "534c0a164946d7c5b2bc7f0b4f5a33ad9d6aae9fc3ff237ac049ec6bcb17f94b"
+
+
+def uniform_expectation(groups, links):
+    """Sum root inclusion probabilities. Choices are independent across sources, not roots."""
+    from math import prod
+    return sum(1-prod(sum(t not in links[r] for r in ids)/len(ids) for ids in groups.values())
+               for t in sorted(set().union(*links.values())))
+
+
+def score():
+    require(sha(ROOT/"retention.json") == RETENTION and release() == read(ROOT/"retention.json"),
+            "Freeze identical retention choices before scoring")
+    from scripts import score_expert_mix48 as grade
+    from scripts.score_source_pairs20 import POLICIES
+    reference = grade.score()
+    require(reference == read(OLD/"results.json"), "Prior evidence changed")
+    fees = read(OLD/"usage.json")
+    readers = read(ROOT/"usage.json")
+    output = {}
+    for n in SIZES:
+        rows, records = sources(n)
+        group = lib.groups(rows)
+        variants = read(ROOT/"retention.json")["sizes"][str(n)]["methods"]
+        panel = list(decisions(n))
+        cost = grade.summary(fees, grade.MATCH + tuple(records))
+        extra = grade.summary(readers, panel)
+        policies = {}
+        for name, accept in POLICIES.items():
+            links = {r["id"]: set() for r in rows}
+            for pair in reference["confirmed"]:
+                if pair["rule"] in links and accept(pair["votes"]):
+                    links[pair["rule"]].add(pair["target"])
+            original = set().union(*links.values())
+            if name == "majority":
+                require(sorted(original) == reference["runs"][str(n)]["roots_reached"], "Baseline changed")
+            else:
+                require(len(original) == reference["strict"][name][str(n)]["roots"], "Strict drift")
+            measures = {}
+            for k, spec in variants.items():
+                supported = set().union(*(links[r] for r in spec["kept"]))
+                measures[k] = dict(rules=len(spec["kept"]), characters=spec["characters"],
+                                   roots=len(supported), papers=len({t.split(".")[0] for t in supported}),
+                                   lost=sorted(original-supported),
+                                   charge=cost["total"]+(extra["total"] if k in ("choice","equivalent") else 0))
+            policies[name] = dict(methods=measures, uniform_mean=uniform_expectation(group, links))
+        output[str(n)] = dict(base=cost, readers=extra, policies=policies)
+    return dict(retention=RETENTION, reference=sha(OLD/"results.json"), sizes=output)
+
+
+def verify():
+    """Use restricted originals locally. Never simulate a model answering a new prompt."""
+    from scripts import build_small_library as build, expert_sources33 as base
+    pick = build.pick
+    stems, development = pick.stems()
+    mask = pick.screen(stems, development)
+    require(mask == read(pick.WORK/"family_mask.json"), "Original isolation drift")
+    reference = read(pick.RELEASE/"selection.json")
+    reserved = {r["id"]:pick.text(r) for r in read(pick.SCOPE)["heldout"]
+                + read(pick.HIPHO)["question_references"]}
+    scope = dict(sources=stems, development=development, reserved=reserved,
+                 families={**mask["kept"], **mask["excluded"]},
+                 exclude=sorted(set(mask["excluded"].values())), merge=reference["merged_components"])
+    pool = build.public_pool(scope)
+    expected = read(OLD/"selection.json")
+    require(pool["candidates"] == reference["candidates"]
+            and pool["excluded"] == sorted(mask["excluded"])
+            and sha(pick.RELEASE/"selection.json") == expected["selection"], "Candidate drift")
+    for n in SIZES:
+        plan = build.choose(pool, reference["needs"], reference["ratings"], size=n, seed=20261217)
+        require(plan["ids"] == expected["ids"][:n] and plan["slots"] == expected["slots"][:n]
+                and all(plan["ranking"][k] == v[:n] for k,v in expected["ranking"].items())
+                and plan["families"] == {s:expected["families"][s] for s in plan["ids"]},
+                "Different author selection")
+    material, taxonomy = base.material()
+    _, guard = build.isolation(scope)
+    require(digest(taxonomy) == read(OLD/"lock.json")["taxonomy"], "Different topic catalog")
+    prior, ledger = sources(max(SIZES))
+    replay = []
+    for alias,spec in ledger.items():
+        row = material[spec["source"]]
+        sample = {k:row[k] for k in ("id","question","prediction","official_reference")}
+        system, user = build.review_messages(sample, taxonomy)
+        build.verify_payload(guard, [system, user])
+        request = dict(instructions=system["content"], input=[user])
+        folder = base.WORK/"author"/alias
+        require(system["role"] == "system" and digest(request) == spec["request"]
+                and read(folder/"input.json") == base.distribution(request)
+                and sha(folder/"answer.json") == spec["response"], "Request/response drift "+alias)
+        state, rules = build.unpack(sample, taxonomy, read(folder/"answer.json"))
+        require(state["status"] == spec["status"], "Review status changed")
+        old = [r for r in prior if r["source"] == alias]
+        require([(r["text"],r["errors"]) for r in rules] == [(r["text"],r["errors"]) for r in old],
+                "Original text or provenance changed")
+        replay.extend(rules)
+        n = spec["position"]
+        if n in SIZES:
+            original = read(ROOT/"retention.json")["sizes"][str(n)]["methods"]["original"]
+            require(lib.publish(replay)["manifest"]["library_hash"] == original["library_hash"],
+                    "Published text drift")
+    print("Verified ranked prefixes, full author requests, responses, and published checks", SIZES)
+
+
+def main():
+    import argparse
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("action", choices=("recount", "export", "verify"))
+    cli.add_argument("--size", type=int, choices=SIZES, default=12)
+    cli.add_argument("--out", type=Path)
+    cli.add_argument("--mode", choices=lib.MODES, default="original")
+    args = cli.parse_args()
+    if args.action == "export":
+        if not args.out:
+            cli.error("Specify an output directory with --out")
+        require(sha(ROOT/"retention.json") == RETENTION, "Changed release")
+        export(args.size, args.out, args.mode)
+    else:
+        if args.action == "verify":
+            verify()
+        report = score()
+        require(report == read(ROOT/"results.json"), "Different published scores")
+        export(12, ROOT/"example")
+        for k, data in report["sizes"].items():
+            print(k, {m: v["roots"] for m, v in data["policies"]["majority"]["methods"].items()})
+
+
+if __name__ == "__main__":
+    main()

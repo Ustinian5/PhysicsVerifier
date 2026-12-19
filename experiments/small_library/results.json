@@ -1,0 +1,418 @@
+{
+  "reference": "fb85eccb1bc65cdfb208466da1ec785bc60a7543f6a18c4c08ca6f1244ed0dd2",
+  "retention": "534c0a164946d7c5b2bc7f0b4f5a33ad9d6aae9fc3ff237ac049ec6bcb17f94b",
+  "sizes": {
+    "12": {
+      "base": {
+        "cached": 3900737,
+        "input": 4302217,
+        "ms": 1322869,
+        "output": 45409,
+        "tasks": 16,
+        "total": 4347626,
+        "uncached_input": 401480
+      },
+      "policies": {
+        "first_two": {
+          "methods": {
+            "choice": {
+              "characters": 5488,
+              "charge": 4520815,
+              "lost": [
+                "T03.E1",
+                "T07.E1",
+                "T12.E2",
+                "T12.E4",
+                "T22.E4",
+                "T26.E3",
+                "T29.E10",
+                "T29.E3",
+                "T29.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 10,
+              "roots": 18,
+              "rules": 11
+            },
+            "equivalent": {
+              "characters": 10672,
+              "charge": 4520815,
+              "lost": [],
+              "papers": 12,
+              "roots": 29,
+              "rules": 21
+            },
+            "first": {
+              "characters": 5337,
+              "charge": 4347626,
+              "lost": [
+                "T05.E1",
+                "T05.E2",
+                "T07.E1",
+                "T15.E2",
+                "T17.E1",
+                "T17.E2",
+                "T17.E5",
+                "T22.E4",
+                "T28.E2",
+                "T28.E4",
+                "T29.E10",
+                "T29.E3",
+                "T29.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 10,
+              "roots": 14,
+              "rules": 11
+            },
+            "original": {
+              "characters": 10672,
+              "charge": 4347626,
+              "lost": [],
+              "papers": 12,
+              "roots": 29,
+              "rules": 21
+            }
+          },
+          "uniform_mean": 16.75
+        },
+        "majority": {
+          "methods": {
+            "choice": {
+              "characters": 5488,
+              "charge": 4520815,
+              "lost": [
+                "T03.E1",
+                "T07.E1",
+                "T12.E2",
+                "T12.E4",
+                "T22.E4",
+                "T29.E10",
+                "T29.E3",
+                "T29.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 11,
+              "roots": 21,
+              "rules": 11
+            },
+            "equivalent": {
+              "characters": 10672,
+              "charge": 4520815,
+              "lost": [],
+              "papers": 12,
+              "roots": 31,
+              "rules": 21
+            },
+            "first": {
+              "characters": 5337,
+              "charge": 4347626,
+              "lost": [
+                "T05.E2",
+                "T07.E1",
+                "T11.E3",
+                "T15.E2",
+                "T17.E1",
+                "T17.E2",
+                "T17.E5",
+                "T17.E6",
+                "T22.E4",
+                "T28.E2",
+                "T28.E4",
+                "T29.E10",
+                "T29.E3",
+                "T29.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 11,
+              "roots": 15,
+              "rules": 11
+            },
+            "original": {
+              "characters": 10672,
+              "charge": 4347626,
+              "lost": [],
+              "papers": 12,
+              "roots": 31,
+              "rules": 21
+            }
+          },
+          "uniform_mean": 18.75
+        },
+        "unanimous": {
+          "methods": {
+            "choice": {
+              "characters": 5488,
+              "charge": 4520815,
+              "lost": [
+                "T03.E1",
+                "T07.E1",
+                "T12.E2",
+                "T12.E4",
+                "T22.E4",
+                "T26.E3",
+                "T29.E3",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 10,
+              "roots": 17,
+              "rules": 11
+            },
+            "equivalent": {
+              "characters": 10672,
+              "charge": 4520815,
+              "lost": [],
+              "papers": 12,
+              "roots": 26,
+              "rules": 21
+            },
+            "first": {
+              "characters": 5337,
+              "charge": 4347626,
+              "lost": [
+                "T05.E1",
+                "T05.E2",
+                "T07.E1",
+                "T17.E1",
+                "T17.E2",
+                "T17.E5",
+                "T22.E4",
+                "T28.E2",
+                "T28.E4",
+                "T29.E3",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 10,
+              "roots": 14,
+              "rules": 11
+            },
+            "original": {
+              "characters": 10672,
+              "charge": 4347626,
+              "lost": [],
+              "papers": 12,
+              "roots": 26,
+              "rules": 21
+            }
+          },
+          "uniform_mean": 15.25
+        }
+      },
+      "readers": {
+        "cached": 158837,
+        "input": 170767,
+        "ms": 84360,
+        "output": 2422,
+        "tasks": 3,
+        "total": 173189,
+        "uncached_input": 11930
+      }
+    },
+    "24": {
+      "base": {
+        "cached": 5391697,
+        "input": 6031378,
+        "ms": 1821839,
+        "output": 60275,
+        "tasks": 28,
+        "total": 6091653,
+        "uncached_input": 639681
+      },
+      "policies": {
+        "first_two": {
+          "methods": {
+            "choice": {
+              "characters": 11920,
+              "charge": 6282128,
+              "lost": [
+                "T03.E1",
+                "T06.E1",
+                "T12.E2",
+                "T12.E4",
+                "T22.E1",
+                "T33.E1"
+              ],
+              "papers": 12,
+              "roots": 26,
+              "rules": 23
+            },
+            "equivalent": {
+              "characters": 21742,
+              "charge": 6282128,
+              "lost": [],
+              "papers": 15,
+              "roots": 32,
+              "rules": 42
+            },
+            "first": {
+              "characters": 11469,
+              "charge": 6091653,
+              "lost": [
+                "T05.E1",
+                "T05.E2",
+                "T07.E1",
+                "T15.E2",
+                "T17.E1",
+                "T17.E2",
+                "T17.E5",
+                "T19.E1",
+                "T22.E4",
+                "T28.E2",
+                "T28.E4",
+                "T29.E10",
+                "T29.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 12,
+              "roots": 17,
+              "rules": 23
+            },
+            "original": {
+              "characters": 21742,
+              "charge": 6091653,
+              "lost": [],
+              "papers": 15,
+              "roots": 32,
+              "rules": 42
+            }
+          },
+          "uniform_mean": 20.375
+        },
+        "majority": {
+          "methods": {
+            "choice": {
+              "characters": 11920,
+              "charge": 6282128,
+              "lost": [
+                "T03.E1",
+                "T06.E1",
+                "T12.E2",
+                "T12.E4",
+                "T22.E1",
+                "T33.E1"
+              ],
+              "papers": 12,
+              "roots": 28,
+              "rules": 23
+            },
+            "equivalent": {
+              "characters": 21742,
+              "charge": 6282128,
+              "lost": [],
+              "papers": 15,
+              "roots": 34,
+              "rules": 42
+            },
+            "first": {
+              "characters": 11469,
+              "charge": 6091653,
+              "lost": [
+                "T05.E2",
+                "T11.E3",
+                "T15.E2",
+                "T17.E1",
+                "T17.E2",
+                "T17.E5",
+                "T17.E6",
+                "T19.E1",
+                "T22.E4",
+                "T28.E2",
+                "T28.E4",
+                "T29.E10",
+                "T29.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 13,
+              "roots": 19,
+              "rules": 23
+            },
+            "original": {
+              "characters": 21742,
+              "charge": 6091653,
+              "lost": [],
+              "papers": 15,
+              "roots": 34,
+              "rules": 42
+            }
+          },
+          "uniform_mean": 22.375
+        },
+        "unanimous": {
+          "methods": {
+            "choice": {
+              "characters": 11920,
+              "charge": 6282128,
+              "lost": [
+                "T03.E1",
+                "T06.E1",
+                "T12.E2",
+                "T12.E4",
+                "T22.E1",
+                "T26.E3",
+                "T33.E1"
+              ],
+              "papers": 10,
+              "roots": 21,
+              "rules": 23
+            },
+            "equivalent": {
+              "characters": 21742,
+              "charge": 6282128,
+              "lost": [],
+              "papers": 14,
+              "roots": 28,
+              "rules": 42
+            },
+            "first": {
+              "characters": 11469,
+              "charge": 6091653,
+              "lost": [
+                "T05.E1",
+                "T05.E2",
+                "T07.E1",
+                "T17.E1",
+                "T17.E2",
+                "T17.E5",
+                "T19.E1",
+                "T22.E4",
+                "T28.E2",
+                "T28.E4",
+                "T29.E7",
+                "T29.E8"
+              ],
+              "papers": 11,
+              "roots": 16,
+              "rules": 23
+            },
+            "original": {
+              "characters": 21742,
+              "charge": 6091653,
+              "lost": [],
+              "papers": 14,
+              "roots": 28,
+              "rules": 42
+            }
+          },
+          "uniform_mean": 17.375
+        }
+      },
+      "readers": {
+        "cached": 165801,
+        "input": 186372,
+        "ms": 123036,
+        "output": 4103,
+        "tasks": 3,
+        "total": 190475,
+        "uncached_input": 20571
+      }
+    }
+  }
+}
