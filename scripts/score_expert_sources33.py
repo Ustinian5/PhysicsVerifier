@@ -52,7 +52,8 @@ def check_evidence(rule, values):
             f"Unbound rule excerpt: {values}")
 
 
-def nominations(rules, valid, guide):
+def nominations(rules, valid, guide, directory=None):
+    directory = VOTES if directory is None else directory
     panels, pairs, files = [], set(), {}
     for panel in ("a", "b"):
         supported = set()
@@ -60,7 +61,7 @@ def nominations(rules, valid, guide):
             spec = guide["assignments"][job]
             require(spec["ids"] == ids and spec["content"] ==
                     digest({r: rules[r]["text"] for r in ids}), "Reader assignment drift")
-            path = VOTES / f"{job}.json"
+            path = directory / f"{job}.json"
             ballot = read(path)
             files[job] = sha(path)
             require(set(ballot) == set(ids), f"Missing rules {job}")
@@ -84,25 +85,30 @@ def nominations(rules, valid, guide):
 
 def resolve():
     _, bank, valid, guide = bound()
-    _, check = nominations(bank["entries"], valid, guide)
+    distribute_third(bank, valid, guide, ROOT, WORK)
+
+
+def distribute_third(bank, valid, guide, root, work):
+    _, check = nominations(bank["entries"], valid, guide, root / "reviews")
     targets = exp.claims()
     for job, ids in check["groups"].items():
         data = {}
         for pair in ids:
             r, t = check["pairs"][pair]
             data[pair] = dict(rule=bank["entries"][r]["text"], target=t, evidence=targets[t])
-        save(WORK / "blind" / f"{job}.json", data)
-    save(ROOT / "third.json", check)
+        save(work / "blind" / f"{job}.json", data)
+    save(root / "third.json", check)
     print("Independent review pairs", len(check["pairs"]))
 
 
-def votes(rules, valid, guide):
-    panels, check = nominations(rules, valid, guide)
-    require(check == read(ROOT / "third.json"), "Unsealed third round")
+def votes(rules, valid, guide, root=None):
+    directory = VOTES if root is None else root / "reviews"
+    panels, check = nominations(rules, valid, guide, directory)
+    require(check == read((root or ROOT) / "third.json"), "Unsealed third round")
     files = check["sources"].copy()
     pairs = {}
     for job, ids in check["groups"].items():
-        path = VOTES / f"{job}.json"
+        path = directory / f"{job}.json"
         answers = read(path)
         files[job] = sha(path)
         require(set(answers) == set(ids), f"Missing third votes {job}")
@@ -115,7 +121,7 @@ def votes(rules, valid, guide):
     return pairs, files
 
 
-def summarize(arms, bank, positives, misses):
+def summarize(arms, bank, positives, misses, budgets=exp.BUDGETS):
     rules, states = bank["entries"], bank["states"]
     links = defaultdict(set)
     for rid, target in positives:
@@ -124,7 +130,7 @@ def summarize(arms, bank, positives, misses):
     for arm, members in arms.items():
         runs[arm] = {}
         previous = set()
-        for n in exp.BUDGETS:
+        for n in budgets:
             selected = members[:n]
             counts = Counter(t for s in selected for t in links[s])
             reached = set(counts)

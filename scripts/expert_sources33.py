@@ -110,10 +110,18 @@ def prepare(model):
 def seal():
     lock = read(ROOT / "lock.json")
     require(prepare(lock["author"]) == lock, "Author inputs drifted")
+    states, entries = collect(lock["jobs"], WORK, "R")
+    snapshot = dict(lock=sha(ROOT / "lock.json"), states=states, entries=entries)
+    save(ROOT / "rules.json", snapshot)
+    return snapshot
+
+
+def collect(jobs, work, prefix):
+    """Read each first response once; assign blind labels within this wave."""
     rows, taxonomy = material()
     status, entries = {}, {}
-    for code, spec in lock["jobs"].items():
-        file = WORK / "author" / code / "answer.json"
+    for code, spec in jobs.items():
+        file = work / "author" / code / "answer.json"
         require(file.is_file(), f"Missing first response {code}")
         row = rows[spec["source"]]
         status[code] = dict(sha256=sha(file), rules=[])
@@ -130,12 +138,10 @@ def seal():
     ordered = sorted(entries, key=lambda k: digest(["rule-blank", k]))
     indexed = {}
     for i, name in enumerate(ordered, 1):
-        rid = f"R{i:03}"
+        rid = f"{prefix}{i:03}"
         indexed[rid] = dict(entries[name], original=name)
         status[indexed[rid]["source"]]["rules"].append(rid)
-    snapshot = dict(lock=sha(ROOT / "lock.json"), states=status, entries=indexed)
-    save(ROOT / "rules.json", snapshot)
-    return snapshot
+    return status, indexed
 
 
 def claims():
@@ -161,13 +167,17 @@ def groups(ids, panel):
 
 
 def pack():
-    entries, targets = seal()["entries"], claims()
-    manifest = dict(rules=sha(ROOT / "rules.json"), guide=sha(ROOT / "reading.md"),
+    return distribute(seal()["entries"], ROOT, WORK)
+
+
+def distribute(entries, root, work):
+    targets = claims()
+    manifest = dict(rules=sha(root / "rules.json"), guide=sha(ROOT / "reading.md"),
                     targets=digest(targets), assignments={})
     for panel in ("a", "b"):
         for job, ids in groups(entries, panel).items():
             data = {k: entries[k]["text"] for k in ids}
-            save(WORK / "blind" / f"{job}.json", data)
+            save(work / "blind" / f"{job}.json", data)
             manifest["assignments"][job] = dict(ids=ids, content=digest(data))
-    save(ROOT / "readers.json", manifest)
+    save(root / "readers.json", manifest)
     return manifest
