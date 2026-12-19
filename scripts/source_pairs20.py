@@ -110,3 +110,55 @@ def select():
          previous={f"A{i:02}":src[s] for i,s in enumerate(read(OLD)["ids"],1)}, development=tgt))
     print("Matched pairs",len(selection["pairs"]),"same anchor",sum(
         not p["different"] for p in selection["pairs"]))
+
+
+SELECTION = "26c4259d53a4fe4fc135dc27c0d4a4ea8e3f5a2e5871283db646833298ffa7ae"
+
+
+def frozen():
+    selection = read(ROOT/"selection.json")
+    require(sha(ROOT/"selection.json")==SELECTION and match(read(ROOT/"features.json"))==selection,
+            "Pairing changed")
+    return selection
+
+
+def prepare():
+    selection = frozen()
+    candidates = roster()[0]
+    audit = read(WORK/"isolation_review.json")
+    require(audit["counts"]==[20,48,33] and audit["checks"].keys()==selection["codes"].keys()
+            and not audit["conflicts"], "Check variant risk before review")
+    review = dict(visible=sha(WORK/"isolation.json"), assessment=audit)
+    save(ROOT/"isolation.json", review)
+    rows,taxonomy = base.material()
+    jobs = {}
+    for code,c in selection["codes"].items():
+        sid = candidates[c]
+        visible = base.packet(rows[sid], taxonomy)
+        path = WORK/"author"/code/"input.json"
+        save(path, base.distribution(visible))
+        jobs[code] = dict(source=sid, visible=digest(visible), file=sha(path),
+                          origin="new_agent", characters=len(visible["instructions"])+len(visible["input"][0]["content"]))
+    original = read(base.ROOT/"lock.json")
+    config = dict(author="gpt-6.3-astra", effort="medium", prompt=base.PROMPT, source_inputs=base.SOURCE_HASH,
+                  taxonomy=digest(taxonomy), gold=sha(Path("experiments/local_judge33/annotations.json")))
+    require(all(original[k]==v for k,v in config.items()), "Source protocol drift")
+    lock = dict(**config, jobs=jobs, selection=SELECTION, protocol=PLAN,
+                isolation=sha(ROOT/"isolation.json"), guide=sha(base.ROOT/"reading.md"))
+    save(ROOT/"lock.json",lock)
+    return lock
+
+
+def pack():
+    lock = prepare()
+    states, entries = base.collect(lock["jobs"], WORK, "Y")
+    save(ROOT/"rules.json",dict(lock=sha(ROOT/"lock.json"), states=states, entries=entries))
+    (ROOT/"reviews").mkdir(exist_ok=True)
+    base.distribute(entries, ROOT, WORK)
+    print("Rules",len(entries))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage",choices=("select","prepare","pack"))
+    {"select":select,"prepare":prepare,"pack":pack}[parser.parse_args().stage]()
