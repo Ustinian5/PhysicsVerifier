@@ -1,0 +1,303 @@
+{
+  "entries": {
+    "X001": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N14.0",
+      "source": "N14",
+      "text": "Use total relative speed for gravitational escape\nA solution assesses binding in an isolated Newtonian two-body system with no collision or dissipation.\nCompare v_r^2 + v_t^2 with 2G(M + m)/r, using M alone in the test-particle approximation. Equality gives marginal escape. Flag a requirement for outward radial motion or a minimum radial component if it excludes tangential motion at escape speed. Direction affects periapsis and angular momentum while the energy at fixed separation and speed stays constant."
+    },
+    "X002": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N09.1",
+      "source": "N09",
+      "text": "Convert the inclination to signed angular acceleration\nA planar rigid body is described by an inclination while moments about its center are signed by a rotation convention.\nExpress a body-fixed direction by its angle phi measured in the positive torque sense. Require sum of moments = I_CM d²phi/dt². If phi = constant - theta, flag a positive I_CM d²theta/dt² on the same signed moment balance unless all moment signs are reversed too."
+    },
+    "X003": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N03.0",
+      "source": "N03",
+      "text": "Check piston displacement against each chamber height\nA piston moves along a fixed cylinder of uniform cross section A, separating chambers at opposite ends.\nMeasure the piston coordinate z from the lower end of a cylinder of length L. Then V_l=Az and V_u=A(L−z) for negligible piston thickness. For downward travel x, verify ΔV_l=−Ax and ΔV_u=+Ax. Flag reversed signs even if the total volume stays constant."
+    },
+    "X004": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N13.0",
+      "source": "N13",
+      "text": "Include launch speed in the impact calculation\nA projectile leaves a surface with vertical speed u and lands a distance d lower under uniform gravity without drag.\nCheck that the incoming vertical speed w satisfies w² = u² + 2gd. For an upward launch the equivalent fall from the apex spans d + u²/(2g). Flag w² = 2gd when u is nonzero."
+    },
+    "X005": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N11.0",
+      "source": "N11",
+      "text": "Check flux over the full loop aperture\nA thin circular loop links an axisymmetric field that varies with radial position.\nCompare the proposed flux with 2π times the integral of ρ Bz over the disk wherever the field is regular, or verify the flux derivative by the equivalent side flux for axial translation. Flag use of πa² Bz(a) when the rim value differs from the disk average beyond the justified approximation. Thin wire alone gives no bound on that difference."
+    },
+    "X006": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N04.0",
+      "source": "N04",
+      "text": "Determine chamber volume changes from boundary motion\nA fixed partition divides a rigid cylinder with one moving end piston and one fixed end.\nThe chamber bounded by stationary surfaces has dV = 0. The total gas volume changes by the signed volume swept by the piston. Flag compression of the stationary chamber or equal and opposite volume changes during nonzero piston displacement."
+    },
+    "X007": {
+      "errors": [
+        "E3"
+      ],
+      "original": "N13.1",
+      "source": "N13",
+      "text": "Test periodic rebound claims against energy balance\nA body bounces under gravity on successive stationary horizontal surfaces descending by d > 0 with vertical restitution e and no drag.\nWith heights measured above each local surface, h_next = e²(h_current + d). Require h_next = h_current for a repeating rebound. At e = 1 the increment is d, so reject any finite constant height even if the body returns to its previous absolute apex."
+    },
+    "X008": {
+      "errors": [
+        "E5"
+      ],
+      "original": "N03.1",
+      "source": "N03",
+      "text": "Separate outer insulation from chamber isentropy\nGases in an insulated enclosure relax through piston motion to a specified common temperature.\nCheck whether each use of PV^γ=constant for an ideal gas with constant heat capacities has independent support for constant entropy. External insulation alone leaves internal heat transfer and entropy production possible. At equilibrium verify P_i V_i/n_i=R T_f for every chamber. Reject proposed separate isentropes that predict unequal final temperatures, and apply the first law to the combined system including any load energy change."
+    },
+    "X009": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N07.0",
+      "source": "N07",
+      "text": "Project moment arms perpendicular to the force\nA planar torque calculation uses a distance s along a member inclined at theta to the horizontal from the pivot.\nCompute the signed moment as s cos(theta) F_y - s sin(theta) F_x. Check each lever arm against the perpendicular distance to the force line. Flag use of the vertical projection for a vertical force or the horizontal projection for a horizontal force under this angle convention."
+    },
+    "X010": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N12.0",
+      "source": "N12",
+      "text": "Check the endpoint condition for a vanishing average derivative\nA solution justifies dropping the long-time average of dA/dt for a dynamical observable A.\nThe average over [0,T] equals [A(T) − A(0)]/T. It vanishes in the limit if the endpoint difference grows sublinearly, which bounded A guarantees. Accept a supplied zero average or independently established periodicity. Flag any claim that boundedness or statistical stationarity implies periodic or quasiperiodic trajectories, or that such trajectories are required for this limit."
+    },
+    "X011": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N08.0",
+      "source": "N08",
+      "text": "Normalize diffraction coefficients along the periodic coordinate\nA broad beam traverses a thin grating of longitudinal thickness d and transverse period Λ.\nFor normalized transmission t(y), compute c_m = (1/Λ)∫₀^Λ t(y) exp(−2πimy/Λ) dy or average over an integer number of transverse periods. Flag the use of d as the transverse integration span or period count without an independent geometric justification."
+    },
+    "X012": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N05.1",
+      "source": "N05",
+      "text": "Keep signed impulses distinct from their magnitudes\nAn action and reaction pair is used with speeds defined along opposite directions.\nOn a common axis the two contact impulses sum to zero. In separate axes aligned with each impulse their magnitudes are equal and positive. Flag an extra minus sign between magnitudes or a predicted velocity whose sign contradicts the asserted direction of motion."
+    },
+    "X013": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N15.0",
+      "source": "N15",
+      "text": "Include carrier collection in stationary number balances\nCarriers are generated and recombine in a finite region with collecting boundaries under an applied field.\nFor each species, integrate its continuity equation. Total generation must equal total recombination plus net outward particle flux. Evaluate the flux using the species density and normal drift at the collecting surface, accounting for any injection. Flag a generation-equals-recombination balance if collection is finite and no compensating inflow or negligible-loss limit is justified."
+    },
+    "X014": {
+      "errors": [
+        "E4"
+      ],
+      "original": "N04.1",
+      "source": "N04",
+      "text": "Infer heat flow from the rigid chamber's energy balance\nTwo closed gases exchange heat only with each other through a partition of negligible heat capacity. One gas is at fixed volume with positive heat capacity and no other work or energy transfers.\nWith heat positive inward, the rigid gas has dQ = C_V,total dT and the other gas receives the opposite heat. Flag a claim that the rigid gas absorbs heat while cooling or releases heat while warming. Check the expanding gas's cooling against work exceeding heat input."
+    },
+    "X015": {
+      "errors": [
+        "E3"
+      ],
+      "original": "N06.1",
+      "source": "N06",
+      "text": "Resolve normal loads with both tilt balances\nA body rests on a horizontal plane with vertical weights and support forces, with no other tilting moments.\nChoose x and y in the plane and z normal to it. Each signed vertical force F_z at (x,y) contributes (y F_z,-x F_z,0) about the origin. Check sum F_z = sum x F_z = sum y F_z = 0 including all supports. Flag claims of arbitrary load sharing based on only one tilt equation when the other independently constrains the loads."
+    },
+    "X016": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N10.0",
+      "source": "N10",
+      "text": "Sign of kinetic friction work\nA body slides on a stationary surface with kinetic friction opposing its motion.\nCompute W_f = -integral f ds along the path, with f the friction magnitude. Flag a positive value attributed to signed work on the body. Accept a positive magnitude or energy loss explicitly used as -W_f."
+    },
+    "X017": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N09.0",
+      "source": "N09",
+      "text": "Project the contact force and acceleration on the same fixed axis\nA body slides against a stationary smooth surface and its center position is given as a distance or relative to a moving point.\nProject the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes. Flag a reversed force projection or a negative magnitude hidden by taking an absolute value during sustained contact."
+    },
+    "X018": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N08.1",
+      "source": "N08",
+      "text": "Check energy conservation at the leading order of diffracted power\nA lossless weak phase grating is modeled with only the direct beam and two symmetric first orders, with efficiency of order α².\nExpand R = 1−I₀/I−2I₁/I through α². A nonzero quadratic coefficient violates the assumed balance even when R tends to zero. Under the three-beam assumption use η = (1−I₀/I)/2. If Fourier coefficients leave a quadratic deficit, check for omitted harmonics carrying power at that order."
+    },
+    "X019": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N07.1",
+      "source": "N07",
+      "text": "Retain off-axis support reactions in moment balance\nA static equilibrium argument neglects a member's mass and identifies which external forces produce torque about a chosen pivot.\nRemove the member's own weight and inspect each remaining reaction. A nonzero reaction whose line of action misses the pivot contributes a moment of magnitude F times its perpendicular offset. Flag claims that omit this contribution or leave a single nonzero moment in equilibrium without a balancing couple."
+    },
+    "X020": {
+      "errors": [
+        "E1"
+      ],
+      "original": "N05.0",
+      "source": "N05",
+      "text": "Include constraint impulses in the momentum balance\nA short push or impact acts on a body connected by a taut ideal rope over a fixed pulley to another load.\nWrite each body's momentum change as the sum of all impulses. Infer the common tension impulse from the other load's momentum change and any other forces on it. Flag a balance assigning the full push impulse to the struck body when the rope transmits a nonzero impulse. Equal rope speeds alone do not imply equal momentum magnitudes."
+    },
+    "X021": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N06.0",
+      "source": "N06",
+      "text": "Use the full slip tangent for rotational friction\nA rigid body is about to rotate about a fixed axis normal to a plane, with isotropic Coulomb friction at point contacts.\nFor a contact at nonzero planar radius r, form the impending velocity v = omega cross r. Limiting friction is -mu N v/|v| and its resisting moment has magnitude mu N |r|. Flag a force that discards a nonzero in-plane component or a moment that vanishes solely because one component of v vanishes. A contact on the axis contributes zero moment."
+    },
+    "X022": {
+      "errors": [
+        "E2"
+      ],
+      "original": "N10.1",
+      "source": "N10",
+      "text": "Energy loss between successive extrema under dry friction\nA linear spring oscillator slides under constant kinetic friction of magnitude f between opposite-side extrema, possibly ending at equilibrium.\nFor consecutive displacement magnitudes A and B, check k(A^2 - B^2)/2 = f(A + B). For A + B > 0 the decrement A - B = 2f/k is fixed. Compare successive path lengths A + B and flag equal nonzero losses claimed for unequal lengths."
+    },
+    "X023": {
+      "errors": [
+        "E3"
+      ],
+      "original": "N11.1",
+      "source": "N11",
+      "text": "Identify the cross section perpendicular to the current\nA thin cylindrical shell of uniform conductivity is divided into bands carrying circumferential current.\nCut a band perpendicular to its current. For radius a, radial thickness w and axial height h, the cut has area wh and the path length is approximately 2πa. Check R = 2πa/(σwh) and, for negligible inductance, i = ℰ/R. Flag extra geometric factors in the cut area or loss of the circumference factor."
+    }
+  },
+  "lock": "1bc704c46a136f9b9bde10ae264fa2cdb2471b046fed0769fea0905d6e48a77c",
+  "states": {
+    "N01": {
+      "invalid": "Invalid rule count",
+      "rules": [],
+      "sha256": "0abd9e7bc5e629e34fd98480a9c979eeae0e110c8a77a1df0256c0616fecf3f6",
+      "status": "invalid_output"
+    },
+    "N02": {
+      "rules": [],
+      "sha256": "379ab6af4582edba30628f05c106e9faffcc52c5d0aad75dff8f9babfc380fd4",
+      "status": "no_error_found"
+    },
+    "N03": {
+      "rules": [
+        "X003",
+        "X008"
+      ],
+      "sha256": "f31c24a36b2b78014b3ce8f4c681bf7f1615f0b89702919ea118168d9e6d5fc5",
+      "status": "error_found"
+    },
+    "N04": {
+      "rules": [
+        "X006",
+        "X014"
+      ],
+      "sha256": "8a228494b3e412f3d7709852faa0b89f2fdf9d3f027b8789c59fb71fb38baaf6",
+      "status": "error_found"
+    },
+    "N05": {
+      "rules": [
+        "X012",
+        "X020"
+      ],
+      "sha256": "5cad91455838773c939db6ac3e08eac39df4e4b965c8148be506713f7758865e",
+      "status": "error_found"
+    },
+    "N06": {
+      "rules": [
+        "X015",
+        "X021"
+      ],
+      "sha256": "8eac4dbe370a1909726dc4aa43d07d297d94fae1eb5ead540a7e63dbf9730c01",
+      "status": "error_found"
+    },
+    "N07": {
+      "rules": [
+        "X009",
+        "X019"
+      ],
+      "sha256": "37b58dcdd656f282d9fc594b761a9256e57b5df60673815c51de7855ce97050b",
+      "status": "error_found"
+    },
+    "N08": {
+      "rules": [
+        "X011",
+        "X018"
+      ],
+      "sha256": "ececdfa2bdd27c21a660173a854cc62ab3196feeba8926c38e18036416880c14",
+      "status": "error_found"
+    },
+    "N09": {
+      "rules": [
+        "X002",
+        "X017"
+      ],
+      "sha256": "05fd6a1bbc4b0c953f0380ca35db22c006a1b1ef651f187a8ebfcafa1f8ad379",
+      "status": "error_found"
+    },
+    "N10": {
+      "rules": [
+        "X016",
+        "X022"
+      ],
+      "sha256": "68eb216271d7e3fb5e0ba7403490aa243766e868a8335d8c9a51fa7e1cd6a79c",
+      "status": "error_found"
+    },
+    "N11": {
+      "rules": [
+        "X005",
+        "X023"
+      ],
+      "sha256": "38f58f85af71de35348c341ae9d1ad1649e5ce92998fb6b9b4797261e2033b6d",
+      "status": "error_found"
+    },
+    "N12": {
+      "rules": [
+        "X010"
+      ],
+      "sha256": "f5033a088d4eb594af1be1c82319c95c8b9c718310a3a7dbeb4fd180522d0200",
+      "status": "error_found"
+    },
+    "N13": {
+      "rules": [
+        "X004",
+        "X007"
+      ],
+      "sha256": "1d111eeca44529b5c7e5c7079092a493ee374ecc1a7e76edd1e92a1addc5f7c3",
+      "status": "error_found"
+    },
+    "N14": {
+      "rules": [
+        "X001"
+      ],
+      "sha256": "c75b4adb2ba05c90e900223b7283e9e3e6e72fc8bc6bf03ffdc67fe8c64c60ea",
+      "status": "error_found"
+    },
+    "N15": {
+      "rules": [
+        "X013"
+      ],
+      "sha256": "51f61b996b7f764255d4dff40584e7d339eefc55102a29b0b1b348963eaf218f",
+      "status": "error_found"
+    }
+  }
+}
