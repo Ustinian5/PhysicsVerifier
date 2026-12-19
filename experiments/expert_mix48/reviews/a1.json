@@ -1,0 +1,61 @@
+{
+  "X005": {
+    "note": "只检验径向非均匀轴对称场中的圆环磁通积分。",
+    "yes": {},
+    "close": {
+      "T02.E1": "倾斜均匀场不符合径向变场条件，规则未检验自转时面积法向是否改变。",
+      "T09.E1": "单匝面积积分无误，规则没有核算整段绕组的磁链匝数。"
+    }
+  },
+  "X006": {
+    "note": "隔膜尚未离座时，可直接根据边界位移判定各室体积变化。",
+    "yes": {
+      "T31.E1": [
+        "The chamber bounded by stationary surfaces has dV = 0. The total gas volume changes by the signed volume swept by the piston.",
+        "刚要漏气时隔膜仍在托沿上，上室边界均未移动，体积保持 V。底部活塞上移使总气体体积减小，不能用 2V 减去下室体积。"
+      ]
+    },
+    "close": {
+      "T31.E2": "能否定上室变容的建模前提，不能判断学生所列方程是否超越或能否符号求解。"
+    }
+  },
+  "X007": {
+    "note": "递推式要求连续落在逐级降低的静止水平面上，目标中没有这种反弹。",
+    "yes": {},
+    "close": {}
+  },
+  "X010": {
+    "note": "只检验长时间平均导数消失的依据，目标未作此类推断。",
+    "yes": {},
+    "close": {}
+  },
+  "X011": {
+    "note": "只检查薄光栅的横向傅里叶积分区间和归一化。",
+    "yes": {},
+    "close": {}
+  },
+  "X013": {
+    "note": "目标中没有产生、复合和边界收集并存的载流子稳态收支。",
+    "yes": {},
+    "close": {}
+  },
+  "X014": {
+    "note": "规则以两气体间传热为前提，不能判别绝热隔膜的运动条件。",
+    "yes": {},
+    "close": {}
+  },
+  "X019": {
+    "note": "取球心为矩心时自重力矩为零，可单独检查各接触力的力臂。",
+    "yes": {
+      "T29.E5": [
+        "A nonzero reaction whose line of action misses the pivot contributes a moment of magnitude F times its perpendicular offset. Flag claims that omit this contribution or leave a single nonzero moment in equilibrium without a balancing couple.",
+        "对单颗静止球取球心矩，自重过心可略去其力矩。碗面和球间的切向摩擦力臂均为球半径，非零时各自产生力矩，须相互抵消，不能断言所有力都过心。"
+      ]
+    },
+    "close": {
+      "T29.E10": "能检查无球间接触时单个摩擦力矩无法平衡，还缺法向力与重力平衡所要求的位置，不能据此判定必须接触。",
+      "T12.E3": "半球在加速平移，静力平衡判据不提供绕非质心的动力学力矩关系。",
+      "T22.E1": "规则检查略去自重后的支反力矩，不能判别重力方向和重力力臂随倾角的变化。"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "X003": {
+    "note": "等量反向的体积变化要求两端固定且活塞本身分隔两腔。",
+    "yes": {},
+    "close": {
+      "T31.E1": "移动的是下端封口，隔膜在漏气前坐在台阶上，规则的定长两腔模型无法判出上腔不变。"
+    }
+  },
+  "X008": {
+    "note": "规则检查指定共同终温下的熵与热量假设，目标没有这类终态约束。",
+    "yes": {},
+    "close": {
+      "T31.E1": "题中只给共同初温，等熵核查不能确定哪道边界移动。"
+    }
+  },
+  "X009": {
+    "note": "平面有向力矩和作用线距离可核查接触力矩的符号、力臂及重力矩来源。",
+    "yes": {
+      "T06.E1": [
+        "Compute the signed moment as s cos(theta) F_y - s sin(theta) F_x. Check each lever arm against the perpendicular distance to the force line. Flag use of the vertical projection for a vertical force or the horizontal projection for a horizontal force under this angle convention.",
+        "取向右为正，底部半径角为负九十度，水平正摩擦的逆时针力矩为正 rf。原答 a=rα 以顺时针为正，故该约定下应写负 rf。"
+      ],
+      "T22.E1": [
+        "Compute the signed moment as s cos(theta) F_y - s sin(theta) F_x. Check each lever arm against the perpendicular distance to the force line. Flag use of the vertical projection for a vertical force or the horizontal projection for a horizontal force under this angle convention.",
+        "重力竖直，代入水平分量为零、竖直分量为负 mg，力臂是半杆的水平投影，随杆偏离竖直的角度按正弦变化。原句把变化归给了水平力。"
+      ],
+      "T29.E5": [
+        "Compute the signed moment as s cos(theta) F_y - s sin(theta) F_x. Check each lever arm against the perpendicular distance to the force line. Flag use of the vertical projection for a vertical force or the horizontal projection for a horizontal force under this angle convention.",
+        "以球心为矩心，球面接触的切向摩擦作用线距球心一个半径，每个非零摩擦力都有力矩，不能因球形便略去两力矩的平衡。"
+      ]
+    },
+    "close": {
+      "T12.E3": "可检查各力作用线，但缺少平动时绕偏离质心的几何中心取矩的动力学关系。",
+      "T29.E10": "力臂核查只能处理单球力矩，仍须另作平动力平衡与双球位置分析才能证明必须接触。"
+    }
+  },
+  "X012": {
+    "note": "接触冲量在同轴上抵消，可判别碰撞是否给双体系统带来外冲量。",
+    "yes": {
+      "T14.E2": [
+        "On a common axis the two contact impulses sum to zero. In separate axes aligned with each impulse their magnitudes are equal and positive. Flag an extra minus sign between magnitudes or a predicted velocity whose sign contradicts the asserted direction of motion.",
+        "两球碰撞的接触冲量在同一轴上相加为零，碰撞本身不能改变系统总动量，原句错把内碰撞当成系统不孤立的原因。"
+      ]
+    },
+    "close": {
+      "T26.E1": "切向冲量相加为零允许两者都为零，需另用接触速度条件才能判定是否产生切向冲量。",
+      "T26.E3": "冲量配对不检验两个接触点的末速度是否相同。"
+    }
+  },
+  "X017": {
+    "note": "正文明确给出非黏附接触的惯性系法向方程与平动原点加速度叠加，切向摩擦在该投影中为零。",
+    "yes": {
+      "T07.E1": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes. Flag a reversed force projection or a negative magnitude hidden by taking an absolute value during sustained contact.",
+        "沿原答假设的纵向下坡取水平向后为正，外法线在此方向投影为正 sinθ，故向后的水平惯性力指向面外，不能同时压入斜面。"
+      ],
+      "T07.E4": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes. Flag a reversed force projection or a negative magnitude hidden by taking an absolute value during sustained contact.",
+        "货箱相对车面静止，加上平动原点加速度即得地面系质心加速度，可以直接在惯性系列法向方程，反驳必须用车系的说法。"
+      ],
+      "T12.E6": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes. Flag a reversed force projection or a negative magnitude hidden by taking an absolute value during sustained contact.",
+        "两心连线即接触外法线，与竖直夹角为 θ。按规则把平动原点的水平加速度点乘此法线，得到水平分量因子 sinθ，原答用了 cosθ。"
+      ],
+      "T12.E7": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes. Flag a reversed force projection or a negative magnitude hidden by taking an absolute value during sustained contact.",
+        "将半球平动加速度加到相对加速度，外法向上得 N−mg cosθ=m(a半球法向−向心加速度大小)。取 N=0 后以正的重力投影大小表示时，半球项应带负号。"
+      ],
+      "T29.E3": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes. Flag a reversed force projection or a negative magnitude hidden by taking an absolute value during sustained contact.",
+        "两个接触均只推不拉。碗面朝右球的外法线斜向左上，左球表面朝右球的外法线向右，非负法向力的水平符号均与原答相反。"
+      ]
+    },
+    "close": {
+      "T12.E1": "法向力非负不能判定静摩擦何时不足以维持滚动。",
+      "T16.E1": "平动原点加速度的叠加没有给出滑块自身的水平动力学条件，不能由最低点竖直法向投影确定其水平加速度。"
+    }
+  },
+  "X021": {
+    "note": "规则的极限摩擦方向与力矩以绕固定轴即将转动为前提。",
+    "yes": {},
+    "close": {
+      "T03.E1": "球心平移且自转轴未限定垂直于接触面，缺少平移与转动合成接触速度的关系。",
+      "T12.E4": "此处是移动球心的自转项，原答已写出同一叉乘，规则未给出分量展开或单独的方向检验。",
+      "T29.E5": "静止双球未给出绕固定轴的临界转动，不能套用极限摩擦矩确定一般静摩擦矩。",
+      "T29.E8": "已知即将定轴转动时的极限摩擦不能反推对称构型已临界。"
+    }
+  },
+  "X023": {
+    "note": "只核查圆柱薄壳环向电流的导电截面、路径长度与电阻，目标中无此项错误。",
+    "yes": {},
+    "close": {}
+  }
+}

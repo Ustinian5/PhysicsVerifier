@@ -1,0 +1,94 @@
+{
+  "X006": {
+    "note": "用活塞和隔板的实际位移判定两室体积变化。",
+    "yes": {
+      "T31.E1": [
+        "The chamber bounded by stationary surfaces has dV = 0. The total gas volume changes by the signed volume swept by the piston.",
+        "漏气前隔板仍在台阶上，上室两端均未动，体积保持 V，活塞上推使总体积减少，直接排除上室为 2V−V₀。"
+      ]
+    },
+    "close": {
+      "T31.E2": "能纠正建模前提，不能判别原方程是否超越或能否符号求解。"
+    }
+  },
+  "X012": {
+    "note": "共同轴上的内冲量抵消可核验碰撞对系统动量的贡献，不能确定单个冲量的大小。",
+    "yes": {
+      "T14.E2": [
+        "On a common axis the two contact impulses sum to zero.",
+        "两球碰撞的接触冲量在共同轴上相抵，碰撞本身不能给两球系统带来外冲量，原句把非孤立归因于碰撞有误。"
+      ]
+    },
+    "close": {
+      "T26.E1": "两球切向冲量之和为零也容许两者均为零，缺少碰后接触点运动约束。"
+    }
+  },
+  "X013": {
+    "note": "仅给出稳态载流子产生、复合与收集通量的收支，目标中没有相应的收支错误。",
+    "yes": {},
+    "close": {}
+  },
+  "X014": {
+    "note": "用已知定容条件判断传热方向，不能由边界运动辨认哪一室定容。",
+    "yes": {},
+    "close": {
+      "T31.E1": "隔板绝热，且定容是规则的前提，不能据此判定上室有无膨胀。"
+    }
+  },
+  "X015": {
+    "note": "单个竖直力的分量公式可独立核验重力矩，整组平衡式限于没有其他倾覆力矩的系统。",
+    "yes": {
+      "T22.E1": [
+        "Each signed vertical force F_z at (x,y) contributes (y F_z,-x F_z,0) about the origin.",
+        "以杆脚为原点，杆重始终竖直，代入 x=ℓ sinθ/2、F_z=−mg，变小的是重力的水平力臂。墙力另有力矩，不使用全竖直载荷平衡式。"
+      ]
+    },
+    "close": {
+      "T12.E3": "半球在加速，竖直力的静平衡式不能判断绕几何中心的合力矩。"
+    }
+  },
+  "X017": {
+    "note": "平移原点加速度相加和惯性系法向投影也适用于运动接触面，切向摩擦在法向无分量。",
+    "yes": {
+      "T07.E1": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0.",
+        "按原句的纵向下坡假设，水平向后的力沿外法线投影为正，列惯性系法向式得 N−mg cosθ=−ma sinθ，与压入斜面相反。"
+      ],
+      "T07.E4": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+        "箱相对车静止，平移加速度相加即得地面系箱加速度为列车加速度，可直接用真实力列地面系投影式，否定必须用车系。"
+      ],
+      "T12.E6": [
+        "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+        "取半球中心为平移原点，θ 自竖直量起，外法线为 (sinθ,cosθ)，故相加的水平加速度投影为 a_hem sinθ。"
+      ],
+      "T12.E7": [
+        "For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+        "将原句的相对向心项与半球径向加速度相加，令 N=0 得 −mg cosθ=m[a_hem,rad−(R+r)θ̇²]，转成正重力项时半球项应取负号。"
+      ]
+    },
+    "close": {
+      "T12.E1": "法向力非负不能检验维持滚动所需的静摩擦是否超限。",
+      "T16.E1": "最低点法向竖直，投影消去水平加速度，无法判定木块水平加速度为零。"
+    }
+  },
+  "X019": {
+    "note": "关于球心取矩时重力矩为零，可直接检查偏心接触反力。",
+    "yes": {
+      "T29.E5": [
+        "A nonzero reaction whose line of action misses the pivot contributes a moment of magnitude F times its perpendicular offset. Flag claims that omit this contribution or leave a single nonzero moment in equilibrium without a balancing couple.",
+        "对每颗球以球心为支点，重力和法向力通过球心，两处切向摩擦的力臂均为球半径，非零时力矩必须相消，不能自动略去。"
+      ]
+    },
+    "close": {
+      "T29.E10": "可推出无互触时碗壁摩擦为零，还缺少平动力平衡以排除两球分离。",
+      "T12.E3": "静力矩规则不能给出加速半球相对非质心参考点的动力学关系。",
+      "T22.E1": "要求去掉自重，不能靠这一步核验有质量杆的重力矩。"
+    }
+  },
+  "X023": {
+    "note": "只检查圆柱薄壳环向电流的导电截面、路径长度及电阻，目标中没有这种几何因子错误。",
+    "yes": {},
+    "close": {}
+  }
+}
