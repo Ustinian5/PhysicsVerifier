@@ -1,0 +1,26 @@
+{
+  "match0": {
+    "cached": 208313,
+    "effort": "max",
+    "input": 251241,
+    "model": "gpt-6.3-astra",
+    "ms": 66474,
+    "output": 2608
+  },
+  "match1": {
+    "cached": 206011,
+    "effort": "max",
+    "input": 247261,
+    "model": "gpt-6.3-astra",
+    "ms": 85967,
+    "output": 3785
+  },
+  "match2": {
+    "cached": 273863,
+    "effort": "max",
+    "input": 323609,
+    "model": "gpt-6.3-astra",
+    "ms": 127191,
+    "output": 5735
+  }
+}
