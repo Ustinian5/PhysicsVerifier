@@ -1,0 +1,177 @@
+{
+  "P001": [
+    true,
+    "Sum the signed components acting directly on that body along the chosen axis. They must add to zero.",
+    "最低点先检验能否静止。竖直求和得弹力减重力还须由静摩擦平衡，原式比较时漏了重力。"
+  ],
+  "P002": [
+    false,
+    "Third-law partners exchange those roles in the same interaction.",
+    "只判定作用反作用的配对，未给出两球整体的内外力及冲量判据。"
+  ],
+  "P005": [
+    true,
+    "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+    "刚体点速度关系同样适用于滑动球。代入从球心指向底点的负竖直位移，叉积应相加，原式却相减。"
+  ],
+  "P006": [
+    false,
+    "Combining the contact torque with no slip gives (I + mr²)a = I du/dt.",
+    "此时球仍在滑动，规则的 u 是支承面速度，无法检验滑动速度导数里的角加速度分量。"
+  ],
+  "P008": [
+    true,
+    "The normal must be perpendicular to it and friction tangent to it.",
+    "右侧碗壁局部切线沿水平、竖直分量为 cosθ、sinθ 的方向，原式把摩擦写成与所列法向平行。"
+  ],
+  "P009": [
+    true,
+    "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+    "两盘均无自转时接触点速度等于各自中心速度。代入原答保留的切向分量，斜碰时一盘非零、一盘为零，直接违背题设相等条件。"
+  ],
+  "P011": [
+    false,
+    "Write v − u = r ω × n using the local surface velocity u.",
+    "该式把支承面接触速度作为输入，只检查滚动球的法向自旋，未核查半球表面速度所用的力臂。"
+  ],
+  "P014": [
+    false,
+    "For clockwise-positive rotation, the horizontal constraint is a_cm - R alpha = a_support and the friction contribution to torque is -R f.",
+    "平底接触的加速度和力矩约定未给出斜向半径的速度叉积，不能直接检查所写两分量。"
+  ],
+  "P015": [
+    false,
+    "Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R.",
+    "偶极子无滚动约束，不能以质心加速度代入该力矩式检验恒角速度。"
+  ],
+  "P021": [
+    false,
+    "They must add to zero.",
+    "平衡可求所需摩擦，但规则没有说明静摩擦恰好达到上限时仍可静止。"
+  ],
+  "P030": [
+    false,
+    "Project this entire expression onto the contact normal.",
+    "点速度公式没有区分桌面与盘间冲量，也没有给出切向冲量与自转变化的关系。"
+  ],
+  "P033": [
+    false,
+    "Sum the signed components acting directly on that body along the chosen axis.",
+    "列式已按两轴求和，规则未要求摩擦沿局部切线，无法排除错误分解。"
+  ],
+  "P035": [
+    true,
+    "Construct an upward unit normal n orthogonal to the downhill tangent t.",
+    "在原答假定的纵坡内构造下坡切向和向上法向，水平向下坡的力对两者投影均为正，法向分量应向外。"
+  ],
+  "P037": [
+    false,
+    "Check whether reflecting y changes the measured delta v_y.",
+    "此处需按碰前接近方向选两盘相对横坐标的根，单刚体转动的象限检验不适用。"
+  ],
+  "P041": [
+    true,
+    "Identify the plane implied by the stated geometry. The normal must be perpendicular to it and friction tangent to it.",
+    "右球处碗壁局部法线朝上时必向左倾，原答向上又向右的碗力不垂直于切面。此检验能查出碗力方向错误。"
+  ],
+  "P043": [
+    false,
+    "Flag any pairing that gives a rightward bottom force clockwise torque or otherwise mixes the two conventions.",
+    "符号相容性不能比较有无滚动约束时的振动周期。"
+  ],
+  "P045": [
+    false,
+    "Derive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range.",
+    "规则改变外载检验滚动阈值，未处理固定重力下改变两球构型及多接触中哪一处先饱和。"
+  ],
+  "P047": [
+    false,
+    "Add any multiple of n to ω and verify that the relation is unchanged.",
+    "法向自旋检验预设无滑，未比较所需摩擦和随法向力减小的上限。"
+  ],
+  "P051": [
+    false,
+    "with static friction as its sole horizontal force and sole torque about its center.",
+    "还存在水平弹簧力，规则消去摩擦得到的恒等式不适用。"
+  ],
+  "P054": [
+    true,
+    "Its horizontal component must vanish at zero rotation and have magnitude b |sin(phi)| thereafter.",
+    "题中半径从竖直向上计角，与竖直向下起算的水平投影有相同的绝对值规律。顶点水平加速度径向投影必须为零，余弦式不满足。"
+  ],
+  "P055": [
+    false,
+    "Hold the selected pull fixed and vary x_0 across the allowed starts when finding subsequent outcomes.",
+    "静止区间仅约束可选初态，未检验给定初态经历往复运动后首次停住的位置。"
+  ],
+  "P062": [
+    false,
+    "Check whether local deformation velocity has been included or its tangential component justified as negligible.",
+    "检查局部形变未说明刚性盘间切向冲量与桌面光滑条件的区别，不能判定冲量是否为零。"
+  ],
+  "P070": [
+    false,
+    "For a rightward pull with restoring force -k x_0, maximize k x_0 + mu_s N over this interval.",
+    "该优化针对水平弹簧和未知初位，缺少竖直最低点重力对再启动的贡献。"
+  ],
+  "P072": [
+    true,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity.",
+    "逐接触点算式可用于球与半球。将给定负向半径代入，正 z 自旋对应正 x、负 y 的旋转分量，原式两项均反号。"
+  ],
+  "P073": [
+    true,
+    "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+    "取半球中心和其表面接触点，两点之差长度为 R，原答用了到小球中心的 R+r，直接违反位移定义。"
+  ],
+  "P076": [
+    false,
+    "Use J_net = delta p = F_avg,net times duration.",
+    "仅用冲量动量关系无法从接触点末速度相等判断两盘切向动量如何变化，原答也未用碰撞时长推断。"
+  ],
+  "P078": [
+    false,
+    "A short duration implies a large average force for a fixed nonzero momentum change.",
+    "未区分两球间内冲量与外磁力冲量，不能据此判断碰撞对整体动量的影响。"
+  ],
+  "P082": [
+    false,
+    "Sum the signed components acting directly on that body along the chosen axis.",
+    "平动合力不涉及作用点，无法发现切向摩擦有非零力臂。"
+  ],
+  "P083": [
+    false,
+    "compare each radial acceleration component with -omega^2 R_i.",
+    "学生所用合加速度已经向心，该式不能区分单个电斥力的方向。"
+  ],
+  "P086": [
+    true,
+    "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y).",
+    "分别以盘心为参考，零自转使边缘速度与盘心相同。原答保留的一动一静两盘的切向速度在斜碰时不等。"
+  ],
+  "P092": [
+    false,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity.",
+    "原式已有相同叉积形式，规则未明确 r 的起止点，亦未核验支承面速度的力臂，无法直接区分两种长度。"
+  ],
+  "P095": [
+    true,
+    "With rightward x and upward y, compute tau_z = sum(x F_y - y F_x) about the center.",
+    "中心力矩公式也适用于静止球。代入两个接触位置，切向摩擦各有球半径大小的力臂，需相互抵消。"
+  ],
+  "P096": [
+    true,
+    "the tangential projection of V_cm + omega cross r + v_deformation - V_wall",
+    "刚球对固定地面的形变项和地面速度均为零，切向速度表达式保留正号叉积，可查出原答把底点旋转项减去，毋须施加粘着。"
+  ],
+  "P097": [
+    true,
+    "Slip requires nonzero tangential velocity at contact.",
+    "在传送带参考系中，平移块接触点速度为 v−u，只要仍较慢就有切向滑动，弹簧力小也不能称粘着。"
+  ],
+  "P102": [
+    false,
+    "The radius from center to contact must equal -R n.",
+    "给出了接触半径方向，未说明两处接触力沿何方向作用，仍需补上法向反力的受力判据。"
+  ]
+}

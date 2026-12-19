@@ -1,0 +1,859 @@
+{
+  "ballots": {
+    "a0": "9dbf80793cc4e649156a367824bcbc3100706d9be15357ac002be41a63860c9b",
+    "a1": "f46b3bc83b299b66a8d2ade53bcc64d47908b3cadde5ffaf429bf5d36a5b6286",
+    "a2": "04728a3dfb23148b33331db4491297fcd1a51d2a08253144bab09742562d607a",
+    "b0": "815412f53336cb71faa1cf7ae8617f63423c4648c9efebd440d4ed0afa0501bc",
+    "b1": "7c3439e837be62453a8a89ebcc375112b248d41bf81b4eefacdd95dbd9a3bd9d",
+    "b2": "8a4420c910ede9d40139ffd112a00684201ea9bc7c5912808aa5c7da890173e2",
+    "c0": "5de141e734b657d68ca7e0af9c235a3ed59afd2e75f9347b8e9a2b275f8ef762",
+    "c1": "19002f45e281636c8e8569c5ce303876281447ae770549feed7a30b967f62ee7",
+    "c2": "3a6b154b729c6d36f1203366f9fd2c0ea8de863d26faba7ea6ced2afb372cc9a"
+  },
+  "baseline": "fb85eccb1bc65cdfb208466da1ec785bc60a7543f6a18c4c08ca6f1244ed0dd2",
+  "comparisons": 3937,
+  "confirmed": [
+    {
+      "rule": "Y002",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y002",
+      "target": "T11.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y002",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y002",
+      "target": "T26.E1",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y002",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y004",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y004",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y004",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "Y006",
+      "target": "T05.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y006",
+      "target": "T29.E7",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "Y007",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y008",
+      "target": "T11.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y011",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y011",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "Y014",
+      "target": "T07.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y015",
+      "target": "T29.E3",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y015",
+      "target": "T29.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y017",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y018",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y019",
+      "target": "T26.E2",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y020",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "Y020",
+      "target": "T11.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y020",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "Y020",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y022",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y022",
+      "target": "T12.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y022",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "Y022",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y024",
+      "target": "T07.E3",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y024",
+      "target": "T12.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y025",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y025",
+      "target": "T12.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y025",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y025",
+      "target": "T29.E3",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "Y027",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y028",
+      "target": "T26.E2",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y029",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y029",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "Y029",
+      "target": "T30.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "files": {
+    "readers": "2fff2d6084354d6e6ed9972886307d85ac99891de7fe26d34f5fe29986cec62a",
+    "rules": "6a1db7fd362e52e74228cf11f285657a6979285bb8ced27072a177155a625c06",
+    "third": "6fc3a3c2855b2b16ea8e7579b90e737e86cb809a2f782a180538086293ec465c",
+    "usage": "194d5a22f6a50f8f19f732e5c59d1fe463c98742946661963aaf6927bb024aba"
+  },
+  "lock": "84222be3edc2c18b5fc0b65df0f48cae5991cfff057dc2bf3a2a8fca46277c7b",
+  "policies": {
+    "first_two": {
+      "absolute_at_least_observed": {
+        "added": 1024,
+        "effective": 1024
+      },
+      "baseline": 38,
+      "both_new": [],
+      "control_only_new": [],
+      "delta": {
+        "added": 1,
+        "effective": 1
+      },
+      "drop_one_pair": [
+        {
+          "added": 1,
+          "effective": 1
+        },
+        {
+          "added": 0,
+          "effective": 0
+        },
+        {
+          "added": 1,
+          "effective": 2
+        },
+        {
+          "added": 1,
+          "effective": 0
+        },
+        {
+          "added": 1,
+          "effective": 1
+        },
+        {
+          "added": 1,
+          "effective": 2
+        },
+        {
+          "added": 1,
+          "effective": 1
+        },
+        {
+          "added": 1,
+          "effective": 2
+        },
+        {
+          "added": 1,
+          "effective": 0
+        },
+        {
+          "added": 1,
+          "effective": 0
+        }
+      ],
+      "groups": {
+        "control": {
+          "added": 0,
+          "by_source": {
+            "W01": [
+              "T12.E6"
+            ],
+            "W03": [
+              "T12.E4"
+            ],
+            "W07": [],
+            "W08": [],
+            "W09": [],
+            "W11": [
+              "T03.E1",
+              "T12.E4"
+            ],
+            "W12": [],
+            "W17": [
+              "T07.E3"
+            ],
+            "W18": [],
+            "W20": [
+              "T03.E1",
+              "T12.E2",
+              "T26.E3"
+            ]
+          },
+          "effective": 5,
+          "n": 10,
+          "new_roots": [],
+          "new_sources": 0,
+          "papers": 4,
+          "roots": 6,
+          "rules": 16,
+          "total": 38
+        },
+        "strong": {
+          "added": 1,
+          "by_source": {
+            "W02": [
+              "T05.E1",
+              "T29.E4",
+              "T29.E7"
+            ],
+            "W04": [
+              "T11.E1"
+            ],
+            "W05": [
+              "T03.E1",
+              "T06.E1",
+              "T11.E2",
+              "T12.E4",
+              "T26.E3",
+              "T29.E5",
+              "T30.E7"
+            ],
+            "W06": [],
+            "W10": [
+              "T06.E1",
+              "T12.E1"
+            ],
+            "W13": [],
+            "W14": [
+              "T03.E1",
+              "T11.E2",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3"
+            ],
+            "W15": [],
+            "W16": [
+              "T06.E1",
+              "T29.E5"
+            ],
+            "W19": []
+          },
+          "effective": 6,
+          "n": 10,
+          "new_roots": [
+            "T11.E1"
+          ],
+          "new_sources": 1,
+          "papers": 8,
+          "roots": 13,
+          "rules": 15,
+          "total": 39
+        }
+      },
+      "pairs": {
+        "both": 2,
+        "control_only": 3,
+        "neither": 1,
+        "strong_only": 4
+      },
+      "strong_only_new": [
+        "T11.E1"
+      ],
+      "swaps": 1024
+    },
+    "majority": {
+      "absolute_at_least_observed": {
+        "added": 512,
+        "effective": 704
+      },
+      "baseline": 41,
+      "both_new": [
+        "T26.E2"
+      ],
+      "control_only_new": [],
+      "delta": {
+        "added": 2,
+        "effective": 2
+      },
+      "drop_one_pair": [
+        {
+          "added": 2,
+          "effective": 2
+        },
+        {
+          "added": 1,
+          "effective": 1
+        },
+        {
+          "added": 2,
+          "effective": 3
+        },
+        {
+          "added": 2,
+          "effective": 1
+        },
+        {
+          "added": 2,
+          "effective": 2
+        },
+        {
+          "added": 2,
+          "effective": 2
+        },
+        {
+          "added": 1,
+          "effective": 2
+        },
+        {
+          "added": 2,
+          "effective": 3
+        },
+        {
+          "added": 2,
+          "effective": 1
+        },
+        {
+          "added": 2,
+          "effective": 1
+        }
+      ],
+      "groups": {
+        "control": {
+          "added": 1,
+          "by_source": {
+            "W01": [
+              "T12.E6"
+            ],
+            "W03": [
+              "T12.E4"
+            ],
+            "W07": [],
+            "W08": [],
+            "W09": [],
+            "W11": [
+              "T03.E1",
+              "T12.E4",
+              "T26.E3"
+            ],
+            "W12": [],
+            "W17": [
+              "T07.E3"
+            ],
+            "W18": [],
+            "W20": [
+              "T03.E1",
+              "T12.E2",
+              "T12.E4",
+              "T26.E2",
+              "T26.E3"
+            ]
+          },
+          "effective": 5,
+          "n": 10,
+          "new_roots": [
+            "T26.E2"
+          ],
+          "new_sources": 1,
+          "papers": 4,
+          "roots": 7,
+          "rules": 16,
+          "total": 42
+        },
+        "strong": {
+          "added": 3,
+          "by_source": {
+            "W02": [
+              "T05.E1",
+              "T29.E3",
+              "T29.E4",
+              "T29.E7"
+            ],
+            "W04": [
+              "T11.E1"
+            ],
+            "W05": [
+              "T03.E1",
+              "T06.E1",
+              "T11.E2",
+              "T12.E4",
+              "T26.E1",
+              "T26.E3",
+              "T29.E5",
+              "T30.E7"
+            ],
+            "W06": [],
+            "W10": [
+              "T06.E1",
+              "T07.E3",
+              "T12.E1",
+              "T29.E5"
+            ],
+            "W13": [],
+            "W14": [
+              "T03.E1",
+              "T11.E2",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3",
+              "T29.E3"
+            ],
+            "W15": [],
+            "W16": [
+              "T06.E1",
+              "T29.E5"
+            ],
+            "W19": [
+              "T26.E2"
+            ]
+          },
+          "effective": 7,
+          "n": 10,
+          "new_roots": [
+            "T11.E1",
+            "T26.E1",
+            "T26.E2"
+          ],
+          "new_sources": 3,
+          "papers": 9,
+          "roots": 17,
+          "rules": 15,
+          "total": 44
+        }
+      },
+      "pairs": {
+        "both": 3,
+        "control_only": 2,
+        "neither": 1,
+        "strong_only": 4
+      },
+      "strong_only_new": [
+        "T11.E1",
+        "T26.E1"
+      ],
+      "swaps": 1024
+    },
+    "unanimous": {
+      "absolute_at_least_observed": {
+        "added": 512,
+        "effective": 1024
+      },
+      "baseline": 36,
+      "both_new": [],
+      "control_only_new": [],
+      "delta": {
+        "added": 2,
+        "effective": 1
+      },
+      "drop_one_pair": [
+        {
+          "added": 2,
+          "effective": 1
+        },
+        {
+          "added": 1,
+          "effective": 0
+        },
+        {
+          "added": 2,
+          "effective": 2
+        },
+        {
+          "added": 2,
+          "effective": 0
+        },
+        {
+          "added": 2,
+          "effective": 1
+        },
+        {
+          "added": 2,
+          "effective": 2
+        },
+        {
+          "added": 2,
+          "effective": 1
+        },
+        {
+          "added": 2,
+          "effective": 2
+        },
+        {
+          "added": 1,
+          "effective": 0
+        },
+        {
+          "added": 2,
+          "effective": 0
+        }
+      ],
+      "groups": {
+        "control": {
+          "added": 0,
+          "by_source": {
+            "W01": [
+              "T12.E6"
+            ],
+            "W03": [
+              "T12.E4"
+            ],
+            "W07": [],
+            "W08": [],
+            "W09": [],
+            "W11": [
+              "T03.E1",
+              "T12.E4"
+            ],
+            "W12": [],
+            "W17": [
+              "T07.E3"
+            ],
+            "W18": [],
+            "W20": [
+              "T03.E1",
+              "T12.E2",
+              "T26.E3"
+            ]
+          },
+          "effective": 5,
+          "n": 10,
+          "new_roots": [],
+          "new_sources": 0,
+          "papers": 4,
+          "roots": 6,
+          "rules": 16,
+          "total": 36
+        },
+        "strong": {
+          "added": 2,
+          "by_source": {
+            "W02": [
+              "T05.E1",
+              "T29.E4"
+            ],
+            "W04": [
+              "T11.E1"
+            ],
+            "W05": [
+              "T03.E1",
+              "T06.E1",
+              "T11.E2",
+              "T12.E4",
+              "T26.E3",
+              "T29.E5",
+              "T30.E7"
+            ],
+            "W06": [],
+            "W10": [
+              "T06.E1",
+              "T12.E1"
+            ],
+            "W13": [],
+            "W14": [
+              "T03.E1",
+              "T11.E2",
+              "T12.E2",
+              "T12.E4",
+              "T26.E3"
+            ],
+            "W15": [],
+            "W16": [
+              "T06.E1",
+              "T29.E5"
+            ],
+            "W19": []
+          },
+          "effective": 6,
+          "n": 10,
+          "new_roots": [
+            "T11.E1",
+            "T29.E4"
+          ],
+          "new_sources": 2,
+          "papers": 8,
+          "roots": 12,
+          "rules": 15,
+          "total": 38
+        }
+      },
+      "pairs": {
+        "both": 2,
+        "control_only": 3,
+        "neither": 1,
+        "strong_only": 4
+      },
+      "strong_only_new": [
+        "T11.E1",
+        "T29.E4"
+      ],
+      "swaps": 1024
+    }
+  },
+  "rules": 31,
+  "third": 107
+}

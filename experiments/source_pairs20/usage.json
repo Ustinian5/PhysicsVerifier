@@ -1,0 +1,234 @@
+{
+  "W01": {
+    "cached": 96199,
+    "effort": "medium",
+    "input": 114743,
+    "model": "gpt-6.3-astra",
+    "ms": 34999,
+    "output": 1089
+  },
+  "W02": {
+    "cached": 59516,
+    "effort": "medium",
+    "input": 69855,
+    "model": "gpt-6.3-astra",
+    "ms": 24175,
+    "output": 779
+  },
+  "W03": {
+    "cached": 100545,
+    "effort": "medium",
+    "input": 123472,
+    "model": "gpt-6.3-astra",
+    "ms": 44043,
+    "output": 1673
+  },
+  "W04": {
+    "cached": 97327,
+    "effort": "medium",
+    "input": 116993,
+    "model": "gpt-6.3-astra",
+    "ms": 31988,
+    "output": 1096
+  },
+  "W05": {
+    "cached": 134189,
+    "effort": "medium",
+    "input": 156414,
+    "model": "gpt-6.3-astra",
+    "ms": 42914,
+    "output": 1687
+  },
+  "W06": {
+    "cached": 61400,
+    "effort": "medium",
+    "input": 73445,
+    "model": "gpt-6.3-astra",
+    "ms": 17659,
+    "output": 603
+  },
+  "W07": {
+    "cached": 59451,
+    "effort": "medium",
+    "input": 69894,
+    "model": "gpt-6.3-astra",
+    "ms": 27880,
+    "output": 949
+  },
+  "W08": {
+    "cached": 97708,
+    "effort": "medium",
+    "input": 116760,
+    "model": "gpt-6.3-astra",
+    "ms": 28869,
+    "output": 914
+  },
+  "W09": {
+    "cached": 61540,
+    "effort": "medium",
+    "input": 74050,
+    "model": "gpt-6.3-astra",
+    "ms": 24383,
+    "output": 932
+  },
+  "W10": {
+    "cached": 100908,
+    "effort": "medium",
+    "input": 123195,
+    "model": "gpt-6.3-astra",
+    "ms": 31435,
+    "output": 1162
+  },
+  "W11": {
+    "cached": 59321,
+    "effort": "medium",
+    "input": 69523,
+    "model": "gpt-6.3-astra",
+    "ms": 25336,
+    "output": 842
+  },
+  "W12": {
+    "cached": 60211,
+    "effort": "medium",
+    "input": 70742,
+    "model": "gpt-6.3-astra",
+    "ms": 11988,
+    "output": 279
+  },
+  "W13": {
+    "cached": 60449,
+    "effort": "medium",
+    "input": 71222,
+    "model": "gpt-6.3-astra",
+    "ms": 19905,
+    "output": 285
+  },
+  "W14": {
+    "cached": 99768,
+    "effort": "medium",
+    "input": 121867,
+    "model": "gpt-6.3-astra",
+    "ms": 34097,
+    "output": 1197
+  },
+  "W15": {
+    "cached": 61740,
+    "effort": "medium",
+    "input": 73964,
+    "model": "gpt-6.3-astra",
+    "ms": 18391,
+    "output": 516
+  },
+  "W16": {
+    "cached": 100647,
+    "effort": "medium",
+    "input": 123441,
+    "model": "gpt-6.3-astra",
+    "ms": 42870,
+    "output": 1115
+  },
+  "W17": {
+    "cached": 94015,
+    "effort": "medium",
+    "input": 110076,
+    "model": "gpt-6.3-astra",
+    "ms": 36134,
+    "output": 1404
+  },
+  "W18": {
+    "cached": 58893,
+    "effort": "medium",
+    "input": 68106,
+    "model": "gpt-6.3-astra",
+    "ms": 12917,
+    "output": 278
+  },
+  "W19": {
+    "cached": 61053,
+    "effort": "medium",
+    "input": 72601,
+    "model": "gpt-6.3-astra",
+    "ms": 20978,
+    "output": 529
+  },
+  "W20": {
+    "cached": 100394,
+    "effort": "medium",
+    "input": 122753,
+    "model": "gpt-6.3-astra",
+    "ms": 45589,
+    "output": 1492
+  },
+  "a0": {
+    "cached": 245772,
+    "effort": "medium",
+    "input": 274596,
+    "model": "gpt-6.3-astra",
+    "ms": 67086,
+    "output": 2752
+  },
+  "a1": {
+    "cached": 263166,
+    "effort": "medium",
+    "input": 291796,
+    "model": "gpt-6.3-astra",
+    "ms": 66958,
+    "output": 2706
+  },
+  "a2": {
+    "cached": 223658,
+    "effort": "medium",
+    "input": 250076,
+    "model": "gpt-6.3-astra",
+    "ms": 64652,
+    "output": 2745
+  },
+  "b0": {
+    "cached": 246286,
+    "effort": "medium",
+    "input": 275224,
+    "model": "gpt-6.3-astra",
+    "ms": 74884,
+    "output": 3066
+  },
+  "b1": {
+    "cached": 301235,
+    "effort": "medium",
+    "input": 331745,
+    "model": "gpt-6.3-astra",
+    "ms": 71819,
+    "output": 2996
+  },
+  "b2": {
+    "cached": 180242,
+    "effort": "medium",
+    "input": 205501,
+    "model": "gpt-6.3-astra",
+    "ms": 53919,
+    "output": 2244
+  },
+  "c0": {
+    "cached": 119050,
+    "effort": "medium",
+    "input": 135186,
+    "model": "gpt-6.3-astra",
+    "ms": 69231,
+    "output": 2676
+  },
+  "c1": {
+    "cached": 117935,
+    "effort": "medium",
+    "input": 133117,
+    "model": "gpt-6.3-astra",
+    "ms": 61786,
+    "output": 2363
+  },
+  "c2": {
+    "cached": 87580,
+    "effort": "medium",
+    "input": 101389,
+    "model": "gpt-6.3-astra",
+    "ms": 63698,
+    "output": 2580
+  }
+}

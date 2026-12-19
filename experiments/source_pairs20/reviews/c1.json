@@ -1,0 +1,182 @@
+{
+  "P010": [
+    true,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity. Sustained contact requires zero normal relative velocity. Impose zero tangential relative velocity only where sticking or pure rolling is specified. At a sliding interface apply friction of magnitude mu_k N opposite the tangential slip and include its reaction in the other body's force balance",
+    "木块无转动，相对切速就是 v−u。从同速出发，原式在正伸长处给出负加速度，随即 v−u<0，故动摩擦应向右，原式自相矛盾。"
+  ],
+  "P013": [
+    true,
+    "For sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact",
+    "按题中刚性圆盘把另一盘接触点速度代入壁速，形变项为零。按原解两盘无旋且中心切速不变，切向差的大小为 V|b|/(R_A+R_B)，偏碰时不满足零差。"
+  ],
+  "P018": [
+    false,
+    "Sum all external forces for translation and use each force's perpendicular moment arm about the center for rotation",
+    "规则绕质心取矩，半球的几何中心与质心不同，缺少平动时换矩心的关系，无法判定几何中心处合矩。"
+  ],
+  "P022": [
+    false,
+    "Check that motion can begin and that displacement has the strict sign of the assumed sliding direction",
+    "只要求确认能否启动，未给出竖直向上临界时重力与摩擦共同抵抗弹力的受力判据。"
+  ],
+  "P023": [
+    false,
+    "Write its pivot-relative position R(theta) in the stated axes. The tangential acceleration must equal (d²theta/dt²) dR/dtheta",
+    "角加速度项沿切线，待查的是半球水平平动加速度向径向的投影，非该项。"
+  ],
+  "P024": [
+    true,
+    "With rightward x and upward y, compute tau_z = sum(x F_y - y F_x) about the center. Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R. If clockwise angular acceleration is positive, reverse every z torque component before using a_x = R alpha",
+    "底部向右的摩擦力绕中心产生正 z 力矩 rf，采用 a=rα 的顺时针正向后应为 −rf，排除两个方程同号。"
+  ],
+  "P026": [
+    true,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity. Sustained contact requires zero normal relative velocity. Impose zero tangential relative velocity only where sticking or pure rolling is specified",
+    "在两盘相碰处单独检验题设的切向同速。原解所称无冲量、无自转保留偏碰前非零切速差，直接否定把光滑台面条件套到盘间的结论。"
+  ],
+  "P029": [
+    false,
+    "For any body point O, require v_P = v_O + omega cross (r_P - r_O). Project this entire expression onto the contact normal",
+    "点速度公式可核对位置差，但未给出摩擦力矩对应的角加速度分量，无法核查求导后的代入。"
+  ],
+  "P031": [
+    true,
+    "Derive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range",
+    "静摩擦上限允许等号。零加速度时所需力 mg sinθ 与上限 μ_s mg cosθ 在 μ_s=tanθ 相等，仍可静止。"
+  ],
+  "P034": [
+    false,
+    "Project the common motion to the next boundary. With no horizontal external force, a gap d and common speed w toward the wall imply another impact after d/w",
+    "两块碰后分离且 P 受弹簧力，不满足共同匀速返墙条件，不能用 d/w 判断二次相遇。"
+  ],
+  "P038": [
+    false,
+    "Choose an angular positive direction. Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha",
+    "力矩与滚动符号一致仍可误判周期，规则未给出转动惯量如何改变振动方程或周期的比较。"
+  ],
+  "P039": [
+    true,
+    "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r",
+    "地面法向朝上，球心到底点为 −Rẑ，转动速度即 ω×(−Rẑ)，原解在该项外多取负号。"
+  ],
+  "P040": [
+    false,
+    "For displacement R from pivot to point, compare each radial acceleration component with -omega^2 R_i",
+    "该式分解绕定点运动的向心加速度，不核对移动球心的水平加速度沿两心连线的分量。"
+  ],
+  "P044": [
+    true,
+    "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y)",
+    "取竖直向上为平面内第二轴、水平自旋方向为面外正轴，底点相对位置为 (0,−R)，第一轴速度增量应为 +ωR，原式给出相反方向。"
+  ],
+  "P046": [
+    true,
+    "For sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact",
+    "刚性平移块的转动与局部形变项均为零，板速为 u，粘住必须有 v−u=0，接近但仍慢于板不满足。"
+  ],
+  "P048": [
+    false,
+    "Sum all external forces for translation and use each force's perpendicular moment arm about the center for rotation",
+    "力臂大小 r 和平动方程中摩擦项均已保留，规则缺少与 a=rα 联立时力矩正向的判据。"
+  ],
+  "P056": [
+    true,
+    "Construct an upward unit normal n orthogonal to the downhill tangent t. The radius from center to contact must equal -R n",
+    "接触处取公切线，半球截面到切点的有向半径长度必须为 R，原解两心向量长度 R+r 超出半球表面。"
+  ],
+  "P057": [
+    false,
+    "Use the motion valid up to the next contact. At a proposed first hit, its gap must first reach zero while competing gaps remain positive through that instant for strict priority. Check any initially touching point for separation or recontact",
+    "检查多个间隙的先后未规定两有限球接触时的中心距及轨道圆心位置，不能直接纠正起始几何。"
+  ],
+  "P059": [
+    true,
+    "For a free upper end and a continuation pulling downhill at the lower end, require uphill friction F = mg sin(theta) + T <= mu N",
+    "零加速度的箱子沿坡无额外拉力，代 T=0 得 mg sinθ≤μ_s N，N=mg cosθ 时临界等号允许静止。"
+  ],
+  "P061": [
+    false,
+    "Use a fixed coordinate increasing to the right",
+    "相向靠近只约束速度，无法保证半周期时位置重合，也不能断定 Q 在此前是否碰墙。"
+  ],
+  "P064": [
+    true,
+    "Sum all external forces for translation and use each force's perpendicular moment arm about the center for rotation",
+    "逐力检查球心到作用线的垂距，两处切向摩擦的力臂都为球半径，因此要核验两力矩抵消，不能全部当作中心力。"
+  ],
+  "P074": [
+    false,
+    "Derive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range",
+    "滚动所需摩擦的限值未说明竖直弹簧系统静止时必须先扣除重力，缺少判断上行重启所需的受力关系。"
+  ],
+  "P077": [
+    false,
+    "Derive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range. For existence of a feasible load, any admissible smaller parameter with one allowed load satisfying the inequality refutes the minimum. For a guarantee over all loads, test the entire load range",
+    "规则检验滚动几何阈值，没有处理含加速度的不等式系数变号或为零时上界是否存在。"
+  ],
+  "P080": [
+    false,
+    "Use |k x_0| <= mu_s N for the unloaded equilibrium",
+    "仅约束静止弹簧初始位置，未要求运动板与块瞬时速度相等，无法排除仍有相对滑动的状态。"
+  ],
+  "P081": [
+    false,
+    "Sum the signed components acting directly on that body along the chosen axis. They must add to zero",
+    "两水平法向分量同时反向仍可彼此平衡，分量和为零缺少各接触只能推压的方向限制。"
+  ],
+  "P087": [
+    false,
+    "Flag transferred rolling constraints, interchanged force directions or support loads inconsistent with vertical balance.",
+    "提示检查力的方向，却未给出压缩法向从接触面指向球内的判据，竖直平衡也不能区分水平符号。"
+  ],
+  "P088": [
+    false,
+    "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r",
+    "给出了转动速度项，但未要求比较两盘接触点的完整切速，零自旋代入该项本身没有矛盾。"
+  ],
+  "P090": [
+    false,
+    "Check that motion can begin and that displacement has the strict sign of the assumed sliding direction",
+    "上行位移为正同时允许中途停止与越过弹簧，缺少在自然长处检查剩余动能或比较行程与压缩量的条件。"
+  ],
+  "P091": [
+    true,
+    "Let n point from the wall into the sphere along the compressive reaction",
+    "两处均为局部压缩接触，向右球内部取法向，碗壁反力指向左上，左球推力向右，原解的水平符号均反。"
+  ],
+  "P094": [
+    false,
+    "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha. Derive the rolling constraint with the same angular convention and the actual surface velocity",
+    "力矩符号与无滑动运动学不限制所需静摩擦的大小，缺少法向力趋零时检查摩擦上限的判据。"
+  ],
+  "P099": [
+    true,
+    "For any body point O, require v_P = v_O + omega cross (r_P - r_O)",
+    "取球心为 O，代入所写位移，绕正 z 的叉乘给出 (ωr cosθ,−ωr sinθ)，原文两分量都反号。"
+  ],
+  "P100": [
+    false,
+    "Check that motion can begin and that displacement has the strict sign of the assumed sliding direction",
+    "核验单段位移方向不能确定多次往返后首次进入静摩擦区的停点，缺少逐段更新位置的关系。"
+  ],
+  "P101": [
+    true,
+    "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y)",
+    "用题中 d 的两个分量代入 ω(−y,x)，横向为正的 ωr cosθ，纵向为 −ωr sinθ，恰与原式相反。"
+  ],
+  "P104": [
+    false,
+    "At a sliding interface apply friction of magnitude mu_k N opposite the tangential slip and include its reaction in the other body's force balance",
+    "此处是静平衡，规则只对滑动界面规定摩擦力方向，未给出静摩擦分量与碗面法向正交的明确核验式。"
+  ],
+  "P105": [
+    false,
+    "Identify the plane implied by the stated geometry. The normal must be perpendicular to it and friction tangent to it. Flag a nonzero component assigned in an incompatible direction if the solution retains that geometry.",
+    "规则限定支持力和摩擦力的方向，原句分解的是水平惯性力，仍需另核沿坡和法向投影的相对符号。"
+  ],
+  "P106": [
+    true,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity. Sustained contact requires zero normal relative velocity. Impose zero tangential relative velocity only where sticking or pure rolling is specified",
+    "题设明确要求碰后两接触点切速相等，取另一盘接触点为运动表面。无自转且中心切速不变时偏碰的切速差仍非零。"
+  ]
+}

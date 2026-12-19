@@ -1,0 +1,182 @@
+{
+  "P003": [
+    false,
+    "moment about the contact",
+    "核对的是绳力对接地点的矩，缺少底部摩擦对质心的矩与滚动角加速度之间的符号约定。"
+  ],
+  "P004": [
+    true,
+    "Use r = -R n from the center to contact",
+    "球面接触可取局部切平面，半球受压方向指向球心，反向取半球半径长度即得接触矢量，排除长度为两半径之和的连心矢量。"
+  ],
+  "P007": [
+    false,
+    "equate the sum to I alpha",
+    "半球几何中心偏离质心且随体加速，不能直接套用质心转动方程，规则也未检查平底支承的约束力矩。"
+  ],
+  "P012": [
+    false,
+    "They must add to zero.",
+    "弹力和摩擦力同时反向仍相加为零，缺少由位移确定弹力方向的关系。"
+  ],
+  "P016": [
+    true,
+    "At a proposed first hit, its gap must first reach zero",
+    "两盘间隙为中心距减半径和，A 沿正向接近时依次经过负根和正根，取正根已越过首次闭合。"
+  ],
+  "P017": [
+    true,
+    "Derive the rolling constraint with the same angular convention and the actual surface velocity.",
+    "固定地面上取 a=rα 即顺时针为正，按规则对底部向右摩擦取矩得到负值，直接排除正 rf。"
+  ],
+  "P019": [
+    true,
+    "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha.",
+    "偶极子绕质心作平面转动，同样适用合矩等于 Iα。匀角速要求合矩为零，与原句接受非零矩直接矛盾。"
+  ],
+  "P020": [
+    true,
+    "rotational velocity omega cross r",
+    "瞬时球面接触适用该转动速度式，代入给定负向半径和正 z 自旋得到 x 项为正余弦、y 项为负正弦，原式整体反号。"
+  ],
+  "P025": [
+    false,
+    "Derive the rolling constraint with the same angular convention and the actual surface velocity.",
+    "这里只要求力矩和滚动约定一致，未给表面速度的叉乘次序或分量，无法单独校验这一步展开。"
+  ],
+  "P027": [
+    false,
+    "angular impulse r cross J_t for a fixed lever arm",
+    "给定切向冲量才能据此查角冲量，缺少用两盘碰前相对滑动和碰后等速判断是否需要冲量的步骤。"
+  ],
+  "P028": [
+    false,
+    "a gap d and common speed w toward the wall imply another impact after d/w",
+    "公式以间距已知为前提，无法确定墙位置的参考点，代入错误间距仍会得到原式。"
+  ],
+  "P032": [
+    false,
+    "rotational velocity omega cross r",
+    "规则给接触速度和冲量力矩，未核对角加速度在微分方程中的分量替换，查出速度符号问题也不能定位此次错代。"
+  ],
+  "P036": [
+    false,
+    "(delta v_x, delta v_y) = omega(-y,x)",
+    "平面单轴速度关系用于判象限，未处理水平双分量角加速度如何代入底点速度导数。"
+  ],
+  "P042": [
+    true,
+    "V_cm + omega cross r + v_deformation - V_wall",
+    "刚球形变项为零，式中转动项直接代入给出的 d 即为 ωr(cosθ,−sinθ)，可分辨原句的反向叉积。"
+  ],
+  "P049": [
+    false,
+    "angular impulse r cross J_t for a fixed lever arm",
+    "规则针对碰撞角冲量，未规定静平衡中两处摩擦力如何对球心取矩并相互抵消。"
+  ],
+  "P050": [
+    false,
+    "The tangential acceleration must equal (d²theta/dt²) dR/dtheta.",
+    "给出的是固定物质点切向加速度，连心线角与球自转角不同，不能直接据此检验接触点自转速度。"
+  ],
+  "P052": [
+    true,
+    "Write v − u = r ω × n using the local surface velocity u.",
+    "瞬时取半球局部切面，d=−rn，故滚动时接触转动项为 u−v=−rω×n，代入法向即可查出两分量反号。"
+  ],
+  "P053": [
+    true,
+    "For clockwise-positive rotation, the horizontal constraint is a_cm - R alpha = a_support and the friction contribution to torque is -R f.",
+    "支承加速度取零，a=rα 所配底部摩擦力矩明确为 −rf，原式用了相反符号。"
+  ],
+  "P058": [
+    false,
+    "use each force's perpendicular moment arm about the center for rotation",
+    "没有要求检验两球分开时的平衡可行性，还须推出各自只能处于碗底并检查几何冲突。"
+  ],
+  "P060": [
+    true,
+    "Derive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range.",
+    "法向载荷沿轨迹变化，按此逐点检验，N 降到零时容许静摩擦也为零，必须核对所需摩擦才能沿用纯滚动。"
+  ],
+  "P063": [
+    true,
+    "Write v − u = r ω × n using the local surface velocity u.",
+    "可取无滑动极限检验通用底点速度式，地面静止时 v=Rω×ẑ，原式给出两倍 v 而非零，直接暴露加减号错误。"
+  ],
+  "P065": [
+    false,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity.",
+    "可查底点速度定义，但没有检查角加速度分量与微分式逐项对应的操作，无法单独识别错代。"
+  ],
+  "P066": [
+    false,
+    "The ground supplies normal and frictional reactions at the contact.",
+    "虽指出地面反力位置，但所给取矩操作针对绳力绕接地点，未给两处摩擦绕球心的力矩检查。"
+  ],
+  "P067": [
+    false,
+    "Sum the signed components acting directly on that body along the chosen axis.",
+    "仅检验平动分量，缺少把两处摩擦同时置零并验证完整静平衡的判据。"
+  ],
+  "P068": [
+    true,
+    "Impose zero tangential relative velocity only where sticking or pure rolling is specified.",
+    "平移块的接触切向相对速度为 v−u，声称粘住时必须为零，速度略低仍属滑动。"
+  ],
+  "P069": [
+    false,
+    "positive clearance R-r",
+    "原式已经保留半径差，错误在将相对碗心的投影当作离底高度，规则没有核对高度原点。"
+  ],
+  "P071": [
+    true,
+    "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity.",
+    "地面静止且接触矢量为 −Rẑ，规则明确应加上 ω×(−Rẑ)，原句却减去了它。"
+  ],
+  "P075": [
+    false,
+    "Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R.",
+    "只能核对力矩与滚动符号，需另联立弹簧平动方程并比较无摩擦周期才能判断约束对周期的影响。"
+  ],
+  "P079": [
+    false,
+    "Use the motion valid up to the next contact.",
+    "检查间隙需要首碰后两块的运动，原答未求出碰后速度，规则也未给弹性碰撞关系，无法直接检验半周期与撞墙顺序。"
+  ],
+  "P084": [
+    true,
+    "Test whether zero angular velocity still permits slip.",
+    "在随 B 匀速平移的瞬时参考系检验零自旋假设，斜碰时两中心仍有切向速度差，接触点随各自中心运动，故并未等速。"
+  ],
+  "P085": [
+    true,
+    "restoring force -k x_0",
+    "同一水平弹簧的恢复力在负位移时为正，平衡摩擦须向左，直接识别原句双重反向。"
+  ],
+  "P089": [
+    true,
+    "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact",
+    "静止时角加速度为零，两接触处的切向摩擦各有半径力臂，需相反力矩抵消，不能因球形就逐力判零。"
+  ],
+  "P093": [
+    false,
+    "At a sliding interface apply friction of magnitude mu_k N opposite the tangential slip",
+    "滑动后的摩擦大小不能检验滑动前维持滚动所需的静摩擦是否超限。"
+  ],
+  "P098": [
+    false,
+    "Construct an upward unit normal n orthogonal to the downhill tangent t.",
+    "只规定接触半径与切线垂直，未指定静摩擦沿切线，需另加力的方向关系才能核查摩擦分量。"
+  ],
+  "P103": [
+    false,
+    "Check whether local deformation velocity has been included",
+    "此处刚球脱离前的限制是静摩擦上限，检查弹性形变速度无法判定纯滚动是否可维持。"
+  ],
+  "P107": [
+    true,
+    "Just before a nonzero relative-speed impact, the gap x_right - x_left must decrease",
+    "横向偏距固定，可沿运动方向检查间隙。正根处 A 在右且向右运动，B 静止，间隙增加，违反接近条件。"
+  ]
+}
