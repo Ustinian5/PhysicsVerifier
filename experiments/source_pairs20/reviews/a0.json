@@ -1,0 +1,123 @@
+{
+  "Y003": {
+    "note": "只处理自重由两端拉力共同平衡的悬索，目标中没有这种受力结构。",
+    "yes": {},
+    "close": {}
+  },
+  "Y005": {
+    "note": "能排除把零行程当成再次停止，却未给出判定能否启动或跨越中间位置的受力和能量条件。",
+    "yes": {},
+    "close": {
+      "T05.E1": "学生已经检查能否启动，规则未说明比较时如何计入重力。",
+      "T05.E2": "总上行位移为正仍可能停在弹簧区内，规则未检查到达顶板的条件。",
+      "T15.E4": "检查确有行程不能确定最后一次停在静摩擦区的哪一点。"
+    }
+  },
+  "Y006": {
+    "note": "能用单体平衡核查所需接触力，对成对反向且仍满足平衡的错误无法单独识别。",
+    "yes": {
+      "T05.E1": [
+        "Sum the signed components acting directly on that body along the chosen axis. They must add to zero.",
+        "在最低点检验能否静止，沿竖直方向求和可得所需向下摩擦为 kX−mg，直接暴露把全部弹力当作摩擦需求的错误。"
+      ],
+      "T07.E3": [
+        "Sum the signed components acting directly on that body along the chosen axis. They must add to zero.",
+        "令车加速度为零，沿坡和法向平衡分别要求 mg sinθ 和 mg cosθ 的接触分量，在 μ_s=tanθ 时正好满足原答写出的含等号摩擦上限。"
+      ],
+      "T29.E7": [
+        "Sum the signed components acting directly on that body along the chosen axis. They must add to zero.",
+        "在对称位置取两摩擦为零，单球竖直和水平平衡给出 Nb cosθ=mg、Nm=Nb sinθ，两正压力即可平衡，否定必须靠摩擦防滑。"
+      ]
+    },
+    "close": {
+      "T11.E1": "弹簧力和摩擦力同时反向仍相抵，规则没有恢复力的方向判据。",
+      "T29.E3": "两个水平分量同时取反仍能相抵，平衡本身不能定出接触法向的朝向。",
+      "T29.E4": "分量求和没有规定接触摩擦的切向投影。",
+      "T29.E5": "只要求平动平衡，未检查偏心力矩。"
+    }
+  },
+  "Y009": {
+    "note": "只核查内切时能否忽略小球半径，碗中小球原答已使用精确半径差。",
+    "yes": {},
+    "close": {
+      "T29.E2": "半径差正确，错在把竖直投影当作距碗底的高度。"
+    }
+  },
+  "Y010": {
+    "note": "局部接触处可以用切线与法线正交检查方向，但不能由单个斜面接触定出全部相互作用力。",
+    "yes": {
+      "T29.E4": [
+        "Construct an upward unit normal n orthogonal to the downhill tangent t.",
+        "取右球与碗接触处的切线为斜面，原答已指定摩擦沿切线。所列摩擦方向 (sinθ,cosθ) 与向上法线 (−sinθ,cosθ) 在该角度点积非零。"
+      ]
+    },
+    "close": {
+      "T29.E3": "可构造碗面朝上的法线，未给出两球相互推力的方向判据。",
+      "T07.E1": "规则检查圆体接触半径，未给出外加水平力在坡面上的有向投影。"
+    }
+  },
+  "Y016": {
+    "note": "只辨别稳定射流撞击后的法向速度假设，目标没有此类射流。",
+    "yes": {},
+    "close": {}
+  },
+  "Y017": {
+    "note": "球在瞬时接触点无滑动时可查转动项符号，不能据此断定无滑动持续成立。",
+    "yes": {
+      "T12.E4": [
+        "Write v − u = r ω × n using the local surface velocity u.",
+        "在所假设的纯滚动瞬间取局部切平面，n=(sinθ,cosθ,0)，接触点转动项为 u−v=−rω×n，故 x 分量为正的 rω_z cosθ，与原式相反。"
+      ]
+    },
+    "close": {
+      "T03.E1": "此球正在滑动，目标 u 是球底速度，规则的 u 是支承面速度，两者此时不等。",
+      "T12.E1": "没有检验维持纯滚动所需的静摩擦上限。",
+      "T12.E2": "要求使用局部速度却没有给出半球一侧的接触力臂。"
+    }
+  },
+  "Y019": {
+    "note": "核查同轨道再次碰撞之前双方是否接近，不能独立预测再遇时间。",
+    "yes": {},
+    "close": {
+      "T23.E6": "假定双方都折返时速度符号仍可满足接近条件，不能判断是否先碰墙。",
+      "T26.E2": "偏心初碰不满足同轨折返条件，需另把二维中心距变化写成沿连心线的相对速度。"
+    }
+  },
+  "Y026": {
+    "note": "能辨别滑动是否必然伴随自转，无法由此确定碰撞冲量或球底速度公式。",
+    "yes": {},
+    "close": {
+      "T26.E3": "这里要核查两盘接触点碰后的相对切速，规则只处理轮盘相对固定面的滑动，未给出相互接触的速度关系。"
+    }
+  },
+  "Y028": {
+    "note": "检查竞争接触发生的先后需要已有的分段轨迹。",
+    "yes": {},
+    "close": {
+      "T23.E6": "有比较间隙的步骤，但原答缺少首次碰撞后的两块速度，须先另解碰撞才能核对两次接触。",
+      "T14.E1": "没有给出有限球径对应的中心间距，无法直接纠正初始轨道中心。"
+    }
+  },
+  "Y029": {
+    "note": "绕质心的有向力矩方程可单独核验刚体转动，纯滚动时还能与约束联查符号。",
+    "yes": {
+      "T06.E1": [
+        "Derive the rolling constraint with the same angular convention and the actual surface velocity. Flag omitted nonzero moments or signs that require opposite conventions in the two equations.",
+        "取 a=rα 对应的顺时针正向，底部向右的摩擦力产生逆时针力矩，转动方程应取 −rf。"
+      ],
+      "T29.E5": [
+        "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha.",
+        "静止时 α=0，逐项计算两处静摩擦力矩，各自力臂都是球半径，必须有向相消，不能当作都过球心。"
+      ],
+      "T30.E7": [
+        "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha.",
+        "偶极子绕质心做平面转动，恒角速度给出 α=0，故原答所称非零合力矩与所接受的运动直接矛盾。"
+      ]
+    },
+    "close": {
+      "T06.E2": "能发现静摩擦产生力矩，但还要联立平动方程求振动频率才能比较周期。",
+      "T12.E3": "半球几何中心与质心不重合，规则没有给出对加速几何中心取矩的修正。",
+      "T12.E1": "核对力矩与约束符号不等于检验静摩擦是否足够。"
+    }
+  }
+}

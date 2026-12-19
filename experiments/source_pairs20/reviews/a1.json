@@ -1,0 +1,135 @@
+{
+  "Y002": {
+    "note": "逐接触面的相对速度公式也适用于单接触或无转动的极限，但没有给出静摩擦上限。",
+    "yes": {
+      "T03.E1": [
+        "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity.",
+        "地面静止，代入球心到底点的 −Rẑ，转动项应加在平动速度上，原式多取一次负号。"
+      ],
+      "T11.E2": [
+        "Impose zero tangential relative velocity only where sticking or pure rolling is specified.",
+        "块只平移，黏着时切向相对速度 v−u 必须为零，速度接近仍有滑动。"
+      ],
+      "T12.E4": [
+        "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity.",
+        "对小球代入原句给出的接触矢量，ωẑ×d 的 x 分量为正 ωr cosθ，y 分量为负 ωr sinθ，原句两者都反号。"
+      ],
+      "T26.E3": [
+        "Compute the relative contact velocity using v_center + omega cross r minus the surface velocity. Sustained contact requires zero normal relative velocity. Impose zero tangential relative velocity only where sticking or pure rolling is specified.",
+        "只验碰后给定的切向等速。两盘均无自转且中心切速不变时，接触切向速差仍为入射速度的切向分量，斜碰时非零。"
+      ]
+    },
+    "close": {
+      "T03.E2": "速度叉乘式未检查微分后代入的角加速度分量。",
+      "T11.E3": "给定滑动方向可判摩擦方向，但还须判定脱黏后谁先减速。",
+      "T12.E1": "没有检验维持滚动所需静摩擦是否超限。",
+      "T12.E2": "只给中心速度和未细定的 r，未界定半球几何中心与接触点间的位移。",
+      "T26.E1": "区分接触面可查速度约束，缺少切向冲量与平动、自转变化的关系。"
+    }
+  },
+  "Y007": {
+    "note": "逐力检查质心力臂可识别接触力矩的转向和漏项。",
+    "yes": {
+      "T06.E1": [
+        "Sum all external forces for translation and use each force's perpendicular moment arm about the center for rotation.",
+        "按 a=rα，向右平动对应顺时针正转，底部向右的正摩擦力臂为 r，产生逆时针力矩，故转动式应取 −rf。"
+      ],
+      "T29.E5": [
+        "Sum all external forces for translation and use each force's perpendicular moment arm about the center for rotation.",
+        "重力过球心，但两处切向摩擦力对球心的垂直力臂都是球半径，不能以所有力过心为由免检转矩。"
+      ]
+    },
+    "close": {
+      "T12.E3": "规则绕质心取矩，原句绕半球几何中心，缺少换点关系。",
+      "T29.E10": "须另设无接触构型并推演两个球的平衡位置，力臂检查本身未给出接触必要性。"
+    }
+  },
+  "Y012": {
+    "note": "只检查相对固定支点的向心加速度分量。",
+    "yes": {},
+    "close": {
+      "T12.E6": "待投影的是移动半球的水平加速度，非相对圆周运动的向心项。",
+      "T33.E1": "合加速度向内不能判定其中每个电力都向内。"
+    }
+  },
+  "Y014": {
+    "note": "斜面静摩擦判据可取下端拉力为零的特例。",
+    "yes": {
+      "T07.E3": [
+        "require uphill friction F = mg sin(theta) + T <= mu N.",
+        "列车加速度为零时箱子在斜面上无额外下拉力，取 T=0，原答给出 N=mg cosθ，等号 μ_s=tanθ 仍满足静止判据。"
+      ]
+    },
+    "close": {}
+  },
+  "Y015": {
+    "note": "接触处的局部切平面可区分法向与切向，单凭垂直关系不能确定推力的正负。",
+    "yes": {
+      "T29.E4": [
+        "Identify the plane implied by the stated geometry. The normal must be perpendicular to it and friction tangent to it.",
+        "右球与碗的局部切线垂直于半径，方向可取 (cosθ,sinθ)，原答摩擦分量 (sinθ,cosθ) 在所取角度下有法向投影。"
+      ]
+    },
+    "close": {
+      "T29.E3": "原句要辨别两处法向推力朝哪一侧，垂直条件未规定单侧接触只能推。",
+      "T07.E1": "错在水平惯性力的投影，原答对支持力和摩擦力的法切方向并无混淆。"
+    }
+  },
+  "Y021": {
+    "note": "规则针对由碰撞时长误推冲量的情形。",
+    "yes": {},
+    "close": {
+      "T26.E1": "净冲量公式未说明接触切向等速如何约束角速度，原句也未依据时长判断冲量。"
+    }
+  },
+  "Y022": {
+    "note": "刚体任意两点的完整速度式可单独核对接触点取位和转动项。",
+    "yes": {
+      "T03.E1": [
+        "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+        "取 O 为球心、P 为底点，位移已从球心指向底点，原式在叉乘前误用减号。"
+      ],
+      "T12.E2": [
+        "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+        "取半球几何中心为 O，P 在半球面上，P−O 沿两心连线且长度为 R，不能用长 R+r 的两心位移。"
+      ],
+      "T12.E4": [
+        "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+        "由球心到接触点的位移就是原句 d，代入得 ω(−d_y,d_x)，与原句两分量恰好相反。"
+      ],
+      "T26.E3": [
+        "For any body point O, require v_P = v_O + omega cross (r_P - r_O).",
+        "分别取两盘圆心为 O，若自转都为零，接触点速度就是各自圆心速度。原答保留斜碰入射时不同的切速，直接违反题设碰后切速相等。"
+      ]
+    },
+    "close": {
+      "T03.E2": "原式只规定速度，未检查微分式中角加速度的替换。",
+      "T26.E1": "两点速度公式能检验假设后的速度，却未给出冲量对两盘平动和转动的作用。"
+    }
+  },
+  "Y023": {
+    "note": "只处理共速后整体再撞墙引发的滑动。",
+    "yes": {},
+    "close": {
+      "T23.E6": "一块受弹簧力，须比较两条不同轨迹的交点与到墙时刻，不能按共速返墙推断。",
+      "T23.E1": "d/w 预设间距已知，无法核对分离时墙的位置。"
+    }
+  },
+  "Y030": {
+    "note": "可核查相互作用的施受双方，也能区分碰撞内力与外力。",
+    "yes": {
+      "T14.E2": [
+        "Label each force by its source and recipient. Third-law partners exchange those roles in the same interaction.",
+        "两球碰撞力互换施受者，双方都在系统内，等大反向相抵，不能把碰撞本身当作系统外力来源。"
+      ]
+    },
+    "close": {}
+  },
+  "Y031": {
+    "note": "规则限于固定半径的角加速度切向项，目标中没有该项分量的误投影。",
+    "yes": {},
+    "close": {
+      "T12.E4": "原句算的是角速度叉乘接触位移，未在计算切向加速度。"
+    }
+  }
+}

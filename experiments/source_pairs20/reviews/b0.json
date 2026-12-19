@@ -1,0 +1,145 @@
+{
+  "Y004": {
+    "note": "有向半径给出的平面相对速度可直接检验接触点速度的转动项。",
+    "yes": {
+      "T12.E4": [
+        "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y).",
+        "以球心为参考，把两坐标代入得到 ωr(cosθ,−sinθ)，原句两分量均反号。"
+      ],
+      "T03.E1": [
+        "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y).",
+        "取垂直瞬时水平自转轴的截面，用 y 指向竖直上方，底点坐标为 (0,−R)，相对速度沿截面正 x 为 +Rω；原式减去该转动项给出相反方向。"
+      ]
+    },
+    "close": {
+      "T26.E3": "能计算各盘的转动速度，但两盘无自转时仍须独立核对质心相对速度的切向投影。"
+    }
+  },
+  "Y005": {
+    "note": "限制在由静止出发的单向滑动区间，专查零位移根及起动可行性。",
+    "yes": {},
+    "close": {
+      "T05.E1": "提醒检查起动，未给出如何在起动阈值中合计重力与摩擦，原答也未把重根当作第二次停车。",
+      "T05.E2": "正的上行位移仍可能小于压缩量，未要求比较到达弹簧端点的能量。",
+      "T15.E4": "区分原地静止与再次停止，无法判定多次往返后在静摩擦区内的具体终点。"
+    }
+  },
+  "Y006": {
+    "note": "隔离物体后的静力分量和可以核查临界静止时所需的摩擦及无摩擦平衡。",
+    "yes": {
+      "T05.E1": [
+        "Sum the signed components acting directly on that body along the chosen axis. They must add to zero.",
+        "在恰能静止的上行临界点，竖直合力 kX−mg−mg/2 应为零，原比较漏掉重力。"
+      ],
+      "T29.E7": [
+        "Sum the signed components acting directly on that body along the chosen axis. They must add to zero.",
+        "对称时令摩擦为零，原答的两分量平衡式仍有正解 Nb=mg/cosθ、Nm=Nb sinθ，法向力均通过球心，足以反驳必滑。"
+      ]
+    },
+    "close": {
+      "T11.E1": "两力同时反向仍会平衡，需另查弹簧恢复力的方向。",
+      "T29.E3": "两个水平分量同时反向不影响其相消，分量和无法确定各接触力的指向。"
+    }
+  },
+  "Y007": {
+    "note": "可按质心力臂区分通过球心的重力与接触处的切向力。",
+    "yes": {
+      "T29.E5": [
+        "Sum all external forces for translation and use each force's perpendicular moment arm about the center for rotation.",
+        "对每颗球，重力与法向力的力臂为零，两个切向摩擦的力臂均为球半径，不能自动略去其力矩。"
+      ]
+    },
+    "close": {
+      "T06.E1": "已列出摩擦平动力和力矩，错误在角正向与滚动约束不一致，单核力臂不足。",
+      "T12.E3": "规则取质心矩，半球的几何中心与质心不同。"
+    }
+  },
+  "Y010": {
+    "note": "只核查圆与直斜面相切时半径的方向和长度。",
+    "yes": {},
+    "close": {
+      "T12.E2": "待查的是半球一侧到另一曲面的接触矢量，半球位于局部切面下方，不能照搬从上方接触的负法线构造。",
+      "T07.E1": "给出斜面法线构造，未核查同一水平惯性力沿两轴的有向投影。"
+    }
+  },
+  "Y011": {
+    "note": "固定水平面上的滚动约束明确了摩擦力矩应有的符号。",
+    "yes": {
+      "T06.E1": [
+        "With rightward x and upward y, compute tau_z = sum(x F_y - y F_x) about the center. Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R. If clockwise angular acceleration is positive, reverse every z torque component before using a_x = R alpha.",
+        "底端向右摩擦对正 z 的矩为 rf，原答用 a=rα 即顺时针为正，必须改为 −rf。"
+      ]
+    },
+    "close": {
+      "T06.E2": "给出滚动动力学符号，仍须联立平动方程并比较振动周期。"
+    }
+  },
+  "Y015": {
+    "note": "接触面的局部法向与切向可核对分量比例，但单凭垂直性不能确定法向力朝哪一侧。",
+    "yes": {
+      "T29.E4": [
+        "Identify the plane implied by the stated geometry. The normal must be perpendicular to it and friction tangent to it.",
+        "右球与碗的局部法向为 (−sinθ,cosθ)，原式摩擦与其点积为 fb cos2θ，在给定对称角不恒为零。"
+      ],
+      "T29.E3": [
+        "Identify the plane implied by the stated geometry. The normal must be perpendicular to it and friction tangent to it.",
+        "原答把碗力写成向外且向上，在局部切向 (cosθ,sinθ) 上投影为 2Nb sinθ cosθ，直接排除所写碗力方向。"
+      ]
+    },
+    "close": {
+      "T07.E1": "投影对象为水平惯性力，未把法向反力或摩擦力放错轴。"
+    }
+  },
+  "Y028": {
+    "note": "可用间隙首次归零检查接触支路及初始接触几何，需已有接触前运动。",
+    "yes": {
+      "T26.E2": [
+        "Use the motion valid up to the next contact. At a proposed first hit, its gap must first reach zero while competing gaps remain positive through that instant for strict priority.",
+        "A 向正 x 靠近，间隙 √(x²+b²)−RA−RB 在负根已先归零，正根不能作为入射碰撞。"
+      ],
+      "T14.E1": [
+        "Check any initially touching point for separation or recontact.",
+        "以两球表面间隙核对初碰，原设定在出发时两中心重合，间隙为 −2r 而非零，因而不能从此追踪再碰。"
+      ]
+    },
+    "close": {
+      "T23.E6": "需先求出第一次碰撞后两物体的速度，原答未给出，无法仅凭间隙检查比较撞墙与再碰。"
+    }
+  },
+  "Y029": {
+    "note": "有向力矩和与角加速度的关系能查滚动中的符号冲突，也能检验平面刚体零角加速度的假设。",
+    "yes": {
+      "T06.E1": [
+        "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha. Derive the rolling constraint with the same angular convention and the actual surface velocity.",
+        "底点摩擦向右给逆时针力矩，a=rα 对应顺时针为正，故同一约定下应有 Iα=−rf。"
+      ],
+      "T29.E5": [
+        "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha.",
+        "静止球的角加速度为零，两处静摩擦的力矩各有半径作力臂，须相消才能平衡。"
+      ],
+      "T30.E7": [
+        "Sum the signed moments of all forces about the center using r cross F, including static friction at a stationary contact, and equate the sum to I alpha.",
+        "质心矩方程对该平面刚性偶极也成立，匀速自转使 Iα 为零，与原答接受的非零合矩直接冲突。"
+      ]
+    },
+    "close": {
+      "T12.E1": "未给维持无滑所需摩擦的上限检验。",
+      "T12.E4": "要求统一约定，但未给出球面接触速度叉积的分量关系，且原句没有力矩方程可对照。"
+    }
+  },
+  "Y030": {
+    "note": "只查相互作用的施受双方及同体受力和，未见把同体两力误当第三定律力对的目标。",
+    "yes": {},
+    "close": {
+      "T14.E2": "可辨明球间碰撞力互为作用反作用，但没有给出系统内外力与隔离性的判据。"
+    }
+  },
+  "Y031": {
+    "note": "检验固定转动半径的切向加速度，目标中的相近符号错误涉及速度或径向投影。",
+    "yes": {},
+    "close": {
+      "T12.E4": "原句核查自转速度，接触位置随接触点更替，不能直接当成相同物质点的切向加速度。",
+      "T12.E6": "要投影的是半球平动加速度，非绕支点的切向分量。"
+    }
+  }
+}

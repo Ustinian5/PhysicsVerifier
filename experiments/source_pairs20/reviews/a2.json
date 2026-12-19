@@ -1,0 +1,155 @@
+{
+  "Y001": {
+    "note": "恒量检查限于静摩擦独自驱动的无滑滚动球。",
+    "yes": {},
+    "close": {
+      "T03.E2": "求的是滑动中球底速度，不能用无滑约束检验角加速度分量。",
+      "T06.E1": "弹簧也施加水平力，恒量不成立。"
+    }
+  },
+  "Y004": {
+    "note": "平面转动分量式可直接核对刚体接触点相对速度。",
+    "yes": {
+      "T12.E4": [
+        "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y). Check whether reflecting y changes the measured delta v_y. If both signs of y satisfy the constraints, flag any claim that delta v_y establishes which side of the horizontal contains the point.",
+        "代入相对坐标 (−r sinθ,−r cosθ)，得到 ωr(cosθ,−sinθ)，与原式反号。"
+      ],
+      "T03.E1": [
+        "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y). Check whether reflecting y changes the measured delta v_y. If both signs of y satisfy the constraints, flag any claim that delta v_y establishes which side of the horizontal contains the point.",
+        "分别在两个竖直截面代入向下的接触半径，绕 y 和 x 的转动分别给出 −Rω_y 和 +Rω_x，原式均反号。"
+      ],
+      "T26.E3": [
+        "Subtract the reference point's velocity and use (delta v_x, delta v_y) = omega(-y,x) for the relative position (x,y). Check whether reflecting y changes the measured delta v_y. If both signs of y satisfy the constraints, flag any claim that delta v_y establishes which side of the horizontal contains the point.",
+        "两盘各以盘心为参照，零自旋时接触点速度就是盘心速度，未变的切向分量相差 Vb/(R_A+R_B)，偏碰时不相等。"
+      ]
+    },
+    "close": {
+      "T26.E2": "迎碰位置由两心接近决定，不能从盘上点的转动速度判断。",
+      "T03.E2": "给出速度分量，未核验求导后如何代入摩擦角加速度。"
+    }
+  },
+  "Y008": {
+    "note": "恢复力方向可用于水平弹簧的静平衡，起点范围检查只针对统一拉力。",
+    "yes": {
+      "T11.E1": [
+        "Use |k x_0| <= mu_s N for the unloaded equilibrium. For a rightward pull with restoring force -k x_0, maximize k x_0 + mu_s N over this interval. Hold the selected pull fixed and vary x_0 across the allowed starts when finding subsequent outcomes. Flag a range inferred solely from the maximizing start unless independence of x_0 is proved.",
+        "匀速随板时水平方向平衡，恢复力 −kx 在 x<0 时向右，平衡它的静摩擦向左。"
+      ]
+    },
+    "close": {
+      "T11.E2": "静力区间未给重新粘连的相对速度条件。",
+      "T15.E4": "未给斜面往复各段转折点及首次停住的条件。"
+    }
+  },
+  "Y011": {
+    "note": "平面力矩分量式可独立核对接触力矩，滚动加速度关系限固定水平面。",
+    "yes": {
+      "T06.E1": [
+        "With rightward x and upward y, compute tau_z = sum(x F_y - y F_x) about the center. Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R. If clockwise angular acceleration is positive, reverse every z torque component before using a_x = R alpha. Flag any nonzero imbalance after converting conventions.",
+        "摩擦作用于 (0,−r)，逆时针力矩为 rf，采用 a=rα 时应改为 −rf。"
+      ],
+      "T29.E5": [
+        "With rightward x and upward y, compute tau_z = sum(x F_y - y F_x) about the center. Rolling requires a_x = -R alpha_z, hence tau_z = -I a_x/R. If clockwise angular acceleration is positive, reverse every z torque component before using a_x = R alpha. Flag any nonzero imbalance after converting conventions.",
+        "在每处接触取半径和切向摩擦代入力矩式，各有带符号的半径乘摩擦力项，不能视为全部过心。"
+      ]
+    },
+    "close": {
+      "T06.E2": "力矩符号检查没有给出静摩擦对周期的影响，仍须联立振动方程。",
+      "T30.E7": "偶极子无滚动约束，不能套用平动加速度与力矩的关系。"
+    }
+  },
+  "Y013": {
+    "note": "仅核对绳端位置及绳张力对支点的力矩，目标没有相应的绳端误判。",
+    "yes": {},
+    "close": {}
+  },
+  "Y018": {
+    "note": "适用于水平支面无滑滚动的力矩和加速度符号。",
+    "yes": {
+      "T06.E1": [
+        "For clockwise-positive rotation, the horizontal constraint is a_cm - R alpha = a_support and the friction contribution to torque is -R f. For counterclockwise-positive rotation both rotational signs reverse. Flag any pairing that gives a rightward bottom force clockwise torque or otherwise mixes the two conventions.",
+        "令支面加速度为零，a=rα 对应顺时针为正，底部向右的摩擦力矩应为 −rf。"
+      ]
+    },
+    "close": {
+      "T06.E2": "没有给出周期比较的判据，需另求等效惯量。",
+      "T12.E4": "半球接触半径倾斜，水平底点的加速度约束不直接核验该速度叉积。"
+    }
+  },
+  "Y020": {
+    "note": "接触切向速度判据可取刚体极限，不能单凭它求冲量。",
+    "yes": {
+      "T26.E3": [
+        "For sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact. Check whether local deformation velocity has been included or its tangential component justified as negligible. Flag a conclusion of unavoidable slip or a mandatory rigid rolling relation based solely on translation and rotation when local motion remains unconstrained.",
+        "两刚盘无形变，以另一盘接触点为对面。若无自旋且切向速度不变，切向差仍为 Vb/(R_A+R_B)，偏碰不满足相等条件。"
+      ],
+      "T11.E2": [
+        "For sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact. Check whether local deformation velocity has been included or its tangential component justified as negligible. Flag a conclusion of unavoidable slip or a mandatory rigid rolling relation based solely on translation and rotation when local motion remains unconstrained.",
+        "无转动形变时切向差为 v−u，速度仍小于板速时不能粘连。"
+      ],
+      "T03.E1": [
+        "For sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact. Check whether local deformation velocity has been included or its tangential component justified as negligible. Flag a conclusion of unavoidable slip or a mandatory rigid rolling relation based solely on translation and rotation when local motion remains unconstrained.",
+        "刚球与静止地面的相对速度中，转动贡献为加上 ω×(−Rẑ)，滑动只使切向差非零，不改变加号。"
+      ],
+      "T12.E4": [
+        "For sticking, the tangential projection of V_cm + omega cross r + v_deformation - V_wall must vanish at contact. Check whether local deformation velocity has been included or its tangential component justified as negligible. Flag a conclusion of unavoidable slip or a mandatory rigid rolling relation based solely on translation and rotation when local motion remains unconstrained.",
+        "刚球接触速度中取 ω×r，代入原答给出的负横、负纵半径，转动项为 ωr(cosθ,−sinθ)，原答反号。"
+      ]
+    },
+    "close": {
+      "T26.E1": "可检查末态速度，未说明支面与盘间冲量的区别及冲量如何改变运动。",
+      "T12.E1": "速度条件不检验维持无滑所需的摩擦是否可供。"
+    }
+  },
+  "Y024": {
+    "note": "可核对整个滚动区间内所需摩擦是否可实现。",
+    "yes": {
+      "T12.E1": [
+        "Derive the signed friction required by rolling and impose |f_required| <= mu_s N over the stated load range. For existence of a feasible load, any admissible smaller parameter with one allowed load satisfying the inequality refutes the minimum. For a guarantee over all loads, test the entire load range. Flag a threshold inferred solely from vanishing friction without checking the required load condition.",
+        "把沿途各位置的载荷代入，脱离时 N=0 使可用摩擦为零，必须核对所需摩擦，不能仅凭 N=0 沿用纯滚动。"
+      ]
+    },
+    "close": {
+      "T29.E8": "未给出双球静平衡的构型变化和各接触约束，不能确定哪处先达极限。"
+    }
+  },
+  "Y025": {
+    "note": "球面接触半径、法向及转动速度关系只需局部点接触几何。",
+    "yes": {
+      "T03.E1": [
+        "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r. Flag a radius parallel to the reaction or inconsistent signs between these expressions after any axis change.",
+        "地面反力向上，接触半径为 −Rẑ，原答在 ω×r 前多加了负号。"
+      ],
+      "T12.E2": [
+        "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r. Flag a radius parallel to the reaction or inconsistent signs between these expressions after any axis change.",
+        "半球所受法向力指向球心，反向取半径长度 R 即得接触矢量，不能用长度 R+r 的球心连线。"
+      ],
+      "T12.E4": [
+        "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r. Flag a radius parallel to the reaction or inconsistent signs between these expressions after any axis change.",
+        "小球接触半径为 −r(sinθ,cosθ)，按 ω×r 计算得到 ωr(cosθ,−sinθ)，原式相反。"
+      ],
+      "T29.E3": [
+        "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r. Flag a radius parallel to the reaction or inconsistent signs between these expressions after any axis change.",
+        "右球与碗接触的半径向右下，与左球接触的半径向左，反向取压缩反力分别为左上和向右。"
+      ],
+      "T26.E3": [
+        "Let n point from the wall into the sphere along the compressive reaction. Use r = -R n from the center to contact, angular impulse r cross J_t for a fixed lever arm, and rotational velocity omega cross r. Flag a radius parallel to the reaction or inconsistent signs between these expressions after any axis change.",
+        "盘缘点的转动速度 ω×r 在无自旋假设下为零，保留原切向平动速度便留下非零的偏碰切向差。"
+      ]
+    },
+    "close": {
+      "T03.E2": "未给出滑动阶段角加速度分量的代入检查。",
+      "T26.E1": "给出了切向冲量的角冲量，未给出判定盘间切向冲量是否为零的动力学关系。"
+    }
+  },
+  "Y027": {
+    "note": "从竖直方向起算的水平投影可经坐标反向复用。",
+    "yes": {
+      "T12.E6": [
+        "The offset of magnitude b starts vertically downward from the geometric center. Rotate this vector by the measured angle. Its horizontal component must vanish at zero rotation and have magnitude b |sin(phi)| thereafter. Flag a nonzero initial projection or a cosine projection without an angular origin shift.",
+        "反向取竖轴，球心连线的单位向量初始竖直，水平分量在 θ=0 必为零，大小为 |sinθ|，故水平加速度的径向投影不能乘 cosθ。"
+      ]
+    },
+    "close": {}
+  }
+}

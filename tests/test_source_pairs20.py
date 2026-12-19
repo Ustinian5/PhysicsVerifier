@@ -42,3 +42,18 @@ class Recount(unittest.TestCase):
         row = compare([("a","b"),("c","d")],{"a":{"x"},"b":set(),"c":{"x"},"d":set()},set())
         self.assertEqual(row["delta"],{"effective":2,"added":1})
         self.assertEqual(row["absolute_at_least_observed"],{"effective":2,"added":2})
+
+    def test_no_vote_pooling_and_separate_reference(self):
+        from scripts.score_source_pairs20 import policy_result
+        selection = {"pairs":[{"strong":"a","control":"b"},{"strong":"c","control":"d"}]}
+        bank = {"states":{k:{"rules":v} for k,v in
+                          zip("abcd",[["1","2"],["3"],[],["4"]])},
+                "entries":{k:{"source":v} for k,v in zip("1234","aabd")}}
+        votes = {("1","T1.e"):[1,0,0],("2","T1.e"):[0,1,0],
+                 ("3","T1.e"):[1,1,1],("4","T1.e"):[1,0,1]}
+        old = {"confirmed":[{"target":"T1.e","votes":[1,0,1]}],"runs":{"48":{"roots":1}},
+               "strict":{"unanimous":{"48":{"roots":0}}}}
+        primary = policy_result("majority",selection,bank,votes,old)
+        self.assertEqual(primary["delta"],{"effective":-2,"added":0})
+        strict = policy_result("unanimous",selection,bank,votes,old)
+        self.assertEqual(strict["delta"],{"effective":-1,"added":-1})
