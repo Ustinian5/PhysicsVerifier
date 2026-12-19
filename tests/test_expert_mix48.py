@@ -33,3 +33,47 @@ class MixedLibraryTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             grade.summary({"s":dict(receipt,cached=211)},["s"])
         self.assertIsNone(grade.ratio(0,0))
+
+    def test_all_reused_sources_and_rule_texts_are_bound(self):
+        lock, old, _, fresh, _, _ = grade.bound()
+        self.assertEqual(len(old["states"]),33)
+        self.assertEqual(len(fresh["states"]),15)
+        self.assertEqual(len(old["entries"])+len(fresh["entries"]),77)
+        self.assertEqual(fresh["states"]["N01"]["status"],"invalid_output")
+        self.assertEqual(fresh["states"]["N01"]["rules"],[])
+        self.assertEqual(set(lock["order"]),set(old["states"])|set(fresh["states"]))
+
+    def test_direct_recount_from_each_vote_and_anonymous_receipt(self):
+        published = read(ROOT/"results.json")
+        self.assertEqual(grade.score(),published)
+        jobs = read(ROOT/"lock.json")["order"]
+        usage = read(ROOT/"usage.json")
+        rules, approved = {}, set()
+        for folder in (base.ROOT,ROOT):
+            rules.update(read(folder/"rules.json")["entries"])
+            votes = {}
+            for name in ("a","b"):
+                for j in range(3):
+                    for rid,b in read(folder/f"reviews/{name}{j}.json").items():
+                        for target in b["yes"]:
+                            votes[rid,target] = votes.get((rid,target),0)+1
+            pairs = read(folder/"third.json")["pairs"]
+            for j in range(3):
+                for key,op in read(folder/f"reviews/c{j}.json").items():
+                    p = tuple(pairs[key])
+                    if votes.get(p,0)+int(op[0])>=2:
+                        approved.add(p)
+        self.assertEqual({(p["rule"],p["target"]) for p in published["confirmed"]},approved)
+        ref = {t for _,t in approved}
+        for n in SIZES:
+            prefix = jobs[:n]
+            hits = {t for r,t in approved if rules[r]["source"] in prefix}
+            row = published["runs"][str(n)]
+            self.assertEqual(sorted(hits),row["roots_reached"])
+            self.assertEqual(len({t.split(".")[0] for t in hits}),row["papers"])
+            self.assertEqual(sorted(ref-hits),published["retention"][str(n)]["lost"])
+            by_stage = published["costs"]["prefixes"]
+            for stage, fixed in [("author_only",[]),("selection_and_author",list(grade.MATCH)),
+                                 ("including_isolation",[*grade.SCREEN,*grade.MATCH])]:
+                total = sum(usage[k]["input"]+usage[k]["output"] for k in fixed+prefix)
+                self.assertEqual(total,by_stage[stage][str(n)]["total"])

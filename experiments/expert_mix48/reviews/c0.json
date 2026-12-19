@@ -1,0 +1,92 @@
+{
+  "P003": [
+    true,
+    "If phi = constant - theta, flag a positive I_CM d²theta/dt² on the same signed moment balance unless all moment signs are reversed too.",
+    "取向右为正，原答的纯滚动关系把顺时针定为正转角，而底部向右的摩擦力矩为逆时针。按规则换角，保留正 fr 就须用负 Iα，能查出同号错误。"
+  ],
+  "P007": [
+    true,
+    "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0.",
+    "两处均为非黏着接触，静摩擦不改变法向反力沿接触面外法线的判据。碗内壁外法线指向碗心，左球接触面外法线向右，故对右球的水平分量依次为负、正，原句两者均反。"
+  ],
+  "P013": [
+    true,
+    "On a common axis the two contact impulses sum to zero.",
+    "碰撞中两球互施的冲量在同轴相加抵消，不能改变两球总动量。可直接排除将非孤立性归因于碰撞的说法，磁场另属外力。"
+  ],
+  "P018": [
+    false,
+    "Require sum of moments = I_CM d²phi/dt².",
+    "力矩与角加速度的符号核验不涉及磁力取哪个时刻的速度，无法排除把初速度沿用到任意时刻。"
+  ],
+  "P024": [
+    false,
+    "Check whether each use of PV^γ=constant for an ideal gas with constant heat capacities has independent support for constant entropy.",
+    "题目问隔板刚漏气前的几何容积，未指定共同终温。等熵检验没有判断隔板和活塞各自扫过的体积。"
+  ],
+  "P025": [
+    true,
+    "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+    "车厢作平动，随车静止的箱子相对加速度为零。规则直接给出地面系加速度等于车加速度，能在地面系投影列式，静摩擦沿斜面不影响这一法向方程，足以反驳必须用随车系。"
+  ],
+  "P027": [
+    false,
+    "The chamber bounded by stationary surfaces has dV = 0.",
+    "能纠正上室容积假设，但没有检查原方程是否可代数化，也未给出由固定容积求泄漏阈值的关系，无法直接判断符号可解性。"
+  ],
+  "P028": [
+    false,
+    "For consecutive displacement magnitudes A and B, check k(A^2 - B^2)/2 = f(A + B).",
+    "极值间的功与能量差只约束振幅递减，不能判定单程加速度是否严格正比于偏离平衡位置的位移。"
+  ],
+  "P030": [
+    false,
+    "Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+    "加速度换算把块的加速度当作输入，最低点竖直法向投影也消去水平项，缺少判定块水平合力为零的核验。"
+  ],
+  "P032": [
+    false,
+    "Direction affects periapsis and angular momentum while the energy at fixed separation and speed stays constant.",
+    "逃逸判据没有把远处碰撞参数同近心距离联系起来，无法检验引力聚焦使遭遇截面偏离几何面积的程度。"
+  ],
+  "P034": [
+    false,
+    "On a common axis the two contact impulses sum to zero.",
+    "零切向冲量与非零反向等大切向冲量都满足抵消条件，缺少用碰前后接触点相对速度区分两者的步骤。"
+  ],
+  "P035": [
+    false,
+    "Infer the common tension impulse from the other load's momentum change and any other forces on it.",
+    "两物体间没有绳和滑轮，绳张力约束不能代替碰撞中接触点切向速度及自转的约束，无法判定切向冲量非零。"
+  ],
+  "P038": [
+    false,
+    "Flag w² = 2gd when u is nonzero.",
+    "该检验预先要求已知起跳竖直速度非零，无法判断叶片竖直静止是否限制青蛙的起跳方向。"
+  ],
+  "P039": [
+    true,
+    "A nonzero reaction whose line of action misses the pivot contributes a moment of magnitude F times its perpendicular offset.",
+    "取球心为矩心，球重过心而两处接触摩擦力沿切线，力臂均为球半径。按规则须核对两项力矩是否抵消，不能认定所有力都过心。"
+  ],
+  "P040": [
+    true,
+    "Project the inertial center acceleration and all forces onto the outward surface normal n. For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0. Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+    "半球平移加速度按规则加入惯性系加速度再点乘径向单位矢量。题设 θ 从竖直量起，法线水平分量为 sinθ，直接排除 cosθ，切向摩擦不影响投影。"
+  ],
+  "P046": [
+    true,
+    "For a contact at nonzero planar radius r, form the impending velocity v = omega cross r.",
+    "只核对球心系瞬时转动项，初始水平角速度与底点半径垂直，底点在垂直转轴的转动平面内。代入 r = −Rẑ 得 ω×(−Rẑ)，原式在这一项前多加负号，无需套用临界摩擦公式。"
+  ],
+  "P051": [
+    false,
+    "Compare the proposed flux with 2π times the integral of ρ Bz over the disk wherever the field is regular",
+    "积分检查单匝内的磁场空间分布，没有对绕组各匝磁通求和，无法发现整段线圈少乘匝数。"
+  ],
+  "P052": [
+    true,
+    "Compute the signed moment as s cos(theta) F_y - s sin(theta) F_x. Check each lever arm against the perpendicular distance to the force line.",
+    "杆与水平夹角取题给角的余角，竖直重力代入得水平分量恒为零，力矩大小为 mgℓ sinθ/2。规则能区分变化的是水平力臂还是重力分量。"
+  ]
+}

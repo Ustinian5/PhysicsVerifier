@@ -1,0 +1,92 @@
+{
+  "P001": [
+    false,
+    "Infer the common tension impulse",
+    "规则以绷紧绳传递冲量为前提，未检查斜碰时两接触点的平动与自转速度之和是否相等。"
+  ],
+  "P006": [
+    true,
+    "For A + B > 0 the decrement A - B = 2f/k is fixed.",
+    "卸载后摩擦恒定，以空板平衡点为原点。取前一振幅为2.5f/k，按规则另一侧仅余0.5f/k，已落入原答写出的半宽f/k的停留区，直接反驳必停在中心。"
+  ],
+  "P008": [
+    false,
+    "On a common axis the two contact impulses sum to zero.",
+    "相互冲量之和为零也容许各自切向冲量为零，无法判定斜碰后接触点是否仍有相对滑动。"
+  ],
+  "P009": [
+    true,
+    "Project the inertial center acceleration and all forces onto the outward surface normal n.",
+    "静摩擦沿面，故平移车厢仍可用该法向投影。按原答取水平向后为下坡水平分量方向，外法线也偏向后方，向后惯性力的外法向分量为正，不能压入斜面。"
+  ],
+  "P011": [
+    true,
+    "Each signed vertical force F_z at (x,y) contributes (y F_z,-x F_z,0) about the origin.",
+    "单个竖直力的力矩式可用于杆重，与墙反力无关。取杆脚为原点，重力始终竖直，变小的是质心水平偏距ℓsinθ/2，直接定位原答混淆的量。"
+  ],
+  "P012": [
+    false,
+    "One gas is at fixed volume with positive heat capacity",
+    "定容是热量判据的前提，规则没有从隔板与活塞的位置判别哪一室定容，且题中隔板绝热。"
+  ],
+  "P016": [
+    true,
+    "The chamber bounded by stationary surfaces has dV = 0.",
+    "刚开始泄漏前隔板仍坐在凸缘上，上端也固定，故上室保持V。底活塞只改变下室，原答按总体积恒定分配体积变化的做法不成立。"
+  ],
+  "P019": [
+    true,
+    "Compute the signed moment as s cos(theta) F_y - s sin(theta) F_x.",
+    "按a=rα取向右、向下为两轴，顺时针为正。圆心到接触点的半径角为90°，代入水平力f得力矩−rf，查出原答在平动和转动中同取正号的错误。"
+  ],
+  "P022": [
+    true,
+    "Add the acceleration of any translating origin to relative acceleration in parallel axes.",
+    "半球平移且切向摩擦无法向分量，法向式仍适用。外向加速度为半球外向分量减相对向心项，令N为零后移项，重力向内分量应扣去半球外向项，原答却相加。"
+  ],
+  "P023": [
+    false,
+    "form the impending velocity v = omega cross r",
+    "题目未给出绕固定轴即将旋转的滑动模式，规则不能据此确定碗面静摩擦沿局部切线的两个投影。"
+  ],
+  "P026": [
+    false,
+    "Remove the member's own weight",
+    "该操作排除了本题要检查的杆重，余下支反力的偏距检查无法判断重力水平分量的说法。"
+  ],
+  "P029": [
+    false,
+    "Check each lever arm against the perpendicular distance to the force line.",
+    "力臂核对没有给出如何排除两球分离的静力平衡，还需另行结合单球受力平衡与球底几何约束。"
+  ],
+  "P031": [
+    false,
+    "Check sum F_z = sum x F_z = sum y F_z = 0 including all supports.",
+    "规则针对静止且仅受竖直载荷的物体，无法核验受小球作用而平移加速的半球绕偏离质心的几何中心的合力矩。"
+  ],
+  "P033": [
+    true,
+    "Compare the proposed flux with 2π times the integral of ρ Bz over the disk",
+    "倾斜匀强场的法向分量在全盘为常量，满足该积分的轴对称要求。绕法线转动不改变Bz或积分半径，所得πr²Bz恒定，排除原答所称的变化。"
+  ],
+  "P041": [
+    false,
+    "Require sum of moments = I_CM d²phi/dt².",
+    "规则只检验质心矩与角加速度的符号，半球几何中心偏离质心，未提供平移时两点间力矩的换算。"
+  ],
+  "P044": [
+    false,
+    "Check each lever arm against the perpendicular distance to the force line.",
+    "核对给定力的力臂不能确定碗面摩擦力的方向，缺少摩擦必须与球面法线正交的分量检查。"
+  ],
+  "P045": [
+    true,
+    "For consecutive displacement magnitudes A and B, check k(A^2 - B^2)/2 = f(A + B).",
+    "每一程质量与摩擦大小固定，分别以该质量的重力平衡位置为原点，A+B=L。规则要求两端总势能前高后低，相差fL，原式却给出末端势能增加fL，正好检出摩擦功符号颠倒。"
+  ],
+  "P047": [
+    false,
+    "leave a single nonzero moment in equilibrium without a balancing couple",
+    "即便孤立力矩检查能排除分离时非零的碗面摩擦，也未排除零摩擦的分离构型，仍需另做重力平衡和球底位置分析。"
+  ]
+}

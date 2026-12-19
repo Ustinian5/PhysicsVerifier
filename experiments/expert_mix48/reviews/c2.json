@@ -1,0 +1,87 @@
+{
+  "P002": [
+    false,
+    "Check each lever arm against the perpendicular distance to the force line.",
+    "力臂投影可正确而磁力仍取错时刻。规则没有说明磁力须使用瞬时速度，无法识别沿用初速。"
+  ],
+  "P004": [
+    false,
+    "Compute W_f = -integral f ds along the path",
+    "反弹时摩擦功已经按全程 X+h 取负值，漏算的是重力势能中的 X，规则未核对重力位移。"
+  ],
+  "P005": [
+    false,
+    "lands a distance d lower under uniform gravity without drag",
+    "目标点高于发射点，且只核对竖直速率平方不能检验给定水平距离下是否到达目标，无法排查对低能量结果的唯一归因。"
+  ],
+  "P010": [
+    false,
+    "Compute the signed moment as s cos(theta) F_y - s sin(theta) F_x.",
+    "分量式能计算已知作用点的力矩，但光滑桌面的合支持力作用线未给定，规则未说明偏心质心平动对几何中心的合力矩。"
+  ],
+  "P014": [
+    false,
+    "form the impending velocity v = omega cross r.",
+    "球心在移动，接触点并非仅有定轴转动速度。原句已经写出同一叉乘，规则没有分量或方向判据来检出展开反号。"
+  ],
+  "P015": [
+    true,
+    "Each signed vertical force F_z at (x,y) contributes (y F_z,-x F_z,0) about the origin.",
+    "其中平面向量叉乘法向向量的分量式独立于静力平衡。将 (x,y) 换为 (v_x,v_y)，F_z 换为 B，直接得到 (Bv_y,−Bv_x,0)，与原句两项均反号。"
+  ],
+  "P017": [
+    false,
+    "A static equilibrium argument neglects a member's mass",
+    "半球有质量且正在加速，不能套用无质量构件静平衡。反力偏心时有矩不能判定这里的实际偏心和合力矩。"
+  ],
+  "P020": [
+    false,
+    "A rigid body is about to rotate about a fixed axis normal to a plane",
+    "两球可改变接触构型，没有给定绕固定轴的临界转动。已知临界滑动时的摩擦方向不能判断何种构型、哪个接触先到极限。"
+  ],
+  "P021": [
+    true,
+    "Require sum of moments = I_CM d²phi/dt².",
+    "偶极子在平面内绕质心转动，恒角速度要求角加速度为零。代入即知原句承认的非零合力矩与该假设不相容。"
+  ],
+  "P036": [
+    false,
+    "For a nonadhesive contact, m a_CM dot n = N + F_other dot n with N >= 0.",
+    "法向约束只检验接触能否维持。球在可移动粗糙半球上能否持续纯滚动还要比较所需切向力和静摩擦上限。"
+  ],
+  "P037": [
+    false,
+    "between opposite-side extrema, possibly ending at equilibrium",
+    "规则预设两端相对平衡位置的关系，未给出竖直弹簧的重力平衡偏移及脱离条件，无法直接判断回升是否达到自然长度。"
+  ],
+  "P042": [
+    true,
+    "Check each lever arm against the perpendicular distance to the force line.",
+    "原答受力图已列出两个接触点的切向摩擦。以球心为矩心，两条切线的垂距均为球半径，故各有带符号的 rf 项，不能以全部过心免查抵消。"
+  ],
+  "P043": [
+    false,
+    "A linear spring oscillator slides under constant kinetic friction of magnitude f",
+    "滑动中的耗能关系预设已经运动，不能检验最低点能否克服重力与最大静摩擦重新上行。"
+  ],
+  "P048": [
+    false,
+    "A body slides on a stationary surface with kinetic friction opposing its motion.",
+    "板在运动，地面系摩擦功不必为负。即使转到板系也需先判断刚释放时相对滑动方向，规则未给出这一步。"
+  ],
+  "P049": [
+    false,
+    "A piston moves along a fixed cylinder of uniform cross section A, separating chambers at opposite ends.",
+    "此处活塞是移动底壁，两腔之间的隔板起漏前仍坐在凸缘上。套用中间活塞等量增减反会支持原句的错误。"
+  ],
+  "P050": [
+    false,
+    "Flag a positive value attributed to signed work on the body.",
+    "原句已把摩擦功取负，错误在于将它与势能变化相加后置零。规则未给出机械能变化与摩擦功的等式，不能检出移项错误。"
+  ],
+  "P053": [
+    false,
+    "Limiting friction is -mu N v/|v| and its resisting moment has magnitude mu N |r|.",
+    "静止双球没有给定绕固定轴即将转动的条件，不能把各处静摩擦都替换为极限阻力矩来核对一般静力平衡。"
+  ]
+}

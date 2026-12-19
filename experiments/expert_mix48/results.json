@@ -1,0 +1,1625 @@
+{
+  "ballots": {
+    "a0": "f8d31a0e4e946f10940c84bb3b970425fe0a46b7550527eadc7f133c8e8f8269",
+    "a1": "3400e490fa6670b4f2a1660d679ee7cb3be39eb9286b246f6deba9306e1a05b4",
+    "a2": "32fe852aff8413eb606bb5f02df53735dd555e7e4fa6461b3ad827b5b6b351c5",
+    "b0": "9d902209d76703090fd16a0d22959b4b299e23e7b6050c754ae5303ac7cfe7de",
+    "b1": "960c1f7517a8f62c00167b5d77ef2dc7236c6dc4d9b2204bafa1de65a98fd91e",
+    "b2": "8e6b2689068951f2313cc91f889ebe6beadee9a4bc035ba58f4756ce59503cfc",
+    "c0": "9f723382b2fde66b5733a8527ce0e3a5b4940d0571fbfea32ab93275b267d81d",
+    "c1": "ebd90792d7882cdcab265797156bf617b3e186b1384088ed41c516dd01eb3a31",
+    "c2": "a28cfd5bbff081c9adec2ec417443a41a233d956a1fef51feed6b0bf335ac7c7"
+  },
+  "confirmed": [
+    {
+      "rule": "R003",
+      "target": "T19.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R004",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R004",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R006",
+      "target": "T22.E1",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R007",
+      "target": "T14.E2",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R007",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R013",
+      "target": "T28.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R015",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R015",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R016",
+      "target": "T05.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R021",
+      "target": "T29.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R021",
+      "target": "T33.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R024",
+      "target": "T07.E1",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "R024",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R024",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R026",
+      "target": "T09.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R026",
+      "target": "T18.E1",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "R026",
+      "target": "T30.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R028",
+      "target": "T15.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R033",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T11.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T11.E3",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T12.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R034",
+      "target": "T26.E3",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R036",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R036",
+      "target": "T22.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R036",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T05.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T05.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T15.E2",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R038",
+      "target": "T15.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R042",
+      "target": "T17.E6",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "R044",
+      "target": "T28.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R044",
+      "target": "T28.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R044",
+      "target": "T28.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T05.E1",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T07.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T11.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R045",
+      "target": "T12.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T07.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T07.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T22.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E10",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E4",
+      "votes": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R046",
+      "target": "T29.E8",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R049",
+      "target": "T11.E2",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T03.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T12.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T12.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "R052",
+      "target": "T26.E3",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X002",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X002",
+      "target": "T30.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X006",
+      "target": "T31.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X009",
+      "target": "T06.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X009",
+      "target": "T22.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X009",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X012",
+      "target": "T14.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X015",
+      "target": "T22.E1",
+      "votes": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X017",
+      "target": "T07.E1",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X017",
+      "target": "T07.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X017",
+      "target": "T12.E6",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X017",
+      "target": "T12.E7",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X017",
+      "target": "T29.E3",
+      "votes": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "rule": "X019",
+      "target": "T29.E5",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X022",
+      "target": "T15.E2",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "rule": "X022",
+      "target": "T15.E4",
+      "votes": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "costs": {
+    "isolation": {
+      "cached": 2059966,
+      "input": 2151943,
+      "ms": 214690,
+      "output": 6436,
+      "tasks": 1,
+      "total": 2158379,
+      "uncached_input": 91977
+    },
+    "new_authors": {
+      "cached": 1433311,
+      "input": 1691314,
+      "ms": 438741,
+      "output": 14796,
+      "tasks": 15,
+      "total": 1706110,
+      "uncached_input": 258003
+    },
+    "prefixes": {
+      "author_only": {
+        "12": {
+          "cached": 1414877,
+          "input": 1637003,
+          "ms": 443068,
+          "output": 15414,
+          "saved_percent": {
+            "cached": 73.419,
+            "input": 73.546,
+            "ms": 73.096,
+            "output": 71.273,
+            "total": 73.526,
+            "uncached_input": 74.327
+          },
+          "tasks": 12,
+          "total": 1652417,
+          "uncached_input": 222126
+        },
+        "24": {
+          "cached": 2905837,
+          "input": 3366164,
+          "ms": 942038,
+          "output": 30280,
+          "saved_percent": {
+            "cached": 45.409,
+            "input": 45.603,
+            "ms": 42.797,
+            "output": 43.566,
+            "total": 45.585,
+            "uncached_input": 46.797
+          },
+          "tasks": 24,
+          "total": 3396444,
+          "uncached_input": 460327
+        },
+        "48": {
+          "cached": 5322893,
+          "input": 6188113,
+          "ms": 1646826,
+          "output": 53656,
+          "saved_percent": {
+            "cached": 0.0,
+            "input": 0.0,
+            "ms": 0.0,
+            "output": 0.0,
+            "total": 0.0,
+            "uncached_input": 0.0
+          },
+          "tasks": 48,
+          "total": 6241769,
+          "uncached_input": 865220
+        },
+        "6": {
+          "cached": 700920,
+          "input": 811107,
+          "ms": 225208,
+          "output": 7553,
+          "saved_percent": {
+            "cached": 86.832,
+            "input": 86.892,
+            "ms": 86.325,
+            "output": 85.923,
+            "total": 86.884,
+            "uncached_input": 87.265
+          },
+          "tasks": 6,
+          "total": 818660,
+          "uncached_input": 110187
+        }
+      },
+      "including_isolation": {
+        "12": {
+          "cached": 5960703,
+          "input": 6454160,
+          "ms": 1537559,
+          "output": 51845,
+          "saved_percent": {
+            "cached": 39.6,
+            "input": 41.354,
+            "ms": 43.912,
+            "output": 42.45,
+            "total": 41.363,
+            "uncached_input": 56.583
+          },
+          "tasks": 17,
+          "total": 6506005,
+          "uncached_input": 493457
+        },
+        "24": {
+          "cached": 7451663,
+          "input": 8183321,
+          "ms": 2036529,
+          "output": 66711,
+          "saved_percent": {
+            "cached": 24.492,
+            "input": 25.642,
+            "ms": 25.71,
+            "output": 25.948,
+            "total": 25.644,
+            "uncached_input": 35.625
+          },
+          "tasks": 29,
+          "total": 8250032,
+          "uncached_input": 731658
+        },
+        "48": {
+          "cached": 9868719,
+          "input": 11005270,
+          "ms": 2741317,
+          "output": 90087,
+          "saved_percent": {
+            "cached": 0.0,
+            "input": 0.0,
+            "ms": 0.0,
+            "output": 0.0,
+            "total": 0.0,
+            "uncached_input": 0.0
+          },
+          "tasks": 53,
+          "total": 11095357,
+          "uncached_input": 1136551
+        },
+        "6": {
+          "cached": 5246746,
+          "input": 5628264,
+          "ms": 1319699,
+          "output": 43984,
+          "saved_percent": {
+            "cached": 46.835,
+            "input": 48.858,
+            "ms": 51.859,
+            "output": 51.176,
+            "total": 48.877,
+            "uncached_input": 66.432
+          },
+          "tasks": 11,
+          "total": 5672248,
+          "uncached_input": 381518
+        }
+      },
+      "selection_and_author": {
+        "12": {
+          "cached": 3900737,
+          "input": 4302217,
+          "ms": 1322869,
+          "output": 45409,
+          "saved_percent": {
+            "cached": 50.047,
+            "input": 51.406,
+            "ms": 47.643,
+            "output": 45.716,
+            "total": 51.352,
+            "uncached_input": 61.565
+          },
+          "tasks": 16,
+          "total": 4347626,
+          "uncached_input": 401480
+        },
+        "24": {
+          "cached": 5391697,
+          "input": 6031378,
+          "ms": 1821839,
+          "output": 60275,
+          "saved_percent": {
+            "cached": 30.953,
+            "input": 31.874,
+            "ms": 27.894,
+            "output": 27.945,
+            "total": 31.838,
+            "uncached_input": 38.762
+          },
+          "tasks": 28,
+          "total": 6091653,
+          "uncached_input": 639681
+        },
+        "48": {
+          "cached": 7808753,
+          "input": 8853327,
+          "ms": 2526627,
+          "output": 83651,
+          "saved_percent": {
+            "cached": 0.0,
+            "input": 0.0,
+            "ms": 0.0,
+            "output": 0.0,
+            "total": 0.0,
+            "uncached_input": 0.0
+          },
+          "tasks": 52,
+          "total": 8936978,
+          "uncached_input": 1044574
+        },
+        "6": {
+          "cached": 3186780,
+          "input": 3476321,
+          "ms": 1105009,
+          "output": 37548,
+          "saved_percent": {
+            "cached": 59.19,
+            "input": 60.734,
+            "ms": 56.265,
+            "output": 55.114,
+            "total": 60.682,
+            "uncached_input": 72.281
+          },
+          "tasks": 10,
+          "total": 3513869,
+          "uncached_input": 289541
+        }
+      }
+    },
+    "research_only_new": {
+      "cached": 1696672,
+      "input": 1881687,
+      "ms": 530305,
+      "output": 16461,
+      "tasks": 9,
+      "total": 1898148,
+      "uncached_input": 185015
+    },
+    "research_only_old": {
+      "cached": 2441516,
+      "input": 2690145,
+      "ms": 762008,
+      "output": 30390,
+      "tasks": 9,
+      "total": 2720535,
+      "uncached_input": 248629
+    },
+    "selection": {
+      "cached": 2485860,
+      "input": 2665214,
+      "ms": 879801,
+      "output": 29995,
+      "tasks": 4,
+      "total": 2695209,
+      "uncached_input": 179354
+    }
+  },
+  "files": {
+    "readers": "e8b21a1cb020f01087828d640a377f355c0a9069c58164fcbaec39ac8c187a62",
+    "rules": "8ac71012dc59559066da16f0a5cc2ff2fc204d3f1575ee5cac35a08aa89d8fb7",
+    "third": "895fe908d5d06f818a55e718405a51465188bc59d410ca83c90a5ec989d05776",
+    "usage": "484174656a5615a8a74ed5efb7aef2dc1fe989d1ebc8f4c1362e0f3ef7d73d15"
+  },
+  "inherited_rules": 54,
+  "lock": "1bc704c46a136f9b9bde10ae264fa2cdb2471b046fed0769fea0905d6e48a77c",
+  "new_pairs": 2921,
+  "new_rules": 23,
+  "new_supported": 16,
+  "new_third": 53,
+  "previous": "87894cb2999c5b6a51df9be304f42ea1502d517b2b4fc90868af64e6e22368a5",
+  "retention": {
+    "12": {
+      "common": 31,
+      "drop_one_pct": {
+        "N01": 75.61,
+        "N02": 75.61,
+        "N03": 75.61,
+        "N04": 77.5,
+        "N05": 75.61,
+        "N06": 75.61,
+        "N07": 75.61,
+        "N08": 75.61,
+        "N09": 79.487,
+        "N10": 75.61,
+        "N11": 75.61,
+        "N12": 75.61,
+        "N13": 75.61,
+        "N14": 75.61,
+        "N15": 75.61,
+        "S01": 75.61,
+        "S02": 75.61,
+        "S03": 75.61,
+        "S04": 75.61,
+        "S05": 75.61,
+        "S06": 75.61,
+        "S07": 70.732,
+        "S08": 75.61,
+        "S09": 72.5,
+        "S10": 73.684,
+        "S11": 75.61,
+        "S12": 75.61,
+        "S13": 75.61,
+        "S14": 77.5,
+        "S15": 75.61,
+        "S16": 75.61,
+        "S17": 81.579,
+        "S18": 75.61,
+        "S19": 75.61,
+        "S20": 73.684,
+        "S21": 75.61,
+        "S22": 75.61,
+        "S23": 75.61,
+        "S24": 75.61,
+        "S25": 75.61,
+        "S26": 75.0,
+        "S27": 61.111,
+        "S28": 75.61,
+        "S29": 75.61,
+        "S30": 77.5,
+        "S31": 77.5,
+        "S32": 72.973,
+        "S33": 75.61
+      },
+      "lost": [
+        "T05.E4",
+        "T07.E4",
+        "T09.E2",
+        "T14.E2",
+        "T18.E1",
+        "T19.E1",
+        "T30.E1",
+        "T30.E7",
+        "T31.E1",
+        "T33.E1"
+      ],
+      "lost_papers": [
+        "T09",
+        "T14",
+        "T18",
+        "T19",
+        "T30",
+        "T31",
+        "T33"
+      ],
+      "missed_pct": 77.143,
+      "papers_pct": 63.158,
+      "roots_pct": 75.61
+    },
+    "24": {
+      "common": 34,
+      "drop_one_pct": {
+        "N01": 82.927,
+        "N02": 82.927,
+        "N03": 82.927,
+        "N04": 85.0,
+        "N05": 82.927,
+        "N06": 82.927,
+        "N07": 82.927,
+        "N08": 82.927,
+        "N09": 87.179,
+        "N10": 82.927,
+        "N11": 82.927,
+        "N12": 82.927,
+        "N13": 82.927,
+        "N14": 82.927,
+        "N15": 82.927,
+        "S01": 82.927,
+        "S02": 82.927,
+        "S03": 82.927,
+        "S04": 82.927,
+        "S05": 82.927,
+        "S06": 82.927,
+        "S07": 82.927,
+        "S08": 82.927,
+        "S09": 80.0,
+        "S10": 81.579,
+        "S11": 82.927,
+        "S12": 82.927,
+        "S13": 82.927,
+        "S14": 82.5,
+        "S15": 82.927,
+        "S16": 82.927,
+        "S17": 89.474,
+        "S18": 82.927,
+        "S19": 82.927,
+        "S20": 81.579,
+        "S21": 82.927,
+        "S22": 82.927,
+        "S23": 82.927,
+        "S24": 82.927,
+        "S25": 80.488,
+        "S26": 82.5,
+        "S27": 75.0,
+        "S28": 82.927,
+        "S29": 82.927,
+        "S30": 85.0,
+        "S31": 82.5,
+        "S32": 81.081,
+        "S33": 82.927
+      },
+      "lost": [
+        "T05.E4",
+        "T07.E4",
+        "T09.E2",
+        "T18.E1",
+        "T30.E1",
+        "T30.E7",
+        "T31.E1"
+      ],
+      "lost_papers": [
+        "T09",
+        "T18",
+        "T30",
+        "T31"
+      ],
+      "missed_pct": 85.714,
+      "papers_pct": 78.947,
+      "roots_pct": 82.927
+    },
+    "48": {
+      "common": 41,
+      "drop_one_pct": {
+        "N01": 100.0,
+        "N02": 100.0,
+        "N03": 100.0,
+        "N04": 100.0,
+        "N05": 100.0,
+        "N06": 100.0,
+        "N07": 100.0,
+        "N08": 100.0,
+        "N09": 100.0,
+        "N10": 100.0,
+        "N11": 100.0,
+        "N12": 100.0,
+        "N13": 100.0,
+        "N14": 100.0,
+        "N15": 100.0,
+        "S01": 100.0,
+        "S02": 100.0,
+        "S03": 100.0,
+        "S04": 100.0,
+        "S05": 100.0,
+        "S06": 100.0,
+        "S07": 100.0,
+        "S08": 100.0,
+        "S09": 100.0,
+        "S10": 100.0,
+        "S11": 100.0,
+        "S12": 100.0,
+        "S13": 100.0,
+        "S14": 100.0,
+        "S15": 100.0,
+        "S16": 100.0,
+        "S17": 100.0,
+        "S18": 100.0,
+        "S19": 100.0,
+        "S20": 100.0,
+        "S21": 100.0,
+        "S22": 100.0,
+        "S23": 100.0,
+        "S24": 100.0,
+        "S25": 100.0,
+        "S26": 100.0,
+        "S27": 100.0,
+        "S28": 100.0,
+        "S29": 100.0,
+        "S30": 100.0,
+        "S31": 100.0,
+        "S32": 100.0,
+        "S33": 100.0
+      },
+      "lost": [],
+      "lost_papers": [],
+      "missed_pct": 100.0,
+      "papers_pct": 100.0,
+      "roots_pct": 100.0
+    },
+    "6": {
+      "common": 15,
+      "drop_one_pct": {
+        "N01": 36.585,
+        "N02": 36.585,
+        "N03": 36.585,
+        "N04": 37.5,
+        "N05": 36.585,
+        "N06": 36.585,
+        "N07": 36.585,
+        "N08": 36.585,
+        "N09": 38.462,
+        "N10": 36.585,
+        "N11": 36.585,
+        "N12": 36.585,
+        "N13": 36.585,
+        "N14": 36.585,
+        "N15": 36.585,
+        "S01": 36.585,
+        "S02": 36.585,
+        "S03": 36.585,
+        "S04": 36.585,
+        "S05": 36.585,
+        "S06": 36.585,
+        "S07": 31.707,
+        "S08": 36.585,
+        "S09": 30.0,
+        "S10": 39.474,
+        "S11": 36.585,
+        "S12": 36.585,
+        "S13": 36.585,
+        "S14": 37.5,
+        "S15": 36.585,
+        "S16": 36.585,
+        "S17": 39.474,
+        "S18": 36.585,
+        "S19": 36.585,
+        "S20": 39.474,
+        "S21": 36.585,
+        "S22": 36.585,
+        "S23": 36.585,
+        "S24": 36.585,
+        "S25": 36.585,
+        "S26": 25.0,
+        "S27": 41.667,
+        "S28": 36.585,
+        "S29": 36.585,
+        "S30": 37.5,
+        "S31": 37.5,
+        "S32": 29.73,
+        "S33": 36.585
+      },
+      "lost": [
+        "T03.E1",
+        "T05.E4",
+        "T06.E1",
+        "T07.E1",
+        "T07.E3",
+        "T07.E4",
+        "T09.E2",
+        "T12.E2",
+        "T12.E4",
+        "T14.E2",
+        "T18.E1",
+        "T19.E1",
+        "T22.E4",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T29.E10",
+        "T29.E3",
+        "T29.E4",
+        "T29.E5",
+        "T29.E7",
+        "T29.E8",
+        "T30.E1",
+        "T30.E7",
+        "T31.E1",
+        "T33.E1"
+      ],
+      "lost_papers": [
+        "T03",
+        "T06",
+        "T07",
+        "T09",
+        "T14",
+        "T18",
+        "T19",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T33"
+      ],
+      "missed_pct": 37.143,
+      "papers_pct": 36.842,
+      "roots_pct": 36.585
+    }
+  },
+  "runs": {
+    "12": {
+      "characters": 10672,
+      "helpful_sources": 9,
+      "lost_if_removed": {
+        "S01": 0,
+        "S06": 0,
+        "S07": 2,
+        "S09": 2,
+        "S10": 3,
+        "S11": 0,
+        "S20": 3,
+        "S22": 0,
+        "S26": 1,
+        "S27": 9,
+        "S28": 0,
+        "S32": 4
+      },
+      "missed": 27,
+      "papers": 12,
+      "roots": 31,
+      "roots_added": [
+        "T03.E1",
+        "T06.E1",
+        "T07.E1",
+        "T07.E3",
+        "T12.E2",
+        "T12.E4",
+        "T22.E4",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T29.E10",
+        "T29.E3",
+        "T29.E4",
+        "T29.E5",
+        "T29.E7",
+        "T29.E8"
+      ],
+      "roots_reached": [
+        "T03.E1",
+        "T05.E1",
+        "T05.E2",
+        "T06.E1",
+        "T07.E1",
+        "T07.E3",
+        "T11.E2",
+        "T11.E3",
+        "T12.E1",
+        "T12.E2",
+        "T12.E4",
+        "T12.E6",
+        "T12.E7",
+        "T15.E2",
+        "T15.E4",
+        "T17.E1",
+        "T17.E2",
+        "T17.E5",
+        "T17.E6",
+        "T22.E1",
+        "T22.E4",
+        "T26.E3",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T29.E10",
+        "T29.E3",
+        "T29.E4",
+        "T29.E5",
+        "T29.E7",
+        "T29.E8"
+      ],
+      "rules": 21,
+      "sources": 12,
+      "states": {
+        "error_found": 11,
+        "no_error_found": 1
+      }
+    },
+    "24": {
+      "characters": 21742,
+      "helpful_sources": 14,
+      "lost_if_removed": {
+        "S01": 0,
+        "S02": 0,
+        "S04": 0,
+        "S05": 0,
+        "S06": 0,
+        "S07": 0,
+        "S09": 2,
+        "S10": 3,
+        "S11": 0,
+        "S12": 0,
+        "S13": 0,
+        "S14": 1,
+        "S16": 0,
+        "S18": 0,
+        "S19": 0,
+        "S20": 3,
+        "S22": 0,
+        "S23": 0,
+        "S25": 1,
+        "S26": 1,
+        "S27": 7,
+        "S28": 0,
+        "S31": 1,
+        "S32": 4
+      },
+      "missed": 30,
+      "papers": 15,
+      "roots": 34,
+      "roots_added": [
+        "T14.E2",
+        "T19.E1",
+        "T33.E1"
+      ],
+      "roots_reached": [
+        "T03.E1",
+        "T05.E1",
+        "T05.E2",
+        "T06.E1",
+        "T07.E1",
+        "T07.E3",
+        "T11.E2",
+        "T11.E3",
+        "T12.E1",
+        "T12.E2",
+        "T12.E4",
+        "T12.E6",
+        "T12.E7",
+        "T14.E2",
+        "T15.E2",
+        "T15.E4",
+        "T17.E1",
+        "T17.E2",
+        "T17.E5",
+        "T17.E6",
+        "T19.E1",
+        "T22.E1",
+        "T22.E4",
+        "T26.E3",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T29.E10",
+        "T29.E3",
+        "T29.E4",
+        "T29.E5",
+        "T29.E7",
+        "T29.E8",
+        "T33.E1"
+      ],
+      "rules": 42,
+      "sources": 24,
+      "states": {
+        "error_found": 23,
+        "no_error_found": 1
+      }
+    },
+    "48": {
+      "characters": 38343,
+      "helpful_sources": 22,
+      "lost_if_removed": {
+        "N01": 0,
+        "N02": 0,
+        "N03": 0,
+        "N04": 1,
+        "N05": 0,
+        "N06": 0,
+        "N07": 0,
+        "N08": 0,
+        "N09": 2,
+        "N10": 0,
+        "N11": 0,
+        "N12": 0,
+        "N13": 0,
+        "N14": 0,
+        "N15": 0,
+        "S01": 0,
+        "S02": 0,
+        "S03": 0,
+        "S04": 0,
+        "S05": 0,
+        "S06": 0,
+        "S07": 0,
+        "S08": 0,
+        "S09": 1,
+        "S10": 3,
+        "S11": 0,
+        "S12": 0,
+        "S13": 0,
+        "S14": 1,
+        "S15": 0,
+        "S16": 0,
+        "S17": 3,
+        "S18": 0,
+        "S19": 0,
+        "S20": 3,
+        "S21": 0,
+        "S22": 0,
+        "S23": 0,
+        "S24": 0,
+        "S25": 0,
+        "S26": 1,
+        "S27": 5,
+        "S28": 0,
+        "S29": 0,
+        "S30": 1,
+        "S31": 1,
+        "S32": 4,
+        "S33": 0
+      },
+      "missed": 35,
+      "papers": 19,
+      "roots": 41,
+      "roots_added": [
+        "T05.E4",
+        "T07.E4",
+        "T09.E2",
+        "T18.E1",
+        "T30.E1",
+        "T30.E7",
+        "T31.E1"
+      ],
+      "roots_reached": [
+        "T03.E1",
+        "T05.E1",
+        "T05.E2",
+        "T05.E4",
+        "T06.E1",
+        "T07.E1",
+        "T07.E3",
+        "T07.E4",
+        "T09.E2",
+        "T11.E2",
+        "T11.E3",
+        "T12.E1",
+        "T12.E2",
+        "T12.E4",
+        "T12.E6",
+        "T12.E7",
+        "T14.E2",
+        "T15.E2",
+        "T15.E4",
+        "T17.E1",
+        "T17.E2",
+        "T17.E5",
+        "T17.E6",
+        "T18.E1",
+        "T19.E1",
+        "T22.E1",
+        "T22.E4",
+        "T26.E3",
+        "T28.E1",
+        "T28.E2",
+        "T28.E4",
+        "T29.E10",
+        "T29.E3",
+        "T29.E4",
+        "T29.E5",
+        "T29.E7",
+        "T29.E8",
+        "T30.E1",
+        "T30.E7",
+        "T31.E1",
+        "T33.E1"
+      ],
+      "rules": 77,
+      "sources": 48,
+      "states": {
+        "error_found": 43,
+        "invalid_output": 1,
+        "no_error_found": 4
+      }
+    },
+    "6": {
+      "characters": 5277,
+      "helpful_sources": 5,
+      "lost_if_removed": {
+        "S07": 2,
+        "S09": 3,
+        "S22": 0,
+        "S26": 5,
+        "S28": 0,
+        "S32": 4
+      },
+      "missed": 13,
+      "papers": 7,
+      "roots": 15,
+      "roots_added": [
+        "T05.E1",
+        "T05.E2",
+        "T11.E2",
+        "T11.E3",
+        "T12.E1",
+        "T12.E6",
+        "T12.E7",
+        "T15.E2",
+        "T15.E4",
+        "T17.E1",
+        "T17.E2",
+        "T17.E5",
+        "T17.E6",
+        "T22.E1",
+        "T26.E3"
+      ],
+      "roots_reached": [
+        "T05.E1",
+        "T05.E2",
+        "T11.E2",
+        "T11.E3",
+        "T12.E1",
+        "T12.E6",
+        "T12.E7",
+        "T15.E2",
+        "T15.E4",
+        "T17.E1",
+        "T17.E2",
+        "T17.E5",
+        "T17.E6",
+        "T22.E1",
+        "T26.E3"
+      ],
+      "rules": 11,
+      "sources": 6,
+      "states": {
+        "error_found": 6
+      }
+    }
+  },
+  "strict": {
+    "first_two": {
+      "12": {
+        "missed": 25,
+        "papers": 12,
+        "roots": 29,
+        "roots_pct": 76.316
+      },
+      "24": {
+        "missed": 28,
+        "papers": 15,
+        "roots": 32,
+        "roots_pct": 84.211
+      },
+      "48": {
+        "missed": 32,
+        "papers": 18,
+        "roots": 38,
+        "roots_pct": 100.0
+      },
+      "6": {
+        "missed": 9,
+        "papers": 5,
+        "roots": 11,
+        "roots_pct": 28.947
+      }
+    },
+    "unanimous": {
+      "12": {
+        "missed": 22,
+        "papers": 12,
+        "roots": 26,
+        "roots_pct": 72.222
+      },
+      "24": {
+        "missed": 24,
+        "papers": 14,
+        "roots": 28,
+        "roots_pct": 77.778
+      },
+      "48": {
+        "missed": 30,
+        "papers": 18,
+        "roots": 36,
+        "roots_pct": 100.0
+      },
+      "6": {
+        "missed": 8,
+        "papers": 5,
+        "roots": 10,
+        "roots_pct": 27.778
+      }
+    }
+  }
+}
