@@ -1,0 +1,132 @@
+{
+  "P001": [
+    true,
+    "Verify that a^3/T^2 = mu/(4 pi^2)",
+    "彗星与地球绕同一太阳，按地球年和天文单位取比，2533 的三分之二次方约为 186，排除 179。"
+  ],
+  "P002": [
+    false,
+    "its vertical component vanishes",
+    "轴向分量为零对径向朝内、朝外都成立，不能判定切向速度与轴向场叉乘的符号。"
+  ],
+  "P006": [
+    false,
+    "Recompute v^2/2 = (mu/r)(1-r/(2a))",
+    "速度核算把半长轴当作输入，缺少由周期独立核算半长轴的关系。"
+  ],
+  "P008": [
+    false,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "接触速度能检验滚动约束，但未给出摩擦力对质心的力矩，无法判断采用该约束后转动方程的力矩符号。"
+  ],
+  "P011": [
+    false,
+    "compute x F_y - y F_x for each force",
+    "可逐力查符号，但支承合力作用位置未知，且缺少加速平移时几何中心与质心之间的力矩换算，不能判定合矩应否为零。"
+  ],
+  "P015": [
+    true,
+    "At each state the required tangential contact force F must satisfy |F| <= mu_s N.",
+    "小球沿半球滚动时支持力逐渐趋零，逐状态检验要求维持滚动的摩擦力也须趋零，能查出仅凭脱离条件就把纯滚动延用到底所遗漏的限制。"
+  ],
+  "P021": [
+    false,
+    "require x v_x + y v_y = 0",
+    "叉乘结果整体取反后仍与半径垂直，切向检验无法区分两种旋向。"
+  ],
+  "P024": [
+    false,
+    "Require 2 pi b E_phi = -dPhi/dt with Phi the flux through the loop.",
+    "单环环量关系与学生单匝计算相容，未要求串联绕组累加各匝磁通。"
+  ],
+  "P027": [
+    false,
+    "Require F·(v × a) = 0 for all admissible contact forces.",
+    "目标为电偶极子两端受力产生的合力矩，未提出接触力下的角动量投影守恒，规则未把该角速度与投影联系起来。"
+  ],
+  "P031": [
+    false,
+    "Friction on A must oppose u",
+    "滑动摩擦方向正确时仍可代错角加速度分量，平动双块的附加检验也不含球的转动。"
+  ],
+  "P034": [
+    true,
+    "Flag a magnitude equated to a negative component",
+    "力矩模的非负判据与力矩来源无关。取负电荷且正弦非零，式中其余因子均正，所得负值直接暴露遗漏的电荷绝对值。"
+  ],
+  "P037": [
+    false,
+    "require x v_x + y v_y = 0 in planar motion",
+    "此式检验定半径运动的速度，静止球的速度恒为零，规则未给出碗壁摩擦力与法线的关系。"
+  ],
+  "P039": [
+    false,
+    "Intersect the stated position conditions with 0 <= distance <= guide length and any end stops.",
+    "导轨内坐标的可行域不能约束弹簧和重力参数，也不能据此判断所算行程何时超过 L。"
+  ],
+  "P041": [
+    false,
+    "Compute the axial projection NA I(t) (n cross B) dot e_axis with signed current.",
+    "整匝线圈的磁矩公式不能给出径向导杆各段所受磁力的方向，无法判断杆的转矩。"
+  ],
+  "P044": [
+    false,
+    "Compute p = q(r_positive - r_negative).",
+    "偶极矩仅追踪电荷中心间距，未核算分界平面扫过的球体体积，不能检出半球电荷增量的系数。"
+  ],
+  "P047": [
+    false,
+    "Along the impact normal, the relative separation speed must equal the approach speed.",
+    "法向恢复条件不约束切向冲量，规则未要求把两球自转计入碰后接触点切向速度。"
+  ],
+  "P048": [
+    true,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "接触相对速度表达式在滑动时仍可用，只需保留非零残差。地面速度取零、法线取正 z，转动项应加在质心速度上，原式误减。"
+  ],
+  "P053": [
+    false,
+    "Use K_initial = D - mgh",
+    "该式只含重力和耗散，往返中弹簧储能变化不可忽略，缺少含弹性势能的功与能量平衡。"
+  ],
+  "P057": [
+    false,
+    "Check the bottom of a vertical circle where N=m(v²/R+g).",
+    "最低点的径向方程只查竖直受力，水平惯性力在该方向投影恒为零，无法判断滑块水平加速度。"
+  ],
+  "P061": [
+    false,
+    "The least sufficient coefficient is max(|F|/N).",
+    "上限判据需要先知道所需摩擦力，缺少双球对称时各法向力能否单独平衡重力的检验。"
+  ],
+  "P064": [
+    true,
+    "With x right, y up and counterclockwise positive, compute x F_y - y F_x for each force.",
+    "以杆脚为原点，重力竖直向下，水平分量恒零。代入得力矩大小为 mg 乘杆中点水平偏距，随角度变小的是力臂。"
+  ],
+  "P069": [
+    false,
+    "Project the weight onto the stated unit vector.",
+    "规则只检验竖直重力的径向投影，即使这项正确，也可能把同一余弦误用于水平加速度，缺少对横向分量的检查。"
+  ],
+  "P071": [
+    false,
+    "Flag a nonzero residual",
+    "速度残差为零只表示瞬时无滑动，无法检验法向力趋零时摩擦还能否维持该约束。"
+  ],
+  "P072": [
+    false,
+    "For a cyclic coordinate q, dp_q/dt = Q_q.",
+    "原解未建立循环坐标或相应动量与转速的关系，不能直接用此条件核验偶极子恒角速度假设。"
+  ],
+  "P076": [
+    false,
+    "At each state the required tangential contact force F must satisfy |F| <= mu_s N.",
+    "力的界限在相对速度非零时也可能满足，缺少重新黏着瞬间必须同速的条件。"
+  ],
+  "P077": [
+    true,
+    "Project the inner-track reaction toward the center",
+    "球形碗内壁的法向支持力在静止时也指向碗心，右球所受水平分量必向左，直接排除学生给出的向外方向。"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "P003": [
+    false,
+    "K × [(B₊ + B₋)/2]",
+    "规则针对两侧磁场跃变的面电流。径向细杆没有给出该面电流层和两侧极限场，不能直接套用其面力公式。"
+  ],
+  "P004": [
+    true,
+    "Compute the tangential contact velocity u of A relative to B.",
+    "两平动面接触速度之差为 v−u。块较慢时差值仍非零，按题设仍属滑动，弹力再小也不能把接近等速当成粘住。"
+  ],
+  "P005": [
+    false,
+    "Two surfaces slide tangentially against each other with nonzero kinetic friction.",
+    "碰后要求切向同速，未给非零动摩擦。摩擦反向检查没有给出转动对盘缘速度的贡献或无冲量时的斜碰条件。"
+  ],
+  "P007": [
+    true,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "在小球纯滚动段代入给定法向和有符号的 z 轴自转，叉乘项为 rω(cosθ,−sinθ)，原式两分量都反号。"
+  ],
+  "P017": [
+    false,
+    "Friction on A must oppose u",
+    "按学生假设的 v>u，负摩擦恰好通过此检查。判定刚释放时谁更快需考虑弹簧导致的加速度，不能用只有摩擦时的判据。"
+  ],
+  "P020": [
+    false,
+    "The least sufficient coefficient is max(|F|/N).",
+    "此处固定摩擦系数求最高位置，需找出几何可变的平衡构型及各接触受力。规则只比较既知状态的力和比值极值。"
+  ],
+  "P025": [
+    true,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "块只平移，自转项为零，接触处无滑动检查直接化为 v−u=0。速度仅接近时残差仍非零。"
+  ],
+  "P026": [
+    false,
+    "The field points from higher to lower potential and the force is Q times the field.",
+    "试探电荷加速方向不能直接确定电极的面电荷符号，缺少场与带电面的边界关系。"
+  ],
+  "P028": [
+    true,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "盘缘到盘心也沿接触法线，取另一盘接触点为运动表面，仅验切向分量。两盘零自转且切向平动不变时残差大小为 V|b|/(R_A+R_B)，斜碰不为零。"
+  ],
+  "P029": [
+    true,
+    "Compute the resultant external force and its moment r_OC cross m a_C about the chosen point O.",
+    "半球平移时质心与几何中心竖直错开，水平加速度非零时关于几何中心的合力矩非零，桌面光滑不能消去该项。"
+  ],
+  "P030": [
+    true,
+    "Since the magnetic force is perpendicular to the field, its vertical component vanishes.",
+    "以轴向为竖直，载流电荷的磁力沿磁场分量必为零，直接排除原句的轴向推力，不需使用轨道重力平衡。"
+  ],
+  "P033": [
+    false,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "滑动段的残差本来就非零，规则没有给角加速度分量与摩擦力矩的对应，无法核对求导后的代入。"
+  ],
+  "P035": [
+    false,
+    "The derivative changes from positive to negative at a/b.",
+    "驻点只针对特定有理函数，不能判定薄片区间内正弦是否达到波峰，也不能选定振幅符号。"
+  ],
+  "P040": [
+    false,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "可查碰后切向速度是否相等，但没有区分桌面与盘间冲量或给出冲量改变自转的关系，不能据此判定冲量来源。"
+  ],
+  "P042": [
+    false,
+    "predicts spontaneous slip below the limit",
+    "规则指出低于极限时不应自滑，未说明恰好达到极限仍可静止，遗漏的正是等号。"
+  ],
+  "P045": [
+    true,
+    "compute x F_y - y F_x for each force. Reverse all signs together if clockwise is positive.",
+    "底部力臂为 (0,−r)，向右摩擦的逆时针力矩为 rf。取向右加速度满足 a=rα 时顺时针为正，故应写 −rf。"
+  ],
+  "P049": [
+    false,
+    "At each state the required tangential contact force F must satisfy |F| <= mu_s N.",
+    "静摩擦约束本身未给按加速度系数符号分类的操作，仍需另解不等式才能判定分母非正时有无上界。"
+  ],
+  "P050": [
+    false,
+    "A stationary circular conducting loop of radius b experiences an axisymmetric changing magnetic field.",
+    "固定回路的感生电场不包含转杆内电荷随杆运动产生的径向动生电动势。"
+  ],
+  "P052": [
+    false,
+    "the speed must equal R |omega - Omega|",
+    "定半径圆周运动的换系关系不能判定下落变半径时惯性系切向速度的变化，缺少角动量约束。"
+  ],
+  "P054": [
+    true,
+    "Substitute the proposed spin into v_CM + ω × (−rn) − u.",
+    "把半球的球面一侧作为待查对象，法向反转后从球心到接触点的矢量为 R 倍外法向，长度直接排除两心距 R+r。"
+  ],
+  "P055": [
+    true,
+    "piston work uses only the piston sweep, which equals the combined volume change if all other outer walls are fixed",
+    "外壁只有底活塞移动，故两室总体积随活塞上移减少。起漏前隔板仍坐在台阶上，上室边界无位移，体积保持 V。"
+  ],
+  "P060": [
+    false,
+    "check W_f = -mu mg X",
+    "学生已把摩擦功写为负值。规则只验功的数值与投影，没有规定它与势能变化在能量方程中的相对符号。"
+  ],
+  "P066": [
+    false,
+    "At spontaneous separation the required normal reaction reaches zero.",
+    "法向力为零与原句一致，光滑约束脱离判据无法检查此前维持滚动所需摩擦是否越限。"
+  ],
+  "P070": [
+    false,
+    "friction magnitude μN opposing sliding",
+    "两球静止时没有滑动方向可供取反，规则未给静摩擦沿碗壁切线的分量核验。"
+  ],
+  "P073": [
+    false,
+    "Check moments using that line of action.",
+    "压力作用点可偏离中心，但未给实际压强分布或平移时关于非质心的合矩，无法确定各力矩之和。"
+  ],
+  "P075": [
+    false,
+    "A stationary circular conducting loop of radius b experiences an axisymmetric changing magnetic field.",
+    "固定线圈的环流检查以磁通变化为输入，未检查倾斜恒场中绕自身法线旋转时面积法向是否改变。"
+  ],
+  "P078": [
+    false,
+    "Since the magnetic force is perpendicular to the field, its vertical component vanishes.",
+    "正反两个候选叉乘都与磁场垂直，该判据无法分辨平面内分量的正负。"
+  ]
+}

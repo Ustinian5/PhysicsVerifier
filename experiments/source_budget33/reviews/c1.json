@@ -1,0 +1,132 @@
+{
+  "P009": [
+    false,
+    "a^3/T^2 = mu/(4 pi^2)",
+    "周期律给出引力参数的量纲，未说明势能系数还乘试体质量，不能核对 GMm 中质量的消去。"
+  ],
+  "P010": [
+    false,
+    "For a cyclic coordinate q, dp_q/dt = Q_q.",
+    "原句由无切向力推出切速不变。规则没有给出方位角共轭动量与半径、切速的关系，尚需自行构造该动量。"
+  ],
+  "P012": [
+    true,
+    "Write height using the stated angular origin and orientation. For y = y0 + R sin(theta)",
+    "球心位置在半径 7 厘米的圆弧上，静态位置也能用该高度式。以碗底为零点、角从向下竖直量起，代入得 10−7cosθ，可辨出原式只给向下投影。"
+  ],
+  "P013": [
+    false,
+    "Project the weight onto the stated unit vector.",
+    "重力投影不变时，移项仍可能把半球加速度项写反。规则只核对重力方向。"
+  ],
+  "P014": [
+    false,
+    "thermal and mechanical equilibrium throughout a quasistatic process",
+    "两室存在支撑负载所需压差，共温共压分配体积不适用。规则未核对上室两边界的实际相对位移。"
+  ],
+  "P016": [
+    true,
+    "At each state the required tangential contact force F must satisfy |F| <= mu_s N.",
+    "零加速度时所需摩擦力为 mg sinθ，法向力为 mg cosθ。代入非严格不等式，μ_s 等于 tanθ 时恰能静止，排除必滑的断言。"
+  ],
+  "P018": [
+    false,
+    "an electrostatic field with no other work",
+    "往返均有摩擦做功，纯静电场的机械能守恒式没有给出非保守功应放在哪一侧。"
+  ],
+  "P019": [
+    false,
+    "the angle changes at omega - Omega",
+    "同一时间坐标下的角速差能核对追及关系，不能把介质静止系的光速换成实验室光速。"
+  ],
+  "P022": [
+    false,
+    "The ratio of line density to bulk density must have dimensions of area.",
+    "目标是粒子数与间距的倒数关系，洛伦兹因子无量纲，乘除均不改变线密度量纲。"
+  ],
+  "P023": [
+    false,
+    "At spontaneous separation the required normal reaction reaches zero.",
+    "原答已令支持力为零，规则区分脱离与到达边缘，无法核查代入后加速度项的符号。"
+  ],
+  "P032": [
+    true,
+    "the moment about C vanishes",
+    "刚性偶极子作平面运动，匀角速意味着角加速度为零。规则明示此时质心合力矩为零，直接排除保留非零质心力矩又接受匀转。"
+  ],
+  "P036": [
+    false,
+    "compute x F_y - y F_x for each force",
+    "力矩计算可检验假设无接触时的摩擦力，仍须另用平动力平衡及两球不能同占碗底的条件来判断接触是否必要。"
+  ],
+  "P038": [
+    false,
+    "two opposite charges of equal magnitude q",
+    "这里 q 已定义为电荷量大小，核查的是偶极位移方向，不能检验带符号电荷进入力矩模时是否取绝对值。"
+  ],
+  "P043": [
+    false,
+    "with no other loads or normal acceleration",
+    "规则针对斜面上承载自由滑块的支座，没有水平惯性载荷，无法辨别同一水平力沿坡和法向的符号组合。"
+  ],
+  "P046": [
+    false,
+    "A body descends a height h",
+    "下降耗能阈值未涵盖弹簧回弹上升，未要求从同一起点核对重力与摩擦的做功距离。"
+  ],
+  "P051": [
+    false,
+    "Divide the radial kinetic energy by Mv²/2.",
+    "规则检查散射径向动能归一化后的残余质量量纲。原式是有量纲的极值条件，缺少对此式清分母时逐项核对质量因子的操作。"
+  ],
+  "P056": [
+    false,
+    "Measure each application vector from that point.",
+    "统一力臂和叉乘符号仍可错用初速度。规则未规定磁力中的速度应随质心运动实时更新。"
+  ],
+  "P058": [
+    false,
+    "Along the impact normal, the relative separation speed must equal the approach speed.",
+    "正碰法向恢复判据不限制斜碰的切向相对速度，不能检验无自旋时接触点是否同速。"
+  ],
+  "P059": [
+    false,
+    "The normalized squared radial speed must equal 1 − b²/r² − 2V/(Mv²).",
+    "规则给出中心势散射径向速度，尚需把双星入射段近似为中心势，并以最近距离为 a 的转向轨道确定截面边界，规则未给出这些步骤。"
+  ],
+  "P062": [
+    false,
+    "which tests the range rate",
+    "视线转向判据只区分角度与距离的驻值，无法核对最小初速解是否同时满足到达指定高度的约束。"
+  ],
+  "P063": [
+    false,
+    "Use N+F_gravity,in=mv²/R",
+    "该式针对固定内轨，目标是运动半球外侧的球，式中没有半球平移加速度，无法查其移项符号。"
+  ],
+  "P065": [
+    false,
+    "horizontal unilateral supports and no external couples",
+    "碗壁和球间接触方向随位置变化且有摩擦，水平堆叠支承面判据无法检验保持三边长的非对称摆放。"
+  ],
+  "P067": [
+    false,
+    "Compute the tangential contact velocity u of A relative to B.",
+    "规则要求用相对滑速判断摩擦方向，但未给出刚体接触点速度的转动项，不能判别叉乘前的正负号。"
+  ],
+  "P068": [
+    false,
+    "travels straight at fixed speed u without waiting",
+    "原句假设反弹折返，不能直接用直线路程核验。还需从首次碰撞求出 Q 的速度并判定何时能到墙。"
+  ],
+  "P074": [
+    false,
+    "For a meeting at t require distance(B,P(t)) = ut.",
+    "即使展开环路写出追及距离，仍须另行确定实验室光速。路程等式本身无法区分所用速度的参考系。"
+  ],
+  "P079": [
+    true,
+    "Measure each application vector from that point. With x right, y up and counterclockwise positive, compute x F_y - y F_x for each force.",
+    "对每球取球心为原点，分别代入碗壁和另一球接触点的半径向量。切向摩擦各有大小为半径乘摩擦力的力矩，须检验相消，不能当作均过球心。"
+  ]
+}
