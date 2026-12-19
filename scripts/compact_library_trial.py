@@ -61,3 +61,43 @@ def packet_lock(write=False):
     if write:
         save(ROOT/"lock.json", lock)
     return lock
+
+
+LOCK = "a64f0ffdd31fc2e060c0572f60942174a7de514467f7bd11082b354eedeba90e"
+
+
+def decisions(n):
+    jobs = [f"{k}{n}" for k in "abc"]
+    return {k: read(ROOT/"decisions"/(k+".json")) for k in jobs}
+
+
+def release():
+    require(sha(ROOT/"lock.json") == LOCK and packet_lock() == read(ROOT/"lock.json"), "Changed trial")
+    frozen = {}
+    files = {}
+    for n in SIZES:
+        rows, records = sources(n)
+        ballots = decisions(n)
+        files.update({k: sha(ROOT/"decisions"/(k+".json")) for k in ballots})
+        methods = {}
+        for method in lib.MODES:
+            product = lib.publish(rows, method, ballots)
+            report = product["manifest"]
+            ids = [x["rule"] for x in report["trace"] if x["action"] == "publish"]
+            methods[method] = dict(kept=ids, characters=report["characters"],
+                                   library_hash=report["library_hash"], manifest=digest(report))
+        frozen[str(n)] = dict(sources=list(records), methods=methods)
+    return dict(lock=LOCK, files=files, usage=sha(ROOT/"usage.json"), sizes=frozen)
+
+
+def export(n, directory, mode="original"):
+    """The checking model receives library.json alone. Everything else is for provenance."""
+    require(n in SIZES, "Use a verified release size")
+    frozen = read(ROOT/"retention.json")
+    require(frozen == release(), "Changed retention decision")
+    rows, background = sources(n)
+    bundle = lib.publish(rows, mode, decisions(n) if mode in ("choice","equivalent") else None)
+    require(digest(bundle["manifest"]) == frozen["sizes"][str(n)]["methods"][mode]["manifest"],
+            "Mismatched export")
+    save(directory/"provenance.json", dict(sources=background, **bundle["manifest"]))
+    save(directory/"library.json", bundle["library"])

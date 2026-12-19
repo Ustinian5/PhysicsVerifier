@@ -1,0 +1,50 @@
+{
+  "a12": {
+    "cached": 52938,
+    "effort": "medium",
+    "input": 56956,
+    "model": "gpt-6.3-astra",
+    "ms": 28037,
+    "output": 831
+  },
+  "a24": {
+    "cached": 55262,
+    "effort": "medium",
+    "input": 62010,
+    "model": "gpt-6.3-astra",
+    "ms": 47084,
+    "output": 1242
+  },
+  "b12": {
+    "cached": 52938,
+    "effort": "medium",
+    "input": 56942,
+    "model": "gpt-6.3-astra",
+    "ms": 24578,
+    "output": 817
+  },
+  "b24": {
+    "cached": 55257,
+    "effort": "medium",
+    "input": 62237,
+    "model": "gpt-6.3-astra",
+    "ms": 40766,
+    "output": 1472
+  },
+  "c12": {
+    "cached": 52961,
+    "effort": "medium",
+    "input": 56869,
+    "model": "gpt-6.3-astra",
+    "ms": 31745,
+    "output": 774
+  },
+  "c24": {
+    "cached": 55282,
+    "effort": "medium",
+    "input": 62125,
+    "model": "gpt-6.3-astra",
+    "ms": 35186,
+    "output": 1389
+  }
+}
