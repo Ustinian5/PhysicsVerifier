@@ -1,0 +1,52 @@
+{
+  "effort": "medium",
+  "guide": "0d831c7654cd3a74e38b3e05b8b751314927204ce7ea6ffb832ea99545f3215c",
+  "historical": {
+    "experiments/expert_mix48/lock.json": "1bc704c46a136f9b9bde10ae264fa2cdb2471b046fed0769fea0905d6e48a77c",
+    "experiments/expert_mix48/rules.json": "8ac71012dc59559066da16f0a5cc2ff2fc204d3f1575ee5cac35a08aa89d8fb7",
+    "experiments/expert_mix48/usage.json": "484174656a5615a8a74ed5efb7aef2dc1fe989d1ebc8f4c1362e0f3ef7d73d15",
+    "experiments/expert_sources33/lock.json": "ae46823d6594c199d8d1683eec25a4af342aa5cd153aa846a948ee31d1bd23cd",
+    "experiments/expert_sources33/rules.json": "887c7a8e2a3e2b6490b4272407bbbd0d837d3243ed3df1c91ed58d247a477a3b"
+  },
+  "model": "gpt-6.3-astra",
+  "program": "7e2c683707ea9e60cfed6355cff89df2c62acbffb0b9d9f3b7345dcd45211e3b",
+  "protocol": "341801e27446e80f566841885196d1689d6f3546ae2f255ad9a5e981ae71f98d",
+  "readers": {
+    "a12": {
+      "groups": 11,
+      "packet": "5176dfc58417f0f9d5500df0f25c354e1c33423243c6c62adf3471da1ad5d3c6",
+      "rules": 21,
+      "size": 12
+    },
+    "a24": {
+      "groups": 23,
+      "packet": "92b9b224a47f9870bdc40d048c2782dc155884138a7f32823d95d36c9069f1d0",
+      "rules": 42,
+      "size": 24
+    },
+    "b12": {
+      "groups": 11,
+      "packet": "82e2b584b48777c3564385a5b8e7673adc0b58acaf7ed68f820e33cda7d0f7e5",
+      "rules": 21,
+      "size": 12
+    },
+    "b24": {
+      "groups": 23,
+      "packet": "5e209f75347822c43725788805f358a1d04d8b39d51b1272f5a02c88e9a3be5d",
+      "rules": 42,
+      "size": 24
+    },
+    "c12": {
+      "groups": 11,
+      "packet": "061c3b60608a5b29b0f372534aa0a05ca732a1634479835d5e703fb861b1915f",
+      "rules": 21,
+      "size": 12
+    },
+    "c24": {
+      "groups": 23,
+      "packet": "1eb5ced643f79094fde24cfc3dd6548f37b3e0aacd20dd498cddceff6e8a392f",
+      "rules": 42,
+      "size": 24
+    }
+  }
+}
